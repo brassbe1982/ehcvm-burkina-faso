@@ -1,0 +1,920 @@
+---
+title: "Trois services, et non une seule échelle : déterminants de l'évacuation des excreta, des eaux usées et des ordures des ménages au Burkina Faso"
+lang: fr
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abou Dhabi
+        country: Émirats arabes unis
+abstract: |
+  L'« assainissement » est suivi comme une échelle unique, et cette échelle porte sur les excreta. Or les ménages font face à trois problèmes d'évacuation distincts --- les excreta, les eaux usées et les ordures ménagères --- qui diffèrent par la technologie, par le coût et surtout par celui qui fournit le service : une latrine est un investissement du ménage, la collecte des ordures relève de la commune, et l'évacuation des eaux usées se situe entre les deux. S'agit-il de trois indicateurs d'une même situation sous-jacente ou de trois situations ? C'est une question empirique qui a des conséquences directes pour la mesure et le ciblage, et elle n'a pas été testée. Nous la testons sur 14 186 ménages de 1 185 zones de dénombrement de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM, éditions 2018 et 2021) du Burkina Faso, en estimant un probit trivarié à copule gaussienne avec splines pénalisées et une inférence fondée sur le plan de sondage, avec regroupement par zone de dénombrement. La couverture est faible et très inégale : 3,4 % des ménages évacuent leurs eaux usées de façon sûre, 16,2 % leurs excreta et 21,9 % leurs ordures, et seulement 0,9 % sont couverts sur les trois plans. Trois résultats s'ensuivent. Premièrement, les gradients des covariables diffèrent nettement d'un sous-service à l'autre, et selon un schéma ordonné : la pénalité rurale va de 1,9 point de pourcentage pour les eaux usées à 21,3 pour les ordures, soit un rapport de un à onze en valeur absolue, ramené à 1,7 lorsque chaque effet est rapporté à sa propre prévalence ; et l'édition et la vague de l'enquête font *monter* la couverture des excreta tout en faisant *baisser* celle des eaux usées et des ordures, une inversion de signe compatible avec la poursuite des investissements des ménages dans les latrines pendant que les services communaux se contractaient. Deuxièmement, la dépendance résiduelle entre les trois est positive mais faible ($\theta = 0{,}130$ à $0{,}258$, $\tau = 0{,}083$ de Kendall à $0{,}166$), loin de la quasi-unité qui autoriserait à les traiter comme des mesures bruitées d'un même construit latent, bien que la matrice d'association assemblée soit définie positive et décrive donc un système cohérent et non du bruit. Troisièmement, et cela concilie les deux premiers, la cooccurrence inconditionnelle est forte --- la couverture complète est 8,1 fois plus fréquente que ne le prédisent des marges indépendantes --- mais la décomposition de l'excès par paire montre que de 42 % à 68 % de cet excès s'explique par des déterminants observables communs, principalement la localisation, et que ce qui reste est faible en termes de rang. Les sous-services ressemblent beaucoup plus à une seule chose avant de tenir compte du lieu de vie des ménages qu'après. Les indices composites d'assainissement sont donc défendables comme résumés descriptifs de la coïncidence des privations, et trompeurs comme mesures d'une capabilité latente du ménage ; les règles de ciblage qui s'appuient sur eux classeront mal les ménages, et le feront en important la géographie dans un score au niveau du ménage.
+keywords:
+  - "assainissement"
+  - "évacuation des excreta"
+  - "eaux usées"
+  - "déchets solides"
+  - "indices composites"
+  - "probit trivarié"
+  - "copule"
+  - "ODD 6.2"
+  - "Burkina Faso"
+description: "L'« assainissement » est suivi comme une échelle unique, et cette échelle porte sur les excreta. Or les ménages font face à trois problèmes d'évacuation distincts --- les excreta, les eaux usées et les ordures ménagères --- qui diffèrent par la technologie, par le coût et surtout par celui qui…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Document de travail"
+  issued: 2026
+  language: fr
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Sommaire
+body-classes: article-page
+language:
+  title-block-author-plural: Auteurs
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/">
+---
+::: {.essai-bandeau}
+**Essai 1b. Document de travail, non évalué par les pairs.** Codes JEL : O13 ; O18 ; Q53 ; I31 ; H41 ; C35. Version française traduite de l'original anglais, relue et approuvée. En cas d'écart, la [version anglaise](en.qmd) fait foi. [Tous les essais](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+La cible 6.2 des Objectifs de développement durable engage les pays à assurer à tous un assainissement adéquat et équitable, et les progrès sont suivis sur une échelle de services qui va de la défécation à l'air libre, puis des installations non améliorées et limitées, aux installations élémentaires et gérées en toute sécurité (WHO & UNICEF, 2023). Cette échelle est une réussite considérable de la normalisation des mesures. Elle est aussi, par construction, une échelle relative aux *excreta* : ses échelons sont définis par l'installation que le ménage utilise pour la défécation et par ce qu'il advient ensuite des matières fécales.
+
+Les ménages font face à au moins deux autres problèmes d'évacuation. Les eaux usées domestiques --- lessive, cuisine, toilette --- doivent quitter la concession ; à défaut, elles stagnent, favorisent les vecteurs et contaminent les nappes peu profondes. Les ordures solides doivent être enlevées ; à défaut, elles s'accumulent dans les rues et les caniveaux, avec des conséquences pour les inondations autant que pour la santé. Les deux sont couramment décrites comme faisant partie de l'« assainissement », les deux figurent dans la littérature sur la santé environnementale, et aucune n'est mesurée par l'échelle de la cible 6.2 des ODD.
+
+Cet article demande si cela compte empiriquement. La question n'est pas rhétorique et elle a une forme précise. Si l'évacuation des excreta, des eaux usées et des ordures sont trois manifestations d'une même situation sous-jacente du ménage --- appelons-la capabilité sanitaire ---, alors bien mesurer l'une d'elles donne une approximation adéquate des autres, les indices composites qui en font la moyenne résument un construit unique, et une règle de ciblage fondée sur n'importe laquelle identifiera à peu près les bons ménages. Si, au contraire, ce sont trois situations distinctes ayant des déterminants distincts, chacune de ces trois inférences tombe, et les conséquences sont réelles : un programme ciblé sur la couverture en latrines manquera systématiquement les ménages privés sur les deux autres marges.
+
+Distinguer les deux cas demande plus que l'estimation de trois équations séparées. Il faut savoir, d'abord, si les gradients des covariables diffèrent entre les trois et, ensuite, si ce qui reste inexpliqué est commun. La seconde question porte sur la structure de dépendance d'un système trivarié de variables binaires, et on ne peut pas y répondre à partir de trois modèles à une équation, quel que soit le soin apporté à leur spécification. Nous estimons donc les trois marges conjointement, sous la forme d'un probit trivarié à copule gaussienne avec effets semi-paramétriques des covariables, sur des données nationales représentatives du Burkina Faso.
+
+Le Burkina Faso est un terrain exigeant pour cette question, précisément parce que la couverture est faible sur les trois marges, ce qui laisse peu de place à une divergence par construction. Dans nos données, 3,4 % des ménages évacuent leurs eaux usées de façon sûre, 16,2 % leurs excreta et 21,9 % leurs ordures ; 67,7 % ne sont couverts sur aucun des trois plans et 0,9 % sur les trois. Une couverture aussi faible est caractéristique du Sahel et d'une grande partie de l'Afrique subsaharienne à faible revenu, et les enjeux sanitaires sont considérables : l'insuffisance de l'eau, de l'assainissement et de l'hygiène reste responsable de l'ordre de 829 000 décès par diarrhée chaque année dans les pays à revenu faible ou intermédiaire (Prüss-Üstün et al., 2019), l'assainissement étant la composante pour laquelle le rapport avantages-coûts de l'investissement est le plus élevé (Hutton, 2013 ; Bartram & Cairncross, 2010).
+
+Nous constatons que les trois sous-services se comportent comme trois services.
+
+Notre premier résultat est que les gradients diffèrent, et qu'ils diffèrent selon un schéma ordonné et non au hasard. La résidence rurale abaisse l'évacuation sûre des ordures de 21,3 points de pourcentage, celle des excreta de 11,7 et celle des eaux usées de 1,9 --- un rapport de un à onze. Une partie de cet écart est un artefact du taux de base, et nous le disons : rapporté à la prévalence propre de chaque indicateur, l'écart se réduit à un facteur de 1,7. Mais l'ordre est stable dans les deux cas, et un second contraste n'est en rien un artefact du taux de base. L'édition 2021 et la seconde vague de l'enquête sont associées à une couverture *plus élevée* des excreta et *plus faible* des eaux usées et des ordures, avec une inversion de signe entre elles et des effets significatifs des deux côtés. Nous y lisons un effet du mode de fourniture : une latrine est construite une fois par un ménage, alors que la collecte des ordures est une opération communale récurrente, et la période couverte par ces données est une période où la pression budgétaire et sécuritaire a pesé sur les opérations récurrentes. Les covariables qui reflètent la capacité communale devraient donc agir sur les marges fournies par la commune et laisser inchangée celle que fournit le ménage, ou la faire évoluer en sens inverse. C'est le cas.
+
+Notre deuxième résultat est que la dépendance résiduelle est faible. Une fois les observables pris en compte, les trois associations par paire sont $\theta_{12} = 0{,}258$ (eaux usées, excreta), $\theta_{13} = 0{,}257$ (eaux usées, ordures) et $\theta_{23} = 0{,}130$ (excreta, ordures), ce qui correspond à un $\tau$ de Kendall de 0,166, 0,165 et 0,083. Toutes trois rejettent nettement l'indépendance ; les sous-services ne sont donc pas sans lien. Mais une corrélation de rang de 0,08 à 0,17 est très loin de ce qu'il faudrait pour les traiter comme des indicateurs interchangeables d'une même variable latente. Comme les trois associations sont estimées par paire et ne sont pas contraintes conjointement, nous vérifions que la matrice assemblée est une matrice de corrélation valide --- elle l'est, avec des valeurs propres de 1,435, 0,870 et 0,696 ---, de sorte que cette faiblesse est un résultat sur le système et non un artefact de son estimation par morceaux.
+
+Notre troisième résultat concilie les deux premiers avec un fait apparemment contraire. De façon inconditionnelle, les trois privations coïncident fortement : les ménages couverts sur les trois plans sont 8,1 fois plus nombreux que ne le prédiraient des marges indépendantes. Ce rapport est le genre de statistique parfois avancé à l'appui des indices composites. Il ne signifie pas ce qu'il semble signifier, et nous le décomposons au lieu de l'affirmer. En comparant l'excès observé par paire à l'excès que la seule association résiduelle estimée engendrerait aux mêmes taux marginaux, on trouve que des déterminants observables communs --- avant tout la localisation, qu'absorbent les termes lisses de région et l'indicateur rural --- expliquent 45 % de l'excès pour la paire eaux usées--excreta, 42 % pour eaux usées--ordures et 68 % pour excreta--ordures. Ce qui reste, entre un tiers et la moitié, est réel, et c'est pourquoi les tests d'indépendance rejettent ; mais, en corrélation de rang, cela représente 0,08 à 0,17, ce qui n'est pas la signature de trois indicateurs d'une même situation. En résumé, les sous-services ressemblent beaucoup plus à un construit unique avant de tenir compte du lieu de vie des ménages qu'après, et même après, ce qui les lie est faible. C'est le point méthodologique central de l'article et il vaut dans les deux sens : les indices composites d'assainissement sont défendables comme résumés *descriptifs* de la coïncidence des privations, et trompeurs lorsqu'on les lit comme des mesures d'une capabilité latente du ménage, parce qu'une grande partie de ce qui fait coïncider les privations n'est pas du tout un attribut du ménage.
+
+Nos contributions sont au nombre de quatre. *Sur le fond*, nous fournissons la première analyse jointe nationale représentative des trois sous-services d'assainissement dans un pays sahélien, avec un profil complet de configurations à huit cellules. *Sur le plan conceptuel*, nous proposons et testons le mode de fourniture --- ménage, intermédiaire, commune --- comme principe d'organisation expliquant le profil des gradients, à la place de l'ordre implicite d'une échelle unique. *Sur la méthode*, nous montrons comment un probit trivarié à copule estimé par vraisemblance composite par paires fournit la structure de dépendance, et nous insistons sur un contrôle d'admissibilité que l'estimateur par morceaux rend nécessaire et que les travaux appliqués omettent couramment. *Par la négative*, nous montrons que plusieurs gradients présentés comme très significatifs dans des travaux à une équation sur ces données ne se distinguent pas de zéro avec une inférence fondée sur le plan de sondage, et qu'un effet souvent cité dans l'équation des eaux usées est un artefact dû à l'évaluation d'un probit hors du support de ses propres régresseurs.
+
+Nos estimations sont des associations conditionnelles, non des effets causaux. Nous les interprétons comme une description de qui est privé d'accès, sur quelle marge, et dans quelle mesure les marges coïncident.
+
+La section 2 passe en revue la littérature et élabore le cadre. La section 3 décrit les données et le profil de configurations. La section 4 présente le cadre économétrique. La section 5 expose les résultats, la section 6 la robustesse et les limites, et la section 7 conclut.
+
+## 2. Littérature et cadre conceptuel {#s-2}
+
+### 2.1 L'échelle de l'assainissement et ce qu'elle mesure {#s-2-1}
+
+L'échelle de services du JMP classe les ménages selon l'installation qu'ils utilisent pour l'évacuation des excreta et selon que les déchets qui en résultent sont ou non gérés en toute sécurité (WHO & UNICEF, 2023). C'est la base du suivi de la cible 6.2 des ODD et de la plupart des travaux comparatifs sur l'assainissement dans les pays en développement. Ses qualités sont réelles : elle est harmonisée, elle est collectée dans la plupart des enquêtes nationales, et ses échelons correspondent à des interventions.
+
+Son champ, cependant, se limite aux excreta. L'évacuation des eaux usées et la gestion des déchets solides n'apparaissent dans l'échelle que dans la mesure où elles sont corrélées au type d'installation, et aucune des deux n'est un échelon. Ce n'est pas un oubli --- l'échelle a été conçue pour une voie de transmission précise --- mais cela signifie que la « couverture en assainissement », telle qu'elle est habituellement présentée, ne dit rien de deux des trois problèmes d'évacuation auxquels un ménage fait face.
+
+La littérature empirique sur les déterminants de l'assainissement a largement suivi l'échelle. La richesse du ménage et l'instruction du chef de ménage sont les corrélats les plus constants d'un assainissement amélioré en Afrique subsaharienne (Agbadi, Darkwah & Kenney, 2019 ; Mulenga, Bwalya & Kaliba-Chishimba, 2017 ; Boateng et al., 2025), la résidence urbaine étant un prédicteur fort. Pour le Burkina Faso en particulier, des travaux antérieurs relient la richesse des ménages à la consommation de services d'eau et d'assainissement (Niankara, Zoungrana & Traoret, 2023). Lorsque des études portent sur plus d'une marge de l'assainissement, elles les agrègent généralement dans un indice au lieu de les modéliser séparément, ce qui ferme la porte à la question posée ici.
+
+### 2.2 Trois services, trois modes de fourniture {#s-2-2}
+
+Les trois problèmes d'évacuation diffèrent selon une dimension que l'ordre unique de l'échelle ne peut pas exprimer : celui qui fournit le service.
+
+**L'évacuation des excreta est assurée par le ménage.** Une latrine est construite sur la parcelle du ménage, en grande partie avec ses propres ressources et, une fois construite, elle dure. Les contraintes déterminantes sont la capacité du ménage à financer un investissement indivisible et la sécurité de son occupation foncière. Le marketing de l'assainissement et les programmes de subvention visent exactement cette marge, et leur logique suppose que le ménage a la capacité d'agir.
+
+**La collecte des ordures est assurée par la commune.** Aucun ménage ne peut collecter ses propres ordures ; il faut un véhicule, un circuit, un centre de transfert et un budget récurrent. La contrainte déterminante est de savoir si le lieu de résidence se trouve dans un circuit de collecte en service. Les ressources du ménage ne comptent que dans la mesure où elles déterminent son lieu de vie, ou sa capacité à payer une redevance là où un service existe.
+
+**L'évacuation des eaux usées est intermédiaire.** Dans la concession, c'est un investissement du ménage --- un puisard, un caniveau --- mais son efficacité dépend de l'existence d'un endroit où l'eau puisse aller, ce qui se joue à l'échelle de la parcelle et du quartier.
+
+Cet ordre --- ménage, intermédiaire, commune --- n'est pas celui de l'échelle, et il engendre des prédictions différentes. Il implique que les covariables reflétant *la localisation et la capacité publique* devraient compter le plus pour les ordures et le moins pour les excreta, et que celles qui reflètent *les ressources du ménage* devraient agir sur les trois sans nécessairement le faire de façon différenciée. Il implique, plus nettement, qu'un choc sur la capacité communale devrait agir sur les ordures et laisser les excreta inchangés ou les faire évoluer en sens inverse, tandis qu'un choc sur les revenus des ménages devrait faire évoluer les trois ensemble. Ces prédictions sont testables, et la section 5.4 les teste.
+
+Deux complications du gradient rural des ordures doivent être énoncées d'emblée, parce qu'elles nuancent sa lecture. Les ménages ruraux peuvent se débarrasser des déchets dans la nature sans coût privé ; l'« évacuation non sûre » en milieu rural mesure donc en partie l'absence d'un service communal plutôt qu'une défaillance du ménage, et en partie une pratique dont l'externalité sanitaire est plus faible, à faible densité de population, que la même pratique en ville. En même temps, l'avantage urbain n'est pas uniforme : les quartiers urbains non lotis et informels se trouvent généralement hors des circuits de collecte communaux, de sorte qu'un contraste urbain/rural sous-estime la privation des ménages urbains vivant en situation de pauvreté. Nos termes lisses de région absorbent la variation entre régions, mais pas la répartition des ménages à l'intérieur des villes.
+
+### 2.3 Les indices composites et ce qu'ils supposent {#s-2-3}
+
+Les indices composites d'assainissement --- nombre de dimensions satisfaites, moyennes pondérées, composantes principales de plusieurs indicateurs --- sont courants dans la mesure de la pauvreté multidimensionnelle et dans le suivi de l'EAH. Quelle que soit leur construction, ils reposent sur une même prémisse : les indicateurs qui les composent sont des manifestations d'une seule situation sous-jacente, de sorte que les moyenner réduit l'erreur de mesure au lieu de mélanger des choses distinctes.
+
+Cette prémisse se teste en deux volets. Le premier concerne la structure *observable* : les composantes réagissent-elles de façon semblable aux covariables ? Si ce n'est pas le cas, les poids de l'indice agrègent implicitement des gradients hétérogènes, et l'indice classera les ménages autrement que chacune de ses composantes. Le second concerne la structure *inobservable* : une fois les covariables prises en compte, ce qui reste est-il commun ? Une forte association résiduelle est ce à quoi on s'attendrait si une seule situation latente gouvernait les trois ; une association faible implique qu'une fois les observables pris en compte, les composantes portent des informations largement indépendantes.
+
+Les deux volets exigent un modèle joint. Le premier pourrait en principe être évalué en comparant trois équations estimées séparément, bien que sans modèle joint on ne puisse pas tester correctement les différences. Le second ne le peut pas : une association résiduelle est un paramètre de la distribution jointe et n'a pas d'équivalent dans une spécification à une équation.
+
+Une mise en garde s'impose sur le premier volet, et elle conditionne la présentation de nos propres résultats. Comparer des effets marginaux entre des variables aux taux de base très différents n'est pas simple, parce qu'un effet marginal de probit est mécaniquement comprimé vers zéro à mesure que la variable devient rare. Notre marge des eaux usées a une couverture de 3,4 % contre 21,9 % pour les ordures ; une certaine divergence des gradients est donc garantie par les seuls taux de base. Nous présentons par conséquent chaque comparaison entre sous-services à la fois en points de pourcentage et rapportée à la prévalence propre de la variable, et nous ne tirons de conclusions que lorsque les deux donnent le même ordre ou lorsque le contraste est une inversion de signe, qu'aucun effet de taux de base ne peut produire.
+
+### 2.4 Pourquoi une modélisation jointe, et la structure de dépendance comme objet {#s-2-4}
+
+Des probits à une équation pour les trois marges supposent que les déterminants inobservables de chacune sont indépendants des autres. C'est à première vue peu plausible. Des caractéristiques non observées de la parcelle, le statut d'occupation, l'infrastructure du quartier, la richesse non mesurée du ménage et ses préférences en matière de propreté agissent vraisemblablement sur plusieurs marges à la fois. Ignorer la dépendance produit des estimations inefficaces et écarte l'information que le signe et la taille de la corrélation résiduelle apportent sur la complémentarité latente des capabilités (Cappellari & Jenkins, 2003).
+
+Les modèles à copules généralisent le probit multivarié en séparant les spécifications marginales de la structure de dépendance (Sklar, 1959 ; Joe, 1997 ; Nelsen, 2006 ; Trivedi & Zimmer, 2007), et leurs versions semi-paramétriques autorisent des effets flexibles des covariables au moyen de splines pénalisées (Radice, Marra & Wojtyś, 2016 ; Marra & Radice, 2017 ; Wood, 2017).
+
+### 2.5 Cadre conceptuel et hypothèses {#s-2-5}
+
+La section 4 estime un système d'équations à seuil portant sur des indices latents. Nous dérivons ici cette structure au lieu de l'affirmer, parce que trois caractéristiques du modèle empirique --- la linéarité de l'indice, la présence de termes semi-paramétriques exactement là où ils apparaissent, et le statut des paramètres de copule comme objets d'intérêt et non comme paramètres de nuisance --- sont des conséquences de la dérivation et non des commodités d'estimation.
+
+Le cadre intègre trois traditions : l'approche par les capabilités (Sen, 1999), qui fournit le concept de bien-être ; la théorie de la production domestique (Becker, 1965), qui fournit le mécanisme par lequel un service prend de la valeur ; et le modèle d'utilité aléatoire (McFadden, 1974), qui convertit la comparaison qui en résulte en une probabilité de choix estimable.
+
+#### 2.5.1 Utilité, production domestique et valeur d'une évacuation sûre {#s-2-5-1}
+
+Le ménage $i$ tire son utilité de la consommation marchande $C_{i}$ et d'un vecteur de *fonctionnements* $F_{i}$ --- les états valorisés qu'il atteint, comme être en bonne santé ou avoir ses enfants à l'école :
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+où $U$ est deux fois continûment différentiable et quasi concave, de sorte que les conditions du premier ordre ci-dessous caractérisent un maximum et non un point-selle.
+
+Les fonctionnements ne s'achètent pas. Ils sont produits au sein du ménage à partir de biens marchands $G_{i}$, de temps $T_{i}$ et des services auxquels le ménage a accès, $S_{i}$ :
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+La troisième inégalité est le contenu substantiel du cadre : **un service public est un facteur de productivité dans la technologie du ménage, et pas simplement un argument de son utilité.** L'évacuation sûre des excreta et des eaux usées accroît $\phi$ en allégeant la charge de morbidité qui entame le temps de travail effectif ; l'enlèvement des ordures le fait en supprimant un habitat des vecteurs et en dégageant les caniveaux dont l'obstruction provoque des inondations. C'est ce qui fait de l'accès un objet économique et non un simple agrément de consommation, et la suite de la dérivation lui donne une valeur monétaire.
+
+Le ménage est soumis à un budget de temps et à un budget monétaire. En notant $T$ la dotation totale de temps, répartie entre le travail marchand $T_{i}^{m}$, la production domestique $T_{i}$ et le loisir $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+Avec $w_{i}$ le salaire, $N_{i}$ le revenu non salarial, $p$ et $q$ les vecteurs de prix des biens de consommation et des intrants de production, et $\pi\left( S_{i} \right)$ le coût monétaire de l'accès --- frais de branchement, tarif, installation ---, le budget monétaire est $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. En remplaçant $T_{i}^{m}$ à partir de (3), on obtient la contrainte de revenu complet au sens de Becker :
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+L'équation (4) est le dispositif formel qui compte ici. Le temps consacré à la production domestique est désormais valorisé à son coût d'opportunité $w_{i}$, de sorte que le bénéfice d'un service en *gain de temps* --- les jours qui ne sont plus perdus par maladie, le temps qui n'est plus passé à emporter les déchets --- devient un bénéfice monétaire au même titre qu'une baisse du tarif.
+
+Étant donné une configuration d'accès $S_{i}$, le ménage résout $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ sous la contrainte (4), avec le multiplicateur de Lagrange $\lambda_{i}$. Les conditions du premier ordre sont
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+En divisant la troisième condition par la deuxième, on élimine à la fois l'utilité marginale des fonctionnements et le multiplicateur, et il reste le taux marginal de substitution technique entre intrants achetés et temps dans la production domestique, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.5.2 La valeur de l'accès : un résultat d'enveloppe {#s-2-5-2}
+
+Notons $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ la solution et définissons la fonction d'utilité indirecte conditionnelle
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+D'après le théorème de l'enveloppe, la dérivée par rapport à $S_{i}$ à l'optimum ne tient pas compte des variations induites des variables de choix, puisque celles-ci satisfont (5). D'où
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+Le premier terme est la disposition marginale du ménage à payer pour l'accès, exprimée en monnaie par division par l'utilité marginale du revenu ; le second est le coût monétaire marginal. Comme $\lambda_{i} > 0$, le bien-être augmente avec l'accès chaque fois que le bénéfice marginal dépasse le coût marginal. L'équation (7) est le point où le canal de productivité de (2) devient une grandeur qu'un ménage peut comparer à un prix.
+
+#### 2.5.3 Capabilités, facteurs de conversion et justification de l'indice {#s-2-5-3}
+
+Ce qui détermine $MB_{i}$ n'est pas le seul revenu. Dans les termes de Sen (1999), le ménage dispose d'un *ensemble de capabilités* --- les vecteurs de fonctionnements atteignables compte tenu de ses ressources et des facteurs qui régissent leur conversion en opportunités. En résumant cet ensemble par un scalaire $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+où $X_{i}$ rassemble les déterminants socio-économiques (stabilité du revenu, capital humain, composition du ménage) et $V_{i}$ les facteurs de conversion (sexe, handicap, religion, région, localisation urbaine ou rurale). Deux ménages aux ressources identiques n'ont pas nécessairement les mêmes capabilités : un ménage dirigé par une femme confronté à des normes restrictives, ou un ménage d'une région qu'aucun circuit de collecte communal ne dessert, convertit les mêmes ressources en moins d'opportunités.
+
+Pour relier (8) à un indice estimable, on spécifie la fonction de conversion comme une technologie à élasticité constante, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. En passant aux logarithmes,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+L'équation (9) est la justification formelle de l'indice linéaire $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ utilisé tout au long de la section 4 : la log-capabilité est linéaire dans les logarithmes des ressources et des facteurs de conversion. Elle indique aussi précisément où cette justification *échoue*. Lorsqu'un facteur de conversion est catégoriel et non ordonné --- région, religion, branche d'activité ---, une élasticité constante n'est pas seulement restrictive mais dépourvue de sens, puisqu'il n'existe pas d'échelle sur laquelle dériver. Il faut alors lever la restriction et remplacer le terme par une fonction non contrainte estimée à partir des données. **C'est la justification théorique des termes semi-paramétriques de la section 4.2, et elle explique pourquoi ils portent exactement sur ces covariables et non sur d'autres.**
+
+#### 2.5.4 De la disposition à payer à l'indice latent d'accès {#s-2-5-4}
+
+Pour un service binaire, le ménage compare deux utilités indirectes conditionnelles. Sa disposition à payer $B_{i}$ est définie implicitement par
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+de sorte que $B_{i}$ est la somme qui, déduite du revenu complet, laisse le ménage exactement indifférent entre avoir accès et ne pas avoir accès. $B_{i}$ existe et est unique parce que $V$ est continue et strictement croissante en fonction du revenu ; d'après (7), c'est la valeur monétaire du gain de productivité qu'apporte le service, et elle est donc croissante avec les capabilités $K_{i}$ et décroissante avec les contraintes auxquelles le ménage est confronté. Comme $V$ est strictement croissante en fonction du revenu, le ménage prend le service si et seulement si $B_{i} \geq \pi_{i}$. En définissant l'indice latent comme le **bénéfice net de l'accès**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+et en décomposant $S_{i}^{*}$ en une partie expliquée par les observables --- linéaire dans le bloc paramétrique d'après (9), non contrainte dans le bloc catégoriel --- et un résidu $\varepsilon_{i}$ qui rassemble les préférences, l'information et la qualité non mesurée des infrastructures, on obtient la forme à seuil estimée à la section 4. En supposant $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Deux conséquences sont retenues pour la suite. Premièrement, (12) ne dépend de $\mathbf{\beta}$ et $\sigma$ que par le rapport $\mathbf{\beta}/\sigma$ ; les deux ne sont donc pas identifiés séparément et la normalisation $\sigma = 1$ est imposée partout. Les coefficients du probit ne sont donc pas des probabilités et ne sont pas comparables entre équations dont les échelles d'erreur diffèrent ; c'est pourquoi chaque effet de fond de cet article est présenté sous forme d'effet marginal. Deuxièmement, le résidu $\varepsilon_{i}$ n'est pas une nuisance : c'est la part du bénéfice net que l'analyste ne voit pas et, lorsque plusieurs marges d'accès sont modélisées ensemble, c'est par lui qu'elles sont reliées.
+
+#### 2.5.5 Les paramètres de dépendance et leur interprétation en termes de capabilités {#s-2-5-5}
+
+Ce dernier point est précisément le rôle de la copule, et il est central dans cet article. Les composantes inexpliquées des trois bénéfices nets d'évacuation sont reliées par trois paramètres par paire qui mesurent, une fois les observables pris en compte, si les capabilités sous-jacentes se renforcent mutuellement ($\theta > 0$) ou sont en tension ($\theta < 0$). C'est de leur ampleur que dépend la prémisse des indices composites : si les trois sous-services étaient des manifestations d'une même situation sanitaire latente, les associations résiduelles seraient fortes, puisque la prise en compte des observables laisserait intact le facteur commun. S'il s'agit de trois situations, les associations résiduelles sont faibles et moyenner les composantes mélange des choses distinctes. La structure de dépendance n'est donc pas une correction à appliquer mais la grandeur qui répond à la question de l'article.
+
+La figure 1 résume le cadre.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Cadre conceptuel de la couverture des sous-services d'assainissement. Les facteurs de conversion observables (en haut) entrent dans la partie systématique de trois utilités latentes d'évacuation, dont chacune comporte une composante non observée ; les utilités génèrent les trois indicateurs observés par la règle de seuil de l'éq. (14). Les trois paramètres de copule par paire qui relient les composantes non observées sont l'objet de H3 et H4, et la classification par mode de fourniture de la section 2.2 est indiquée en regard de chaque indicateur. Le cadre du bas présente le profil de configurations à huit cellules qu'implique le système.](figure1-fr.svg){fig-alt="Schéma : les facteurs observables agissent sur l'utilité latente de trois services, eaux usées, excreta et ordures, dont les composantes aléatoires sont faiblement corrélées."}
+
+:::
+
+Quatre hypothèses en découlent.
+
+**H1 (hétérogénéité des gradients).** Les trois sous-services ont des gradients de covariables sensiblement différents. Le rejet de H1 appuierait la thèse du construit unique.
+
+**H2 (mode de fourniture).** L'hétérogénéité est organisée par le mode de fourniture et non arbitraire. Plus précisément, les covariables reflétant la localisation et la capacité publique ont les gradients les plus prononcés sur les ordures et les plus faibles sur les excreta ; et les indicateurs de l'état des services communaux pendant la période d'enquête font évoluer la marge fournie par le ménage en sens inverse de celles que fournit la commune.
+
+**H3 (faible dépendance résiduelle).** Une fois les observables pris en compte, les associations par paire sont positives mais loin de l'unité, de sorte que les sous-services sont des compléments et non des indicateurs interchangeables.
+
+**H4 (cohérence).** La matrice d'association assemblée est néanmoins définie positive : les trois marges forment un système trivarié cohérent, de sorte que H3 reflète une dépendance réellement faible et non un ensemble incohérent d'estimations par morceaux.
+
+H3 et H4 sont délibérément associées. Un résultat d'association faible n'est interprétable que si les estimations sur lesquelles il repose sont mutuellement compatibles et, comme l'estimateur par paires n'impose pas cette cohérence, le contrôle n'est pas automatique.
+
+## 3. Données {#s-3}
+
+### 3.1 L'enquête EHCVM {#s-3-1}
+
+Nous utilisons l'*Enquête harmonisée sur les conditions de vie des ménages* (EHCVM), réalisée par l'Institut national de la statistique et de la démographie (INSD) du Burkina Faso dans le cadre du programme d'harmonisation de l'UEMOA, avec l'appui de la Banque mondiale. L'enquête repose sur un sondage aréolaire stratifié à deux degrés et est représentative aux niveaux national, urbain/rural et régional. Chaque édition est réalisée en deux passages (vagues).
+
+Notre échantillon d'analyse regroupe la première édition, réalisée en 2018/19, et la deuxième, réalisée en 2021/22, et comprend 14 186 ménages aux informations complètes : 7 010 ménages (49,0 % en données pondérées) de l'édition 2018 et 7 176 (51,0 %) de l'édition 2021. Ils sont tirés de 1 185 zones de dénombrement (585 et 600 respectivement). Aucune zone de dénombrement n'apparaît dans les deux éditions ; celles-ci sont donc des coupes transversales répétées indépendantes et non un panel, et elles sont empilées avec des effets fixes d'édition et de vague. Les statistiques descriptives sont pondérées par le poids de sondage du ménage, de moyenne 446,94 et d'écart-type 420,08, dont la somme est de 6,34 millions de ménages. Pour l'estimation, les poids sont ramenés à une moyenne de un et les erreurs-types sont regroupées par zone de dénombrement (section 4.6).
+
+### 3.2 Trois variables de sous-services {#s-3-2}
+
+Nous construisons trois indicateurs binaires d'évacuation sûre : eaux usées (`eva_eau`), excreta (`eva_toi`) et ordures ménagères (`ordure`). Le tableau 1 présente la prévalence pondérée.
+
+La couverture est faible sur les trois et s'étend sur presque un ordre de grandeur : 3,44 % pour les eaux usées, 16,18 % pour les excreta et 21,92 % pour les ordures. Cet ordre est lui-même instructif. Les ordures, la marge qu'un ménage ne peut pas assurer lui-même, ont la couverture la plus élevée, parce que là où un service communal existe il dessert des quartiers entiers d'un coup. Les eaux usées, qui exigent à la fois un investissement du ménage et un endroit où l'eau puisse aller, ont la plus faible.
+
+Une mise en garde de mesure vaut partout. Les variables de sous-services sont des évaluations autodéclarées de l'évacuation sûre, que nous ne pouvons pas valider par une inspection technique. Elles enregistrent ce que le ménage dit faire, et non si les déchets sont effectivement confinés ou traités de façon sûre. C'est l'équivalent, pour l'assainissement, de la distinction entre « améliorée » et « gérée en toute sécurité » dans l'échelle de l'eau, et cela signifie que nos variables sont plus proches d'indicateurs de pratique que d'indicateurs de résultat.
+
+::: {.tbl-wrap}
+
+| Sous-service | Mode de fourniture | Ménages couverts (N) | Couvert (=1) | Non couvert (=0) |
+| :----- | :----- | -----: | -----: | -----: |
+| Évacuation sûre des eaux usées (`eva_eau`) | Intermédiaire (parcelle / quartier) | 423 | 3,44 | 96,56 |
+| Évacuation sûre des excreta (`eva_toi`) | Ménage | 2 478 | 16,18 | 83,82 |
+| Évacuation sûre des ordures (`ordure`) | Commune | 2 978 | 21,92 | 78,08 |
+
+: **Tableau 1.** Prévalence pondérée de la couverture des sous-services d'assainissement (%)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. Proportions pondérées par les poids de sondage des ménages. La colonne du mode de fourniture indique la classification de la section 2.2, qui est une affectation conceptuelle et non une variable de l'enquête.
+:::
+
+### 3.3 Le profil de configurations {#s-3-3}
+
+Comme les trois indicateurs sont binaires, chaque ménage occupe l'une de huit configurations. Le tableau 2 présente le profil complet, ainsi que la distribution du nombre de dimensions satisfaites.
+
+Trois traits comptent. Premièrement, **le ménage modal n'est couvert sur aucun plan** : 67,70 % des ménages sont dans la cellule $(0,0,0)$. Deuxièmement, **la couverture complète est rare** : 126 ménages, soit 0,89 % sans pondération et 1,10 % avec pondération, satisfont les trois. Troisièmement, **les cellules à une seule dimension sont dominées par les deux marges fournies par la commune et par le ménage** : les ordures seules (13,37 %) et les excreta seuls (9,97 %) représentent ensemble 23,3 % des ménages, tandis que les eaux usées seules en représentent 0,70 %. Les eaux usées ne sont presque jamais le premier échelon que gravit un ménage, ce que prédit l'explication par le mode de fourniture : elles exigent des conditions que le ménage ne peut pas réunir à lui seul.
+
+Les huit cellules du tableau 2 sont retrouvées exactement à partir des trois effectifs marginaux, des trois effectifs joints par paire et de l'effectif joint triple par inclusion-exclusion, et chaque total marginal et par paire se reproduit par construction, ce qui sert de contrôle arithmétique de la tabulation.
+
+::: {.tbl-wrap}
+
+| Configuration (eaux usées, excreta, ordures) | N observé | % observé | N attendu sous indépendance | % attendu | Observé / attendu |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| (0, 0, 0) --- aucune | 9 604 | 67,70 | 8 974 | 63,26 | 1,07 |
+| (0, 0, 1) --- ordures seules | 1 897 | 13,37 | 2 385 | 16,81 | 0,80 |
+| (0, 1, 0) --- excreta seuls | 1 414 | 9,97 | 1 899 | 13,39 | 0,74 |
+| (0, 1, 1) --- excreta + ordures | 848 | 5,98 | 505 | 3,56 | 1,68 |
+| (1, 0, 0) --- eaux usées seules | 100 | 0,70 | 276 | 1,94 | 0,36 |
+| (1, 0, 1) --- eaux usées + ordures | 107 | 0,75 | 73 | 0,52 | 1,46 |
+| (1, 1, 0) --- eaux usées + excreta | 90 | 0,63 | 58 | 0,41 | 1,54 |
+| (1, 1, 1) --- les trois | 126 | 0,89 | 16 | 0,11 | **8,12** |
+| *Total* | *14 186* | *100,00* | *14 186* | *100,00* |  |
+| **Nombre de dimensions satisfaites** |  |  |  |  |  |
+| 0 | 9 604 | 67,70 |  |  |  |
+| 1 | 3 411 | 24,04 |  |  |  |
+| 2 | 1 045 | 7,37 |  |  |  |
+| 3 | 126 | 0,89 |  |  |  |
+
+: **Tableau 2.** Profil de configurations de l'assainissement : les huit cellules, observées et sous indépendance
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Effectifs et parts non pondérés ; la part pondérée de la cellule (1,1,1) est de 1,10 % et celle de la cellule (1,1,0) de 0,42 %. Les cellules sont retrouvées à partir des effectifs marginaux, par paire et triple par inclusion-exclusion ; les trois totaux marginaux et les trois totaux par paire se reproduisent exactement. « Indépendance » multiplie les trois taux marginaux non pondérés, et la somme des huit cellules obtenues est égale à un par construction. La colonne observé/attendu est une comparaison *inconditionnelle* qui ne tient pas compte des covariables ; la section 5.6 la met en regard de la dépendance conditionnelle (résiduelle) du tableau 5, qui est la grandeur pertinente pour savoir si les sous-services partagent un déterminant latent.
+:::
+
+### 3.4 La cooccurrence inconditionnelle, et pourquoi elle n'est pas la réponse {#s-3-4}
+
+La dernière colonne du tableau 2 montre un fort regroupement inconditionnel aux extrêmes. La couverture complète est 8,1 fois plus fréquente que ne le prédisent des marges indépendantes, les cellules à deux dimensions atteignent de 1,5 à 1,7 fois leur référence d'indépendance, et les cellules à une seule dimension sont appauvries en conséquence. Une lecture naïve y verrait la preuve que les trois privations sont des manifestations d'une même situation, et c'est le genre de statistique qui motive les indices composites.
+
+Ce n'en est cependant pas une preuve, parce que la comparaison ne tient compte de rien. Les ménages de Ouagadougou ont plus de chances de disposer des trois services que ceux d'une commune rurale de la région du Sahel, et ce seul fait --- la localisation --- engendre de grands rapports de cooccurrence sans aucune situation latente au niveau du ménage. La question que pose réellement la prémisse des indices composites est de savoir si la cooccurrence subsiste une fois pris en compte ce que nous pouvons observer, et y répondre demande le modèle de la section 4. Nous revenons sur ce contraste à la section 5.6, et notons seulement ici que l'ampleur absolue de l'excès est faible : le rapport de 8,1 dans la cellule $(1,1,1)$ correspond à une différence de 0,78 point de pourcentage.
+
+### 3.5 Covariables {#s-3-5}
+
+Les covariables suivent le cadre conceptuel. *Ressources et capital humain :* le niveau d'instruction du chef de ménage (aucun, primaire, secondaire ou plus), la possession d'un diplôme, l'alphabétisation, la branche d'activité, et l'emploi au cours des 7 derniers jours et des 12 derniers mois. *Facteurs de conversion :* la taille du ménage, ainsi que le sexe, l'âge, la situation matrimoniale, la religion et le handicap majeur du chef de ménage. *Ensemble des opportunités :* la résidence rurale, la région (13 régions), l'édition et la vague de l'enquête.
+
+Les variables catégorielles qui entrent de façon paramétrique le font sous forme de facteurs avec des catégories de référence explicites : aucune instruction formelle pour la scolarité, mariage monogame pour la situation matrimoniale et --- dans la spécification à effets fixes de la section 6.3 --- Boucle du Mouhoun pour la région. Dans la spécification principale, la région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires, qui n'ont par construction pas de catégorie de référence (section 4.2). Le sexe du chef de ménage entre comme un indicateur explicite de chef de ménage femme et la résidence comme un indicateur explicite de milieu rural, ce qui lève l'ambiguïté créée dans des travaux antérieurs sur ces données par l'introduction directe des codes numériques de l'EHCVM (1 = homme, 2 = femme ; 1 = urbain, 2 = rural) comme régresseurs continus.
+
+Deux covariables méritent un commentaire particulier dans cette application. **L'édition et la vague de l'enquête** sont, pour cet article, plus que des contrôles de nuisance. Toutes deux reflètent l'état de la fourniture des services pendant la période de collecte, et l'hypothèse du mode de fourniture H2 fait une prédiction directionnelle à leur sujet. Nous les présentons et les interprétons donc au lieu de les absorber en silence, tout en soulignant que l'indicateur d'édition absorbe à la fois la déflation des prix, la mise en œuvre du questionnaire et la crise sécuritaire et n'est pas l'estimation d'un effet temporel. **Les deux horizons d'emploi** sont emboîtés dans ces données --- l'emploi sur sept jours est un sous-ensemble de l'emploi sur douze mois, et aucun ménage ne déclare le premier sans le second ---, ce qui a pour l'équation des eaux usées des conséquences que les sections 4.7 et 5.2 traitent directement.
+
+En moyenne, les chefs de ménage ont 46,1 ans (écart-type 14,6), 14,0 % des ménages sont dirigés par une femme, 72,0 % des chefs de ménage n'ont aucune instruction formelle, 38,2 % sont alphabétisés, 17,7 % ont un diplôme, 51,6 % travaillent principalement dans l'agriculture et 69,4 % des ménages sont ruraux. La taille moyenne des ménages est de 6,6 (écart-type 4,0). Les statistiques descriptives de toutes les covariables figurent au tableau A1 de l'annexe.
+
+## 4. Cadre économétrique {#s-4}
+
+Le modèle est un système trivarié d'utilités latentes d'évacuation avec des effets semi-paramétriques des covariables, reliées par une copule gaussienne et estimé en tenant compte du plan de sondage. Nous l'exposons dans l'ordre de sa construction : le fondement d'utilité aléatoire (4.1) ; les composantes semi-paramétriques (4.2) ; la copule et les huit probabilités de configuration qu'elle engendre (4.3) ; l'estimation par vraisemblance composite par paires, et pourquoi pas par simulation (4.4) ; le contrôle d'admissibilité que l'estimateur par paires rend nécessaire (4.5) ; l'inférence (4.6) ; les effets marginaux (4.7) ; les diagnostics (4.8) ; et l'identification (4.9).
+
+### 4.1 Fondement d'utilité aléatoire {#s-4-1}
+
+**Le domaine et ses marges.** Notons $d = S$ le domaine de service --- $S$ pour *sanitation*, l'assainissement --- et indexons les ménages par $i = 1,\ldots,N$. Le domaine comprend $m_{d} = 3$ marges d'accès, ordonnées eaux usées ($j = 1$), excreta ($j = 2$) et ordures ($j = 3$). Pour la marge $j$, le ménage $i$ associe un bénéfice net latent
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,3,\tag{13}$$
+
+et atteint la marge lorsque ce bénéfice est positif :
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Les équations (13)--(14) sont la contrepartie empirique de la dérivation de la section 2.5 : $U_{ji}^{*}$ est le bénéfice net $B_{i} - \pi_{i}$ de l'éq. (11), $V_{ji}$ en est la part expliquée par les observables, et $\varepsilon_{ji}$ rassemble les préférences, l'information et la qualité non mesurée des infrastructures locales. Le seuil à zéro est une normalisation, puisque seul le signe de $U_{ji}^{*}$ est observé. L'argument du mode de fourniture de la section 2.2 intervient par la composition de $U_{ji}^{*}$ et non par sa forme : pour les excreta, le bénéfice net est dominé par le calcul d'investissement propre au ménage, tandis que pour les ordures il l'est par l'existence ou non d'un service de collecte atteignant le lieu de résidence. Les deux peuvent se représenter dans le même indice latent, et H2 est un énoncé sur les covariables qui pèsent dans chacun.
+
+**La partie déterministe.** Conformément à l'argument de technologie de conversion de la section 2.5.3, $V_{ji}$ est linéaire dans les ressources et les facteurs de conversion ordonnés, et non contrainte dans les facteurs catégoriels :
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+où $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ est le vecteur des covariables paramétriques de la section 3.5 --- économiques, sociodémographiques et temporelles --- et où le plan de sondage intervient par les poids de la section 4.6 et non par l'indice. Les quatre termes restants sont les composantes semi-paramétriques : $g_{j}( \cdot )$, $u_{j}( \cdot )$ et $b_{j}( \cdot )$ sont des termes lisses à effets aléatoires sur les 13 régions, les catégories de religion et les branches d'activité, et $s_{j}( \cdot )$ est une spline de régression de type plaque mince sur l'âge du chef de ménage. Leur présence n'est pas un artifice de flexibilité adopté pour lui-même. La région, la religion et la branche sont des facteurs de conversion catégoriels non ordonnés, pour lesquels la restriction d'élasticité constante qui sous-tend (9) n'a pas de contenu ; l'âge est ordonné, mais il n'y a aucune raison de s'attendre à ce que le profil de cycle de vie d'un investissement durable indivisible soit log-linéaire. La section 4.2 donne leurs bases et leurs pénalités et indique la dimension effective que chacun consomme.
+
+Dans tout le reste de l'article, nous écrivons
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+pour le membre de droite de (15) sous forme compacte, la constante étant absorbée dans $\mathbf{x}_{i}$ et les quatre termes lisses étant rassemblés dans la somme. Les vecteurs de coefficients $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{3}$ sont estimés séparément, de sorte que les marges peuvent avoir des déterminants réellement différents ; H1 est un test sur les différences entre eux.
+
+**Marges.** Avec $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ après la normalisation d'échelle de la section 2.5.4, chaque marge est un probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+et la transformation intégrale de probabilité de l'erreur latente,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+est vérifiée par construction pour toute distribution d'erreur continue. C'est sur $\mathbf{u}_{i} = \left( u_{1i},u_{2i},u_{3i} \right)^{\top}$ qu'opère la copule de la section 4.3.
+
+### 4.2 Composantes semi-paramétriques {#s-4-2}
+
+Chaque terme lisse est représenté dans une base finie et sa rugosité est pénalisée. Pour un terme générique de fonctions de base $\{ B_{1}(z),\ldots,B_{B}(z)\}$,
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk},\tag{19}$$
+
+la dimension de la base étant choisie large et la flexibilité contrôlée par une pénalité quadratique
+
+$$\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\quad\quad\lambda_{jk} \geq 0.\tag{20}$$
+
+Pour l'âge du chef de ménage, nous utilisons une spline de régression de type plaque mince, dont la pénalité est l'intégrale du carré de la dérivée seconde ; l'analogue discret, dans la tradition des P-splines (Eilers & Marx, 1996), pénalise les différences secondes,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{21}$$
+
+de sorte que $\lambda \rightarrow \infty$ ramène l'ajustement à une droite et $\lambda \rightarrow 0$ à la spline non pénalisée. Pour la région, la religion et la branche d'activité, $\mathbf{B}(z)$ est le vecteur indicateur de catégorie et $\mathbf{P} = \mathbf{I}_{B}$, de sorte que la pénalité est $\lambda\sum_{b}^{}\gamma_{b}^{2}$, ce qui revient formellement à traiter les effets de catégorie comme
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2}.\tag{22}$$
+
+La conséquence est un rétrécissement, qui stabilise l'estimation sur les 13 régions ; et comme la pénalité est symétrique entre les catégories, un terme lisse à effets aléatoires n'a pas de niveau de référence. Dans cet article, le terme lisse de région joue un rôle particulièrement important puisque, selon l'explication par le mode de fourniture, la localisation est le principal déterminant de la marge fournie par la commune, et la section 5.3 indique qu'il a le $\chi^{2}$ le plus élevé de tous les termes de l'équation des ordures. Chaque terme lisse est soumis à une contrainte de centrage $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$.
+
+Sous pénalisation, le nombre nominal de paramètres surestime la flexibilité utilisée. Avec $\mathbf{H}$ la hessienne de la log-vraisemblance non pénalisée et $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{23}$$
+
+ce qui remplace le nombre de paramètres dans les critères d'information de la section 4.8. Les paramètres de lissage sont eux-mêmes estimés : en traitant $\mathbf{\gamma}$ comme aléatoire, avec la loi a priori qu'implique (20), et en l'éliminant par intégration sous une approximation de Laplace, on obtient la vraisemblance marginale restreinte
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{24}$$
+
+maximisée par rapport à $\mathbf{\lambda}$ (Wood, 2011, 2017). C'est dans l'équation (24) que le problème de pondération de la section 4.6 fait ses dégâts : $\ell_{p}$ croît avec la taille effective de l'échantillon alors que les termes de pénalité n'en dépendent pas ; gonfler la première déplace donc l'optimum vers des $\lambda$ plus petits et vers des termes lisses artificiellement ondulés.
+
+### 4.3 La copule trivariée et les huit probabilités de configuration {#s-4-3}
+
+Le **théorème de Sklar** (Sklar, 1959 ; Joe, 1997) autorise à choisir séparément les marges et la dépendance. Appliqué aux erreurs latentes de (13),
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i},\varepsilon_{3i} \right) = C_{\Theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right),\Phi\left( \varepsilon_{3i} \right) \right\},\tag{25}$$
+
+avec la copule gaussienne
+
+$$C_{\Theta}\left( \mathbf{u} \right) = \Phi_{3}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right),\Phi^{- 1}\left( u_{3} \right);\,\Theta \right\},\quad\quad\Theta = \begin{pmatrix}
+1 & \theta_{12} & \theta_{13} \\
+\theta_{12} & 1 & \theta_{23} \\
+\theta_{13} & \theta_{23} & 1
+\end{pmatrix},\tag{26}$$
+
+où $\theta_{12}$ relie eaux usées et excreta, $\theta_{13}$ eaux usées et ordures, et $\theta_{23}$ excreta et ordures. Ces trois paramètres sont l'objet de H3 et H4.
+
+**De la copule aux probabilités de configuration.** Les marges sont discrètes ; la probabilité d'une configuration observée est donc une probabilité de rectangle. D'après (14), $y_{ji} = 1$ si et seulement si $u_{ji} > \Phi\left( - \eta_{ji} \right)$, et la probabilité du rectangle qui en résulte s'obtient par inclusion-exclusion sur ses huit sommets,
+
+$$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \sum_{\mathbf{v} \in \{ 0,1\}^{3}}^{}( - 1)^{\, 3 - \sum_{m}^{}v_{m}}\, C_{\Theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}},w_{3}^{v_{3}} \right),\tag{27}$$
+
+où $w_{j}^{1}$ et $w_{j}^{0}$ sont les bornes supérieure et inférieure. La convention de signe est la parité du nombre de bornes supérieures, qui diffère en dimension impaire d'un facteur global $- 1$ de la convention parfois énoncée ; elle est fixée ici en exigeant que (27) se réduise à $F(b) - F(a)$ en dimension un et que la somme des huit cellules soit égale à un (Genest & MacKay, 1986 ; Joe, 1997).
+
+Pour la copule gaussienne, (27) se ramène à une seule évaluation de la loi normale trivariée.
+
+> **Proposition 1.** Soit $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$ et $Q_{i} = diag\left( q_{1i},q_{2i},q_{3i} \right)$. Alors, sous (13)--(17) et (26),
+>
+> $$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \Phi_{3}\left( q_{1i}\eta_{1i},\, q_{2i}\eta_{2i},\, q_{3i}\eta_{3i};\mspace{6mu} Q_{i}\Theta Q_{i} \right).\quad\quad\text{(28)}$$
+
+*Démonstration.* Posons $\widetilde{\mathbf{\varepsilon}} = - Q_{i}\mathbf{\varepsilon}$. Si $y_{ji} = 1$, alors $q_{ji} = 1$, ${\widetilde{\varepsilon}}_{ji} = - \varepsilon_{ji}$, et l'événement $\varepsilon_{ji} > - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} < q_{ji}\eta_{ji}$. Si $y_{ji} = 0$, alors $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, et l'événement $\varepsilon_{ji} \leq - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Dans les deux cas, l'événement est ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Comme $\mathbf{\varepsilon} \sim \mathcal{N}_{3}\left( \mathbf{0},\Theta \right)$ et que la transformation est linéaire, $\widetilde{\mathbf{\varepsilon}} \sim \mathcal{N}_{3}\left( \mathbf{0},Q_{i}\Theta Q_{i} \right)$, dont l'élément $(j,l)$ est $q_{ji}q_{li}\theta_{jl}$ et dont la diagonale est égale à un. $▫$
+
+La proposition 1 ne demande qu'une évaluation de la loi normale trivariée par observation au lieu de huit évaluations de la copule, et montre qu'un sous-service enregistré comme non couvert inverse le signe de l'indice de cette marge et des deux corrélations où elle intervient.
+
+La cellule d'intérêt --- la couverture complète --- peut aussi s'écrire par inclusion-exclusion sur les complémentaires, ce qui fait apparaître la grandeur sur laquelle porte le débat sur les indices composites. En notant $\pi_{ji} = \Phi\left( - \eta_{ji} \right)$ la probabilité marginale d'échec sur la marge $j$, et $C_{2}^{jl}$, $C_{3}$ les copules bivariées et trivariée,
+
+$$\Pr\left( \mathbf{y}_{i} = (1,1,1) \right) = 1 - \sum_{j = 1}^{3}\pi_{ji} + \sum_{1 \leq j < l \leq 3}^{}C_{2}^{jl}\left( \pi_{ji},\pi_{li} \right) - C_{3}\left( \pi_{1i},\pi_{2i},\pi_{3i} \right).\tag{29}$$
+
+Sous indépendance, les termes de copule se factorisent et (29) se réduit à $\prod_{j}^{}\left( 1 - \pi_{ji} \right)$, qui est la référence utilisée dans la dernière colonne du tableau 2. La différence entre (29) et ce produit est la mesure dans laquelle l'évacuation sûre est concentrée dans les mêmes ménages --- l'analogue trivarié d'un excès de probabilité jointe ---, et la section 5.6 montre que cette différence est grande avant de tenir compte de $\mathbf{x}_{i}$ et faible après.
+
+**Mesures sans échelle.** Chaque $\theta_{jl}$ est une corrélation latente et n'est pas comparable entre modèles aux marges différentes ; nous présentons donc en complément, pour chaque paire, les corrélations de rang invariantes aux transformations croissantes des marges (Genest & Favre, 2007),
+
+$$\tau_{jl} = \frac{2}{\pi}\arcsin\theta_{jl},\quad\quad\rho_{S,jl} = \frac{6}{\pi}\arcsin\frac{\theta_{jl}}{2}.\tag{30}$$
+
+### 4.4 Estimation : vraisemblance pénalisée pondérée et vraisemblance composite par paires {#s-4-4}
+
+**La fonction objectif.** Les poids de sondage doivent intervenir si les paramètres doivent décrire la population, ce qui donne la pseudo-log-vraisemblance pondérée
+
+$$\ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( \mathbf{y}_{i} \mid \mathbf{x}_{i},\Theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l}^{}w_{l}},\tag{31}$$
+
+et, en ajoutant les pénalités de (20), la fonction objectif maximisée,
+
+$$\ell_{p}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{32}$$
+
+où $\mathbf{\lambda}$ est choisi par REML comme en (24). Normaliser les poids à une moyenne de un laisse les estimations ponctuelles exactement inchangées tout en rétablissant la bonne taille effective de l'échantillon ; la section 4.6 chiffre ce qui se passe dans le cas contraire.
+
+**Estimation en deux étapes.** Nous estimons (32) en deux étapes, au moyen de l'estimateur des fonctions d'inférence pour les marges (IFM) de Joe et Xu (1996) ; voir Joe (1997, chap. 10). Dans la première étape, chaque marge est ajustée par vraisemblance pénalisée avec `mgcv` (Wood, 2017), avec choix des paramètres de lissage par REML et poids normalisés comme en (31). Dans la seconde étape, les paramètres d'association sont estimés en maintenant fixes les indices marginaux. L'IFM est convergent et asymptotiquement normal, et c'est la procédure en deux étapes qui rend praticables les termes lisses pénalisés : elle permet à la première étape d'utiliser l'appareil REML éprouvé, qui n'a pas d'équivalent dans une vraisemblance jointe à copule comportant quatre termes lisses par marge sur trois marges.
+
+**Vraisemblance composite par paires.** Pour la seconde étape, nous maximisons la vraisemblance composite par paires --- la somme des trois log-vraisemblances bivariées --- et non la vraisemblance trivariée complète,
+
+$$\ell_{CL}(\Theta) = \sum_{1 \leq j < l \leq 3}^{}\ \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{ji},y_{li} \mid \mathbf{x}_{i},\theta_{jl} \right).\tag{33}$$
+
+La vraisemblance composite est convergente et asymptotiquement normale pour les paramètres par paire sous des conditions usuelles, et c'est un outil courant pour les systèmes probit multivariés (Varin, Reid & Firth, 2011). Elle présente ici deux avantages. Elle ne requiert que des probabilités normales bivariées, disponibles à la précision machine par la quadrature à substitution sinus de Genz (2004) ; notre programme reproduit quatre identités exactes sous forme fermée pour $\Phi_{2}$ à $1{,}7 \times 10^{- 16}$ près et les deux limites dégénérées en $\theta = \pm 1$ à $2{,}3 \times 10^{- 7}$ près, le résultat de l'autotest se trouvant dans le fichier de réplication `engine_selftests.txt`. Et elle laisse chaque $\theta_{jl}$ être estimé à partir des données qui le concernent, ce qui compte pour un système dont les trois paires ont des effectifs de cellule très différents --- 216, 233 et 974 ménages dans les cellules de couverture jointe respectives.
+
+Son coût est qu'elle n'impose pas que la matrice $\Theta$ assemblée soit définie positive, et c'est pourquoi la section 4.5 le vérifie.
+
+**Pourquoi pas la simulation.** La littérature sur le probit multivarié estime plus couramment ces systèmes par maximum de vraisemblance simulé, en approchant la probabilité du rectangle par le simulateur de Geweke--Hajivassiliou--Keane (Geweke, 1991 ; Keane, 1994 ; Hajivassiliou & McFadden, 1998 ; Cappellari & Jenkins, 2003 ; Masarotto & Varin, 2012 ; Nikoloulopoulos, 2013). Le GHK est sans biais pour la probabilité $P_{i}$ mais pas pour $\ln P_{i}$ et, d'après l'inégalité de Jensen, la log-vraisemblance simulée est biaisée vers le bas de
+
+$$\mathbb{E}\left\lbrack \ln{\widehat{P}}_{i} \right\rbrack - \ln P_{i} \approx - \frac{1}{2R}\,\frac{Var\left( {\widehat{P}}_{i}^{r} \right)}{P_{i}^{2}} = O\left( R^{- 1} \right),\tag{34}$$
+
+de sorte que la convergence exige $R \rightarrow \infty$ avec $N/R \rightarrow 0$ (Train, 2009). Le biais de (34) est inversement proportionnel à $P_{i}^{2}$ et il est donc le plus fort exactement là où se situe cette application : dans des cellules de très faible probabilité. Avec une marge des eaux usées couvrant 3,4 % des ménages et une cellule de couverture complète qui en compte 126 sur 14 186, une vraisemblance simulée aurait besoin d'un grand $R$ pour être fiable précisément dans les cellules qui portent le contenu de l'article. L'estimation par paires avec des probabilités bivariées exactes évite entièrement (34) au lieu de le contrôler, et nous y voyons l'argument décisif en faveur de (33) dans une application à faible prévalence.
+
+### 4.5 Admissibilité de la matrice d'association assemblée {#s-4-5}
+
+Comme (33) estime les trois paires séparément, rien dans l'estimation ne les contraint conjointement, et la matrice $\widehat{\Theta}$ assemblée n'est pas nécessairement une matrice de corrélation valide. Son caractère défini positif doit donc être vérifié et non supposé. C'est H4, et ce n'est pas une formalité : une matrice $\widehat{\Theta}$ inadmissible signifierait qu'aucune distribution trivariée ne possède les trois associations par paire estimées, de sorte que le résultat de faible dépendance de H3 ne pourrait pas s'interpréter comme un énoncé sur un système cohérent.
+
+Nous le vérifions de deux façons équivalentes. Directement, $\widehat{\Theta} \succ 0$ si et seulement si les trois valeurs propres sont positives ou, de façon équivalente, si tous les mineurs principaux dominants le sont :
+
+$$1 > 0,\quad\quad 1 - {\widehat{\theta}}_{12}^{2} > 0,\quad\quad\left| \widehat{\Theta} \right| = 1 - {\widehat{\theta}}_{12}^{2} - {\widehat{\theta}}_{13}^{2} - {\widehat{\theta}}_{23}^{2} + 2{\widehat{\theta}}_{12}{\widehat{\theta}}_{13}{\widehat{\theta}}_{23} > 0.\tag{35}$$
+
+De façon équivalente, étant donné deux quelconques des paramètres, le troisième est confiné à un intervalle : $|\Theta| > 0$ exige
+
+$$\theta_{23} \in \left( \theta_{12}\theta_{13} - \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)},\ \ \theta_{12}\theta_{13} + \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)} \right).\tag{36}$$
+
+La condition (36) est en pratique le diagnostic le plus utile, parce qu'elle indique la latitude dont dispose une troisième estimation et donc le pouvoir informatif du contrôle. Nous présentons les deux à la section 5.5.
+
+### 4.6 Inférence {#s-4-6}
+
+**Distribution asymptotique.** En rassemblant les paramètres d'une marge dans $\mathbf{\delta}$, sous les conditions de régularité usuelles
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{37}$$
+
+où $A$ est l'opposé de la hessienne attendue et $B$ la variance du score. Avec le plan de sondage de l'EHCVM, $A \neq B$, et $B$ est estimé par le produit extérieur robuste au regroupement par zone de dénombrement,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{38}$$
+
+sur les $G = 1\,185$ zones de dénombrement, avec $\mathbf{s}_{i}$ le score, $p$ le nombre effectif de paramètres d'après (23) et le facteur de tête la correction usuelle CR1 (Cameron & Miller, 2015). Le regroupement compte ici pour une raison propre au sujet : la collecte des ordures dessert des quartiers entiers, de sorte que pour cette marge la zone de dénombrement est proche de l'unité de traitement. En prenant le coefficient de la résidence rurale comme repère, le rapport entre erreurs-types regroupées et erreurs-types fondées sur le modèle est de 1,45 pour les eaux usées, 1,65 pour les excreta et 1,63 pour les ordures.
+
+**Les poids d'extrapolation ne sont pas des poids de fréquence.** Le poids de ménage de l'EHCVM est un facteur d'extrapolation de 447 en moyenne. Transmis à une vraisemblance par l'argument `weights=`, il est traité comme un poids de fréquence, de sorte que la log-vraisemblance se comporte comme si l'échantillon contenait 6,34 millions de ménages indépendants au lieu de 14 186. Les coefficients restent convergents, mais les erreurs-types sont sous-estimées d'environ $\sqrt{447} \approx 21$ avant tout effet de plan et les critères d'information sont gonflés d'environ 447. Une équation d'accès ajustée sur ces données avec des poids bruts donne un AIC de 5 761 507 contre 12 523 avec des poids normalisés, et une erreur-type de la résidence rurale de 0,0021 contre 0,0447 --- un rapport de 0,05, comme le prédit la référence $1/\sqrt{447} = 0{,}047$. Par (24), la même arithmétique laisse les termes lisses pénalisés pratiquement sans pénalité, de sorte que le choix du paramètre de lissage renvoie des termes presque saturés ; les degrés de liberté effectifs proches de 9 présentés pour la spline de l'âge sur ces données sont un artefact de cette inflation, et avec des poids normalisés la spline de l'âge consomme 2,61, 1,01 et 1,69 degrés de liberté effectifs dans nos trois équations.
+
+**Les intervalles de confiance des paramètres d'association** proviennent d'un bootstrap par grappes fondé sur le plan de sondage, qui rééchantillonne les zones de dénombrement avec remise au sein des strates de sondage (région $\times$ milieu $\times$ édition) et réajuste à la fois les marges et les associations à chaque réplication, les paramètres de lissage étant maintenus à leurs valeurs de l'échantillon complet ; 199 réplications sont utilisées. Un bootstrap est préféré à un sandwich analytique parce que la variance de seconde étape doit tenir compte de l'erreur d'estimation de la première étape et parce que la vraisemblance composite (33) a une identité d'information non standard, de sorte que la correction usuelle de Godambe serait nécessaire pour un intervalle analytique.
+
+### 4.7 Effets marginaux et support contrefactuel {#s-4-7}
+
+Les coefficients du probit ne sont pas des effets marginaux. Pour une covariable binaire $x_{k}$, l'effet marginal moyen (AME, *average marginal effect*) sur la marge $j$ est
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{39}$$
+
+avec la modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ pour une covariable continue. Les erreurs-types sont obtenues par simulation a posteriori à partir de la covariance robuste au regroupement (1 000 tirages), ce qui propage exactement la non-linéarité de (39) et évite les gradients fastidieux de la méthode delta.
+
+Deux mises en garde s'appliquent avec force ici.
+
+**Comparabilité entre sous-services.** Comme indiqué à la section 2.3, un effet marginal de probit est mécaniquement comprimé lorsque la variable devient rare, et nos trois marges vont de 3,4 % à 21,9 %. Chaque comparaison entre sous-services de la section 5.4 est donc présentée deux fois : en points de pourcentage et rapportée à la prévalence pondérée propre de la variable. La mesure rapportée est simplement ${AME}_{jk}$ divisé par le taux national de couverture de la marge $j$ ; c'est une normalisation transparente et non un risque relatif, puisqu'elle ne décompose pas l'échantillon en sous-groupes exposés et non exposés.
+
+**Support contrefactuel.** Un AME de la forme (39) n'est interprétable que si les deux états contrefactuels se rencontrent parmi des ménages par ailleurs semblables à ceux sur lesquels porte la moyenne. Ce n'est pas le cas pour les deux horizons d'emploi, qui sont emboîtés dans ces données : aucun ménage ne déclare un emploi sur sept jours sans emploi sur douze mois ; ramener le second à zéro en laissant le premier à sa valeur observée évalue donc $\Phi( \cdot )$ dans une région que les données ne visitent jamais. La conséquence est visible et importante dans l'équation des eaux usées, et la section 5.2 la traite explicitement. Nous indiquons à côté de chaque AME la part de l'échantillon observée dans chaque état contrefactuel, signalons les contrastes qui échouent, et présentons en plus le contraste qui n'échoue pas --- occupé sur les deux horizons contre aucun.
+
+### 4.8 Tests de spécification et diagnostics {#s-4-8}
+
+L'indépendance au sein d'une paire, $H_{0}:\theta_{jl} = 0$, est testée par la statistique du rapport de vraisemblance sur la vraisemblance bivariée correspondante, asymptotiquement $\chi_{1}^{2}$. Les spécifications concurrentes sont comparées au moyen de
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{40}$$
+
+avec l'$edf$ de (23) à la place d'un simple décompte des paramètres. La multicolinéarité est surveillée par des facteurs d'inflation de la variance sur la matrice de plan pondérée, avec le VIF généralisé de Fox--Monette (1992) pour les facteurs à plusieurs colonnes. Quatre contrôles supplémentaires sont présentés plutôt qu'affirmés : les autotests de la routine normale bivariée (section 4.4) ; l'admissibilité de la matrice d'association assemblée (section 4.5) ; la stabilité des paramètres d'association entre éditions et entre sous-échantillons urbain et rural (section 6.2) ; et la sensibilité des coefficients à l'introduction de la région sous forme de 13 effets fixes au lieu d'un terme lisse à effets aléatoires (section 6.3).
+
+### 4.9 Identification et interprétation {#s-4-9}
+
+L'article est descriptif et structurel, non causal. L'instruction et l'emploi résultent eux-mêmes de décisions de long terme des ménages, et la région et la résidence rurale absorbent des différences d'infrastructure du côté de l'offre. Nous interprétons les coefficients comme des associations conditionnelles caractérisant qui est privé d'accès et sur quelle marge, et les paramètres d'association comme des mesures de co-privation résiduelle.
+
+Une conséquence est centrale dans l'argument et doit être énoncée clairement et non enfouie. Comme l'EHCVM ne contient aucune variable d'offre --- si un circuit de collecte dessert le ménage, si la parcelle se draine ---, les termes lisses de région et l'indicateur rural tiennent lieu de capacité communale. C'est ce qui rend interprétable le contraste conditionnel/inconditionnel de la section 5.6 : lorsque nous disons que la cooccurrence s'explique largement par les observables, les observables en question sont très majoritairement de localisation. Les associations résiduelles $\theta_{jl}$ se lisent donc au mieux comme la mesure dans laquelle les privations d'assainissement coïncident *au sein* d'un lieu, une fois le lieu lui-même pris en compte. C'est la bonne grandeur pour la question des indices composites, parce qu'un indice qui classe les ménages prétend implicitement mesurer quelque chose du ménage et pas seulement de l'endroit où il vit. Ce n'est pas la bonne grandeur pour une règle de ciblage géographique, pour laquelle la statistique pertinente est la cooccurrence inconditionnelle du tableau 2. Nous précisons explicitement à quelle question chacune répond.
+
+## 5. Résultats {#s-5}
+
+Le tableau 3 présente le système trivarié. Nous examinons les trois marges tour à tour, puis les comparons (section 5.4), avant d'aborder la structure de dépendance (5.5) et le contraste conditionnel/inconditionnel (5.6).
+
+### 5.1 Évacuation des excreta : la marge fournie par le ménage {#s-5-1}
+
+L'évacuation sûre des excreta se comporte comme l'explication par le mode de fourniture prédit qu'un investissement du ménage devrait le faire : elle réagit aux ressources du ménage, et moins fortement à la localisation que les ordures.
+
+La résidence rurale abaisse la couverture de 11,7 points de pourcentage (ET 1,6), pour un taux national de 16,2 %. L'instruction présente le gradient de capital humain le plus fort du système : l'enseignement secondaire ou plus accroît la couverture de 8,3 points (ET 3,1) et l'enseignement primaire de 4,3 points (ET 1,5), tous deux significatifs à 1 %, et l'alphabétisation ajoute encore 2,1 points (ET 1,1). C'est la seule marge où le gradient d'instruction ordinal est à la fois monotone et bien déterminé, ce qui cadre avec un investissement privé indivisible dont les personnes instruites sont mieux placées pour percevoir les rendements et assurer le financement.
+
+La possession d'un diplôme ne se distingue pas de zéro ($- 2{,}3$ points, ET 1,9), pas plus que le sexe du chef de ménage ($+ 1{,}3$, ET 1,6), la taille du ménage, le handicap ou l'un des deux horizons d'emploi. Le profil d'âge est pratiquement linéaire (1,01 degré de liberté effectif).
+
+Les coefficients d'édition et de vague sont ceux dont dépend H2, et tous deux sont positifs : l'édition 2021 est associée à une couverture des excreta *plus élevée* de 2,2 points (ET 1,2, significatif à 10 %) et la seconde vague à une couverture plus élevée de 2,7 points (ET 1,2, significatif à 5 %). Nous y revenons à la section 5.4.
+
+### 5.2 Évacuation des eaux usées : la marge intermédiaire, à faible prévalence {#s-5-2}
+
+L'évacuation sûre des eaux usées a une couverture de 3,44 %, et l'équation doit se lire en gardant cela à l'esprit : chaque effet marginal est comprimé par le taux de base, et les effectifs de cellule derrière les associations par paire sont faibles en conséquence.
+
+La résidence rurale abaisse la couverture de 1,9 point (ET 0,7). En points de pourcentage, c'est l'effet rural le plus faible du système, d'un facteur onze ; rapporté à la prévalence propre de la marge, il est de 0,56, contre 0,72 pour les excreta et 0,97 pour les ordures --- toujours le plus faible, mais d'un facteur de 1,7 et non de 11. Les deux lectures figurent au tableau 4, et l'ordre est le même dans les deux cas.
+
+L'alphabétisation accroît la couverture de 2,3 points (ET 0,8), ce qui, sur une base de 3,4 %, est l'effet proportionnel de capital humain le plus grand de tout le système. L'enseignement primaire est associé à une couverture *plus faible* ($- 1{,}3$ point, ET 0,7, significatif à 10 %), ce que nous lisons comme un effet de composition dans une marge très rare et non comme un gradient de fond. Le handicap majeur du chef de ménage a un effet fortement négatif ($- 2{,}4$ points, ET 0,7, significatif à 1 %) --- sur une base de 3,4 %, une quasi-disparition de la couverture ---, et c'est la seule marge du système où le handicap se manifeste.
+
+**Les deux coefficients d'emploi de cette équation ne doivent pas être interprétés, et la raison en est instructive.** L'emploi sur sept jours a un coefficient de $+ 1{,}268$ (ET 0,272) et l'emploi sur douze mois de $- 1{,}351$ (ET 0,287), avec des effets marginaux moyens de $+ 5{,}1$ et de $- 17{,}2$ points. Un effet de $- 17{,}2$ points sur une variable dont la couverture nationale est de 3,44 % n'est arithmétiquement possible que comme extrapolation, et c'est exactement ce qu'il est. Comme l'exposent les sections 3.5 et 4.7, les deux horizons sont emboîtés : aucun ménage de l'échantillon ne déclare un emploi sur sept jours sans emploi sur douze mois. Ramener l'emploi sur douze mois à zéro en laissant l'emploi sur sept jours à sa valeur observée demande donc au modèle d'évaluer un état --- occupé cette semaine mais pas cette année --- que les données ne contiennent jamais, et le probit ajusté s'exécute en extrapolant très loin hors de son support. Ce n'est pas un problème de colinéarité, qui gonflerait les erreurs-types tout en laissant les estimations interprétables ; c'est une absence de support, qui rend la grandeur elle-même dépourvue de sens.
+
+Le contraste interprétable est celui que les deux variables identifient conjointement --- occupé sur les deux horizons contre aucun --- et nous le présentons à côté. Nous insistons longuement sur ce point parce qu'un effet de $- 17$ points sur une variable à 3,4 % est le genre de chiffre qui entre dans une littérature et y est ensuite cité ; il a été lu sur ces données comme la preuve d'un effet du « revenu stable » sur l'assainissement, et il n'est la preuve de rien.
+
+### 5.3 Évacuation des ordures : la marge fournie par la commune {#s-5-3}
+
+L'évacuation sûre des ordures a la couverture la plus élevée des trois (21,92 %) et, de loin, le gradient de localisation le plus prononcé. La résidence rurale abaisse la couverture de 21,3 points de pourcentage (ET 1,7) --- 0,97 fois le taux national de couverture, l'effet proportionnel le plus grand du système et l'effet absolu le plus grand de toutes les covariables des trois équations.
+
+Le terme lisse de région est dominant en conséquence : avec 11,61 degrés de liberté effectifs et un $\chi^{2}$ de 634,8, c'est le terme le plus important des trois équations, environ deux fois et demie la statistique correspondante de l'équation des excreta (251,0) et trois fois celle de l'équation des eaux usées (190,3). La branche d'activité a aussi ici son $\chi^{2}$ le plus élevé (227,9). C'est à cela que ressemble un service fourni par la commune dans une régression au niveau du ménage : l'essentiel de la variation expliquée tient à l'endroit où se trouve le ménage, et non à ce qu'il est.
+
+Le capital humain compte encore --- l'enseignement secondaire accroît la couverture de 7,7 points (ET 3,2) et l'alphabétisation de 3,2 points (ET 1,3) ---, ce qui cadre avec un service fourni par la commune mais qui exige souvent une redevance du ménage ou un abonnement actif au circuit de collecte. La taille du ménage, le sexe du chef de ménage, le handicap, la possession d'un diplôme et les deux horizons d'emploi ne se distinguent pas de zéro.
+
+Comme pour les excreta, les coefficients d'édition et de vague portent le test de H2, et ici tous deux sont négatifs : l'édition 2021 abaisse la couverture de 3,0 points (ET 1,3) et la seconde vague de 4,9 points (ET 1,3), tous deux significatifs.
+
+Deux réserves sur le gradient rural des ordures, signalées à la section 2.2, méritent d'être répétées au moment de l'interprétation. Les ménages ruraux peuvent se débarrasser des ordures dans la nature sans coût privé ; une partie de ce que mesure l'indicateur en milieu rural est donc l'absence d'un service et non une défaillance du ménage, et l'externalité sanitaire de la même pratique est plus faible à faible densité de population. Et les quartiers urbains non lotis se trouvent généralement hors des circuits de collecte, de sorte que le contraste urbain/rural sous-estime la privation des ménages urbains vivant en situation de pauvreté. Le gradient de 21,3 points est donc une description fiable de qui déclare une évacuation sûre des ordures et un guide peu fiable pour savoir à qui son absence nuit.
+
+::: {.tbl-wrap}
+
+|  | Eaux usées Coef. (ET) | AME, pp (ET) | Excreta Coef. (ET) | AME, pp (ET) | Ordures Coef. (ET) | AME, pp (ET) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Constante | −1,736\*\*\* (0,157) |  | −1,097\*\*\* (0,126) |  | −0,149 (0,163) |  |
+| Femme chef de ménage | −0,083 (0,134) | −0,48 (0,77) | 0,064 (0,072) | 1,32 (1,59) | 0,119 (0,079) | 2,48 (1,72) |
+| Enseignement primaire (réf. aucun) | −0,265\* (0,136) | −1,26\* (0,67) | 0,205\*\*\* (0,065) | 4,28\*\*\* (1,47) | −0,014 (0,069) | −0,30 (1,50) |
+| Secondaire ou plus | 0,232 (0,224) | 1,61 (1,89) | 0,371\*\*\* (0,126) | 8,30\*\*\* (3,13) | 0,342\*\*\* (0,127) | 7,72\*\* (3,16) |
+| Alphabétisé | 0,377\*\*\* (0,130) | 2,27\*\*\* (0,78) | 0,102\*\* (0,052) | 2,11\*\* (1,06) | 0,152\*\* (0,060) | 3,19\*\* (1,27) |
+| Possède un diplôme | −0,073 (0,192) | −0,43 (1,20) | −0,116 (0,103) | −2,26 (1,91) | −0,080 (0,104) | −1,59 (1,94) |
+| Handicap majeur | −0,583\*\*\* (0,208) | −2,43\*\*\* (0,69) | 0,005 (0,078) | 0,11 (1,56) | 0,004 (0,080) | 0,07 (1,63) |
+| Occupé, 7 derniers jours ^†^ | 1,268\*\*\* (0,272) | 5,06\*\*\* (1,01) | −0,043 (0,118) | −0,88 (2,39) | −0,052 (0,174) | −1,08 (3,54) |
+| Occupé, 12 derniers mois ^†^ | −1,351\*\*\* (0,287) | −17,23\*\*\* (6,20) | 0,058 (0,153) | 1,15 (3,08) | −0,175 (0,237) | −3,70 (5,33) |
+| Taille du ménage | −0,003 (0,010) | −0,02 (0,06) | −0,001 (0,006) | −0,02 (0,12) | 0,002 (0,005) | 0,05 (0,10) |
+| Édition 2021 | −0,202\*\* (0,092) | −1,22\*\* (0,55) | 0,109\* (0,060) | 2,21\* (1,19) | −0,148\*\* (0,067) | −3,03\*\* (1,34) |
+| Vague 2 | −0,304\*\*\* (0,092) | −1,80\*\*\* (0,59) | 0,133\*\* (0,060) | 2,69\*\* (1,22) | −0,241\*\*\* (0,065) | −4,91\*\*\* (1,33) |
+| Rural | −0,317\*\*\* (0,108) | −1,92\*\*\* (0,66) | −0,516\*\*\* (0,067) | −11,69\*\*\* (1,59) | −0,835\*\*\* (0,064) | −21,32\*\*\* (1,74) |
+| s(Âge) : edf (χ²) | 2,61\*\*\* (44,2) |  | 1,01\*\*\* (8,7) |  | 1,69\*\*\* (14,7) |  |
+| s(Religion) : edf (χ²) | 0,16 (0,2) |  | 2,59\*\*\* (36,2) |  | 2,27\*\*\* (91,2) |  |
+| s(Branche) : edf (χ²) | 6,54\*\*\* (26,2) |  | 9,06\*\*\* (125,1) |  | 9,26\*\*\* (227,9) |  |
+| s(Région) : edf (χ²) | 10,92\*\*\* (190,3) |  | 11,22\*\*\* (251,0) |  | 11,61\*\*\* (634,8) |  |
+| Rapport ET regroupée / modèle (rural) | 1,45 |  | 1,65 |  | 1,63 |  |
+| Taux de couverture pondéré | 3,44 % |  | 16,18 % |  | 21,92 % |  |
+| N ; zones de dénombrement | 14 186 ; 1 185 |  |  |  |  |  |
+
+: **Tableau 3.** Probit trivarié à copule : couverture des sous-services d'assainissement
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Coefficients du probit avec erreurs-types robustes au regroupement par zone de dénombrement (CR1) entre parenthèses. AME = effet marginal moyen en points de pourcentage, avec erreurs-types simulées à partir de la covariance regroupée (1 000 tirages). Poids de sondage ramenés à une moyenne de un. \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10. Les étoiles d'un coefficient et de son AME peuvent différer parce qu'elles testent des fonctions différentes de la même estimation. Les catégories de situation matrimoniale sont incluses mais non affichées. La région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires et n'ont pas de catégorie de référence. ^†^ Les deux horizons d'emploi sont emboîtés dans ces données ; leurs AME séparés sont donc évalués hors support et ne doivent pas se lire individuellement ; voir la section 5.2.
+:::
+
+### 5.4 Le contraste des gradients : test de H1 et H2 {#s-5-4}
+
+Le tableau 4 rassemble la comparaison entre sous-services, en présentant chaque effet en points de pourcentage et rapporté au taux de couverture propre de la marge, comme l'exige la section 4.7.
+
+**H1 est confirmée.** Les gradients diffèrent sensiblement, et pas seulement par compression du taux de base. L'effet rural va de 1,9 à 21,3 points de pourcentage, un rapport de un à onze ; rapporté à la prévalence, il va de 0,56 à 0,97, un facteur de 1,7. Dans les deux cas, la résidence rurale a sur la couverture des ordures un effet très différent de celui qu'elle a sur les eaux usées. L'instruction diffère en nature et pas seulement en degré : le gradient ordinal est positif, monotone et significatif pour les excreta ; positif et significatif seulement au niveau supérieur pour les ordures ; et pour les eaux usées, le coefficient du primaire est *négatif*. Le handicap a un effet de $- 2{,}4$ points pour les eaux usées et ne se distingue pas de zéro pour les deux autres.
+
+**H2 est confirmée, et de la façon la plus convaincante par les inversions de signe.** Les indicateurs d'édition et de vague font évoluer la marge fournie par le ménage en sens inverse des deux autres :
+
+-   Édition 2021 : excreta $+ 2{,}21$, eaux usées $- 1{,}22$, ordures $- 3{,}03$.
+-   Vague 2 : excreta $+ 2{,}69$, eaux usées $- 1{,}80$, ordures $- 4{,}91$.
+
+Les six coefficients sont significatifs à 10 % ou mieux, et quatre à 5 % ou mieux. Une inversion de signe de ce type ne peut pas résulter de la compression du taux de base, qui ne peut que ramener les effets vers zéro ; c'est donc la preuve la plus nette de l'article que les sous-services ne sont pas des manifestations d'une seule situation. La lecture que nous proposons est que, pendant la période de collecte, l'investissement des ménages dans les latrines s'est poursuivi tandis que les services d'eaux usées et d'ordures exploités par les communes se contractaient --- ce à quoi on s'attendrait lorsque la pression budgétaire et sécuritaire pèse sur les opérations récurrentes plutôt que sur la formation de capital des ménages. Nous soulignons que l'indicateur d'édition absorbe à la fois la déflation des prix, la mise en œuvre du questionnaire et la crise sécuritaire et n'est pas l'estimation d'un effet temporel ; mais quoi qu'il absorbe, c'est quelque chose qui fait évoluer les deux modes de fourniture en sens opposés.
+
+La prédiction de H2 sur la localisation est aussi vérifiée, quoique moins nettement. Le gradient rural et le terme lisse de région sont tous deux les plus grands pour les ordures --- la marge fournie par la commune ---, et le $\chi^{2}$ du terme de région dans l'équation des ordures (634,8) est deux fois et demie celui de l'équation des excreta (251,0). Ce que H2 ne prédit *pas* correctement, c'est le profil du capital humain : nous attendions que les ressources du ménage comptent davantage pour la marge qu'il fournit lui-même, et en fait l'alphabétisation et l'enseignement secondaire agissent avec des ampleurs comparables sur les excreta et sur les ordures. Nous présentons cela comme un échec partiel de l'hypothèse. La raison la plus probable est que la collecte des ordures dans les villes burkinabè exige souvent une redevance du ménage et un abonnement actif, de sorte qu'elle n'est pas purement fournie par la commune au point d'utilisation ; la séparation conceptuelle nette de la section 2.2 est une idéalisation.
+
+::: {.tbl-wrap}
+
+| Covariable | Eaux usées AME, pp | Excreta AME, pp | Ordures AME, pp | Eaux usées, rapporté | Excreta, rapporté | Ordures, rapporté |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Résidence rurale | −1,92\*\*\* | −11,69\*\*\* | −21,32\*\*\* | −0,56 | −0,72 | −0,97 |
+| Enseignement secondaire ou plus | 1,61 | 8,30\*\*\* | 7,72\*\* | 0,47 | 0,51 | 0,35 |
+| Enseignement primaire | −1,26\* | 4,28\*\*\* | −0,30 | −0,37 | 0,26 | −0,01 |
+| Alphabétisé | 2,27\*\*\* | 2,11\*\* | 3,19\*\* | 0,66 | 0,13 | 0,15 |
+| Possède un diplôme | −0,43 | −2,26 | −1,59 | −0,13 | −0,14 | −0,07 |
+| Handicap majeur | −2,43\*\*\* | 0,11 | 0,07 | −0,71 | 0,01 | 0,00 |
+| Femme chef de ménage | −0,48 | 1,32 | 2,48 | −0,14 | 0,08 | 0,11 |
+| Taille du ménage (+1) | −0,02 | −0,02 | 0,05 | −0,01 | 0,00 | 0,00 |
+| **Édition 2021** | **−1,22\*\*** | **+2,21\*** | **−3,03\*\*** | **−0,35** | **+0,14** | **−0,14** |
+| **Vague 2** | **−1,80\*\*\*** | **+2,69\*\*** | **−4,91\*\*\*** | **−0,52** | **+0,17** | **−0,22** |
+| *Taux de couverture pondéré* | *3,44 %* | *16,18 %* | *21,92 %* |  |  |  |
+
+: **Tableau 4.** Comparaison des gradients entre sous-services
+
+:::
+
+::: {.tbl-notes}
+*Notes :* « Rapporté » divise l'effet marginal moyen par le taux de couverture pondéré propre de la marge ; c'est une normalisation transparente pour comparer des effets entre variables aux taux de base très différents, et non un risque relatif. Étoiles de significativité comme au tableau 3. Les deux horizons d'emploi sont omis de ce tableau parce que leurs contrastes séparés sont évalués hors support (section 5.2). Les lignes en gras signalent les deux covariables dont le signe s'inverse entre la marge fournie par le ménage (excreta) et les deux autres, ce qui est le test de H2 que la compression du taux de base ne peut pas engendrer.
+:::
+
+### 5.5 Dépendance résiduelle et admissibilité du système {#s-5-5}
+
+Le tableau 5 présente les trois associations par paire avec leurs intervalles de bootstrap par grappes.
+
+Toutes trois sont positives et toutes trois rejettent nettement l'indépendance : $\theta_{12} = 0{,}258$ (eaux usées, excreta ; LR = 68,8), $\theta_{13} = 0{,}257$ (eaux usées, ordures ; LR = 50,8) et $\theta_{23} = 0{,}130$ (excreta, ordures ; LR = 37,7), chacune pour un degré de liberté avec $p < 0{,}001$. **Les sous-services sont des compléments latents**, ce qui mérite d'être énoncé positivement : un ménage dont les caractéristiques non observées favorisent une forme d'évacuation sûre tend à avoir des caractéristiques qui favorisent les autres.
+
+Mais les ampleurs sont faibles, ce qui est H3. En termes de rang, le $\tau$ de Kendall va de 0,083 à 0,166 et le $\rho_{S}$ de Spearman de 0,125 à 0,247. À titre de comparaison, l'association résiduelle entre les deux marges saisonnières de l'accès à l'eau de boisson, sur les mêmes données et avec la même spécification, est $\theta = 0{,}97$ ($\tau = 0{,}85$), et entre le raccordement au réseau et l'usage régulier du réseau elle est $\theta = 0{,}99$. Voilà à quoi ressemblent deux mesures d'une situation sous-jacente pour l'essentiel identique. Un $\tau$ de 0,08 entre l'évacuation des excreta et celle des ordures n'est pas cela ; il indique que savoir qu'un ménage évacue ses excreta de façon sûre renseigne très peu, une fois les observables pris en compte, sur le fait qu'il évacue ses ordures de façon sûre.
+
+La paire la plus faible est celle des deux marges les plus fréquentes, excreta et ordures ($\tau = 0{,}083$) --- qui est aussi la paire qui influencerait le plus un indice composite, puisqu'elles apportent le plus de variation. Les paires les plus fortes comprennent toutes deux les eaux usées, la marge la plus rare, où les associations reposent sur 216 et 233 ménages couverts conjointement et où les intervalles bootstrap sont larges en conséquence ($\lbrack 0{,}170,0{,}351\rbrack$ et $\lbrack 0{,}156,0{,}365\rbrack$).
+
+**H4 est vérifiée.** Comme les trois paramètres ont été estimés par paire et non contraints conjointement, nous vérifions que la matrice assemblée est une matrice de corrélation valide. Ses mineurs principaux dominants sont $1$, $0{,}9336$ et $0{,}8680$, et ses valeurs propres sont $1{,}435$, $0{,}870$ et $0{,}696$ : toutes positives, de sorte que ${\widehat{\Theta}}_{S} \succ 0$ et que les trois estimations décrivent une structure de dépendance trivariée cohérente.
+
+Nous notons, par honnêteté sur ce qu'établit ce contrôle, qu'il n'est pas exigeant dans ce système. En appliquant la forme d'intervalle (36), les deux paramètres les plus forts confinent le troisième à $\theta_{23} \in ( - 0{,}868,1{,}000)$ --- un intervalle de largeur 1,87, au sein duquel l'estimation de 0,130 se situe confortablement au milieu. Le contrôle n'est une véritable contrainte que lorsque les associations estimées sont fortes, et ici elles ne le sont pas. Nous le présentons néanmoins parce qu'il coûte peu, parce que son échec invaliderait l'interprétation de H3, et parce que sur les mêmes données le contrôle analogue est contraignant ailleurs : dans le système de l'électricité estimé sur cette enquête, deux fortes associations par paire confinent la troisième à un intervalle de largeur 0,14, et une valeur présentée dans des travaux antérieurs se situe en dehors.
+
+::: {.tbl-wrap}
+
+| Paire | n couverts conjointement | θ | τ de Kendall | ρ~S~ de Spearman | LR contre l'indépendance | Intervalle bootstrap à 95 % de θ | ET bootstrap |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Eaux usées et excreta | 216 | 0,258 | 0,166 | 0,247 | 68,8\*\*\* | \[0,170 ; 0,351\] | 0,049 |
+| Eaux usées et ordures | 233 | 0,257 | 0,165 | 0,246 | 50,8\*\*\* | \[0,156 ; 0,365\] | 0,056 |
+| Excreta et ordures | 974 | 0,130 | 0,083 | 0,125 | 37,7\*\*\* | \[0,061 ; 0,195\] | 0,037 |
+| **Admissibilité de Θ~S~ assemblée** |  |  |  |  |  |  |  |
+| Mineurs principaux dominants |  | 1,000 ; 0,9336 ; 0,8680 |  |  |  |  |  |
+| Valeurs propres |  | 1,435 ; 0,870 ; 0,696 |  |  |  |  |  |
+| Définie positive |  | Oui |  |  |  |  |  |
+
+: **Tableau 5.** Dépendance résiduelle entre sous-services d'assainissement
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Associations estimées par vraisemblance composite par paires (éq. 19) sur les marges ajustées. \*\*\* p \< 0,001 contre $H_{0}:\theta = 0$, pour un degré de liberté. Intervalles bootstrap issus de 199 réplications fondées sur le plan de sondage, qui rééchantillonnent les zones de dénombrement au sein des strates et réajustent à la fois les marges et les associations. Le τ de Kendall et le ρ~S~ de Spearman sont calculés à partir de θ par l'éq. (30). Le bloc d'admissibilité applique l'éq. (35).
+:::
+
+### 5.6 Cooccurrence inconditionnelle et dépendance conditionnelle {#s-5-6}
+
+La section 3.4 a laissé une tension : de façon inconditionnelle, les trois privations coïncident fortement, la couverture complète étant 8,1 fois plus fréquente que ne le prédisent des marges indépendantes, alors que de façon conditionnelle les associations sont faibles. Le tableau 6 la résout en décomposant l'excès par paire.
+
+Pour chaque paire, nous comparons trois grandeurs : le taux observé de couverture jointe ; le taux sous pleine indépendance des marges ; et le taux que *l'association résiduelle estimée à elle seule* engendrerait, évalué aux mêmes taux marginaux de la population. La troisième grandeur isole ce qu'apporte le paramètre de copule lorsque l'hétérogénéité des covariables est désactivée ; l'écart entre celle-ci et le taux observé est ce qu'apportent les déterminants observables communs.
+
+Les observables communs expliquent 45 % de l'excès pour eaux usées--excreta, 42 % pour eaux usées--ordures et 68 % pour excreta--ordures. La dépendance résiduelle explique le reste. Deux conclusions s'ensuivent, et nous veillons à tirer les deux et pas seulement celle qui nous arrange.
+
+Premièrement, la composante résiduelle n'est pas négligeable --- elle représente environ la moitié de l'excès pour les paires comprenant les eaux usées et un tiers pour excreta--ordures --- ; il serait donc faux de dire que la cooccurrence dans l'assainissement n'est « que de la géographie ». Il existe un véritable regroupement de la privation d'assainissement au niveau du ménage, au-delà de ce que captent nos covariables.
+
+Deuxièmement, et c'est néanmoins décisif pour la question des indices composites, la composante résiduelle est faible *dans la métrique qui compte pour l'agrégation*. Un indice composite traite ses composantes comme des mesures échangeables d'une même grandeur ; la corrélation de rang entre elles, compte tenu de ce que l'on peut observer, est le test naturel de cette prémisse, et 0,08 à 0,17 en est très loin. Si les deux énoncés coexistent, c'est par une propriété des événements rares : lorsque les marges sont aussi minces que 3,4 % et 16,2 %, même une corrélation latente modeste produit un grand *rapport* dans la cellule jointe tout en laissant le recouvrement *absolu* minuscule. L'excès d'un facteur 8,1 dans la cellule de couverture complète correspond à une différence de 0,78 point de pourcentage.
+
+En pratique, la bonne lecture d'un indice composite d'assainissement dépend de son usage. Comme résumé descriptif de la coïncidence des privations dans une population --- pour estimer combien de ménages cumulent des privations, ou pour répartir un budget entre régions ---, il est instructif, et la cooccurrence inconditionnelle qu'il reflète est réelle. Comme score au niveau du ménage destiné à classer les ménages selon une capabilité sanitaire sous-jacente, il importe la géographie dans ce qui prétend être un attribut du ménage, et il classera mal les ménages dont la localisation et la situation propre divergent. À titre de comparaison, l'analyse de bien-être associée sur ces données trouve une consommation réelle par équivalent-adulte en hausse de 18,6 %, 43,5 % et 58,3 % avec une, deux et trois dimensions sûres, un gradient qui conserve environ les deux tiers de son ampleur avec des effets fixes de zone de dénombrement --- ce qui est compatible avec une composante de localisation importante mais non exclusive dans ce que mesure le nombre de dimensions.
+
+::: {.tbl-wrap}
+
+| Paire | Couverture jointe observée (%) | Sous indépendance (%) | Association résiduelle seule (%) | Observé / indépendance | Part de l'excès due aux observables |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Eaux usées et excreta | 1,52 | 0,52 | 1,07 | 2,92 | 45 % |
+| Eaux usées et ordures | 1,64 | 0,63 | 1,22 | 2,62 | 42 % |
+| Excreta et ordures | 6,87 | 3,67 | 4,68 | 1,87 | 68 % |
+
+: **Tableau 6.** Décomposition de la cooccurrence par paire : observables et dépendance résiduelle
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Taux non pondérés. « Sous indépendance » multiplie les deux taux marginaux non pondérés. « Association résiduelle seule » évalue la probabilité jointe normale bivariée aux mêmes taux marginaux avec une corrélation égale à l'estimation ${\widehat{\theta}}_{jl}$ du tableau 5, ce qui isole l'apport de la copule lorsque l'hétérogénéité des covariables est désactivée. La dernière colonne est $1 - \left( \text{résiduelle} - \text{indépendance} \right)/\left( \text{observée} - \text{indépendance} \right)$, la part de l'excès observé qui n'est pas attribuable à la dépendance résiduelle. Il s'agit d'une décomposition comptable aux taux marginaux de la population, et non d'une décomposition de variance.
+:::
+
+## 6. Robustesse et limites {#s-6}
+
+### 6.1 Sous-échantillons {#s-6-1}
+
+Nous réestimons l'association excreta--ordures --- la paire dont l'effectif de cellule est le plus grand et qui est donc estimée avec le plus de précision --- séparément par édition et par milieu. Elle est faible partout : 0,135 en 2018 et 0,121 en 2021, 0,156 en milieu urbain et 0,098 en milieu rural. Le contraste urbain-rural va dans le sens qu'implique l'explication par le mode de fourniture, puisque c'est en ville que les deux services sont effectivement disponibles et peuvent donc covarier au niveau du ménage, mais la différence est faible par rapport à l'erreur-type bootstrap de l'estimation sur l'échantillon complet (0,037) et nous ne l'interprétons pas. L'indicateur d'édition est constant au sein de chaque édition et la résidence rurale au sein de chaque milieu ; ces termes sont donc retirés des spécifications correspondantes au lieu d'être conservés comme régresseurs colinéaires.
+
+::: {.tbl-wrap}
+
+| Sous-échantillon | N | θ (excreta, ordures) |
+| :----- | -----: | -----: |
+| Tous les ménages | 14 186 | 0,130 |
+| Édition 2018 | 7 010 | 0,135 |
+| Édition 2021 | 7 176 | 0,121 |
+| Urbain | 6 494 | 0,156 |
+| Rural | 7 692 | 0,098 |
+
+: **Tableau 7.** Association excreta--ordures par sous-échantillon
+
+:::
+
+### 6.2 Le traitement de la région {#s-6-2}
+
+Comme le terme lisse de région porte une grande part du pouvoir explicatif dans l'équation des ordures, nous réestimons les trois marges avec la région introduite sous forme de 13 effets fixes au lieu d'un terme lisse à effets aléatoires. Les coefficients de la résidence rurale varient d'au plus 0,003 : $- 0{,}317$ contre $- 0{,}320$ pour les eaux usées, $- 0{,}516$ contre $- 0{,}514$ pour les excreta, et $- 0{,}835$ contre $- 0{,}832$ pour les ordures, avec des erreurs-types robustes au regroupement de 0,109, 0,067 et 0,065. Aucune de nos conclusions ne dépend du traitement de la région par effets aléatoires. Cette spécification est aussi la seule dans laquelle une région de référence a un sens ; dans la spécification principale, le terme de région est un effet aléatoire rétréci sans catégorie de base.
+
+### 6.3 Colinéarité et support contrefactuel {#s-6-3}
+
+L'instruction, la possession d'un diplôme et l'alphabétisation sont fortement colinéaires --- facteurs d'inflation de la variance de 7,2 pour l'enseignement secondaire et de 6,4 pour la possession d'un diplôme, contre 2,0 pour l'alphabétisation --- de même que les deux horizons d'emploi, à 3,9 pour l'indicateur sur douze mois et 3,8 pour celui sur sept jours. Une colinéarité de ce degré peut fausser des coefficients individuels sans nuire à l'ajustement de l'équation, ce qui est la bonne façon de lire le coefficient négatif de l'enseignement primaire dans l'équation des eaux usées. Les facteurs d'inflation de la variance sont calculés sur la matrice de plan pondérée effectivement utilisée dans l'estimation ; les valeurs non pondérées diffèrent d'au plus 0,4 et figurent à leur côté dans les fichiers de réplication, et le VIF généralisé de Fox--Monette pour le terme d'instruction à trois catégories pris dans son ensemble est de 8,4. Nous conservons les trois mesures du capital humain parce que chacune a une interprétation propre pour l'action publique et présentons le profil d'ensemble au lieu d'interpréter isolément les coefficients individuels.
+
+Les horizons d'emploi posent un problème différent et plus sérieux, qui est une absence de support et non une colinéarité, et que nous traitons longuement à la section 5.2 parce que l'effet de $- 17{,}2$ points qui en résulte a reçu une interprétation de fond dans des travaux antérieurs sur ces données.
+
+### 6.4 Limites {#s-6-4}
+
+Premièrement, les données sont des coupes transversales répétées et les covariables ne sont pas exogènes ; les résultats sont donc des associations conditionnelles.
+
+Deuxièmement, les indicateurs de sous-services sont des évaluations autodéclarées de l'évacuation sûre et ne peuvent pas être validés par une inspection technique. Ils enregistrent une pratique et non un résultat, et les gradients que nous estimons sont des gradients de pratique déclarée.
+
+Troisièmement, l'EHCVM ne contient aucune variable d'offre. Qu'un circuit de collecte desserve le ménage, que sa parcelle se draine, qu'un service de vidange des latrines existe --- rien de cela n'est observé, et tout est absorbé dans le terme lisse de région et l'indicateur rural. C'est pourquoi la décomposition de la section 5.6 attribue autant à des « observables » qui sont en fait de localisation, et cela limite le sens que l'on peut donner aux associations résiduelles.
+
+Quatrièmement, la marge des eaux usées a une couverture de 3,44 % et la cellule de couverture complète contient 126 ménages. Les estimations qui font intervenir cette marge, et toutes les statistiques à trois dimensions, reposent sur des cellules minces ; les intervalles bootstrap du tableau 5 en tiennent compte pour les associations par paire, mais toute désagrégation supplémentaire du profil de configurations serait injustifiable.
+
+Cinquièmement, nous estimons les associations par paire par vraisemblance composite et non par une copule trivariée complète avec une matrice de corrélation libre ; le caractère défini positif est donc vérifié et non imposé (sections 4.5 et 5.5). Un estimateur trivarié complet l'imposerait, au prix de probabilités normales trivariées dans des cellules aussi minces que celles qui précèdent.
+
+Sixièmement, le mode de fourniture est une classification conceptuelle que nous imposons, et non une variable de l'enquête. Il est étayé par les inversions de signe de la section 5.4 mais n'est pas mesuré directement, et sa prédiction sur le capital humain ne se vérifie pas.
+
+## 7. Conclusion et implications pour l'action publique {#s-7}
+
+L'assainissement est suivi comme un seul service et vécu comme trois. Cet article a demandé si cette distinction a des conséquences empiriques dans un contexte sahélien à faible couverture, et la réponse est oui.
+
+Les trois sous-services ont des déterminants sensiblement différents. La pénalité rurale va de 1,9 point de pourcentage pour les eaux usées à 21,3 pour les ordures, et l'ordre résiste à la mise à l'échelle par les taux de base. L'édition et la vague de l'enquête font monter la couverture des excreta, fournie par le ménage, tout en faisant baisser celle des ordures, fournie par la commune --- une inversion de signe qu'aucun artefact de mesure ne peut produire et qui désigne un principe d'organisation que l'échelle de services n'exprime pas : celui qui fournit le service. Une fois les observables pris en compte, ce que les trois ont en commun est faible : un $\tau$ de Kendall compris entre 0,083 et 0,166, contre 0,85 entre deux mesures saisonnières de l'accès à l'eau de boisson pour les mêmes ménages et la même spécification. Et si les trois privations coïncident fortement dans les données brutes, entre 42 % et 68 % de cette cooccurrence est attribuable à des déterminants observables communs, principalement le lieu où vit le ménage.
+
+Quatre implications en découlent.
+
+**Premièrement, présenter les sous-services séparément.** Le profil de configurations à huit cellules du tableau 2 peut être obtenu à partir de toute enquête qui pose les trois questions, ne coûte rien à produire et transmet ce qu'une position unique sur une échelle ne peut pas dire --- que 24 % des ménages sont couverts sur exactement une marge et que la marge en question varie de façon systématique.
+
+**Deuxièmement, utiliser les indices composites pour ce qu'ils mesurent.** Ils résument la coïncidence des privations dans une population et, pour la répartition géographique, c'est la grandeur pertinente. Ils ne mesurent pas une capabilité sanitaire au niveau du ménage, parce qu'une grande partie de ce qui fait coïncider leurs composantes tient à la localisation. Une règle de ciblage qui classe les ménages selon un score composite les classe en partie selon leur région, ce qui n'est légitime que si c'est voulu.
+
+**Troisièmement, accorder l'instrument au mode de fourniture.** Le marketing de l'assainissement, les subventions et le crédit s'adressent à une décision d'investissement du ménage et conviennent aux excreta. Ils sont presque sans objet pour les ordures, qui exigent qu'un service communal existe et soit financé comme une opération récurrente. La période que couvrent ces données semble être une période où le premier s'est poursuivi et où le second s'est contracté ; si c'est le cas, un portefeuille de programmes privilégiant les instruments au niveau du ménage aurait accentué cette évolution au lieu de la compenser.
+
+**Quatrièmement, traiter les eaux usées comme une marge distincte et négligée.** Elle a la couverture la plus faible des trois (3,4 %), elle n'est presque jamais le premier service qu'obtient un ménage (0,70 % des ménages n'ont qu'elle), c'est la seule marge où le handicap du chef de ménage se manifeste, et elle est totalement absente de l'échelle de la cible 6.2 des ODD. Une marge aussi rare et aussi invisible pour le suivi a peu de chances de recevoir une attention des pouvoirs publics proportionnée à ses conséquences sanitaires.
+
+Un point méthodologique se généralise. Lorsqu'un indice composite est proposé, la prémisse selon laquelle ses composantes mesurent une seule chose est testable, et le test comporte deux volets qui exigent un modèle joint : les gradients observables des composantes diffèrent-ils, et leur dépendance résiduelle est-elle forte ? Les deux volets comptent et peuvent se contredire --- comme c'est presque le cas ici, où les composantes coïncident fortement dans les données brutes et ont peu en commun une fois les observables pris en compte. Ne présenter que la cooccurrence inconditionnelle, comme c'est l'usage, répond à la question la plus facile, et ce n'est pas la bonne.
+
+Les travaux futurs devraient poursuivre trois prolongements : des questionnaires d'enquête qui enregistrent l'existence d'un service communal de collecte au niveau de la zone de dénombrement, ce qui permettrait de mesurer la composante de localisation au lieu de l'absorber ; l'appariement avec les budgets communaux et les données d'exposition aux conflits, ce qui ferait passer les indicateurs d'édition et de vague du statut de contrôles à celui d'estimations et testerait directement l'explication par le mode de fourniture ; et la validation des indicateurs d'évacuation autodéclarés par une inspection technique sur un sous-échantillon, ce qui établirait dans quelle mesure la pratique déclarée correspond au confinement effectif.
+
+## Déclarations {#declarations}
+
+**Financement :** Brass Digital Lab. **Conflits d'intérêts :** Aucun. **Disponibilité des données :** Les microdonnées de l'EHCVM sont disponibles auprès de l'INSD et de la Microdata Library de la Banque mondiale, selon leurs conditions d'accès habituelles. Le fichier d'analyse et le code de réplication complet, y compris les routines d'estimation des copules, les autotests de la loi normale bivariée, les contrôles d'admissibilité de la matrice d'association et les diagnostics de support contrefactuel, sont fournis dans le matériel supplémentaire en ligne. **CRediT :** M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). D. T. Zoungrana : supervision, rédaction (relecture et révision). I. O. Niankara : méthodologie, supervision, rédaction (relecture et révision).
+
+## Références {#references}
+
+::: {.refs}
+
+Agbadi, P., Darkwah, E., & Kenney, P. L. (2019). A multilevel analysis of regressors of access to improved drinking water and sanitation facilities in Ghana. *Journal of Environmental and Public Health*, 2019, 3983869. <https://doi.org/10.1155/2019/3983869>
+
+Bartram, J., & Cairncross, S. (2010). Hygiene, sanitation, and water: Forgotten foundations of health. *PLoS Medicine*, 7(11), e1000367. <https://doi.org/10.1371/journal.pmed.1000367>
+
+Boateng, E. N. K., Adjakloe, Y. A., Adu-Gyamfi, A. B., Apraku, A., Mariwah, S., & Gyasi, R. M. (2025). Socio-economic determinants and spatial analysis of access to sanitation among older adults in Ghana. *Discover Social Science and Health*, 5(1), 12. <https://doi.org/10.1007/s44155-025-00160-1>
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Hutton, G. (2013). Global costs and benefits of reaching universal coverage of sanitation and drinking-water supply. *Journal of Water and Health*, 11(1), 1--12. <https://doi.org/10.2166/wh.2012.105>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masarotto, G., & Varin, C. (2012). Gaussian copula marginal regression. *Electronic Journal of Statistics*, 6, 1517--1549. <https://doi.org/10.1214/12-EJS721>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Mulenga, J. N., Bwalya, B. B., & Kaliba-Chishimba, K. (2017). Determinants and inequalities in access to improved water sources and sanitation among the Zambian households. *International Journal of Development and Sustainability*, 6(8), 746--762.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Nikoloulopoulos, A. K. (2013). On the estimation of normal copula discrete regression models using the continuous extension and simulated likelihood. *Journal of Statistical Planning and Inference*, 143(11), 1923--1937. <https://doi.org/10.1016/j.jspi.2013.06.015>
+
+Prüss-Üstün, A., Wolf, J., Bartram, J., Clasen, T., Cumming, O., Freeman, M. C., Gordon, B., Hunter, P. R., Medlicott, K., & Johnston, R. (2019). Burden of disease from inadequate water, sanitation and hygiene for selected adverse health outcomes: An updated analysis with a focus on low- and middle-income countries. *International Journal of Hygiene and Environmental Health*, 222(5), 765--777. <https://doi.org/10.1016/j.ijheh.2019.05.004>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+Varin, C., Reid, N., & Firth, D. (2011). An overview of composite likelihood methods. *Statistica Sinica*, 21(1), 5--42.
+
+WHO & UNICEF. (2023). *Progress on household drinking water, sanitation and hygiene 2000--2022: Special focus on gender*. WHO/UNICEF Joint Monitoring Programme.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+:::
+
+## Annexe {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistique |
+| :----- | -----: |
+| **Variables continues** |  |
+| Âge du chef de ménage (années) | moyenne 46,11 ; écart-type 14,57 ; étendue 16--114 |
+| Taille du ménage | moyenne 6,59 ; écart-type 3,97 ; étendue 1--51 |
+| **Variables binaires (part = 1)** |  |
+| Femme chef de ménage | 14,04 % |
+| Chef de ménage alphabétisé | 38,19 % |
+| Chef de ménage diplômé | 17,67 % |
+| Handicap majeur | 5,39 % |
+| Occupé, 7 derniers jours | 86,27 % |
+| Occupé, 12 derniers mois | 89,59 % |
+| Occupé sur les deux horizons | 86,27 % |
+| Résidence rurale | 69,37 % |
+| Édition 2021 de l'enquête | 50,99 % |
+| Vague 2 de l'enquête | 48,14 % |
+| **Instruction du chef de ménage (nomenclature complète)** |  |
+| Aucun | 71,98 % |
+| Préscolaire | 0,01 % |
+| Primaire | 12,96 % |
+| Secondaire 1er cycle, général | 6,92 % |
+| Secondaire 1er cycle, technique | 0,10 % |
+| Secondaire 2nd cycle, général | 3,38 % |
+| Secondaire 2nd cycle, technique | 0,48 % |
+| Post-secondaire non universitaire | 0,32 % |
+| Supérieur | 3,85 % |
+| *Total* | *100,00 %* |
+| *Regroupé pour l'estimation : aucun / primaire / secondaire ou plus* | *71,98 % / 12,97 % / 15,05 %* |
+| **Situation matrimoniale du chef de ménage** |  |
+| Marié, monogame | 59,99 % |
+| Marié, polygame | 24,63 % |
+| Veuf ou veuve | 7,88 % |
+| Célibataire | 3,88 % |
+| Union libre | 2,02 % |
+| Séparé | 0,94 % |
+| Divorcé | 0,66 % |
+| *Total* | *100,00 %* |
+| **Religion du chef de ménage** |  |
+| Musulman | 63,84 % |
+| Chrétien | 28,59 % |
+| Traditionnelle/animiste | 7,06 % |
+| Aucun | 0,43 % |
+| Autre | 0,08 % |
+| *Total* | *100,00 %* |
+| **Activité** |  |
+| Branche principale : agriculture | 51,60 % |
+| Chef de ménage économiquement inactif | 9,77 % |
+| **Plan de sondage** |  |
+| Poids de sondage (facteur d'extrapolation brut) | moyenne 446,94 ; écart-type 420,08 ; somme 6 340 336 |
+| Zones de dénombrement / strates de sondage | 1 185 / 52 |
+
+: **Tableau A1.** Statistiques descriptives des covariables (pondérées)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. Données pondérées par les poids de sondage des ménages ; le poids brut est présenté sans pondération dans le dernier bloc. Les blocs instruction, situation matrimoniale et religion énumèrent toutes les catégories du dictionnaire des codes et totalisent 100 %. Les parts des 13 régions, qui entrent dans le modèle comme terme lisse à effets aléatoires, figurent dans le fichier de réplication `A1_appendix_summary.csv`. L'emploi sur les deux horizons est égal à l'emploi sur sept jours parce que les deux indicateurs sont emboîtés dans ces données (section 3.5).
+:::
+
+::: {.tbl-wrap}
+
+| Contrôle | Où il est présenté | Résultat |
+| :----- | :----- | :----- |
+| Le profil de configurations concorde avec les totaux marginaux et par paire | tableau 2 | les six contrôles se reproduisent exactement |
+| La somme des cellules de référence d'indépendance est égale à un | tableau 2 | 1,0000 |
+| Routine normale bivariée : quatre identités sous forme fermée | `engine_selftests.txt` ; section 4.4 | exact à 1,7 × 10^−16^ près |
+| Routine normale bivariée : deux limites dégénérées en θ = ±1 | `engine_selftests.txt` ; section 4.4 | exact à 2,3 × 10^−7^ près |
+| Poids de sondage normalisés avant d'entrer dans la vraisemblance | section 4.6 | poids moyen 1,000 |
+| Effet de plan sur le coefficient clé | section 4.6 ; tableau 3 | rapport ET regroupée/modèle 1,45 / 1,65 / 1,63 |
+| Matrice d'association assemblée définie positive | section 5.5 ; tableau 5 | valeurs propres 1,435 / 0,870 / 0,696 --- admissible |
+| Latitude de la contrainte d'admissibilité | section 5.5 | θ~23~ confiné à un intervalle de largeur 1,87 ; contrôle peu exigeant ici |
+| Indépendance rejetée pour chaque paire | tableau 5 | LR = 68,8 / 50,8 / 37,7, tous p \< 0,001 |
+| Stabilité de la dépendance entre éditions et milieux | tableau 7 | θ ∈ \[0,098 ; 0,156\] |
+| Région : terme lisse à effets aléatoires et 13 effets fixes | section 6.2 | les coefficients ruraux varient de ≤ 0,003 |
+| Support contrefactuel de chaque AME binaire | sections 4.7, 5.2, 6.3 | échoue pour les deux horizons d'emploi |
+| Comparabilité des effets marginaux entre variables | section 4.7 ; tableau 4 | chaque comparaison présentée en pp et rapportée au taux de base |
+| Colinéarité (VIF, VIF généralisé) | section 6.3 | max. 7,2 (enseignement secondaire) |
+
+: **Tableau A2.** Contrôles de diagnostic présentés avec les estimations
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Le dossier de réplication écrit chacun de ces contrôles dans un fichier de sortie nommé ; voir la déclaration de disponibilité des données. Les contrôles qui échouent, et ceux qui réussissent sans être exigeants, sont signalés comme tels dans le texte et non présentés comme un appui sans réserve.
+:::
+
+## Corrections de la version en ligne {#corrections}
+
+Cette version corrige le manuscrit (29 décembre 2026) : tableau A1, chefs de ménage inactifs (9,77 %). Les résultats principaux sont inchangés.

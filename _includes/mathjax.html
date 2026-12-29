@@ -1,0 +1,18 @@
+<script>
+(function () {
+  // Une équation plus large que la colonne est réduite (jusqu'à 70 %) ; au-delà, elle défile
+  function fit() {
+    document.querySelectorAll('span.math.display').forEach(function (c) {
+      c.style.fontSize = '';
+      if (c.scrollWidth > c.clientWidth + 1) c.style.fontSize = Math.max(70, Math.floor(98 * c.clientWidth / c.scrollWidth)) + '%';
+    });
+  }
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 200); });
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    options: { processHtmlClass: 'math', ignoreHtmlClass: 'article-page' },
+    startup: { pageReady: function () { return MathJax.startup.defaultPageReady().then(fit); } }
+  };
+})();
+</script>
+<script defer src="../../assets/vendor/mathjax/tex-svg.js"></script>

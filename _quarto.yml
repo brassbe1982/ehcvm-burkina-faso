@@ -1,0 +1,98 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: _scripts/copier-fichiers.ts
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+  resources:
+    - "data/*"
+    - "assets/js/*"
+    - "assets/fonts/*"
+    - "assets/vendor/**"
+    - "assets/images/partage.png"
+    - robots.txt
+    - ".nojekyll"
+
+website:
+  title: "EHCVM Burkina Faso"
+  description: "Résultats, données et recherches sur l'enquête harmonisée sur les conditions de vie des ménages au Burkina Faso. Site de recherche indépendant."
+  favicon: assets/images/favicon.svg
+  site-url: https://brassbe1982.github.io/ehcvm-burkina-faso/
+  open-graph:
+    image: https://brassbe1982.github.io/ehcvm-burkina-faso/assets/images/partage.png
+    locale: fr_BF
+    site-name: "EHCVM Burkina Faso"
+  twitter-card:
+    image: https://brassbe1982.github.io/ehcvm-burkina-faso/assets/images/partage.png
+    card-style: summary_large_image
+
+  navbar:
+    background: "#14283d"
+    foreground: "#ffffff"
+    title: "EHCVM Burkina Faso"
+    collapse-below: xl
+    left:
+      - text: "Accueil"
+        href: index.qmd
+      - text: "L'enquête"
+        href: enquete/index.qmd
+      - text: "Chiffres clés"
+        href: chiffres/index.qmd
+      - text: "Explorer les données"
+        href: donnees/index.qmd
+      - text: "Recherche"
+        menu:
+          - text: "Les cinq essais"
+            href: essais/index.qmd
+          - text: "Essai 1a : eau de boisson"
+            href: essais/1a/index.qmd
+          - text: "Essai 1b : assainissement"
+            href: essais/1b/index.qmd
+          - text: "Essai 1c : électricité"
+            href: essais/1c/index.qmd
+          - text: "Essai 2 : électricité et dépenses"
+            href: essais/2/index.qmd
+          - text: "Essai 3 : eau, assainissement et bien-être"
+            href: essais/3/index.qmd
+          - text: "---"
+          - text: "Publications"
+            href: publications/index.qmd
+      - text: "Plateforme"
+        href: plateforme/index.qmd
+      - text: "INSD et contacts"
+        href: insd/index.qmd
+    right:
+      - text: "FR | EN"
+        href: "#"
+
+  page-footer:
+    center: |
+      ```{=html}
+      <div class="eh-foot">
+      <div><p><strong>EHCVM Burkina Faso</strong></p>
+      <p><span class="fr">Site de recherche indépendant, sans lien officiel avec l'INSD.</span><span class="en" lang="en">Independent research website, with no official link to INSD.</span></p></div>
+      <div><p><a href="/enquete/index.qmd#microdonnees"><span class="fr">Obtenir les microdonnées</span><span class="en" lang="en">Get the microdata</span></a></p>
+      <p><a href="/publications/index.qmd">Publications</a></p>
+      <p><a href="/a-propos/index.qmd"><span class="fr">À propos, licence et données personnelles</span><span class="en" lang="en">About, licence and personal data</span></a></p></div>
+      <div><p lang="en">Source: National Institute of Statistics and Demography. Contains information licenced under INSD's Open Data License Agreement.</p></div>
+      </div>
+      <div class="eh-foot-end">© 2026 <a href="https://brassbe1982.github.io/" target="_blank" rel="noopener">Ibrahim Niankara</a> · <a href="https://brassbe1982-bdlweb.share.connect.posit.cloud/" target="_blank" rel="noopener">Brass Digital Lab</a> · <a href="https://github.com/brassbe1982" target="_blank" rel="noopener">GitHub</a></div>
+      ```
+
+format:
+  html:
+    theme:
+      - cosmo
+      - assets/css/custom.scss
+    css: assets/css/fonts.css
+    include-in-header: _includes/lang-init.html
+    include-before-body: _includes/bandeau.html
+    include-after-body: _includes/scripts.html
+    lang: fr
+    html-table-processing: none
+    toc: false
+    anchor-sections: false
+    page-layout: full
+    canonical-url: true
+    link-external-newwindow: true

@@ -1,0 +1,60 @@
+<!-- EHCVM Burkina Faso : langue de l'interface -->
+<script>
+(function () {
+  // Le texte français est celui de _quarto.yml
+  var NAV = {
+    "Accueil": "Home", "L'enquête": "The survey", "Chiffres clés": "Key figures", "Explorer les données": "Explore the data",
+    "Recherche": "Research", "Les cinq essais": "The five essays", "Publications": "Publications", "Plateforme": "Platform",
+    "INSD et contacts": "INSD and contacts", "À propos": "About", "EHCVM Burkina Faso": "EHCVM Burkina Faso",
+    "Essai 1a : eau de boisson": "Essay 1a: drinking water", "Essai 1b : assainissement": "Essay 1b: sanitation",
+    "Essai 1c : électricité": "Essay 1c: electricity", "Essai 2 : électricité et dépenses": "Essay 2: electricity and spending",
+    "Essai 3 : eau, assainissement et bien-être": "Essay 3: water, sanitation and welfare"
+  };
+  var essay = location.pathname.match(/\/essais\/(1a|1b|1c|2|3)\/(index\.html|en\.html)?$/);
+  function get() { return document.documentElement.classList.contains('lang-en') ? 'en' : 'fr'; }
+  function save(l) { try { localStorage.setItem('ehcvm-lang', l); } catch (e) {} }
+  function apply(lang) {
+    var root = document.documentElement;
+    root.lang = lang; root.classList.toggle('lang-en', lang === 'en');
+    document.querySelectorAll('.navbar .nav-link, .navbar .dropdown-item, .navbar .navbar-title').forEach(function (el) {
+      var node = el.querySelector('.menu-text') || el;
+      if (!node.dataset.fr) node.dataset.fr = node.textContent.trim().replace(/\u2019/g, "'");
+      var fr = node.dataset.fr;
+      if (fr === 'FR | EN') { node.textContent = lang === 'fr' ? 'English' : 'Français'; el.setAttribute('lang', lang === 'fr' ? 'en' : 'fr'); return; }
+      if (NAV[fr]) node.textContent = lang === 'en' ? NAV[fr] : fr;
+    });
+    // Liens vers les essais : la page de la langue choisie
+    document.querySelectorAll('a[href*="essais/"]').forEach(function (a) {
+      if (a.closest('.essai-bandeau')) return;
+      var h = a.getAttribute('href');
+      if (/essais\/(1a|1b|1c|2|3)\/(index|en)\.html/.test(h)) a.setAttribute('href', h.replace(/(index|en)\.html/, lang === 'en' ? 'en.html' : 'index.html'));
+    });
+    var t = document.querySelector('[data-title-' + lang + ']');
+    if (t) document.title = t.getAttribute('data-title-' + lang) + ' | EHCVM Burkina Faso';
+    var s = lang === 'en' ? 'Search the site' : 'Rechercher dans le site';
+    document.querySelectorAll('.aa-DetachedSearchButton, .aa-Input, #quarto-search .aa-SubmitButton').forEach(function (e) { e.setAttribute('aria-label', s); });
+    document.dispatchEvent(new CustomEvent('ehcvm:lang', { detail: lang }));
+  }
+  window.ehcvmLang = get;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.navbar .nav-link').forEach(function (el) {
+      if ((el.querySelector('.menu-text') || el).textContent.trim() !== 'FR | EN') return;
+      el.classList.add('eh-lang-toggle'); el.setAttribute('role', 'button');
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = get() === 'fr' ? 'en' : 'fr'; save(next);
+        if (essay) location.href = (next === 'en' ? 'en.html' : 'index.html') + location.hash;
+        else apply(next);
+      });
+    });
+    // Dans un essai, un lien vers l'autre langue vaut choix de langue
+    document.querySelectorAll('.essai-bandeau a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (/(^|\/)en\.html$/.test(h)) a.addEventListener('click', function () { save('en'); });
+      else if (/(^|\/|^\.\/)index\.html$/.test(h) && !/^\.\.\/index/.test(h)) a.addEventListener('click', function () { save('fr'); });
+    });
+    apply(get());
+    setTimeout(function () { apply(get()); window.dispatchEvent(new Event('resize')); }, 1000);  // la recherche Quarto arrive après
+  });
+})();
+</script>

@@ -1,0 +1,758 @@
+---
+title: "Seasonal Reliability of Drinking Water, Multidimensional Sanitation and Household Welfare in Burkina Faso"
+lang: en
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Saaba
+        country: Burkina Faso
+    corresponding: true
+  - name: Tibi Didier Zoungrana
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Saaba
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abu Dhabi
+        country: United Arab Emirates
+abstract: |
+  Access to drinking water is conventionally recorded at a single point in time, and sanitation as the presence of a single facility. In the Sahel both conventions discard the attributes that plausibly carry the welfare content of these services: whether supply holds through the dry season, and whether excreta, wastewater and refuse are each managed safely. Using 14,186 households from 1,185 enumeration areas in the 2018 and 2021 rounds of Burkina Faso's harmonised living-conditions survey (EHCVM), we classify water access by seasonal continuity and sanitation by an eight-category profile across three dimensions and relate both to log real consumption per adult equivalent in a location-scale semi-parametric regression with enumeration-area-clustered inference. Year-round improved water access is associated with 7.2% higher consumption than no improved source (95% bootstrap interval 3.0 to 10.8); single-season access, whether rainy or dry, is not distinguishable from no access. The sanitation gradient is monotone and far stronger: 18.6% for one dimension satisfied, 43.5% for two and 58.3% for all three, and it survives 1,185 enumeration-area fixed effects at about two-thirds of its magnitude. Propensity-score matching, entropy balancing and a doubly-robust estimator agree on the sanitation result, which withstands hidden bias beyond a Rosenbaum Γ of 3 and selection on unobservables up to an Oster δ of 1.34. The water result however is inconclusive: its Oster δ is 0.82, below the conventional threshold of unity; its critical Γ is 1.3; the three treatment-effect estimators place it between 3.3 and 8.4%, falling as the estimator relies more on reweighting; and it drops to 3.5% and conventional insignificance within enumeration areas. Policy should prioritise the full sanitation service chain, for which the evidence is strong, and treat the welfare return to water continuity as an open question requiring further identification.
+keywords:
+  - "drinking water"
+  - "water continuity"
+  - "seasonality"
+  - "sanitation"
+  - "household welfare"
+  - "consumption expenditure"
+  - "entropy balancing"
+  - "Burkina Faso"
+description: "Access to drinking water is conventionally recorded at a single point in time, and sanitation as the presence of a single facility. In the Sahel both conventions discard the attributes that plausibly carry the welfare content of these services: whether supply holds through the dry season, and…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Working paper"
+  issued: 2026
+  language: en
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/en.html
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Contents
+body-classes: article-page
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/">
+---
+::: {.essai-bandeau}
+**Essay 3. Working paper, not peer reviewed.** JEL codes: O12; O13; Q25; I31; I15. [French version](index.qmd) · [All essays](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+How living standards should be measured, and which services most reliably raise them, remain unsettled questions in development policy. In the capability tradition, well-being is not reducible to command over monetary resources: it consists in the real opportunities people have to lead lives they have reason to value, which brings health, security, environmental quality and access to essential services inside the concept (Sen 1999), and multidimensional measurement has since been formalised so that deprivation across distinct domains can be aggregated without collapsing into a single monetary metric (Alkire and Foster 2011). A parallel tradition holds that, for operational purposes in low-income settings, real consumption expenditure is the more defensible proxy for material living standards than current income, because incomes are irregular, own-production is substantial and informal earnings are badly measured (Ravallion 1991; Deaton and Zaidi 2002; Deaton 2019). This paper adopts the second position empirically while retaining the first conceptually: welfare is operationalised as real consumption per adult equivalent, understood as the economic dimension of a broader concept rather than as its equivalent.
+
+Set against this measurement question is a service-delivery one. Regional monitoring shows coverage of at least basic drinking water near two-thirds of the population of sub-Saharan Africa, but coverage of safely managed drinking water --- the standard that incorporates accessibility on premises, availability when needed and freedom from contamination --- at only about a third (WHO 2025). The gap between those two figures is the substantive point: a household can be recorded as having basic access while facing an intermittent, distant or contaminated supply, with documented consequences for child diarrhoeal disease in Burkinabè settlements (Dos Santos, Ouédraogo, and Soura 2015). Sanitation lags further. Open defecation remains widespread, is concentrated among less well-off households, and is patterned by education, media exposure, water access and residence (Belay et al. 2022); over a quarter-century of regional data water access improved substantially while sanitation did not keep pace (Armah et al. 2018); and where containment fails, faecal contamination of the shared environment follows, with containment rather than the mere presence of a toilet being what is associated with lower environmental contamination (Berendes et al. 2018).
+
+The economic case for closing these deficits is well documented. A global benefit--cost assessment of universal coverage reports ratios of 5.5 for sanitation, 2.0 for water supply and 4.3 for the two combined, with benefits arising from avoided illness and from time released by closer access (Hutton 2013); inadequate water, sanitation and hygiene is estimated to account for some 829,000 diarrhoeal deaths annually in low- and middle-income countries (Prüss-Üstün et al. 2019); and intervention reviews report health gains that are real but heterogeneous and sensitive to design (Wolf et al. 2014; Sharma Waddington et al. 2023). Synthesis work stresses, however, that aggregate returns conceal wide variation in service levels and that monitoring which distinguishes service quality from service presence is a precondition for credible benefit estimates (Hutton and Chase 2016).
+
+Burkina Faso presents these deficits in a demanding form, and against a deteriorating welfare background. On the survey data used here, the population-weighted poverty headcount rose from 41.4% in 2018 to 43.2 % in 2021, poverty remains overwhelmingly rural (51.9 % rural against 15.0 % urban, with 90.8 % of people living in poverty residing in rural areas), and the country is strongly seasonal, with household water security in its central-eastern regions shaped by climate-related risks that bear unevenly on women (Dickin, Segnestam, and Sou Dakouré 2021). In rural Koudougou, the choice of a potable source is governed by supply time, perceived quality and prior experience of water-related illness --- evidence that reliability, not availability alone, drives household behaviour (Zoungrana 2021). In Ouagadougou\'s less well-off neighbourhoods, willingness to pay for a private connection is bound up with the household\'s sanitation arrangements, so water-service and sanitation decisions are not separable (Briand and Loyal 2017).
+
+Three limitations recur in the existing literature and define the contribution of this paper. First, water and sanitation are typically analysed separately, even though provision incentives can favour water supply while leaving sanitation unaddressed (Pusok 2016) and households\' water-service choices respond to their sanitation arrangements (Briand and Loyal 2017). Second, access is almost always measured as a binary or as a facility type, which suppresses precisely the service attributes that condition welfare returns; work on multidimensional water access shows that source, volume, collection time and affordability move partly independently and that competing standards classify the same household differently (Adams 2018), and the energy-poverty literature makes the same point by distinguishing access to a service from the quantity actually consumed (Pachauri et al. 2004). Third, where seasonality is acknowledged it is seldom carried into the welfare specification, despite direct evidence that sources used, water quality, collection time and expenditure all shift between seasons (Kelly et al. 2018; Cassivi et al. 2021).
+
+The research question is accordingly: how do the seasonal continuity of drinking water access and the multidimensional completeness of sanitation relate to household economic welfare in Burkina Faso? We make four contributions. First, using a nationally representative survey with season-specific water questions, we construct a water-continuity typology --- no improved source, rainy season only, dry season only, year-round --- and an eight-category sanitation profile from three binary dimensions, so that access is characterised by when water is available and by which sanitation dimensions are satisfied rather than by a single indicator. Second, we estimate the welfare gradients of both jointly in a location-scale semi-parametric regression with flexible life-cycle, regional and occupational controls. Third, we subject them to four identification strategies that fail in different ways --- enumeration-area fixed effects, caliper matching, entropy balancing and a doubly-robust estimator --- together with Oster and Rosenbaum sensitivity bounds, and we report the resulting spread as bounds rather than a single headline number. Fourth, we document and correct a set of measurement and specification problems in the published analysis of these data, each of which materially changes what can be claimed.
+
+Our central result is asymmetric, and we state it as such rather than smoothing it. The sanitation gradient is strong, monotone, robust to neighbourhood fixed effects and robust to plausible selection. The water-continuity gradient is weak: only the year-round category is distinguishable from no access, the two single-season categories are not, and the year-round estimate fails the conventional Oster benchmark, is fragile to hidden bias, shrinks as the estimator relies more on reweighting, and loses significance once within-enumeration-area variation alone is used. Because neither access measure is randomly assigned, we interpret all estimates as conditional associations bounded by sensitivity analysis.
+
+The remainder of the paper is organised as follows. Section 2 reviews the theoretical and empirical literature. Section 3 sets out a conceptual framework and the hypotheses it implies. Section 4 describes the data and measurement, Section 5 the empirical strategy. Section 6 presents the results and robustness analysis, Section 7 discusses them, and Section 8 concludes.
+
+## 2. Related literature {#s-2}
+
+### 2.1 Why water and sanitation enter a welfare function {#s-2-1}
+
+Five theoretical positions bear on why these services belong in a welfare analysis, and they differ less about the conclusion than about the mechanism and the warrant for public action. In the general-equilibrium tradition, aggregate efficiency rests on allocating resources to their most productive uses, so provision of enabling services is a condition for productivity rather than a transfer (Debreu 1959). Justice-based reasoning reverses the ordering: where the distribution of primary goods is unjust, equity takes precedence and inequalities are defensible only insofar as they improve the position of the least advantaged, which supplies a direct argument for targeting the unserved (Rawls 1971). The capability approach reframes the objective as the expansion of real freedoms, under which water and sanitation deprivation is a constraint on the set of lives a household can choose rather than a consumption shortfall (Sen 1999). The Pigovian tradition emphasises positive externalities --- reduced transmission of water-borne disease being the clearest --- so that private decisions under-provide absent intervention (Pigou 1920), and public-goods theory reaches a convergent conclusion from the properties of the goods themselves (Samuelson 1954). Human-capital theory locates the mechanism in accumulation: investment in health and in the conditions that protect it raises productive capacity, and the health-capital formulation makes explicit how household health investment is chosen jointly with schooling and earnings (Becker 1964; Grossman 2000). The social-determinants literature supplies the epidemiological counterpart, showing that living conditions structure health gradients independently of individual behaviour (Marmot 2005) and that water, sanitation and hygiene are foundational rather than incidental determinants of population health (Bartram and Cairncross 2010).
+
+For the empirical model the operative framework is the household production model, in which the household combines purchased goods with its own time to produce the commodities that enter utility (Becker 1965). Water and sanitation enter as inputs along two channels: they reduce the time price of domestic production, because a nearer and more reliable source lowers the opportunity cost of collection; and they reduce the expected health cost of production, because containment and treatment lower the probability of illness episodes that withdraw both labour and income. Classic development theory anticipated the complementarity, arguing that infrastructure generates external economies that private investment alone will not address (Rosenstein-Rodan 1943; Hirschman 1958).
+
+These positions are not without difficulty, and the difficulties bear on how far our estimates can be pushed. Capabilities resist measurement with the instruments available in household surveys, which is one reason consumption-based proxies persist. Public-provision arguments presuppose administrative and fiscal capacity, and the sector\'s political economy shows how fragile that presupposition can be: corruption is associated with lower access to improved water and adequate sanitation (Anbarci, Escaleras, and Register 2009), institutional constraints can block network extension even where demand exists (Adeoti and Fati 2020), and public--private arrangements can tilt private incentives towards water while leaving sanitation undersupplied (Pusok 2016). The theoretical consensus that these services matter therefore says little about the magnitude of returns in any given context, which is an empirical question.
+
+### 2.2 Consumption expenditure as a welfare measure {#s-2-2}
+
+Because the dependent variable here is consumption expenditure, the measurement literature deserves explicit treatment. We adopt the standard construction of real consumption aggregates, deflating nominal expenditure spatially and temporally to neutralise price variation (Ravallion 1991; Deaton and Zaidi 2002; Deaton 2019). Applied work establishes which covariates such a specification should carry: income, education, household size, region and sex of head emerge consistently as determinants of total, food and non-food expenditure across African and Asian settings (Mignouna et al. 2015; Hone and Marisennayya 2019; Acharya 2021). Methodological work cautions that expenditure data support welfare inference only when the aggregate is standardised (Russell et al. 2018).
+
+A conceptual caveat follows and bears on interpretation throughout. Monetary welfare and service deprivation are distinct and can move in opposite directions: in the energy domain, service poverty has been shown to exceed income poverty, particularly in rural areas, so that a household can be above a monetary threshold while remaining deprived of the service (Khandker, Barnes, and Samad 2012). Expenditure is therefore a partial measure of what improved water and sanitation deliver, and estimates of its response should not be read as the full welfare effect. We return to this in Section 7.4.
+
+### 2.3 From access to service quality: why binary measures understate the problem {#s-2-3}
+
+The strongest empirical case for the measurement strategy adopted here is that nominal access and delivered service diverge systematically. In Lilongwe's informal settlements, socioeconomic status affects source, per-capita volume, collection time and affordability as partly separate outcomes, and national and international access standards classify the same households differently depending on which attribute is privileged (Adams 2018). National survey evidence reinforces the point: in Nigeria, source choice is patterned by residence, region, education, wealth and collection time, with piped-on-premises supply concentrated among wealthier households (Abubakar 2019), and a later round shows that rural residence, lower education and lower wealth predict weaker access and a lower propensity to treat unimproved water (Azeez et al. 2023). Where the same instrument is applied repeatedly, joint classification reveals how far combined access trails each component: in Vietnam, improved water rose from 68.5% to 90.4% and improved sanitation from 41.8% to 77.5% between 2000 and 2011, yet combined access reached only 73.8% overall and 35.4% among the least well-off (Tuyet-Hanh et al. 2016). China\'s census series over 2000--2020 shows comparably rapid aggregate gains alongside persistent socioeconomic and spatial disparities (Li et al. 2024).
+
+An instructive methodological parallel is available in the household-energy literature, which confronted the same problem earlier and resolved it by measuring access and intensity jointly (Pachauri et al. 2004). Experimental work in that domain supplies the sharpest caution against inferring welfare from connection status: randomised grid expansion in rural Kenya found demand highly price-sensitive, consumption low among connected households and no meaningful medium-run economic impacts (Lee, Miguel, and Wolfram 2020); randomised off-grid provision in India raised electrification by 29--36 percentage points without producing systematic changes in savings, enterprise creation or time use (Aklin et al. 2017); and distributional analysis in India found benefits skewed towards wealthier households and attenuated by supply outages (Khandker et al. 2014). The transferable lesson is inferential rather than substantive: access is not use, and unreliable service is not service. Applied to water, a measure recording whether a household has a source, without recording whether that source functions in the dry season, will understate the dispersion in delivered service and therefore mismeasure the association with welfare.
+
+Seasonality is the specific form this problem takes in the Sahel. A seasonal cohort study in Malawi documented that both the practices through which households obtain drinking water and post-collection contamination vary across seasons (Cassivi et al. 2021). Qualitative evidence from Ghana, Kenya and Zambia showed that seasonality alters which sources are used, how much water is available, and the time and expenditure devoted to collection (Kelly et al. 2018). For Burkina Faso specifically, climate-related risk to household water security in the Centre-East is mediated by dry-season scarcity and falls disproportionately on women (Dickin, Segnestam, and Sou Dakouré 2021). These findings jointly justify treating the dry season not as a nuisance dimension to be averaged away, but as the binding constraint whose relaxation constitutes the service improvement of interest.
+
+### 2.4 Sanitation as a multidimensional system {#s-2-4}
+
+A comparable argument applies to sanitation, where the policy-relevant object is a chain --- capture, containment, conveyance, treatment and disposal --- rather than a facility. The environmental evidence is explicit: in low-income neighbourhoods of Accra, contained household sanitation, including shared facilities, was associated with lower faecal contamination of parts of the public environment, whereas the presence of a toilet alone was not a sufficient condition (Berendes et al. 2018). Regional analysis confirms that sanitation has lagged water persistently and that wealth and urbanicity interact rather than enter additively (Armah et al. 2018). Pooled multilevel analysis across 33 sub-Saharan countries places open-defecation prevalence at 22.6%, concentrated among less well-off households (Belay et al. 2022). In peri-urban Abidjan, 25% of households lacked clean water and 57% lacked improved sanitation, an asymmetry between the two services that recurs across West African studies (Angoua et al. 2018). The joint provision of water and sanitation can generate complementarities exceeding the sum of separate effects (Duflo et al. 2015), and the JMP ladder formalises sanitation as a service chain from containment to treatment and disposal (WHO 2025) --- which is the conceptual basis for treating the three dimensions separately rather than as a single facility indicator.
+
+Determinants studies clarify which household attributes should enter the specification: education, wealth, settlement type, household size and the sex of the head predict access in Ghana, Cameroon, Nigeria and Benin, with community context mattering independently and sanitation access consistently below water access (Agbadi, Darkwah, and Kenney 2019; Dhin Etia, Mvogo, and Honoré 2022; Morakinyo, Adebowale, and Oloruntoba 2015; Gaffan et al. 2022). Expenditure data from urban slums in southeast Nigeria quantify the burden directly: households devoted about 11.3% of total expenditure to water, sanitation and hygiene services, of which sanitation absorbed only 5.6% (Ezenwaka et al. 2025) --- the smallest share of household WASH spending falling precisely where provision is worst.
+
+### 2.5 Transmission channels: health, time and expenditure {#s-2-5}
+
+Three mechanisms link these services to measured consumption, and the evidence on each is strong enough to specify but not uniform enough to assume. On health, meta-regression establishes effects of water and sanitation interventions on diarrhoeal disease while documenting substantial heterogeneity across designs (Wolf et al. 2014), systematic review emphasises diarrhoeal and respiratory pathways to childhood mortality (Sharma Waddington et al. 2023), and burden-of-disease estimation attributes some 829,000 diarrhoeal deaths annually to inadequate WASH (Prüss-Üstün et al. 2019). The channel to expenditure runs through averted treatment costs and through labour time not lost to illness and caregiving.
+
+On time, water collection is a substantial and heavily gendered burden: women and children bear the overwhelming majority of collection labour across 24 sub-Saharan African countries (Graham, Hirai, and Kim 2016), and distance governs both source choice and the time released when supply improves (Boone, Glick, and Sahn 2011). The conversion of released time into measured income is, however, partial at best, and a randomised sanitation intervention in Lao PDR identified a further channel invisible to facility-based accounting: latrine adoption reduced household water boiling, with time savings accruing mainly to women and girls (Cameron et al. 2025). Section 7.3 returns to what this implies for the magnitudes we estimate.
+
+On expenditure, the most direct precedents link WASH to economic well-being. Multilevel and spatial analysis for Punjab finds improved sanitation and hygiene significantly associated with economic well-being, a one percent increase in WASH facilities being associated with roughly a 0.52 percent increase in well-being (Hussain, Iqbal, and Abbas 2025). A control-function treatment-effect model for Pakistan finds piped-water access associated with about 3.54% higher weekly per-adult-equivalent food expenditure, attributed to reduced illness, time savings and changes in food preparation (Shabbar and Faraz 2026). Two further contributions bear on external validity: a cross-country African assessment argues that impact magnitudes estimated in Asia and Latin America should not be transferred mechanically to African settings (Peters and Sievert 2016), and sector analysis documents how regulatory constraints, low effective demand and over-optimistic forecasting undermine delivery in practice (Peters, Sievert, and Toman 2019).
+
+### 2.6 Burkina Faso: the local evidence base and the gap {#s-2-6}
+
+Country-specific evidence establishes three facts that shape the design adopted here. First, water-related conditions are associated with child health outcomes in Burkinabè settlements, so the health channel is operative locally (Dos Santos, Ouédraogo, and Soura 2015). Second, household source choice responds to supply time, perceived quality and prior illness experience, which means reliability is already priced into household behaviour even when absent from the measurement instrument (Zoungrana 2021). Third, water-service demand is entangled with sanitation arrangements and with subsidy design, so the two services cannot be treated as independent regressors without justification (Briand and Loyal 2017). Methodologically, semi-parametric modelling of Burkinabè household welfare has precedent: a bivariate sample-selection model relating literacy status to household economic well-being reports lower per-capita consumption spending in female-headed households while jointly modelling selection (Niankara 2019), and analysis of wealth and the consumption of energy, water and sanitation services identifies health and environmental-consciousness channels in the same population (Niankara, Zoungrana, and Traoret 2023).
+
+What remains unaddressed is the conjunction. Burkinabè studies treat water and sanitation separately; studies that treat them jointly do so with binary access measures; and studies that recognise seasonality do not carry it into a welfare specification. The design that follows addresses all three simultaneously, while remaining explicit about what a repeated cross-section can and cannot identify.
+
+## 3. Conceptual framework {#s-3}
+
+Consider a household that needs a quantity $\bar{W}$of safe water in each season s ∈ {rainy, dry}. If the improved source is available in season s ($a_{s} = 1$), water costs a unit price$\ p_{0}$ plus collection time $\tau_{0}$. If it is not, the household must cope by buying from vendors at a higher price ($p_{v} > p_{0})$, or by walking to a distant source at a higher time cost ($\tau_{v} > \tau_{0})$, or by accepting lower-quality water and an expected health loss $h$. With full income fixed at $Y = w\left( T - \sum_{s}^{}\tau_{s} \right) + y_{0}$, and consumption expenditure given by $C = Y - \sum_{s}^{}\left( \text{water outlays}_{s} + \text{health costs}_{s} \right)$, the welfare cost of discontinuity in season s is given by:
+
+$$\Delta_{s} = \left( p_{v} - p_{0} \right)\bar{W} + w\left( \tau_{v} - \tau_{0} \right) + h,$$
+
+That is the minimum over the three coping margins, and it is largest in the dry season, when vendor prices and distances rise. The framework yields three propositions:
+
+-   P1: year-round access dominates single-season access, because the household avoids the coping cost in both seasons.
+
+-   P2, more tentatively: dry-season-only access may be associated with lower measured non-water consumption than no improved access, because securing a source in the lean season typically means purchasing from vendors and that absorbs cash. We flag P2 as the weaker prediction: it depends on which coping margin dominates, and the published analysis of these data reports the relevant coefficient with opposite signs in two different tables, so the prediction cannot be said to rest on prior evidence.
+
+-   P3: sanitation enters analogously, each missing dimension --- containment of excreta, evacuation of wastewater, removal of refuse --- imposing health and amenity losses, with complementarities between dimensions implying that consumption rises with the number of dimensions satisfied (Duflo et al. 2015).
+
+This framework sits within the wider set of accounts reviewed in Section 2.1, and it is worth saying which parts our design can and cannot speak to. On a capability account (Sen 1999), our estimates measure the money-metric shadow of a capability loss, not the loss itself. On a human-capital account (Becker 1964; Grossman 2000), a cross-sectional consumption regression picks up past investment only to the extent that it is already reflected in current earnings. On a public-goods and externality account (Pigou 1920; Samuelson 1954), the health benefits of sanitation are not confined to the investing household, so the private welfare gradient we estimate is a lower bound on the social return. And on an equity account (Rawls 1971), the distribution of access matters independently of its average effect; we address this only through the dispersion equation of our location-scale model.
+
+Because improved services are also more likely in wealthier neighbourhoods, observed differentials combine these welfare channels with sorting. Section 5.2 sets out the identification strategy, and Section 6.4 provides the sharpest test available in cross-sectional data.
+
+## 4. Data and measurement {#s-4}
+
+### 4.1 Data and outcome {#s-4-1}
+
+We use the 2018/19 and 2021/22 rounds of the Harmonised Survey on Household Living Conditions (EHCVM), which is nationally representative and collected in two visits per round. The pooled sample contains 14,186 households drawn from 1,185 enumeration areas (585 and 600 by round, with no overlap, so the rounds are independent repeated cross-sections rather than a panel). The sampling weight averages 446.94 (SD 420.08); for estimation it is rescaled to average one, and standard errors are clustered on enumeration areas. Rescaling is not cosmetic: fitting penalised splines on raw frequency weights produces a spurious non-linear age profile with about nine effective degrees of freedom, where the normalised-weight fit gives 1.60 (Table A1).
+
+Welfare is measured by real consumption expenditure, constructed by INSD following Deaton and Zaidi (2002). The published per-capita aggregate is deflated: the ratio of nominal household expenditure per head to the published aggregate is exactly constant within year × region × stratum cells (52 cells, maximum within-cell spread 2.2 × 10⁻⁷) and ranges from 0.90 to 1.28 across them, which identifies it as a spatial--temporal price index. We therefore build the adult-equivalent aggregate from the deflated series rather than from nominal expenditure, so that the price adjustment is preserved and only the equivalence scale changes. This matters substantively, because the deflator is correlated with treatment: it averages 0.98 for households satisfying no sanitation dimension and 1.12 for those with the complete profile, so an adult-equivalent series built on nominal expenditure biases the sanitation gradient upward.
+
+The per-capita aggregate has a weighted mean of 412,917 FCFA and a weighted median of 290,184 FCFA. Counted over people rather than households --- that is, weighting by sampling weight times household size, which is the convention published national rates use --- the headcount against the national poverty lines (194,629 FCFA in 2018 and 247,862 in 2021) is 42.3%, rising from 41.4% in 2018 to 43.2% in 2021. Counted over households the same data give 33.3%. The distinction is not a technicality: households living in poverty are larger, so the household-weighted figure understates the headcount by nine percentage points and does not correspond to any published series. The full decomposition is reported in Table A2; rural poverty stands at 51.9% against 15.0 % in urban areas, and 90.8 % of people living in poverty reside in rural areas.
+
+Our outcome is the log of real consumption per adult equivalent. Two choices require justification.
+
+*Logs rather than levels.* The published analysis of these data estimates the model in levels of per-capita expenditure. Table 1 compares the two specifications on the same covariates. The level specification has an AIC of 409,024 against 385,784 for a log specification of the same per-capita expenditure, expressed on the same FCFA scale, and its residuals have a standardised skewness of 17.87 against 0.19 --- that is, the level model is badly misspecified for a right-skewed expenditure aggregate. The substantive consequence is decisive: the level model returns a coefficient on complete sanitation of 399,553 FCFA, which is 97 % of mean annual per-capita consumption. A coefficient of that size relative to the mean cannot be a treatment effect; it is what a linear model does when it is asked to fit a multiplicative relationship in the upper tail. In logs the same comparison is +60.7%.
+
+*Per adult equivalent rather than per capita.* The delivered analysis file contains household size but no age-and-sex roster of household members, so a demographic equivalence scale cannot be constructed from it. We use the parametric scale of Deaton and Zaidi (2002), in which adult equivalents are household size raised to θ, with θ = 0.75 as the main specification and 0.50 and 1.00 as sensitivity; this is the household-size-elasticity approach in the LSMS tradition (see also Lanjouw and Ravallion 1995 on the sensitivity of poverty comparisons to the scale). Mean adult equivalents are 3.99 against mean household size 6.59, and mean real consumption per adult equivalent is 598,972 FCFA. The year-round water gradient is insensitive to θ (7.3% at 0.50, 7.2 at 1.00), as is the one-dimension sanitation gradient; the complete-sanitation gradient moves from 57.5 to 64.0% across the range, well inside its confidence interval.
+
+::: {.tbl-wrap}
+
+| **Specification** | **AIC** | **Deviance explained** | **Standardised residual skewness** | **Coefficient on complete sanitation** |
+| :----- | -----: | -----: | -----: | :----- |
+| Levels (per-capita expenditure, FCFA) | 409,024 | 0.403 | 17.87 | 399,553 FCFA (97% of the mean) |
+| Logs (real consumption per adult equivalent) | 385,784 ^a^ | 0.476 | 0.19 | +60.7% |
+
+: **Table 1.** Levels versus logs: specification comparison
+
+:::
+
+::: {.tbl-notes}
+*Note:* ^a^ AIC of the log model of the same per-capita expenditure as the first row, with the change of variable taken into account so that the two values can be compared. The other columns of the second row refer to real consumption per adult equivalent.
+:::
+
+::: {.tbl-notes}
+*Notes: Same covariates in both specifications. Weighted mean per-capita expenditure = 412,917 FCFA. The log specification is the one used throughout the paper.*
+:::
+
+### 4.2 Water continuity {#s-4-2}
+
+Using the main drinking-water source reported for the rainy and the dry season, we classify households into four mutually exclusive categories: improved source in neither season (reference), rainy season only, dry season only, and both seasons. The typology is a measure of continuity rather than of access: it separates households whose improved supply holds across the hydrological year from those whose supply is seasonally contingent.
+
+Table 2 reports the distribution. Three-quarters of households (75.4%, weighted) have an improved source year-round, and 18.8% have one in neither season. Seasonal access is uncommon: 4.8% (605 households) report an improved source in the dry season only, and 0.95% (113 households) in the rainy season only. Taken together, 81.1% of households have an improved source in at least one season, but roughly seven percent of these do not hold it in both --- and that discontinuity falls predominantly in the rainy rather than the dry season. Since both season-specific indicators apply the same improved-source definition to the same households, the typology is a single definition applied twice rather than two definitions of differing strictness. Consequently, the seasonal fragility recorded here is a property of the reported supply itself, not an artefact of a shifting threshold between seasons.
+
+Two features of this distribution constrain what causal questions the data can answer. First, the rainy-season-only category contains 113 households, under one percent of the sample and spread thinly across enumeration areas; it is retained so that the reference group remains households with no improved source at all, but it cannot sustain a causal reading and is interpreted descriptively. Second, the only seasonally fragile group of usable size is the dry-season-only category (605 households, 4.8%). The analysis is therefore organized around the contrast between year-round access and no improved access in either season, with a secondary, interpretable contrast between year-round and dry-season-only access --- which asks whether continuity carries welfare content conditional on having an improved supply for part of the year. A general account of seasonal asymmetry, requiring both single-season groups to be estimated with comparable precision, is beyond what this sample supports.
+
+::: {.tbl-wrap}
+
+| **Category** | **Meaning** | **Households (N)** | **Share (%) unweighted** | **Share (%) weighted** |
+| :----- | :----- | -----: | -----: | -----: |
+| Sans | No improved source in either season (reference) | 2,252 | 15.87 | 18.85 |
+| SpUniq | Improved source in the rainy season only | 113 | 0.80 | 0.95 |
+| SsUniq | Improved source in the dry season only | 605 | 4.26 | 4.81 |
+| Toutemps | Improved source all year | 11,216 | 79.06 | 75.39 |
+|  | Total | 14,186 | 100.00 | 100.00 |
+
+: **Table 2.** Water continuity typology
+
+:::
+
+::: {.tbl-notes}
+*Notes: Weighted shares sum to 100.00.*
+:::
+
+### 4.3 Sanitation profile {#s-4-3}
+
+Sanitation is summarized by three binary dimensions: safe evacuation of wastewater, safe evacuation of excreta, and safe disposal of household refuse. Combining them yields an eight-category profile running from 0_0_0, in which no dimension is satisfied (the reference category), to 1_1_1, complete sanitation. The profile is multidimensional rather than ordinal by construction: it records which dimensions a household satisfies, not merely how many. We verified on the data that the eight-category variable is exactly the concatenation of the three dimension indicators, in that order, for all 14,186 households.
+
+Table 3 reports the distribution together with mean consumption and the poverty headcount by cell. Sanitation deprivation is the modal condition: 68.7% of households (weighted) satisfy no dimension, and only 1.10% or 126 households satisfy all three. Between these poles the distribution is markedly uneven across dimensions. Refuse disposal alone (13.3%) and excreta evacuation alone (8.3%) account for almost all single-dimension households, while safe wastewater evacuation is rare in any combination: the three cells containing it total under 2.5% of households. Wastewater is thus the binding dimension, and complete sanitation is less a stage households reach by accumulation than a configuration reached by a small and distinctive minority.
+
+Two implications follow for the estimates reported below. First, the cross-sectional gradient in mean consumption is steep and non-monotonic in the number of dimensions. It rises from 459,616 FCFA per adult equivalent at 0_0_0 to between 652,669 and 811,471 across the single-dimension cells, but the highest mean in the table belongs to a two-dimension cell (1_0_1, wastewater and refuse, 2,008,939 FCFA), above complete sanitation itself (1,444,040 FCFA). The poverty headcount shows the same shape, falling from 50.3% at 0_0_0 to 4.0--4.5% in the two richest two-dimension cells. These are unconditional differences and carry no causal content, but they indicate that the ordering of profiles by welfare is not the ordering by dimension count, and that any monotone specification imposes rather than recovers a gradient.
+
+Second, cell sizes constrain precision unevenly. Every statement about complete sanitation rests on 126 households, and the wastewater-only (100) and wastewater-plus-excreta (90) cells are smaller still; the cell size is reported with every estimate drawn from them. We therefore estimate two specifications in parallel: the full eight-category profile, which preserves the pattern of dimensions satisfied and permits the non-monotonicity above to be tested rather than assumed, and the simple count of dimensions satisfied (0--3), which pools cells of equal count and delivers the monotone gradient implied by P3 with adequate precision in every cell. The two specifications answer different questions, and we report both rather than selecting between them.
+
+::: {.tbl-wrap}
+
+| **Code** | **Dimensions** | **Households (N)** | **Share (%) unw.** | **Share (%) wtd.** | **Mean real consumption per AE (FCFA)** | **Poverty headcount (%)** |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_0 none (ref.) | 0 | 9,604 | 67.70 | 68.65 | 459,616 | 50.3 |
+| 0_0_1 refuse only | 1 | 1,897 | 13.37 | 13.25 | 811,471 | 23.4 |
+| 0_1_0 excreta only | 1 | 1,414 | 9.97 | 8.31 | 652,669 | 34.2 |
+| 1_0_0 wastewater only | 1 | 100 | 0.70 | 0.70 | 660,834 | 43.1 |
+| 0_1_1 excreta + refuse | 2 | 848 | 5.98 | 6.35 | 1,147,293 | 4.5 |
+| 1_0_1 wastewater + refuse | 2 | 107 | 0.75 | 1.22 | 2,008,939 | 4.0 |
+| 1_1_0 wastewater + excreta | 2 | 90 | 0.63 | 0.42 | 903,064 | 15.8 |
+| 1_1_1 complete | 3 | 126 | 0.89 | 1.10 | 1,444,040 | 9.7 |
+| Total |  | 14,186 | 100.00 | 100.00 |  |  |
+
+: **Table 3.** Sanitation profile: distribution and welfare
+
+:::
+
+::: {.tbl-notes}
+*Notes: Code = (wastewater, excreta, refuse). Weighted shares sum to 100.00. Means are weighted. The headcount is population-weighted (sampling weight × household size) against the national poverty line of the survey year; the corresponding household-weighted figures are 41.5, 17.0, 24.4, 30.4, 2.9, 2.4, 9.8 and 4.8 percent.*
+:::
+
+### 4.4 Controls {#s-4-4}
+
+We control for the head's sex (an explicit female-head indicator rather than the survey's numeric code), age (smooth), marital status, education in three categories, literacy, any diploma and disability; 7-day and 12-month employment; household size; rural residence; region, religion and branch of activity (random-effect smooths); survey round and visit; and a covariate natural-shock indicator (drought, flood or other reported natural shock). The head-sex coding direction was verified against the raw variable: the female indicator corresponds to the second code of the survey\'s sex-of-head variable and marks 14.0% of households (weighted), which is the share of female-headed households in these rounds. This matters because an earlier analysis of these data entered the numeric code directly, which reversed the interpretation of the coefficient.
+
+Two controls have signs that the framework predicts and that we therefore interpret rather than merely report. Household size enters negatively (−2.2% per additional member) even though the outcome is already normalised by size raised to 0.75: for a given income, additional members increase pressure on available resources and facilities, so the residual size gradient indicates that the imposed scale elasticity is, if anything, too generous. Natural shocks are predicted to reduce welfare, because they disrupt water availability and quality, damage sanitation infrastructure and cut incomes in agriculture-dependent households; in our estimates the shock coefficient is −0.6% and statistically indistinguishable from zero, which we report as a null and discuss in Section 7.6.
+
+## 5. Empirical strategy {#s-5}
+
+### 5.1 Location-scale semi-parametric regression {#s-5-1}
+
+We estimate a model in which log real consumption per adult equivalent depends linearly on the water-continuity and sanitation-profile indicators and the parametric controls, on a penalised thin-plate spline in the age of the head, and on random-effect smooths for region, religion and branch of activity.
+
+$$\ln W_{i} = \alpha + \sum_{w}^{}\gamma_{w}\,\mathbf{1}\left\lbrack \text{Water}_{i} = w \right\rbrack + \sum_{s}^{}\lambda_{s}\,\mathbf{1}\left\lbrack \text{San}_{i} = s \right\rbrack + \mathbf{x}_{i}^{\top}\mathbf{\beta} + f\left( \text{age}_{i} \right) + \sum_{k}^{}r_{k}\left( g_{ki} \right) + \varepsilon_{i},$$
+
+where $W_{i}$ is real consumption per adult equivalent, $f( \cdot )$ is a penalised thin-plate spline and the $r_{k}( \cdot )$ are random-effect smooths for region, religion and branch of activity. The model is estimated as a generalised additive model for location, scale and shape (Rigby and Stasinopoulos 2005; Wood 2017), in which the dispersion of log welfare is itself a function of rural residence, survey round and region, so that heteroskedasticity across these dimensions is modelled rather than assumed away. Survey weights are rescaled to average one; standard errors are enumeration-area cluster-robust over 1,185 areas, with a design-based cluster bootstrap (199 replicates, resampling enumeration areas) reported for every treatment coefficient.
+
+### 5.2 Identification {#s-5-2}
+
+Neither treatment is randomly assigned, and the threat is specific: improved water and complete sanitation are concentrated in wealthier, better-serviced neighbourhoods, so a cross-sectional gradient partly measures where a household lives rather than what it has. We attack this from four directions, each of which fails differently.
+
+*Enumeration-area fixed effects.* We re-estimate the model with 1,185 enumeration-area fixed effects, so that identification comes only from variation between households in the same cluster of roughly a dozen dwellings. This absorbs neighbourhood infrastructure, local prices and the common component of neighbourhood wealth. It is the sharpest test available in these data, and it is the one earlier work on this question has not applied. Standard errors carry both the cluster correction and the degrees-of-freedom correction for the absorbed effects.
+
+*Matching with a caliper.* Greedy nearest-neighbour matching on the logit propensity score, without replacement, caliper 0.2 standard deviations, with exact matching on region and rural residence and regression adjustment on the matched sample (Rosenbaum and Rubin 1983). Region and rural residence enter as exact strata and not as score regressors, which avoids the near-perfect prediction that a score containing thirteen regional dummies produces against small treated groups. We report the share of treated households matched inside the caliper rather than assuming common support, and we report the share of households for which the fitted score is numerically degenerate.
+
+*Entropy balancing.* Minimum-relative-entropy reweighting of the control group to reproduce the treated group\'s means and second moments exactly (Hainmueller 2012). Because it reweights rather than discards, it is the appropriate estimator where common support is thin.
+
+*Doubly-robust estimation.* An augmented inverse-probability-weighted ATT, consistent if either the propensity score or the control outcome regression is correctly specified (Robins, Rotnitzky, and Zhao 1994).
+
+We then bound the remaining selection. Oster (2019) δ reports how strong selection on unobservables would have to be, relative to selection on observables, to drive each coefficient to zero, with the maximum attainable R-squared set at 1.3 times the controlled R-squared; δ ≥ 1 is the conventional robustness benchmark. Rosenbaum (2002) bounds report the critical Γ at which the matched result loses significance at the 5% level.
+
+## 6. Results {#s-6}
+
+### 6.1 Main estimates {#s-6-1}
+
+Table 4 reports the main model. The two typologies behave very differently, and the difference is the paper's central finding.
+
+*Water continuity.* Year-round improved water is associated with 7.2% higher real consumption per adult equivalent than no improved source (p \< 0.001; bootstrap interval 3.0% to 10.8%). Rainy-season-only access gives +6.0% and dry-season-only −4.3%, and neither is distinguishable from zero (p = 0.28 and p = 0.20). The ordering year-round \> rainy-only \> none \> dry-only is therefore as P1 and P2 predict, but only the first contrast is statistically supported, and the two single-season cells are small (113 and 605 households). The direct contrast between year-round and dry-season-only access is significant (+12.0%, p \< 0.001; Table 6), so the internal ordering of the water typology is supported even where the individual contrasts against the no-access reference are not.
+
+This settles, in a specific sense, the sign conflict in the published analysis of these data, where the dry-season-only coefficient appears as +12,766 FCFA in one table and −12,766 in another. In our estimates the coefficient is negative in every specification we ran: −26,650 FCFA in levels (SE 12,590, p = 0.034), −4.3% in logs per adult equivalent (p = 0.20) and −4.6% in logs per capita (p = 0.18). It is therefore significantly negative only in the level specification that Section 4.1 shows to be badly misspecified, and insignificant in every log specification. More tellingly, it turns positive across all three treatment-effect estimators in Table 7. The resolution is not that one of the published signs was right, but that the coefficient is not reliably signed in these data, and P2 cannot be tested on this sample.
+
+*Sanitation.* The gradient is strong and monotone in the number of dimensions satisfied. On the full profile: one dimension gives +23.2% (refuse alone), +13.4% (excreta alone) or +16.8% (wastewater alone); two dimensions +34.2% to +95.4%; and complete sanitation +60.7% (bootstrap interval 38.5% to 87.0%, n = 126). On the pooled count specification, which has adequate precision in every cell, the gradient is +18.6%, +43.5% and +58.3% for one, two and three dimensions, all significant at p \< 0.001 (Table 5). P3 holds.
+
+One feature of the full profile deserves comment, and we now test it rather than assert it. The 1_0_1 cell --- wastewater and refuse managed safely, excreta not; 107 households --- carries the largest coefficient of all, +95.4%, larger than complete sanitation, and Table 6 shows that the difference is statistically significant (−17.8%, p = 0.029). We do not interpret this as evidence that omitting excreta containment is beneficial. With 107 households and a mean consumption per adult equivalent of 2.0 million FCFA --- the highest of any cell in Table 3 --- this group is better read as a small, affluent and probably urban-planned stratum. It is the clearest illustration of why the pooled count specification, and the fixed-effects estimates in Section 6.4, carry more weight here than the individual profile coefficients.
+
+*Continuous intensity indices.* The source data contain standardised intensity indices for sanitation and for electricity inclusion that the published analysis constructed but never estimated. We report them: a one-standard-deviation increase in the sanitation intensity index is associated with +8.6% consumption per adult equivalent, and in the electricity intensity index with +20.0% (both p \< 0.001). The electricity gradient being more than twice the sanitation gradient is consistent with the companion paper on electricity configurations and suggests that, of the three services, electricity inclusion is the one most strongly associated with the money-metric welfare measure.
+
+*Controls.* Female-headed households have 12.6% lower consumption per adult equivalent. This sign is worth pausing on, because an earlier analysis of these data reported the opposite and could not reconcile it with the local literature. With the coding direction verified against the raw sex-of-head variable (Section 4.4), the association is negative and agrees with the closest local precedent, which reports lower per-capita consumption spending among female-headed Burkinabè households once literacy selection is modelled jointly (Niankara 2019). The education gradient is strong (primary +6.6%, secondary or above +28.5%) and literacy adds 10.1%; diploma holding adds nothing once these are included. Household size enters at −2.2% per member and rural residence at −6.5%. The 2021 round is associated with 17.7% higher real consumption and the second visit with 18.1% lower, which are large enough to warrant comment: the round and visit indicators absorb residual price variation, seasonal timing of the two visits and questionnaire implementation, and should be read as controls rather than as estimates of a time trend. In particular, the companion paper on service access finds the 2021 round associated with lower network service coverage. The two are not contradictory --- measured consumption aggregates can rise while service coverage falls --- but neither should be read as a summary of what happened between the two rounds.
+
+*Dispersion.* The scale equation shows lower dispersion of log welfare in rural areas: the rural coefficient of −0.072 on the log standard deviation implies a residual standard deviation about 7% below the urban benchmark. The two survey rounds are essentially indistinguishable in dispersion (multiplier 1.02), while regional multipliers range from 0.94 to 1.22 (Table A1). This is the expected pattern: rural consumption distributions are compressed at low levels while urban distributions have long upper tails. Modelling it explicitly is what the location-scale specification adds over a homoskedastic regression. We report the scale equation as point estimates only: a cluster-robust sandwich is not available in closed form for the two-parameter family, so we attach no inference to these coefficients.
+
+::: {.tbl-wrap}
+
+| **Variable** | **Coefficient** | **Cluster SE** | **% difference** | **95% bootstrap interval (%)** |
+| :----- | -----: | -----: | -----: | -----: |
+| ***Water continuity (ref. no improved source)*** |  |  |  |  |
+| Rainy season only (n = 113) | 0.0579 | 0.0537 | 6.0 | \[−3.7, 17.1\] |
+| Dry season only (n = 605) | −0.0436 | 0.0343 | −4.3 | \[−9.7, 2.1\] |
+| Year-round (n = 11,216) | 0.0699\*\*\* | 0.0190 | 7.2 | \[3.0, 10.8\] |
+| ***Sanitation profile (ref. 0_0_0)*** |  |  |  |  |
+| 0_0_1 refuse only | 0.2083\*\*\* | 0.0250 | 23.2 | \[17.2, 27.9\] |
+| 0_1_0 excreta only | 0.1260\*\*\* | 0.0250 | 13.4 | \[8.5, 18.0\] |
+| 1_0_0 wastewater only (n = 100) | 0.1554\*\* | 0.0703 | 16.8 | \[2.6, 37.5\] |
+| 0_1_1 excreta + refuse | 0.3210\*\*\* | 0.0372 | 37.9 | \[27.5, 48.5\] |
+| 1_0_1 wastewater + refuse (n = 107) | 0.6700\*\*\* | 0.0598 | 95.4 | \[77.1, 117.6\] |
+| 1_1_0 wastewater + excreta (n = 90) | 0.2943\*\*\* | 0.0740 | 34.2 | \[16.3, 55.1\] |
+| 1_1_1 complete (n = 126) | 0.4745\*\*\* | 0.0767 | 60.7 | \[38.5, 87.0\] |
+| ***Controls*** |  |  |  |  |
+| Female head | −0.1350\*\*\* | 0.0263 | −12.6 |  |
+| Primary education (ref. none) | 0.0643\*\*\* | 0.0184 | 6.6 |  |
+| Secondary education or above | 0.2508\*\*\* | 0.0387 | 28.5 |  |
+| Literate | 0.0966\*\*\* | 0.0172 | 10.1 |  |
+| Holds a diploma | 0.0438 | 0.0332 | 4.5 |  |
+| Major disability | 0.0140 | 0.0275 | 1.4 |  |
+| Employed, last 7 days | 0.0621\*\* | 0.0268 | 6.4 |  |
+| Employed, last 12 months | −0.0008 | 0.0581 | −0.1 |  |
+| Household size | −0.0220\*\*\* | 0.0022 | −2.2 |  |
+| Round 2021 | 0.1630\*\*\* | 0.0178 | 17.7 |  |
+| Second visit | −0.1992\*\*\* | 0.0185 | −18.1 |  |
+| Rural | −0.0674\*\*\* | 0.0236 | −6.5 |  |
+| Natural shock | −0.0059 | 0.0153 | −0.6 |  |
+| N; enumeration areas | 14,186; 1,185 |  |  |  |
+
+: **Table 4.** Location-scale regression of log real consumption per adult equivalent
+
+:::
+
+::: {.tbl-notes}
+*Notes: Enumeration-area cluster-robust standard errors. Percentage difference = 100\[exp(β) − 1\]. Bootstrap intervals from 199 design-based replicates resampling enumeration areas. \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10. Marital-status categories, smooth terms and the dispersion equation are reported in Table A1.*
+:::
+
+Figure 1 plots the two gradients with 95% confidence intervals.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Welfare gradients: water continuity and sanitation profile. Points are percentage differences in real consumption per adult equivalent relative to the reference category; bars are 95% confidence intervals from enumeration-area cluster-robust standard errors. Note the different horizontal scales: the sanitation gradient is an order of magnitude larger than the water gradient.](figure1-en.png){fig-alt="Two dot plots: % differences in consumption by water continuity and by sanitation profile, with 95% intervals. The values are in Table 4."}
+
+:::
+
+::: {.tbl-wrap}
+
+| **Dimensions satisfied (ref. none)** | **Coefficient** | **Cluster SE** | **% difference** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| One | 0.1710 | 0.0192 | 18.6 | \< 0.001 |
+| Two | 0.3611 | 0.0331 | 43.5 | \< 0.001 |
+| Three (complete) | 0.4592 | 0.0777 | 58.3 | \< 0.001 |
+
+: **Table 5.** Sanitation gradient: pooled count of dimensions satisfied
+
+:::
+
+::: {.tbl-notes}
+*Notes: Same specification as Table 4 with the eight-category profile replaced by the count of dimensions satisfied. Water-continuity coefficients are unchanged to three decimal places (+5.1%, −4.3% and +7.2% ).*
+:::
+
+::: {.tbl-wrap}
+
+| **Contrast** | **Difference in logs** | **Cluster SE** | **% difference** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| Complete (1_1_1) vs wastewater + refuse (1_0_1) | −0.1955 | 0.0898 | −17.8 | 0.029 |
+| Complete (1_1_1) vs excreta + refuse (0_1_1) | 0.1534 | 0.0781 | 16.6 | 0.050 |
+| Wastewater alone (1_0_0) vs refuse alone (0_0_1) | −0.0528 | 0.0755 | −5.1 | 0.484 |
+| Year-round water vs dry-season-only water | 0.1134 | 0.0323 | 12.0 | \< 0.001 |
+
+: **Table 6.** Contrasts within the water and sanitation typologies
+
+:::
+
+::: {.tbl-notes}
+*Notes: Wald tests on the Table 4 coefficient vector with the enumeration-area cluster-robust covariance matrix. These contrasts test the non-monotonicity of the sanitation profile and the internal ordering of the water typology.*
+:::
+
+### 6.2 Matching, balancing and doubly-robust estimates {#s-6-2}
+
+Table 7 reports the ATT estimates for five contrasts and two trimmed variants. The three estimators agree closely for sanitation and spread for water, which is itself informative. One general caution applies to the whole table and we state it before the individual results: in every contrast the worst post-match standardised mean difference exceeds the conventional 0.10 threshold, ranging from 0.135 to 0.493. Matching does not deliver balanced comparison groups in these data. That is why the reweighting estimators, which attain exact mean and second-moment balance, carry more weight than the matched column, and why we report the spread across estimators as bounds rather than selecting one.
+
+For complete sanitation against no dimension satisfied, all 126 treated households are matched inside the caliper and the three estimators give +83.3%, +80.3% and +82.5%. These are substantially larger than the regression coefficient of +60.7%, which is what one expects when matching restricts the comparison to the region--rural cells where complete sanitation actually occurs. The 100 percent common-support figure should nonetheless be read with care: the propensity score is numerically degenerate for 3.3% of households in this contrast, which is the signature of a treated group so small and so concentrated that the score separates it almost perfectly. Entropy balancing, which attains maximum residual imbalance below 10⁻⁶ here, is our preferred estimator for this contrast; it agrees with the doubly-robust estimate to within three percentage points.
+
+For one dimension (refuse) against none, the estimators give +27.7%, +30.3% and +29.6% with 91% of treated households on support and a worst standardised difference of 0.152. This is the best-identified sanitation contrast in the paper, it is free of score separation, and it brackets the regression estimate of +23.2% from above.
+
+For year-round water against no improved source, the picture is weaker and, importantly, it is weaker in a specific direction. Only 19.4% of treated households are matched inside the caliper --- because year-round access is nearly universal, the no-access group is small and rural, and exact matching on region and settlement type leaves few comparable pairs. The matched ATT is +8.4%, entropy balancing gives +6.8% and the doubly-robust estimator +3.3%. The three estimators therefore bracket the regression estimate of +7.2% from below, and the estimate falls monotonically as the estimator relies more on reweighting the full control group rather than on the small matched subsample. That pattern is the opposite of what one would expect if the matched estimate were merely imprecise, and it is consistent with a gradient that is substantially a between-neighbourhood phenomenon.
+
+For the two single-season contrasts the estimators are positive but small and imprecise, and they disagree with the regression. Dry-season-only access gives +3.5%, +0.4% and +0.6% against a regression coefficient of −4.3%; rainy-season-only gives +5.4%, +13.4% and +9.2% on 102 matched households, with a worst post-match standardised difference of 0.493 --- the worst in the table by a wide margin. No conclusion about single-season access can be drawn from these data.
+
+::: {.tbl-wrap}
+
+| **Contrast** | **Treated (N)** | **Matched (N)** | **On support (%)** | **Matched** | **Entropy balanced** | **Doubly robust** | **Worst SMD after** | **Critical Γ** |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Year-round water vs none | 11,216 | 2,180 | 19.4 | 8.4 | 6.8 | 3.3 | 0.135 | 1.3 |
+| Dry-season-only vs none | 605 | 514 | 85.0 | 3.5 | 0.4 | 0.6 | 0.197 | 1.0 |
+| Rainy-season-only vs none | 113 | 102 | 90.3 | 5.4 | 13.4 | 9.2 | 0.493 | 1.0 |
+| One dimension (refuse) vs none | 1,897 | 1,729 | 91.1 | 27.7 | 30.3 | 29.6 | 0.152 | 1.9 |
+| Complete sanitation vs none | 126 | 126 | 100.0 | 83.3 | 80.3 | 82.5 | 0.305 | \> 3 |
+| Year-round water, top 1% trimmed | 11,104 | 2,174 | 19.6 | 9.3 | 7.8 | 4.8 | 0.157 | 1.4 |
+| Complete sanitation, top 1% trimmed | 117 | 117 | 100.0 | 77.5 | 65.1 | 65.7 | 0.352 | \> 3 |
+
+: **Table 7.** ATT estimates on log real consumption per adult equivalent (% difference)
+
+:::
+
+::: {.tbl-notes}
+*Notes: Caliper 0.2, exact matching on region and settlement type, regression adjustment on the matched sample. SMD = standardised mean difference; every contrast exceeds the conventional 0.10 threshold. Critical Γ = Rosenbaum sensitivity parameter at which the matched result loses significance at 5 percent; "\> 3" means no crossing within the examined range. The propensity score is numerically degenerate for 3.3 percent of households in the two complete-sanitation contrasts and for none of the others.*
+:::
+
+### 6.3 Sensitivity to hidden bias and to selection on unobservables {#s-6-3}
+
+The two sensitivity exercises point the same way, and they separate the sanitation result from the water result decisively.
+
+*Rosenbaum bounds.* For complete sanitation, the upper bound on the p-value remains below 0.05 throughout the examined range, reaching 2.7 × 10⁻³ at Γ = 3 on 126 matched pairs. A hidden confounder would have to change the odds of having complete sanitation by more than a factor of three to render the matched difference insignificant. For year-round water the critical Γ is 1.3 on 2,180 pairs, and for the two single-season contrasts it is 1.0 --- that is, essentially no robustness to hidden bias at all.
+
+*Oster bounds.* The controlled R-squared is 0.476 against 0.244 for the short regression, with the maximum attainable value set at 0.619. Every sanitation coefficient has δ between 1.06 and 1.94, so selection on unobservables would have to be at least as strong as selection on observables to explain any of them away; for complete sanitation δ = 1.34. The year-round water coefficient is the only one in the model with \|δ\| below unity: δ = 0.82, so selection on unobservables only four-fifths as strong as selection on the observed covariates would be sufficient to drive it to zero, and the bias-adjusted coefficient at δ = 1 is −0.015, i.e. slightly negative. The dry-season coefficient has δ = −1.70, which given its insignificance is not interpretable.
+
+::: {.tbl-wrap}
+
+| **Coefficient** | **Uncontrolled β** | **Controlled β** | **δ for β = 0** | **β at δ = 1** |
+| :----- | -----: | -----: | -----: | -----: |
+| Rainy season only | 0.1304 | 0.0564 | 1.24 | 0.011 |
+| Dry season only | −0.0019 | −0.0449 | −1.70 | −0.072 |
+| Year-round water | 0.2042 | 0.0684 | 0.82 | −0.015 |
+| 0_0_1 refuse only | 0.4759 | 0.2073 | 1.26 | 0.042 |
+| 0_1_0 excreta only | 0.3069 | 0.1250 | 1.12 | 0.013 |
+| 1_0_0 wastewater only | 0.3330 | 0.1559 | 1.43 | 0.047 |
+| 0_1_1 excreta + refuse | 0.8074 | 0.3194 | 1.06 | 0.019 |
+| 1_0_1 wastewater + refuse | 1.2282 | 0.6670 | 1.93 | 0.322 |
+| 1_1_0 wastewater + excreta | 0.5389 | 0.2932 | 1.94 | 0.142 |
+| 1_1_1 complete sanitation | 1.0423 | 0.4706 | 1.34 | 0.119 |
+
+: **Table 8.** Oster (2019) bounds
+
+:::
+
+::: {.tbl-notes}
+*Notes: R-squared 0.244 uncontrolled and 0.476 controlled, with the maximum attainable value set at 1.3 × 0.476 = 0.619. δ ≥ 1 is the conventional robustness benchmark. Year-round water is the only coefficient in the model that fails it.*
+:::
+
+Therefore, we draw an asymmetric conclusion. The sanitation gradient is robust by both criteria and across all three estimators. The water-continuity gradient is not robust by either criterion, and the direction of the failure is consistent across them.
+
+### 6.4 Enumeration-area fixed effects {#s-6-4}
+
+Table 9 reports the within-enumeration-area estimates. This is the sharpest test in the paper: with 1,185 fixed effects, identification comes only from differences between households in the same small cluster, so neighbourhood infrastructure, local prices and the common component of neighbourhood wealth are absorbed. Rural residence and survey round are absorbed entirely, as they must be, since enumeration areas lie within a single round and settlement type.
+
+The sanitation gradient survives at roughly two-thirds of its magnitude and remains highly significant for the categories with adequate within-cluster variation: one dimension +8.2% to +13.7%, excreta-and-refuse +22.4%, wastewater-and-refuse +74.4% and complete sanitation +41.9% (against +60.7% in the main model), all with p \< 0.001; the two smallest cells (wastewater only, n = 100, and wastewater-and-excreta, n = 90) lose significance, which is expected given their within-cluster variation. That a third of the gradient is absorbed by cluster fixed effects is the expected magnitude of neighbourhood sorting, and that two-thirds survives is the strongest evidence in the paper that the sanitation association is not purely a location artefact.
+
+The water gradient does not survive. Year-round access falls from +7.2% to +3.5% with a p-value of 0.098, and the two single-season categories remain insignificant, with the dry-season coefficient turning from −4.3% to +1.5%. Combined with the Oster δ of 0.82, the critical Γ of 1.3 and the downward drift across ATT estimators, this is the fourth independent indication that the water-continuity result is substantially a between-neighbourhood phenomenon.
+
+::: {.tbl-wrap}
+
+| **Variable** | **Coefficient** | **Cluster SE** | **% difference** | **p** | **% in the main model** |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Rainy season only | 0.0495 | 0.0554 | 5.1 | 0.371 | 6.0 |
+| Dry season only | 0.0149 | 0.0327 | 1.5 | 0.649 | −4.3 |
+| Year-round water | 0.0343 | 0.0207 | 3.5 | 0.098 | 7.2 |
+| 0_0_1 refuse only | 0.1287 | 0.0282 | 13.7 | \< 0.001 | 23.2 |
+| 0_1_0 excreta only | 0.0785 | 0.0223 | 8.2 | \< 0.001 | 13.4 |
+| 1_0_0 wastewater only | 0.0881 | 0.0706 | 9.2 | 0.212 | 16.8 |
+| 0_1_1 excreta + refuse | 0.2019 | 0.0353 | 22.4 | \< 0.001 | 37.9 |
+| 1_0_1 wastewater + refuse | 0.5561 | 0.0710 | 74.4 | \< 0.001 | 95.4 |
+| 1_1_0 wastewater + excreta | 0.1237 | 0.0852 | 13.2 | 0.147 | 34.2 |
+| 1_1_1 complete sanitation | 0.3500 | 0.0896 | 41.9 | \< 0.001 | 60.7 |
+
+: **Table 9.** Enumeration-area fixed effects (1,185 areas)
+
+:::
+
+::: {.tbl-notes}
+*Notes: Weighted within estimator on 14,186 households in 1,185 enumeration areas, with 29 regressors. Standard errors are enumeration-area cluster-robust and carry the degrees-of-freedom correction for the absorbed fixed effects (factor 1.094). All controls from Table 4 are included; rural residence and survey round are absorbed.*
+:::
+
+### 6.5 Further robustness {#s-6-5}
+
+*The equivalence scale.* Moving the scale elasticity from 0.50 to 1.00 changes the year-round water gradient from 7.3% to 7.2% and the complete-sanitation gradient from 57.5% to 64.0%. None of the conclusions depends on the scale.
+
+*Outliers.* Trimming the top 1 percent of the weighted welfare distribution leaves the water estimates essentially unchanged and reduces the complete-sanitation estimates unevenly: the matched ATT falls from 83.3% to 77.5%, but the entropy-balanced estimate falls from 80.3 to 65.1 and the doubly-robust estimate from 82.5 to 65.7 (Table 7). The reweighting estimators are therefore more tail-sensitive than the matched estimator, which is expected, since they place positive weight on every control household. The ordering of the gradient is unaffected; the top-end magnitudes are not robust and should be quoted as a range.
+
+*Collinearity.* Earlier diagnostics on these data reported moderate collinearity in the water model (variance inflation factors near 4.7 for education and 4.6 for diploma) but severe collinearity in the sanitation model (13.4 and 14.1). This is consistent with what we find: the individual sanitation profile coefficients are unstable across specifications while the pooled count gradient is stable, and the diploma coefficient is never significant once education and literacy are included. It is a further reason to prefer the count specification in Table 5 to the full profile in Table 4 for interpretation.
+
+*Smooth terms.* The age profile of the head is close to linear (1.60 effective degrees of freedom), and the random-effect smooths for region and branch of activity are the ones doing substantial work (11.8 and 10.5 effective degrees of freedom; Table A1). We note this because an earlier analysis of these data reported a strongly non-linear age profile with about nine effective degrees of freedom; that was an artefact of fitting the spline on raw frequency weights rather than on weights normalised to average one.
+
+## 7. Discussion {#s-7}
+
+### 7.1 Sanitation completeness is the robust result {#s-7-1}
+
+The monotone gradient in the number of dimensions satisfied is consistent with complementarities along the sanitation chain (Duflo et al. 2015), it survives enumeration-area fixed effects at two-thirds of its magnitude, it is reproduced by three estimators with different failure modes, and it withstands hidden bias beyond Γ = 3 and selection on unobservables up to δ = 1.34. The magnitudes nonetheless include a neighbourhood-wealth component that the fixed-effects estimate quantifies at about a third, and the ordering is more reliable than the level: we regard the +18.6%, +43.5%, +58.3% gradient as the paper's reportable finding, and the individual profile coefficients --- especially the +95.4% for the 107-household 1_0_1 cell --- as descriptive.
+
+Reading the gradient dimension by dimension is instructive even where the individual cells are small. An isolated improvement on any single dimension is associated with higher consumption (+13.4% for excreta alone, +16.8% for wastewater alone and +23.2% for refuse alone), and the difference between the two smallest of these is not statistically distinguishable (Table 6), which indicates that even partial progress along the chain is associated with better living conditions rather than requiring the full package. The two-dimension combinations are associated with roughly twice the single-dimension gradient, consistent with the complementarity the framework predicts and with the environmental finding that containment across the chain, not the presence of a toilet, is what is associated with reduced faecal contamination of the shared environment (Berendes et al. 2018). And the fact that the complete-sanitation coefficient is not the largest in the profile --- significantly smaller than the wastewater-plus-refuse combination, by 17.8% --- is a warning against reading the top of the ladder as the target. The policy-relevant margin is movement from zero dimensions to one or two, which is where the bulk of the population sits (68.7% satisfy none) and where the per-household gradient is steepest relative to the cost.
+
+### 7.2 Water continuity remains an open question {#s-7-2}
+
+Four independent diagnostics agree with this characterization. The Oster δ of 0.82 is the only one below the conventional threshold anywhere in the model. The critical Γ of 1.3 indicates almost no robustness to hidden bias. The three ATT estimators fall from +8.4% to +3.3% as they move from the matched subsample towards reweighting the whole control group. And the enumeration-area fixed-effects estimate falls to +3.5% and conventional insignificance. Common support is thin --- only 19% of year-round-access households have a matched counterpart in the same region and settlement type --- because year-round access covers three-quarters of households while the no-access group is small, rural and concentrated in particular regions.
+
+Two of the paper's intended contributions therefore cannot be delivered on this sample. The seasonal-asymmetry claim rests on groups that are either too small (113 households with rainy-season-only access) or too weakly identified (605 with dry-season-only access, whose estimate is negative in the regression and positive under all three treatment-effect estimators) to support it. And P2 --- the prediction that dry-season-only access absorbs cash and so is associated with lower consumption --- is not testable here: the coefficient is negative in every regression specification but never significantly so, and it reverses sign under matching.
+
+What survives of the continuity argument is the internal ordering. Year-round access is associated with 12.0% higher consumption than dry-season-only access, and that contrast is precisely estimated (p \< 0.001; Table 6). A binary access measure would pool these two states together with rainy-season-only access, and since the three non-year-round categories comprise about a quarter of households by weight, the pooled estimate would be an average of a positive, a near-zero and a negative differential. The measurement argument of the paper --- that service states are heterogeneous under a single access label --- is therefore supported by the data even where the welfare magnitude attached to any one state is not.
+
+### 7.3 Calibrating the magnitudes against comparable evidence {#s-7-3}
+
+Three comparisons help calibrate what the estimates mean. First, the year-round water differential of 7.2% is of the same order as the closest available precedent: a control-function estimate for Pakistan finds piped-water access associated with roughly 3.54% higher per-adult-equivalent food expenditure (Shabbar and Faraz 2026), and it is broadly consistent with the elasticity reported for Punjab, where a one percent increase in WASH facilities is associated with about a 0.52 percent increase in economic well-being (Hussain, Iqbal, and Abbas 2025). That our water estimate lands in the same range as studies using different data, outcome definitions and identification strategies is modest but genuine corroboration, and it argues against reading a single-digit coefficient as implausibly small. It does not, of course, rescue it from the sensitivity analysis.
+
+Second, the relative magnitudes of the two gradients align with the economics of the two services. Global benefit--cost assessment reports a ratio of 5.5 for sanitation against 2.0 for water supply (Hutton 2013), reflecting both the larger health externality of excreta containment and the lower unit cost of household sanitation relative to network water. Our finding that the sanitation gradient is an order of magnitude steeper than the water gradient is directionally consistent with that asymmetry. It is reinforced by expenditure evidence from Nigerian urban slums showing that sanitation absorbs only 5.6% of household WASH spending even though it is the least adequately provided dimension (Ezenwaka et al. 2025): where households spend least and provision is worst, the marginal return to improvement should be largest.
+
+Third, the modest size of the water coefficient is what the mechanism literature predicts, and this is worth stating explicitly because a small coefficient is often misread as a weak mechanism. Relieving a large and heavily gendered collection burden should raise welfare, but the conversion of released time into measured income is partial at best: new boreholes in rural Zambia reduced adult diarrhoea and female water-related chores, yet the released time accrued substantially to leisure rather than to income-generating work (Shimamura et al. 2025). Consumption expenditure therefore captures only a fraction of the true gain --- which bears on the magnitude, not on the robustness failures documented in Section 6.3.
+
+### 7.4 What consumption expenditure does not capture {#s-7-4}
+
+Three strands of evidence indicate that the estimates reported here are lower bounds on the welfare content of these services, and the point bears on how the results should be used in appraisal. Monetary welfare and service deprivation are conceptually distinct and can diverge: in the energy domain, service poverty exceeds income poverty, so households above a monetary threshold remain service-deprived (Khandker, Barnes, and Samad 2012). Non-monetary outcomes are substantial and simply absent from an expenditure measure: nationally representative evidence from rural South Africa finds lack of clean water and of adequate sanitation significantly associated with higher risk of depression, with water access partially mitigating the effect of inadequate sanitation on mental health (Mngadi et al. 2023). And the health burden being averted is large in mortality and disability terms even where its expenditure footprint is small, since households facing inadequate WASH may forgo treatment rather than purchase it (Prüss-Üstün et al. 2019; Sharma Waddington et al. 2023).
+
+There is also a measurement reason why consumption may be the wrong outcome for the water question specifically. A household forced onto vendor purchases records higher measured expenditure, while a household that walks further records lower consumption only to the extent that the time cost shows up in earnings. The two coping margins push measured consumption in opposite directions, which would attenuate any true welfare gradient towards zero. A time-use or health outcome, or a direct measure of water expenditure, would be a sharper test. This bears more heavily on water than on sanitation, where the amenity and health channels do not have an offsetting expenditure component.
+
+### 7.5 Implications for measurement and monitoring {#s-7-5}
+
+The most immediate implication is for how access is recorded. Because the EHCVM asks the drinking-water question separately by season, the seasonal-continuity classification can be reproduced across the harmonised WAEMU surveys at no additional collection cost, which would permit comparable continuity-based monitoring across the region. Conversely, where instruments collapse the season dimension, the resulting coverage statistics pool heterogeneous service states under a single label. The same argument applies to sanitation: reporting the dimensional profile rather than facility type preserves information that an additive index destroys, and the tested non-monotonicity in Table 6 shows that this information is substantive. Monitoring frameworks that already distinguish basic from safely managed service have moved in this direction (Hutton and Chase 2016; WHO 2025); the contribution here is to show that the distinction has measurable welfare content in a national household survey --- decisively for sanitation, and as an ordering rather than a magnitude for water.
+
+A second implication concerns the welfare aggregate itself. Two of the corrections documented in this paper --- estimating in logs rather than levels, and counting poverty over people rather than households --- are not specific to WASH. The level specification inflated the complete-sanitation coefficient to 97% of mean per-capita consumption, and household-weighted poverty understated the national headcount by nine percentage points relative to the published series. Both are routine choices that materially changed the substantive conclusions here, and both are worth checking in any applied work on these harmonised surveys.
+
+### 7.6 The null on natural shocks {#s-7-6}
+
+The shock indicator is essentially zero (−0.6 percent, p = 0.70), against a clear prior that covariate natural shocks should reduce welfare in an agrarian economy. We report it as a null rather than omitting it. The most likely explanation is measurement: a binary self-report of whether the household experienced any natural shock pools a failed harvest with a localised flood, and reporting itself may be correlated with the outcome. Commune-level rainfall or conflict exposure would be a sharper measure, and that is the extension we would prioritise. In its absence we do not recommend shock-resilience measures on the basis of these results, although the Sahelian evidence that climate-related risk to household water security is already binding and falls disproportionately on women (Dickin, Segnestam, and Sou Dakouré 2021) remains a sufficient independent reason to design infrastructure for more than mean conditions.
+
+### 7.7 Limitations {#s-7-7}
+
+Five limitations bound the claims made here, stated in order of their severity for interpretation. First, identification: the analysis uses repeated cross-sections without exogenous variation in access, so estimates are conditional associations bounded by sensitivity analysis rather than causal effects, and the warning that geographic selection can inflate infrastructure impact estimates applies directly (Van de Walle et al. 2013). Second, balance: matching fails the conventional 0.10 standardised-difference threshold in every contrast, so the matched column of Table 7 is a bound and not a balanced estimate, and the propensity score is degenerate for a small share of households in the complete-sanitation contrast. Third, outcome scope: consumption is an incomplete welfare measure that omits time savings, health, dignity and mental health, and for water it is subject to the offsetting-coping-margin problem above. Fourth, measurement: water quality at the point of use is not observed, and neither is collection time, so our improved-source indicator captures service type and not the safely managed standard; the sanitation dimensions are self-reported assessments of safe disposal, not technical inspections; and complete sanitation covers 126 households with three other profile cells below 110, so the full profile should not be read coefficient by coefficient. Fifth, interpretation of the within estimates: enumeration-area fixed effects absorb neighbourhood sorting but also absorb most of the variation in services that are provided at neighbourhood level, so the within estimates are a lower bound on the total association rather than a cleaner estimate of the same parameter. External validity is bounded in addition: the caution against transferring infrastructure impact magnitudes across regions applies to these estimates as much as to any other (Peters and Sievert 2016).
+
+## 8. Conclusion and policy implications {#s-8}
+
+Completeness of sanitation service is strongly and robustly associated with household welfare in Burkina Faso: consumption per adult equivalent rises monotonically with the number of dimensions satisfied, by 18.6%, 43.5% and 58.3%, and about two-thirds of this survives the inclusion of 1,185 enumeration-area fixed effects. Seasonal continuity of water supply is associated with higher welfare only for the year-round category, by 7.2%, and that association does not survive the robustness checks: its Oster δ is 0.82, its critical Γ is 1.3, the three treatment-effect estimators place it between 3.3% and 8.4%, and it falls to 3.5% and insignificance within enumeration areas. What does survive for water is the ordering: year-round access is associated with 12.0% higher consumption than dry-season-only access, which is the measurement point the paper set out to make.
+
+Three implications follow, and we weight them by the strength of the evidence behind each.
+
+First, and best supported: sanitation programmes should move beyond latrine construction to the whole service chain (i.e. wastewater evacuation and refuse removal as well as excreta containment), and should prioritize movement from zero dimensions to one or two rather than completion of the ladder. Two-thirds of Burkinabè households satisfy no sanitation dimension at all, the gradient from zero to one dimension is 18.6%, and complete sanitation is currently achieved by 1.1% of households, so the population-level return to broad partial progress exceeds the return to deep progress for a few. This is also where the fixed-effects evidence is strongest, and where the environmental evidence identifies containment across the chain as the operative mechanism (Berendes et al. 2018). Programmes that subsidise facility construction without conveyance and treatment will produce precisely the lopsided profiles that the data associate with the smallest welfare differentials.
+
+Second, and more tentatively: investment in dry-season source reliability --- deeper boreholes, solar pumping, storage and maintenance --- remains a defensible priority on the health and time-use grounds established in the wider literature, but it cannot be justified from the consumption gradients estimated here, which do not survive our robustness checks. Monitoring year-round rather than point-in-time access is worth doing in its own right, because a point-in-time indicator misclassifies the 718 households in our sample with single-season access; but the welfare return to converting single-season into year-round access is, on this evidence, unquantified.
+
+Third: integrating water and sanitation planning to exploit complementarities remains sensible, and our estimates are consistent with complementarity along the sanitation chain. Affordability and implementation realism condition all of this, since demand for piped water is price-inelastic (Totouom 2020), connection decisions respond to subsidy design and to existing sanitation arrangements (Briand and Loyal 2017), and sector evidence documents how regulatory constraints and over-optimistic demand forecasting undermine delivery (Peters, Sievert, and Toman 2019).
+
+For the research agenda, three extensions would materially improve on what we can establish here. Exogenous variation in service provision --- a staged roll-out, a construction-cost instrument or a geographic discontinuity --- would move the sanitation result from a robust association to an effect. Outcomes beyond consumption, in particular time use and morbidity, would address the offsetting-coping-margin problem that attenuates the water estimates. And commune-level exposure data for rainfall and conflict would allow the seasonality question to be asked of the supply environment rather than of a household's reported source, which is where the Sahelian continuity problem actually originates. Because the harmonised WAEMU surveys already record drinking-water source separately by season, the continuity classification could be constructed across the region at no additional collection cost, enabling comparative evidence on whether the pattern documented here for Burkina Faso holds more widely.
+
+## Declarations {#declarations}
+
+*Funding:* None.
+
+*Conflicts of interest*: None.
+
+*Data availability*: EHCVM microdata are available from the Institut National de la Statistique et de la Démographie of Burkina Faso and the World Bank Microdata Library. The analysis file and the complete replication code, including the location-scale, entropy-balancing and sensitivity routines, are provided in the supplementary material.
+
+*CRediT*: M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). T. D. Zoungrana: supervision, writing (review and editing). I. Niankara: methodology, supervision, writing (review and editing).
+
+*Declaration of generative AI use*: The paper benefited from the use of "Claude" to improve sentence structure, and overall English Language.
+
+## References {#references}
+
+::: {.refs}
+
+Abubakar, I. R. 2019. "Factors Influencing Household Access to Drinking Water in Nigeria." Utilities Policy 58: 40--51.
+
+Acharya, K. P. 2021. "Factors Affecting Household Expenditure Using OLS Method: A Case Study of Ward Number 6 of Sidhalek Rural Municipality, Dhading, Nepal." Nepalese Journal of Statistics 5: 39--50.
+
+Adams, E. A. 2018. "Intra-Urban Inequalities in Water Access among Households in Malawi's Informal Settlements: Toward Pro-Poor Urban Water Policies in Africa." Environmental Development 26: 34--42.
+
+Adeoti, O., and B. O. Fati. 2020. "Barriers to Extending Piped Water Distribution Networks: The Case of Ekiti State, Nigeria." Utilities Policy 63: 100983.
+
+Agbadi, P., E. Darkwah, and P. L. Kenney. 2019. "A Multilevel Analysis of Regressors of Access to Improved Drinking Water and Sanitation Facilities in Ghana." Journal of Environmental and Public Health 2019: 3983869.
+
+Aklin, M., P. Bayer, S. P. Harish, and J. Urpelainen. 2017. "Does Basic Energy Access Generate Socioeconomic Benefits? A Field Experiment with Off-Grid Solar Power in India." Science Advances 3 (5): e1602153.
+
+Alkire, S., and J. Foster. 2011. "Counting and Multidimensional Poverty Measurement." Journal of Public Economics 95 (7--8): 476--487.
+
+Anbarci, N., M. Escaleras, and C. A. Register. 2009. "The Ill Effects of Public Sector Corruption in the Water and Sanitation Sector." Land Economics 85 (2): 363--377.
+
+Angoua, E. L. E., K. Dongo, M. R. Templeton, J. Zinsstag, and B. Bonfoh. 2018. "Barriers to Access Improved Water and Sanitation in Poor Peri-Urban Settlements of Abidjan, Côte d'Ivoire." PLoS ONE 13 (8): e0202928.
+
+Armah, F. A., B. Ekumah, D. O. Yawson, J. O. Odoi, A.-R. Afitiri, and F. E. Nyieku. 2018. "Access to Improved Water and Sanitation in Sub-Saharan Africa in a Quarter Century." Heliyon 4 (11): e00931.
+
+Azeez, O., R. J. Henderson-Mitchell, M. C. LaFevor, and A. Gregg. 2023. "Socioeconomic Predictors of Access to Improved Water Sources, Sanitation Facilities, and Household Water Treatment in Nigeria." Journal of Water, Sanitation and Hygiene for Development 13 (11): 875--884.
+
+Bartram, J., and S. Cairncross. 2010. "Hygiene, Sanitation, and Water: Forgotten Foundations of Health." PLoS Medicine 7 (11): e1000367.
+
+Becker, G. S. 1964. Human Capital: A Theoretical and Empirical Analysis, with Special Reference to Education. New York: Columbia University Press.
+
+Becker, G. S. 1965. "A Theory of the Allocation of Time." The Economic Journal 75 (299): 493--517.
+
+Belay, D. G., M. H. Asratie, F. M. Aragaw, N. T. Tsega, M. Endalew, and M. Gashaw. 2022. "Open Defecation Practice and Its Determinants among Households in Sub-Saharan Africa: Pooled Prevalence and Multilevel Analysis of 33 Sub-Saharan Africa Countries Demographic and Health Survey." Tropical Medicine and Health 50 (1): 28.
+
+Berendes, D. M., A. E. Kirby, J. A. Clennon, C. Agbemabiese, J. A. Ampofo, G. E. Armah, K. M. Baker, et al. 2018. "Urban Sanitation Coverage and Environmental Fecal Contamination: Links between the Household and Public Environments of Accra, Ghana." PLoS ONE 13 (7): e0199304.
+
+Boone, C., P. Glick, and D. E. Sahn. 2011. "Household Water Supply Choice and Time Allocated to Water Collection: Evidence from Madagascar." The Journal of Development Studies 47 (12): 1826--1850.
+
+Briand, A., and A. Loyal. 2017. "La demande pour des services urbains d'eau potable: une analyse du consentement à payer des ménages bamakois et de quartiers précaires de Ouagadougou." Revue d'économie régionale et urbaine 2017 (1): 33--66.
+
+Cameron, L., A. Huang, P. Santos, and M. Thomas. 2025. "Behavioral Adaptation to Improved Environmental Quality: Evidence from a Sanitation Intervention." Health Economics 34 (11): 2037--2058.
+
+Cassivi, A., E. Tilley, E. O. D. Waygood, and C. Dorea. 2021. "Household Practices in Accessing Drinking Water and Post Collection Contamination: A Seasonal Cohort Study in Malawi." Water Research 189: 116607.
+
+Deaton, A. 2019. The Analysis of Household Surveys: A Microeconometric Approach to Development Policy. Reissue ed. Washington, DC: World Bank Publications.
+
+Deaton, A., and S. Zaidi. 2002. Guidelines for Constructing Consumption Aggregates for Welfare Analysis. LSMS Working Paper 135. Washington, DC: World Bank.
+
+Debreu, G. 1959. Theory of Value: An Axiomatic Analysis of Economic Equilibrium. New Haven, CT: Yale University Press.
+
+Dhin Etia, F. C., G. Mvogo, and B. Honoré. 2022. "Les déterminants d'accès à l'eau potable au Cameroun." African Development Review 34 (1): 154--170.
+
+Dickin, S., L. Segnestam, and M. Sou Dakouré. 2021. "Women's Vulnerability to Climate-Related Risks to Household Water Security in Centre-East, Burkina Faso." Climate and Development 13 (5): 443--453.
+
+Dos Santos, S., F. D. C. Ouédraogo, and A. B. Soura. 2015. "Water-Related Factors and Childhood Diarrhoea in African Informal Settlements: A Cross-Sectional Study in Ouagadougou (Burkina Faso)." Journal of Water and Health 13 (2): 562--574.
+
+Duflo, E., M. Greenstone, R. Guiteras, and T. Clasen. 2015. Toilets Can Work: Short and Medium Run Health Impacts of Addressing Complementarities and Externalities in Water and Sanitation. NBER Working Paper 21521. Cambridge, MA: National Bureau of Economic Research.
+
+Ezenwaka, U., O. Onwujekwe, C. Nwokolo, and N. T. de Siqueira Filha. 2025. "Examining Households' Expenditure Patterns on Water, Sanitation, and Hygiene Services in Urban Slums in Southeast Nigeria." Frontiers in Water 7: 1632720.
+
+Gaffan, N., A. Kpozèhouen, C. Dégbey, Y. Glèlè Ahanhanzo, R. Glèlè Kakaï, and R. Salamon. 2022. "Household Access to Basic Drinking Water, Sanitation and Hygiene Facilities: Secondary Analysis of Data from the Demographic and Health Survey V, 2017--2018." BMC Public Health 22: 1345.
+
+Graham, J. P., M. Hirai, and S.-S. Kim. 2016. "An Analysis of Water Collection Labor among Women and Children in 24 Sub-Saharan African Countries." PLoS ONE 11 (6): e0155981.
+
+Grossman, M. 2000. "The Human Capital Model." In Handbook of Health Economics, Vol. 1, edited by A. J. Culyer and J. P. Newhouse, 347--408. Amsterdam: Elsevier.
+
+Hainmueller, J. 2012. "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies." Political Analysis 20 (1): 25--46.
+
+Hirschman, A. O. 1958. The Strategy of Economic Development. New Haven, CT: Yale University Press.
+
+Hone, Z., and S. Marisennayya. 2019. "Determinants of Household Consumption Expenditure in Debremarkos Town, Amhara Region, Ethiopia." American Academic Scientific Research Journal for Engineering, Technology, and Sciences 62 (1): 124--144.
+
+Hussain, M. M., A. Iqbal, and S. J. Abbas. 2025. "Water, Sanitation, Hygiene Facilities and Economic Well-Being: A Multilevel and Spatial Analysis in Punjab, Pakistan." Journal of International Development 37 (2): 405--419.
+
+Hutton, G. 2013. "Global Costs and Benefits of Reaching Universal Coverage of Sanitation and Drinking-Water Supply." Journal of Water and Health 11 (1): 1--12.
+
+Hutton, G., and C. Chase. 2016. "The Knowledge Base for Achieving the Sustainable Development Goal Targets on Water Supply, Sanitation and Hygiene." International Journal of Environmental Research and Public Health 13 (6): 536.
+
+Kelly, E., K. F. Shields, R. Cronk, K. Lee, N. Behnke, T. Klug, and J. Bartram. 2018. "Seasonality, Water Use and Community Management of Water Systems in Rural Settings: Qualitative Evidence from Ghana, Kenya, and Zambia." Science of the Total Environment 628--629: 715--721.
+
+Khandker, S. R., D. F. Barnes, and H. A. Samad. 2012. "Are the Energy Poor Also Income Poor? Evidence from India." Energy Policy 47: 1--12.
+
+Khandker, S. R., H. A. Samad, R. Ali, and D. F. Barnes. 2014. "Who Benefits Most from Rural Electrification? Evidence in India." The Energy Journal 35 (2): 75--96.
+
+Lanjouw, P., and M. Ravallion. 1995. "Poverty and Household Size." The Economic Journal 105 (433): 1415--1434.
+
+Lee, K., E. Miguel, and C. Wolfram. 2020. "Experimental Evidence on the Economics of Rural Electrification." Journal of Political Economy 128 (4): 1523--1565.
+
+Li, S., A. Gong, Y. Yin, and Q. Su. 2024. "Spatiotemporal Characteristics and Socioeconomic Inequalities in Water, Sanitation, and Hygiene Access in China from 2000 to 2020: Analysis of Data from Three National Censuses." BMC Public Health 24 (1): 3250.
+
+Marmot, M. 2005. "Social Determinants of Health Inequalities." The Lancet 365 (9464): 1099--1104.
+
+Mignouna, D. B., T. Abdoulaye, A. Alene, V. M. Manyong, P. N. Dontsop, J. H. Ainembabazi, and R. Asiedu. 2015. "A Microeconometric Analysis of Household Consumption Expenditure Determinants in Yam-Growing Areas of Nigeria and Ghana." Tropicultura 33 (3): 226--237.
+
+Mngadi, L. C., D. F. Cuadros, F. Tanser, J. K. Burns, R. Slotow, and A. Tomita. 2023. "Water, Sanitation and Depression in Rural Communities: Evidence from Nationally Representative Study Data in South Africa." Psychology, Health and Medicine 28 (9): 2441--2449.
+
+Morakinyo, O. M., S. A. Adebowale, and E. O. Oloruntoba. 2015. "Wealth Status and Sex Differential of Household Head: Implication for Source of Drinking Water in Nigeria." Archives of Public Health 73 (1): 58.
+
+Niankara, I. 2019. "Gender Inequality in Literacy Status and Its Effects on Households' Economic Well-Being in Burkina Faso: A Semi-Parametric Bivariate Sample Selection Modelling Approach." International Journal of Economics and Business Research 17 (2): 218--242.
+
+Niankara, I., T. D. Zoungrana, and R. I. Traoret. 2023. "Health and Environmental Consciousness Effects of Wealth in Low Income Countries: Evidence from Households' Energy, Water, and Sanitation Services Consumption in Burkina Faso." International Journal of Economic Policy in Emerging Economies 17 (3): 307--332.
+
+Oster, E. 2019. "Unobservable Selection and Coefficient Stability: Theory and Evidence." Journal of Business and Economic Statistics 37 (2): 187--204.
+
+Pachauri, S., A. Mueller, A. Kemmler, and D. Spreng. 2004. "On Measuring Energy Poverty in Indian Households." World Development 32 (12): 2083--2104.
+
+Peters, J., and M. Sievert. 2016. "Impacts of Rural Electrification Revisited: The African Context." Journal of Development Effectiveness 8 (3): 327--345.
+
+Peters, J., M. Sievert, and M. A. Toman. 2019. "Rural Electrification through Mini-Grids: Challenges Ahead." Energy Policy 132: 27--31.
+
+Pigou, A. C. 1920. The Economics of Welfare. London: Macmillan.
+
+Prüss-Üstün, A., J. Wolf, J. Bartram, T. Clasen, O. Cumming, M. C. Freeman, B. Gordon, P. R. Hunter, K. Medlicott, and R. Johnston. 2019. "Burden of Disease from Inadequate Water, Sanitation and Hygiene for Selected Adverse Health Outcomes: An Updated Analysis with a Focus on Low- and Middle-Income Countries." International Journal of Hygiene and Environmental Health 222 (5): 765--777.
+
+Pusok, K. 2016. "Public-Private Partnerships and Corruption in the Water and Sanitation Sectors in Developing Countries." Political Research Quarterly 69 (4): 678--691.
+
+Ravallion, M. 1991. Poverty Comparisons: A Guide to Concepts and Methods. LSMS Working Paper 88. Washington, DC: World Bank.
+
+Rawls, J. 1971. A Theory of Justice. Cambridge, MA: Harvard University Press.
+
+Rigby, R. A., and D. M. Stasinopoulos. 2005. "Generalized Additive Models for Location, Scale and Shape." Journal of the Royal Statistical Society: Series C 54 (3): 507--554.
+
+Robins, J. M., A. Rotnitzky, and L. P. Zhao. 1994. "Estimation of Regression Coefficients When Some Regressors Are Not Always Observed." Journal of the American Statistical Association 89 (427): 846--866.
+
+Rosenbaum, P. R. 2002. Observational Studies. 2nd ed. New York: Springer.
+
+Rosenbaum, P. R., and D. B. Rubin. 1983. "The Central Role of the Propensity Score in Observational Studies for Causal Effects." Biometrika 70 (1): 41--55.
+
+Rosenstein-Rodan, P. N. 1943. "Problems of Industrialisation of Eastern and South-Eastern Europe." The Economic Journal 53 (210--211): 202--211.
+
+Russell, J., A. Lechner, Q. Hanich, A. Delisle, B. Campbell, and K. Charlton. 2018. "Assessing Food Security Using Household Consumption Expenditure Surveys (HCES): A Scoping Literature Review." Public Health Nutrition 21 (12): 2200--2210.
+
+Samuelson, P. A. 1954. "The Pure Theory of Public Expenditure." The Review of Economics and Statistics 36 (4): 387--389.
+
+Sen, A. 1999. Development as Freedom. Oxford: Oxford University Press.
+
+Shabbar, S., and N. Faraz. 2026. "From Buckets to Better Meals: Piped Water Access and Household Food Consumption in Pakistan." Asian Development Review 43 (1): 207--235.
+
+Sharma Waddington, H., E. Masset, S. Bick, and S. Cairncross. 2023. "Impact on Childhood Mortality of Interventions to Improve Drinking Water, Sanitation, and Hygiene (WASH) to Households: Systematic Review and Meta-Analysis." PLoS Medicine 20 (4): e1004215.
+
+Shimamura, Y., S. Shimizutani, S. Taguchi, and H. Yamada. 2025. "Improved Access to Safe Water: Effects on Adult Health and Time Allocation in Rural Zambia." Journal of Development Effectiveness 17 (3): 362--381.
+
+Totouom, A. 2020. "Determinants of Pipe-Borne Water Consumption by Urban Households in Cameroon." Mondes en Développement 190 (2): 151--170.
+
+Tuyet-Hanh, T. T., J. K. Lee, J. Oh, H. Van Minh, C. O. Lee, L. T. Hoan, V. M. Nam, and T. K. Long. 2016. "Household Trends in Access to Improved Water Sources and Sanitation Facilities in Vietnam and Associated Factors: Findings from the Multiple Indicator Cluster Surveys, 2000--2011." Global Health Action 9 (1): 29434.
+
+Van de Walle, D., M. Ravallion, V. Mendiratta, and G. Koolwal. 2013. Long-Term Impacts of Household Electrification in Rural India. World Bank Policy Research Working Paper 6527. Washington, DC: World Bank.
+
+WHO (World Health Organization). 2025. Progress on Household Drinking Water, Sanitation and Hygiene 2000--2024: Special Focus on Inequalities. Geneva: World Health Organization and UNICEF.
+
+Wolf, J., A. Prüss-Üstün, O. Cumming, J. Bartram, S. Bonjour, S. Cairncross, T. Clasen, et al. 2014. "Assessing the Impact of Drinking Water and Sanitation on Diarrhoeal Disease in Low- and Middle-Income Settings: Systematic Review and Meta-Regression." Tropical Medicine and International Health 19 (8): 928--942.
+
+Wood, S. N. 2017. Generalized Additive Models: An Introduction with R. 2nd ed. Boca Raton, FL: Chapman and Hall/CRC.
+
+World Bank. 2024. Poverty, Shared Prosperity, and Equity Update: Burkina Faso. Washington, DC: World Bank.
+
+Zoungrana, T. D. 2021. "Les déterminants du choix d'approvisionnement en eau potable des ménages ruraux de la commune de Koudougou au Burkina Faso." Économie rurale 377 (3): 65--81.
+
+:::
+
+## Appendix {#appendix}
+
+::: {.tbl-wrap}
+
+| **Term** | **edf** | **Ref. df** | **F** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| ***Smooth terms, mean equation*** |  |  |  |  |
+| s(Age of head) | 1.60 | 2.01 | 8.43 | \< 0.001 |
+| s(Religion), random effect | 2.81 | 4.00 | 16.35 | 0.009 |
+| s(Branch of activity), random effect | 10.48 | 11.00 | 98.74 | \< 0.001 |
+| s(Region), random effect | 11.76 | 12.00 | 73.61 | \< 0.001 |
+| ***Dispersion equation (coefficient; implied SD multiplier)*** |  |  |  |  |
+| Intercept | −0.830 | 0.436 |  |  |
+| Rural | −0.072 | 0.931 |  |  |
+| Round 2021 | 0.016 | 1.017 |  |  |
+| Regional contrasts (12) | −0.062 to 0.201 | 0.940 to 1.222 |  |  |
+
+: **Table A1.** Smooth terms and dispersion equation
+
+:::
+
+::: {.tbl-notes}
+*Notes: edf = effective degrees of freedom. The near-linear age profile (edf 1.60) replaces the edf ≈ 9 reported in earlier analysis of these data, which was an artefact of fitting the spline on raw rather than normalised sampling weights. For the dispersion equation the second and third columns report the coefficient on the log standard deviation and its exponential; no inference is attached, because a cluster-robust sandwich is not available in closed form for the two-parameter family.*
+:::
+
+::: {.tbl-wrap}
+
+| **Group** | **Stratum** | **Households (N)** | **Headcount, population-weighted (%)** | **Headcount, household-weighted (%)** | **Mean real consumption per capita (FCFA)** |
+| :----- | :----- | -----: | -----: | -----: | -----: |
+| National | All | 14,186 | 42.3 | 33.3 | 327,720 |
+| Round | 2018 | 7,010 | 41.4 | 31.5 | 299,570 |
+| Round | 2021 | 7,176 | 43.2 | 35.0 | 354,215 |
+| Location | Urban | 6,494 | 15.0 | 10.5 | 524,286 |
+| Location | Rural | 7,692 | 51.9 | 43.3 | 258,612 |
+| Location × round | Urban 2018 | 3,149 | 13.1 | 9.0 | 510,349 |
+| Location × round | Rural 2018 | 3,861 | 51.1 | 41.8 | 226,779 |
+| Location × round | Urban 2021 | 3,345 | 16.6 | 12.1 | 537,072 |
+| Location × round | Rural 2021 | 3,831 | 52.7 | 44.8 | 288,844 |
+
+: **Table A2.** Poverty headcount decomposition
+
+:::
+
+::: {.tbl-notes}
+*Notes: Headcounts against the national poverty line of the survey year (194,629 FCFA in 2018, 247,862 in 2021). Population weighting uses the sampling weight times household size and reproduces the published national series; household weighting does not. Rural households account for 74.0 percent of the population and 90.8 percent of people living in poverty.*
+:::
+
+**Table A3. Covariate balance, year-round water versus no improved source, and complete sanitation versus no dimension satisfied (standardised mean differences before and after matching).**
+
+Both balance tables, computed on a common denominator before and after matching for the full covariate set, are reported in the replication output files A3_balance.csv and A3_ATT_table.csv. The worst absolute standardised difference after matching is 0.135 for the water contrast and 0.305 for the complete-sanitation contrast, and it exceeds the 0.10 convention in every contrast in Table 7. Entropy balancing attains exact mean and second-moment balance in both cases (maximum residual imbalance below 10⁻⁶). Full Rosenbaum bound schedules are in A3_rosenbaum_bounds.csv, Oster bounds in A3_oster_bounds.csv, the variable-provenance manifest in A3_variable_manifest.csv and the measurement audit in A3_measurement_audit.csv.
+
+
+## Corrections in the online version {#corrections}
+
+This version corrects the manuscript (29 December 2026): Table 1 and Section 4.1, comparable AIC values; Table A1, range of the regional contrasts, which now includes the Cascades region. The main findings are unchanged.

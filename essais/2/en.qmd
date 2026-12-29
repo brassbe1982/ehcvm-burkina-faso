@@ -1,0 +1,839 @@
+---
+title: "Electricity Service configurations and the joint composition of household food and non-Food spending in Burkina Faso: evidence from semiparametric bivariate copula modelling"
+lang: en
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Saaba
+        country: Burkina Faso
+    corresponding: true
+  - name: Tibi Didier Zoungrana
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Saaba
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abu Dhabi
+        country: United Arab Emirates
+abstract: |
+  Evaluations of electrification typically compare connected with unconnected households and model one expenditure outcome at a time. Where grids are unreliable and off-grid markets are expanding, both simplifications obscure welfare. We classify households into mutually exclusive electricity service configurations defined by grid connection, regular grid use and off-grid sources. Using 14,186 households from 1,185 enumeration areas in the 2018 and 2021 rounds of Burkina Faso's Harmonized Living Conditions Survey (*EHCVM*), we estimate a semiparametric bivariate Gaussian copula with log-normal margins, jointly explaining real food and non-food expenditure per adult equivalent and permitting direct tests of the difference between the two differentials. Differentials are large and asymmetric: relative to households without electricity, off-grid-only households spend 15.4% more on food and 30.4% more on non-food, whereas households connected to and regularly using the grid show differentials of 45.5% and 105.4%. The largest non-food differential (139.9%) occurs among households combining an irregular grid connection with off-grid back-up. Food and non-food expenditure exhibit substantial positive dependence (θ = 0.556; Kendall's τ = 0.375). Across configurations with adequate common support, non-food differentials significantly exceed food differentials, by ratios of 1.98, 2.32 and 3.06, consistent with Engel's law. The findings are robust to propensity-score matching, entropy balancing, doubly robust estimation and sensitivity analyses for unobserved selection. We find no statistically supported rural attenuation. The results argue for distinguishing nominal access from service configuration, and for policies that pair connection expansion with supply reliability and with support for households' capacity to convert electricity into productive use.
+keywords:
+  - "Electricity access"
+  - "electricity service configurations"
+  - "household consumption"
+  - "food and non-food expenditure"
+  - "semiparametric copula model"
+  - "Burkina Faso"
+description: "Evaluations of electrification typically compare connected with unconnected households and model one expenditure outcome at a time. Where grids are unreliable and off-grid markets are expanding, both simplifications obscure welfare. We classify households into mutually exclusive electricity…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Working paper"
+  issued: 2026
+  language: en
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/en.html
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Contents
+body-classes: article-page
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/">
+---
+::: {.essai-bandeau}
+**Essay 2. Working paper, not peer reviewed.** JEL codes: O13; Q41; D12; I31; C31. [French version](index.qmd) · [All essays](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+Universal access to affordable, reliable, and modern energy, enshrined in Sustainable Development Goal 7 (SDG 7), is central to household welfare and structural transformation in developing economies (Bayale & Tchagnao, 2021; Strmota & Ivanda, 2022). Electrification enhances agricultural and non-agricultural productivity, promotes economic diversification, and reduces dependence on inefficient traditional energy sources (Nguyen & Su, 2021; Trotter, 2016). At the household level, reliable electricity also supports human capital development, health, education, gender equality, and social inclusion (Acheampong et al., 2024; Winther et al., 2017; Zhao & Wu, 2024).
+
+Despite these benefits, global electricity access remains profoundly unequal. Approximately 750 million people lacked electricity in 2022, more than 80% of them in sub-Saharan Africa (International Energy Agency \[IEA\], 2024). While electrification rates approach 98% in most developing regions, sub-Saharan Africa achieved only 51% coverage in 2022 (World Bank, 2024). Between 2010 and 2022, the region's un-electrified population increased from 566.1 million to 571.1 million, raising its share of the global deficit from 49.6% to 83.3% (IEA, IRENA, UNSD, World Bank, & WHO, 2024). Without accelerated progress, nearly 660 million people could remain without electricity by 2030 (World Health Organization \[WHO\], 2023).
+
+Beyond connection rates, an important question concerns how electrification reshapes household expenditure. Although early quasi-experimental studies documented substantial effects on employment, productivity, and income generation (Dinkelman, 2011; Khandker et al., 2013), more recent experiments in sub-Saharan Africa report comparatively modest short-run expenditure effects (Lee et al., 2020; Lenz et al., 2017; Peters & Sievert, 2016). This apparent discrepancy underscores the importance of distinguishing nominal grid connection from the effective quality of electricity services, including capacity, duration, reliability, and access to complementary off-grid technologies (Bhatia & Angelou, 2015; Blimpo & Cosgrove-Davies, 2019).
+
+The mechanisms linking electricity to household food and non-food expenditure can be understood through Becker's (1965) household production framework, in which households combine market goods and domestic time to generate utility. Electrification operates through two principal channels. First, an *energy substitution effect* arises when electricity replaces costly traditional fuels and lighting technologies, releasing resources for food diversification, healthcare, education, and asset accumulation. Second, an *endogenous time-reallocation effect* emerges as electric lighting and appliances increase domestic productivity, freeing time for paid employment and other income-generating activities and thereby expanding household purchasing power.
+
+Consumption responses may also reflect social comparison and behavioral preferences. Under Duesenberry's (1949) relative income hypothesis, consumption choices depend partly on prevailing social norms and reference-group living standards. Electricity-enabled exposure to television, digital media, and the internet may consequently reshape aspirations and increase demand for higher-quality or non-essential goods. Similarly, Veblen's (1899) theory of conspicuous consumption suggests that households may prioritize visible modern durables to signal social status.
+
+Empirically identifying these expenditure responses is challenging because food and non-food allocations are jointly constrained by household budgets, while single-outcome models overlook their structural dependence (Lenz et al., 2017; Van de Walle et al., 2020). Causal inference is further complicated by household self-selection into electricity access, utilities' potentially strategic infrastructure placement, and localized macroeconomic shocks (Ackom et al., 2020; Bridge et al., 2016).
+
+Burkina Faso provides a particularly relevant setting for investigating these issues. National electrification remains limited, at an estimated 21.44%, with substantial spatial disparities: urban access reaches 67.4%, compared with approximately 2% in rural areas (African Development Bank \[AfDB\], 2024; Ouaro, 2020). These inequalities reflect historically urban-biased infrastructure investment, fiscal constraints, regional insecurity, and population growth of 3.1% (INSD, 2022). Households allocate an average of 54% of their resources to food, while electrified and urban households devote relatively larger shares to non-food consumption (INSD, 2021; Blimpo & Cosgrove-Davies, 2019; Lee et al., 2020). Nevertheless, localized evidence on these relationships remains limited and methodologically fragmented (Barry et al., 2023).
+
+Therefore, using nationally representative data from the 2018 and 2021 rounds of the *Enquête Harmonisée sur les Conditions de Vie des Ménages* (EHCVM), covering 14,186 households across 1,185 enumeration areas, this study asks: *How do distinct electricity service configurations affect the joint structure of household food and non-food expenditure in Burkina Faso, and how do these effects vary between urban and rural areas?*
+
+The study makes five contributions. *First*, it moves beyond the binary connected--unconnected distinction by constructing six mutually exclusive electricity service configurations from grid connection, regular grid use, and off-grid technology utilization. This framework distinguishes off-grid solar kits and generators from reliable grid access and identifies households using off-grid technologies to compensate for grid outages, responding to calls for greater attention to service quality and reliability (Bridge et al., 2016; Ackom et al., 2020). *Second*, it employs semiparametric bivariate copula models with log-normal margins to jointly estimate food and non-food expenditure and recover their latent residual dependence under a common budget constraint (Marra & Radice, 2017; Deaton and Zaidi, 2002; Jalan and Ravallion, 1997; Niankara, 2023). *Third*, it formally tests the *Engel composition prediction* that electricity access increases non-food expenditure proportionally more than food expenditure. By deriving the cross-equation covariance of the estimated expenditure differentials, the analysis avoids the invalid independence assumption implicit in separate single-equation comparisons. The estimated correlations between differentials range from 0.33 to 0.72 across resamples, implying that ignoring their dependence can overstate the standard error of their difference by up to a factor of 1.9. *Fourth*, the study addresses non-random electricity allocation through propensity-score matching with a tight caliper, entropy balancing, doubly robust estimation, Oster (2019) coefficient-stability bounds, and Rosenbaum (2002) bounds, while reporting common support and residual imbalance diagnostics. *Finally*, it controls for localized natural shocks, including droughts and floods, which affect both purchasing power and agricultural own-production in Sahelian economies.
+
+Subject to the selection framework, with estimates interpreted as robust upper bounds where positive selection persists, three principal findings emerge. *First*, non-food expenditure differentials are approximately twice those for food across viable electricity service configurations, supporting the Engel composition prediction. *Second*, regular grid access generates substantially larger expenditure differentials than off-grid-only alternatives. *Third*, the largest non-food differential occurs among households combining irregular grid access with solar or generator backups, highlighting the economic burden of unreliable supply and costly self-provision (Chakravorty et al., 2014; Steinbuks & Foster, 2010). Finally, directly estimated structural interactions provide no empirical evidence that these expenditure differentials are systematically weaker in rural areas.
+
+The remainder of the paper is organized as follows. Section 2 reviews the related literature on electrification and welfare, reliability and self-generation, and the joint modelling of expenditure. Section 3 develops the household-production framework and its testable predictions, Section 4 the data and the construction of the configurations, and Section 5 the empirical strategy. Section 6 reports the results, Section 7 discusses mechanisms and limitations, and Section 8 concludes with policy implications.
+
+## 2. Related literature {#s-2}
+
+### 2.1 From connections to service {#s-2-1}
+
+The first generation of electrification studies established that grid access can move real outcomes. Dinkelman (2011) exploits the gradient of South Africa's rollout to identify large gains in female employment; Khandker et al. (2013) find welfare gains in Vietnam; van de Walle et al. (2017) document long-term gains in rural India. The second generation, built on randomized and quasi-randomized variation in sub-Saharan Africa, reports much smaller effects. For instance, Lee et al. (2020) find no detectable medium-run consumption or asset gains from subsidized connections in rural Kenya; while Lenz et al. (2017) find that Rwandan households gain principally in lighting and time use. Additional studies of basic off-grid solar find improvements in lighting and modest savings with limited income effects (Grimm et al., 2017; Aklin et al., 2017).
+
+The emerging reconciliation is that connection is a poor proxy for service. In fact, Peters and Sievert (2016) argue that consumption responses depend on whether electricity becomes productive, and that the binding constraint is the emergence of home-based enterprise (e.g. tailoring, welding, refrigeration for resale, phone charging) rather than the connection itself. Similarly, Blimpo and Cosgrove-Davies (2019) make the complementary-factors argument systematically for sub-Saharan Africa, while Blimpo et al. (2020) quantify the demand side, showing that income level and regularity, housing quality and community infrastructure account for more than two-fifths of the regional access gap. The measurement counterpart is the Multi-Tier Framework, which replaces the binary with a graded index over capacity, duration, reliability, quality, affordability, legality and health (Bhatia & Angelou, 2015). In this regard, Chakravorty et al. (2014) give the empirical case for grading directly in rural India, where the gains from electrification scale with hours of supply, not with connection status.
+
+This extent literature establishes the value of service attributes, although it is slower to supply household-level measures that separate them, and slower still in West Africa, where survey instruments rarely distinguish a connection from its regular use or from an off-grid substitute. That is the measurement gap this paper's taxonomy addresses.
+
+### 2.2 Reliability, self-generation and defensive expenditure {#s-2-2}
+
+Where supply is unreliable, agents who can afford to do so buy their way around it, and the expenditure this generates is a cost rather than a benefit. The firm-level evidence is well developed; for example, Steinbuks and Foster (2010) model when African firms choose in-house generation, while Alby et al. (2013) document how operating under electricity constraints shapes firm behavior and entry. The household-level evidence however is thinner but points the same way and is more directly relevant here. For instance, using Ethiopian data and a generalized propensity score, Meles (2020) estimates that urban households' defensive spending against outages reaches some US\$14.8 million a month, with a further US\$6.2 million in stated willingness to pay for improved supply, and concludes that connection is not sufficient without reliability. Similarly, Oseni (2017) finds that Nigerian households with self-generation are willing to pay *more* for reliable service than households without it, and that their valuations track the fuel costs of self-generation.
+
+Two implications follow for the present paper. The first is that self-insuring households should display an expenditure signature distinct from both the unconnected and the reliably connected, concentrated in the budget component that contains energy and equipment. The second is that this signature is ambiguous in welfare terms: higher measured spending by such households reflects a deadweight cost of unreliability at least as much as a gain from access. Separating the two requires expenditure data disaggregated below the non-food aggregate, which few household surveys in the region provide.
+
+### 2.3 What electricity does to the food margin: three competing predictions {#s-2-3}
+
+The effect of electrification on *food* expenditure is theoretically ambiguous because increased purchasing power and improved food-consumption efficiency can operate simultaneously. The *income prediction* holds that electrification increases food expenditure through savings on traditional energy sources, additional income-generating opportunities, and improved food preservation. Evidence from rural Senegal supports this channel: grid-connected households exhibit higher food and non-food expenditure, although the corresponding expenditure response to off-grid solar is concentrated in non-food consumption (Magbondé et al., 2024). More broadly, Candelise et al. (2021) distinguish the immediate effects of energy access on food availability and utilization from income-mediated effects, finding that the former account for most of the estimated relationship between electricity access and food security. Recent evidence from rural electrification in Togo (Akakpo, 2025), as well as Zambia, Malawi, and Uganda (Most et al., 2025) similarly links electrification to increased household consumption expenditure, and food security.
+
+The competing *efficiency prediction* holds that electrification may improve food consumption without increasing food outlay. Better storage can facilitate bulk purchasing, reduce purchase frequency, and improve the utilization of perishable foods. Evidence from Sri Lanka indicates that electricity-connected, low-income households may spend less on food than comparable households without electricity, consistent with food-consumption economies of scale (Jayasinghe, 2024). Household-level evidence from Ghana likewise identifies improved storage as a potential means of reducing food expenditure and wastage, although affordability and the cost of operating refrigeration remain important constraints (Afriyie et al., 2023). Importantly, refrigeration does not guarantee efficiency gains: evidence from rural China suggests that refrigerator use can increase household food waste when greater storage encourages excess food accumulation (Zhao et al., 2025). The efficiency prediction is therefore conditional on effective appliance use, household purchasing behavior, and the costs of electricity and storage.
+
+Finally, the *constrained-transition prediction* implies limited expenditure adjustment where access to modern energy does not translate into effective substitution or productive appliance use. The energy-ladder model has long been challenged by evidence of fuel stacking rather than complete switching (Masera et al., 2000; van der Kroon et al., 2013). Subsequent studies reinforce the persistence of multiple-fuel use and the behavioral barriers to abandoning traditional energy sources (Shankar et al., 2020; Perros et al., 2022). Appliance ownership and service capacity further condition the realization of either income or efficiency gains.
+
+These mechanisms imply distinct empirical patterns across electricity-service configurations: a positive food differential increases with service depth, supporting the income prediction; a flat or negative food differential alongside improved non-food expenditure is consistent with the efficiency prediction; and negligible changes in both margins are consistent with constrained transition. Discriminating among these explanations requires joint estimation and formal comparison of food and non-food expenditure responses (see section 6.3), rather than separate single-equation assessments.
+
+### 2.4 Joint modelling of budget components {#s-2-4}
+
+Consumption components are chosen simultaneously under a common budget constraint, so their unobserved determinants are linked, and their conditional distributions are not independent (Deaton, 1997; Deaton & Zaidi, 2002). Copula regression accommodates this by separating the specification of each marginal distribution from the specification of the dependence between them, following Sklar's theorem (Trivedi & Zimmer, 2007). Marra and Radice (2017) extend the approach to bivariate copula additive models for location, scale and shape, allowing penalized splines in each margin alongside an explicit association parameter; Niankara (2023) builds on this latter framework to explore household food and non-food consumption expenditures as spatially interdependent processes within the West African Economic and Monetary Union, using bivariate Gaussian copula modelling of data collected from 59,318 households across eight countries. The research reveals significant spatial heterogeneity in consumption patterns, with no evidence of cross-sectional convergence between WAEMU members. Similarly, Velásquez-Giraldo et al. (2018) demonstrate the gains in an applied demand setting, showing that modelling the shape of budget-share distributions through a copula improves fit over conventional demand-system estimation.
+
+For the current study, the copula delivers three things that a system of separate equations does not. It estimates the electricity differentials for both components within one likelihood. It recovers the residual dependence between them, which is informative about common unobserved determinants such as permanent income. This is a property exploited by the paper, as it makes the cross-equation covariance of the two differentials available, so that a claim about their *relative* magnitude becomes testable rather than merely assertable. The semiparametric form matters for a second reason: the association between electricity access and expenditure plausibly varies with the life-cycle position of the household and with location, and penalized splines accommodate those gradients without imposing a functional form.
+
+### 2.5 Position of this paper {#s-2-5}
+
+Relative to the extent literature, the paper makes three displacements. Against the connection-versus-no-connection designs of Dinkelman (2011), Khandker et al. (2013) and Lee et al. (2020), we estimate over a six-state service taxonomy that identifies self-insuring households separately, giving the graded-access argument of Bhatia and Angelou (2015) and Chakravorty et al. (2014) a household-level empirical counterpart in a West African setting. Against the firm-centred reliability literature of Steinbuks and Foster (2010) and Alby et al. (2013), and alongside the household studies of Meles (2020) and Oseni (2017), we identify the expenditure signature of self-insurance in a nationally representative sample and show that its *composition*, not only its level, differs from that of reliably connected households. And against the single-equation Engel designs that dominate the welfare literature, we estimate the two margins jointly and test the compositional prediction formally, using a cross-equation covariance that separate estimation cannot provide.
+
+## 3. Conceptual framework {#s-3}
+
+The framework is a household-production model in the sense of Becker (1965), augmented in two ways: an energy service of variable quality enters the production technology as a productivity shifter, and the household's capacity to obtain that service is itself the outcome of a capability-conversion process in the sense of Sen (1999). The first augmentation generates the composition prediction that the econometrics tests; the second determines the functional form of the empirical index. We set out the model in enough detail to make both links explicit, because the specification in Section 5 is not a free choice but a consequence of this structure.
+
+### 3.1 Household production with an energy service {#s-3-1}
+
+A household $h$ derives utility from market consumption and from home-produced commodities. Partition market consumption into food and non-food,
+
+$$C_{h} = \left( C_{h,\text{food}},\, C_{h,\text{nonfood}} \right)' \in \mathbb{R}_{+}^{2},\tag{1}$$
+
+and let $F_{h} \in \mathbb{R}_{+}^{M}$ collect the functionings the household achieves, including being nourished, being in health, and being able to study after dark. Utility is
+
+$$U_{h} = U\left( C_{h},F_{h} \right),\tag{2}$$
+
+assumed continuous, twice continuously differentiable, strictly increasing in both arguments and quasi-concave, so that the first-order conditions below characterize a maximum and the demand correspondence is single-valued. Household achieved functionings are produced, not purchased:
+
+$$F_{h} = \phi\left( G_{h},T_{h},S_{h} \right),\tag{3}$$
+
+where $G_{h}$ is a vector of market inputs, $T_{h}$ is time devoted to home production, and $S_{h}$ indexes the electricity service the household commands. The associated technology $\phi$ is increasing and concave in $\left( G_{h},T_{h} \right)$ and increasing in $S_{h}$:
+
+$$\frac{\partial\phi}{\partial G_{h}} > 0,\quad\frac{\partial\phi}{\partial T_{h}} > 0,\quad\frac{\partial\phi}{\partial S_{h}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{h}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{h}^{2}} < 0.\tag{4}$$
+
+The substantive content of the framework is not the third inequality in (4) but a cross-partial:
+
+$$\frac{\partial^{2}\phi}{\partial T_{h}\,\partial S_{h}} > 0.\tag{5}$$
+
+Electricity raises the *marginal product of time* in home production. An hour of cooking, studying or small-scale processing yields more with light and power than without. Condition (5) is what distinguishes a public service from an ordinary consumption good in this model, and it is the assumption from which the paper's composition prediction follows.
+
+### 3.2 The optimization problem and its first-order conditions {#s-3-2}
+
+Time is allocated between market work $T_{h}^{m}$, home production $T_{h}$ and leisure $T_{h}^{\mathcal{l}}$ out of an endowment $\bar{T}$:
+
+$$T_{h}^{m} + T_{h} + T_{h}^{\mathcal{l}} = \bar{T}.\tag{6}$$
+
+With wage $w_{h}$, non-labour income $N_{h}$, consumption prices $p$, input prices $q$ and a monetary cost of service access $\pi\left( S_{h} \right)$ comprising connection fees, tariffs and equipment, the money budget is $p'C_{h} + q'G_{h} + \pi\left( S_{h} \right) = w_{h}T_{h}^{m} + N_{h}$. Substituting $T_{h}^{m}$ from (6) gives the full-income constraint:
+
+$$p'C_{h} + q'G_{h} + w_{h}T_{h} + w_{h}T_{h}^{\mathcal{l}} + \pi\left( S_{h} \right) = \underset{M_{h}}{\underbrace{w_{h}\bar{T} + N_{h}}}.\tag{7}$$
+
+Equation (7) is the device that converts a time saving into a monetary benefit: home-production time is priced at its opportunity cost $w_{h}$, so any technology that economises on $T_{h}$ releases full income. Conditional on the configuration $S_{h}$, the household solves
+
+$$\max_{C_{h},\, G_{h},\, T_{h},\, T_{h}^{\mathcal{l}}}\mspace{6mu} U\left( C_{h},\,\phi\left( G_{h},T_{h},S_{h} \right) \right)\quad\text{subject to }(7),\tag{8}$$
+
+with multiplier $\lambda_{h}$ on the constraint. The interior first-order conditions are
+
+$$\frac{\partial U}{\partial C_{h}} = \lambda_{h}\, p,\quad\quad\frac{\partial U}{\partial F_{h}} \cdot \frac{\partial\phi}{\partial G_{h}} = \lambda_{h}\, q,\quad\quad\frac{\partial U}{\partial F_{h}} \cdot \frac{\partial\phi}{\partial T_{h}} = \lambda_{h}\, w_{h}.\tag{9}$$
+
+Dividing the second condition by the third eliminates both the marginal utility of functionings and the multiplier and yields the marginal rate of technical substitution in home production, $\left( \partial\phi/\partial G_{h} \right)/\left( \partial\phi/\partial T_{h} \right) = q/w_{h}$. Dividing the first by the third gives the allocation between purchased consumption and produced functionings:
+
+$$\frac{\partial U/\partial C_{h}}{\partial U/\partial F_{h}} = \frac{p}{w_{h}}\left( \frac{\partial\phi}{\partial T_{h}} \right)^{- 1}.\tag{10}$$
+
+Equation (10) is the pivot of the argument. At the optimum the household equates the marginal utility of a franc spent in the market to the marginal utility of a franc's worth of time invested in home production. By (5), a service upgrade raises $\partial\phi/\partial T_{h}$ and therefore *lowers* the right-hand side of (10) at the pre-existing allocation. The household reoptimizes, and the direction of the reallocation is what Section 6 measures.
+
+### 3.3 The value of access and the envelope result {#s-3-3}
+
+Let $\left( C_{h}^{*}\left( S_{h} \right),\, G_{h}^{*}\left( S_{h} \right),\, T_{h}^{*}\left( S_{h} \right) \right)$ solve (8) and define the conditional indirect utility
+
+$$\mathcal{V}_{h}\left( S_{h} \right) \equiv U\left( C_{h}^{*}\left( S_{h} \right),\,\phi\left( G_{h}^{*}\left( S_{h} \right),T_{h}^{*}\left( S_{h} \right),S_{h} \right) \right).\tag{11}$$
+
+By the envelope theorem the induced changes in the optimized choices contribute nothing at the margin, so
+
+$$\frac{\partial\mathcal{V}_{h}}{\partial S_{h}} = \lambda_{h}\left\lbrack \underset{MB_{h}}{\underbrace{\frac{1}{\lambda_{h}}\frac{\partial U}{\partial F_{h}}\frac{\partial\phi}{\partial S_{h}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{h}}{\underbrace{\frac{\partial\pi}{\partial S_{h}}}} \right\rbrack.\tag{12}$$
+
+The first bracketed term is the household's marginal willingness to pay for service quality, monetized by division by the marginal utility of income; the second is the marginal monetary cost. Since $\lambda_{h} > 0$, welfare rises with access whenever marginal benefit exceeds marginal cost. Define willingness to pay $B_{h}$ implicitly by $\mathcal{V}\left( \cdot \,,M_{h} - B_{h};\, S = 1 \right)\mathcal{= V}\left( \cdot \,,M_{h};\, S = 0 \right)$; it exists and is unique because $\mathcal{V}$ is continuous and strictly increasing in income. The household takes the configuration if and only if $B_{h} \geq \pi_{h}$, so the latent net benefit $S_{h}^{*} \equiv B_{h} - \pi_{h}$ governs the observed configuration (McFadden, 1973). Three implications matter for econometrics.
+
+*The configuration is chosen, not assigned.* $S_{h}^{*}$ depends on the same resources that determine consumption, so the regressor of interest is correlated with the error of any consumption equation. This is the formal basis for Sections 5.8 and 5.9 and the reason we do not present our estimates as causal without bounds.
+
+*Access is feasibility-constrained as well as price-constrained.* If the grid does not reach the locality, no value of $B_{h}$ delivers a connection. Formally $S_{h} \in \mathcal{A}_{h}$, where $\mathcal{A}_{h}$ is the locally available set, and $\mathcal{A}_{h}$ varies with region in a way that is not a household choice. This is why region enters the empirical specification as an unrestricted effect and why exact matching on region is imposed in Section 5.8.
+
+*Welfare may feed back onto the determinants of access.* Over time, households made better off by electrification acquire the resources that make a better configuration affordable. In a cross-section this loop cannot be broken by controls alone, which is why the sensitivity analysis of Section 5.9 is reported as part of the result rather than as a robustness appendix.
+
+### 3.4 Why electricity reallocates the budget: the two channels {#s-3-4}
+
+Condition (5) generates two distinct effects, and distinguishing them clarifies what the estimates can and cannot show.
+
+The *time-release effect* operates on the level of expenditure. Because electricity raises the productivity of home-production time, a given vector of functionings $F_{h}$ becomes attainable with less $T_{h}$. By (7), the released time can be sold at $w_{h}$, raising full income $M_{h}$ and therefore expenditure on *both* margins. If preferences are such that the income elasticity of non-food exceeds that of food (i.e. Engel's law), the proportional response of non-food exceeds that of food even though the channel is common to both.
+
+The *complementarity effect* operates on composition. Electricity renders productive certain market goods that were previously useless: refrigeration makes bulk food purchase viable, lighting makes evening activity possible, a charged phone makes market information accessible. This shifts the composition of $G_{h}$ toward electricity-complementary goods, which are predominantly non-food. The effect raises the derived demand for those goods directly, independently of any income gain.
+
+A third mechanism is a cost, not a benefit. Where supply is unreliable, a household that can afford to do so adds a back-up source, which raises $\pi\left( S_{h} \right)$ in (7) and shows up as energy spending inside the non-food aggregate. This coping cost is a deadweight loss relative to reliable service, yet it enters measured non-food expenditure with a positive sign --- a point we return to in Section 7, because it is the single most important limitation of what expenditure data can establish here.
+
+Two mechanisms from the consumption literature bear on composition and generate a prediction the Becker channels alone do not. Under a relative-income account (Duesenberry, 1949), consumption is set against the standard of a reference group, so newly electrified households may emulate the consumption patterns of already-electrified ones. This channel operates on visible, durable, non-food goods in particular, and implies a ratchet. Under a life-cycle account (Modigliani & Brumberg, 1954), a connection is partly an investment that opens future earning opportunities, which shifts current spending toward the durable, non-food margin. Both imply that the non-food response exceeds the food response for reasons other than Engel's law, and neither is separately identified in our data.
+
+### 3.5 Capability conversion and the form of the empirical index {#s-3-5}
+
+The willingness to pay $B_{h}$ is an increasing function of the household's capabilities $K_{h}$ (i.e. the real opportunities it commands) and a decreasing function of its binding constraints. Capabilities are themselves produced from observable resources $X_{h}$ (income, education, composition) and conversion factors $V_{h}$ (age, disability, gender norms, local infrastructure), as in Sen (1999). Specifying the conversion technology with constant elasticities,
+
+$$K_{h} = A\prod_{k = 1}^{K}\left( X_{h,k} \right)^{\alpha_{k}}\prod_{m = 1}^{P}\left( V_{h,m} \right)^{\gamma_{m}}\quad \Rightarrow \quad\ln K_{h} = lnA + \sum_{k = 1}^{K}\alpha_{k}\ln X_{h,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{h,m}.\tag{13}$$
+
+Equation (13) is the formal warrant for the linear index $\mathbf{x}_{i}'\mathbf{\beta}$ that appears in the empirical specification: log-capability is linear in the logarithms of resources and conversion factors. It also tells us precisely where that form fails. Where a conversion factor is *categorical and unordered* (e.g. region, religion, branch of activity), the constant-elasticity restriction is not merely restrictive but meaningless, since there is no logarithm of a region. The appropriate treatment replaces the corresponding term with an unrestricted function of the category. This is the theoretical warrant for the random-effect smooths of Section 5.2, and is part of the specification that the theory actually requires.
+
+### 3.6 Testable predictions {#s-3-6}
+
+The framework yields four predictions, which Section 6 confronts in order. First, the electricity differential is larger for non-food than for food spending (***P1*)**. By section 3.4 this follows from Engel's law operating on the time-release channel, reinforced by the complementarity and coping-cost channels. Formally, writing $\delta_{F,c}$ and $\delta_{NF,c}$ for the log differentials of configuration $c$, P1 is the inequality $\delta_{NF,c} > \delta_{F,c}$, a statement about a *difference of coefficients* whose test requires their covariance**.** Second, differentials increase with the quality of service: no electricity \< off-grid only \< regular grid use (***P2*).** Third, configurations combining an irregular grid connection with back-up display the largest *non-food* differentials, reflecting both the coping-cost channel and the selection of higher-income households into self-insurance *(**P3).*** Fourth, because the unobserved determinants of both budget components include permanent income, the residuals of the two margins are positively dependent: $\theta > 0$ *(**P4)**.*
+
+## 4. Data and measurement {#s-4}
+
+### 4.1 Data {#s-4-1}
+
+We use the Harmonized Survey on Household Living Conditions (EHCVM) for Burkina Faso, fielded by INSD in 2018/19 and 2021/22 with a stratified two-stage design and two visits per round. The pooled analytical sample contains 14,186 households drawn from 1,185 enumeration areas (585 in the first round, 600 in the second). No enumeration area appears in both rounds so the rounds are independent repeated cross-sections, pooled with round and wave fixed effects. The sampling weight averages 446.94 (SD 420.08) and sums to 6.340 million households; for estimation it is rescaled to average one.
+
+Expenditure aggregates follow the harmonized EHCVM methodology (Deaton & Zaidi, 2002). Food expenditure (*dali*) includes purchases, own production and gifts valued at local prices; non-food expenditure (*dnal*) includes energy, education, health, communication, durables (use value) and other items. Food accounts for 49.4% of total expenditure on average (weighted).
+
+The EHCVM welfare aggregate *pcexp* represents real consumption per capita, deflated spatially and temporally by INSD. We recover the implicit deflator as $\left( dtot/\text{household size} \right)/pcexp$ and apply it to the two components, so that both are expressed in constant 2018 prices and are comparable across rounds and regions, and expressed *per adult equivalent.* The study sample contains household size but no age-and-sex roster of household members, so a demographic equivalence scale (OECD, WAEMU or calorie-based) cannot be constructed from it. Therefore, we use the parametric scale of Deaton and Zaidi (2002), $\text{AE}_{i} = n_{i}^{\theta_{s}}$, with $\theta_{s} = 0.75$ as the main specification, which is the conventional value for Sub-Saharan Africa, and report $\theta_{s} = 0.5$ and $\theta_{s} = 1$ (per capita) as sensitivity in Section 6.6. Mean household size is 6.47 and mean adult equivalents 3.93. The choice of $\theta_{s}$ is immaterial for the two large configurations, whose percentage differentials vary by at most 0.8 percentage points across the three values; for the 149-household back-up configuration the non-food differential moves by 5.3 points (142.6% at $\theta_{s} = 0.5$ to 137.3% at $\theta_{s} = 1$), which is well inside its confidence interval.
+
+One decomposition the data do not permit should be stated at the outset. Because non-food spending includes the household's own energy outlay, part of the non-food differential is mechanically the cost of the electricity service itself rather than a welfare gain. Separating the two requires non-food spending net of energy, however our study sample carries only the non-food aggregate, not its components. We therefore cannot report the net-of-energy differential, and we flag this as an important extension worth revisiting in a prospective study with access to disaggregated expenditure data.
+
+### 4.2 Electricity service configurations {#s-4-2}
+
+We construct a three-digit code *(a, u, o)* from three binary indicators: *a* = connected to the SONABEL grid (*elec_ac*), *u* = regular use of grid electricity (*elec_ur*) and *o* = use of an off-grid source, solar or generator (*elec_ua*). This is the coding used to build the configuration variable in the study sample, and we verify it cell by cell against the three underlying indicators.
+
+Six of the eight logically possible configurations occur, and the reason is informative: *no household in the survey reports both regular grid use and an off-grid source* (0 of 14,186). Regular grid use and off-grid use are mutually exclusive in this instrument, which indicates that the questionnaire records the household's *principal* mode of electricity use rather than a set of simultaneous sources. Two consequences follow. The configurations 0_1_1 and 1_1_1 are empty by construction, not by behavior. And the group that holds a grid connection together with off-grid capacity can only appear among households *not* classified as regular grid users, which is exactly the 1_0_1 cell. This shapes the interpretation of that cell in Section 6.1 and is a limitation of the instrument rather than of the estimates.
+
+::: {.tbl-wrap}
+
+| Code (a, u, o) | Interpretation | Households (N) | Share (%) unweighted | Share (%) weighted |
+| :----- | :----- | -----: | -----: | -----: |
+| 0_0_0 | No electricity of any kind (reference) | 5,272 | 37.16 | 41.24 |
+| 0_0_1 | Off-grid only (solar kit or generator) | 5,226 | 36.84 | 37.73 |
+| 0_1_0 | Grid use without a registered connection | 136 | 0.96 | 0.81 |
+| 1_0_0 | Connected, not a regular user, no back-up | 15 | 0.11 | 0.08 |
+| 1_0_1 | Connected, not a regular user, with off-grid back-up | 149 | 1.05 | 0.75 |
+| 1_1_0 | Connected with regular use (reliable grid service) | 3,388 | 23.88 | 19.40 |
+| 0_1_1, 1_1_1 | Empty by construction: regular grid use and off-grid use never co-occur | 0 | 0 | 0 |
+
+: **Table 1.** Electricity service configurations
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186. The three small cells (0_1_0, 1_0_0, 1_0_1) are reported throughout with their cell sizes, and the 15-household 1_0_0 cell should be read as descriptive only.
+:::
+
+Reference category 0_0_0 denotes total reliance on traditional lighting (i.e. kerosene lamps, candles, batteries) representing a severe energy exclusion. The 0_1_0 group uses grid electricity without a registered connection, typically through an informal, shared or temporary arrangement that is precarious and not compliant with safety standards, which limits both reliability and the capacity it can support. The 1_0_1 group is officially connected but is not a regular user and holds off-grid capacity, a pattern consistent with frequent interruptions, low available power or discontinuous service. The 1_1_0 group has complete, stable and compliant access, which is the only configuration that supports sustained use for both domestic consumption and productive activity.
+
+::: {.tbl-wrap}
+
+| Code | N | Food per AE | Non-food per AE | Total per AE | Food share (%) | Rural (%) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_0 | 5,272 | 219,747 | 183,379 | 403,126 | 53.8 | 87.8 |
+| 0_0_1 | 5,226 | 267,683 | 269,563 | 537,246 | 49.9 | 79.6 |
+| 0_1_0 | 136 | 278,452 | 306,893 | 585,345 | 47.8 | 41.7 |
+| 1_0_0 | 15 | 250,195 | 310,485 | 560,680 | 42.4 | 31.5 |
+| 1_0_1 | 149 | 412,264 | 697,389 | 1,109,654 | 39.5 | 19.3 |
+| 1_1_0 | 3,388 | 416,114 | 700,349 | 1,116,463 | 39.6 | 13.5 |
+
+: **Table 2.** Real consumption per adult equivalent by electricity configuration (weighted means, FCFA)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Adult equivalents = household size^0.75^. Real values in 2018 prices. The food share is the weighted mean of household-level ratios; the ratio of the weighted means is 54.5, 49.8, 47.6, 44.6, 37.2 and 37.3 respectively, and the two definitions differ by at most 2.2 points (in the 15-household cell) and by 0.7 points or less elsewhere.
+:::
+
+Table 2 reports mean real expenditure per adult equivalent by configuration, together with the rural share of each group. The gradient in total consumption is steep (403,126 FCFA for 0_0_0 against 1,116,463 for 1_1_0) and tracks the rural share almost exactly (87.8% against 13.5%), which previews the common-support problem documented in Section 6.5.
+
+### 4.3 Controls {#s-4-3}
+
+The controls are the characteristics of the household head (gender, age, marital status, education in three categories, literacy, any diploma, disability, 7-day and 12-month employment, and branch of activity), household size, rural residence, region, religion, survey round and wave, and the natural-shock indicator. Categorical variables enter as factors with explicit reference categories, and the sex of the head enters as an explicit female-head indicator rather than as the survey's numeric code, removing any sign ambiguity.
+
+Household size is retained as a control even though the outcome is already normalized by household size raised to 0.75, because the normalization imposes a single scale elasticity while the residual size gradient is informative; its coefficient (−0.023 on food and −0.025 on non-food per additional member) should be read as the departure of the data from the imposed scale rather than as a behavioural parameter.
+
+All descriptive percentages in this subsection are weighted by the rescaled sampling weight. Heads are 86.0% male with a mean age of 46.1, 72.0% have no formal education, 38.2% are literate, and 69.4% of households are rural. Natural shocks are reported by 49.0% of households, with a modest difference between rounds (45.3% in 2018, 52.6% in 2021), so the shock indicator is not collinear with the round dummy. The weighting basis matters for several of these figures: unweighted, the rural share is 54.2% rather than 69.4% and the share with no formal education 67.5% rather than 72.0%, which is the expected consequence of a design that over-samples urban strata.
+
+## 5. Empirical strategy {#s-5}
+
+### 5.1 The expenditure system {#s-5-1}
+
+Section 3 delivers a reduced-form expenditure relation. Conditional on the configuration, the solution to (8) gives optimal market consumption as a function of prices, full income and the service, and the comparative statics of Section 3.4 say that the configuration enters both components with a positive sign and the non-food component more strongly. Writing the two components of (1) as the outcomes of interest,
+
+$$E_{m,i} = f_{m}\left( \text{Elec}_{i},\, H_{i},\, C_{i},\, S_{i},\,\text{Shock}_{i} \right),\quad\quad m \in \{ F,NF\},\tag{14}$$
+
+where $\text{Elec}_{i}$ is the electricity service configuration, $H_{i}$ collects characteristics of the household head, $C_{i}$ is household size, $S_{i}$ contextual factors and $\text{Shock}_{i}$ the natural-shock indicator. Two features of (14) dictate the estimator. The two equations share a budget constraint and a set of unobserved determinants, so they should be estimated jointly. And the conversion argument of Section 3.5 says that some of the conditioning variables enter through a linear index while others, namely the unordered categorical conversion factors do not. A semiparametric bivariate copula model delivers both.
+
+### 5.2 Marginal specification: log-normal margins and penalized splines {#s-5-2}
+
+Let $Y_{1i}$ and $Y_{2i}$ denote real food and non-food expenditure per adult equivalent. Each margin is a semiparametric regression for the logarithm of expenditure:
+
+$$\ln Y_{mi} = \beta_{m,0} + \sum_{c}^{}\delta_{mc}\,\mathbf{1}\left\lbrack E_{i} = c \right\rbrack + \mathbf{x}_{i}'\mathbf{\beta}_{m} + s_{m1}\left( \text{age}_{i} \right) + \sum_{k}^{}r_{mk}\left( g_{ki} \right) + \varepsilon_{mi},\tag{15}$$
+
+for $m = 1,2$, with $\varepsilon_{mi} \mid \mathbf{x}_{i}\mathcal{\sim N}\left( 0,\sigma_{m}^{2} \right)$, $E_{i}$ the configuration with 0_0_0 as reference, $s_{m1}$ a penalized thin-plate spline in the age of the head, and the $r_{mk}$ random-effect smooths for region, religion and branch of activity. Writing $\mu_{mi}$ for the right-hand side of (15) net of the error, the implied marginal distribution is log-normal:
+
+$$Y_{mi} \mid \mathbf{x}_{i} \sim \text{LogNormal}\left( \mu_{mi},\,\sigma_{m}^{2} \right),\quad\quad F_{m}\left( y \mid \mathbf{x}_{i} \right) = \Phi\left( \frac{\ln y - \mu_{mi}}{\sigma_{m}} \right).\tag{16}$$
+
+Three reasons justify the use of logarithms, each with a formal counterpart. First, the transformation stabilizes the variance: if $Var(Y)\mathbb{\propto E}\lbrack Y\rbrack^{2}$, as is typical of expenditure aggregates, then $Var\left( \ln Y \right)$ is approximately constant, which is the homoskedasticity the Gaussian margin assumes. Second, the coefficients become semi-elasticities. Third, it is what makes the Gaussian-copula representation exact rather than approximate: with log-normal margins and a Gaussian copula, the joint model *is* a bivariate normal on the logarithms, and the likelihood below is available in closed form.
+
+Each smooth term is represented in a finite basis and its roughness penalized. For a generic term $s(z) = \sum_{b = 1}^{B}\gamma_{b}\mathcal{B}_{b}(z)\mathcal{= B}(z)'\mathbf{\gamma}$, the basis dimension $B$ is set generously and flexibility is controlled by a quadratic penalty $\lambda\,\mathbf{\gamma}'\mathbf{P\gamma}$ with $\mathbf{P}$ known and positive semi-definite. Two cases arise, and they correspond exactly to the two kinds of conversion factor in Section 3.5.
+
+For the *continuous* argument (e.g. the age of the head), $\mathcal{B}_{b}$ are spline basis functions and $\mathbf{P} = \mathbf{D}_{2}'\mathbf{D}_{2}$ with $\mathbf{D}_{2}$ the second-difference matrix, so that $\mathbf{\gamma}'\mathbf{P\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2}$ penalizes curvature (Eilers & Marx, 1996). As $\lambda \rightarrow \infty$ the fit tends to a straight line; as $\lambda \rightarrow 0$ to the unpenalized spline.
+
+For the *unordered categorical* arguments (e.g. region, religion, branch of activity), $\mathcal{B}(z)$ is the indicator vector of the category and $\mathbf{P} = \mathbf{I}_{B}$, so the penalty is $\lambda\sum_{b}^{}\gamma_{b}^{2}$. This is formally identical to treating the category effects as $\gamma_{b}\mathcal{\sim N}\left( 0,\sigma_{\gamma}^{2} \right)$ i.i.d. with $\lambda = 1/\sigma_{\gamma}^{2}$, which is the sense in which penalized regression and mixed-model estimation coincide. The practical consequence is shrinkage: regions with few observations have their effects pulled toward zero, stabilising estimation across the thirteen regions and the categories of religion and activity branch. Each smooth is subject to a centring constraint $\sum_{i}^{}s\left( z_{i} \right) = 0$ to separate it from the intercept.
+
+With regards to the Effective degrees of freedom (edf) and the choice of $\lambda$, we note that under penalization, the parameter count overstates the flexibility. Writing $\mathbf{H}$ for the Hessian of the unpenalized log-likelihood and $\mathbf{S}_{\lambda} = \sum_{j}^{}\lambda_{j}\mathbf{P}_{j}$ for the total penalty,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{17}$$
+
+and edf replaces the parameter count in the information criteria of Section 6.2. A term with $edf \approx 1$ is effectively linear; $edf \gg 1$ indicates genuine non-linearity. The smoothing parameters are not fixed but estimated. Treating $\mathbf{\gamma}$ as random with the prior implied by the penalty and integrating it out under a Laplace approximation gives the restricted marginal likelihood
+
+$$\mathcal{l}_{REML}(\lambda) \approx \mathcal{l}_{p}\left( {\widehat{\mathbf{\delta}}}_{\lambda} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{18}$$
+
+where $| \cdot |_{+}$ is the product of the positive eigenvalues; maximising (18) over $\lambda$ gives the REML estimate (Wood, 2011, 2017). The first term rewards fit and the remaining two penalize flexibility.
+
+### 5.3 Dependence: Sklar's theorem and the Gaussian copula {#s-5-3}
+
+*Theorem (Sklar, 1959; Joe, 1997).* *Let* $H$ *be a bivariate joint distribution function with marginals* $F_{1},F_{2}$*. There exists a copula* $C:\lbrack 0,1\rbrack^{2} \rightarrow \lbrack 0,1\rbrack$ *with* $H\left( t_{1},t_{2} \right) = C\left( F_{1}\left( t_{1} \right),F_{2}\left( t_{2} \right) \right)$ *for all* $\left( t_{1},t_{2} \right)$*. If* $F_{1}$ *and* $F_{2}$ *are continuous,* $C$ *is unique.*
+
+The converse direction is what licenses the construction: marginals and dependence may be chosen separately. Expenditure is continuous, so the copula is unique and the joint density is exact,
+
+$$f\left( y_{1},y_{2} \right) = c_{\theta}\left( F_{1}\left( y_{1} \right),F_{2}\left( y_{2} \right) \right)f_{1}\left( y_{1} \right)f_{2}\left( y_{2} \right),\tag{19}$$
+
+rather than a rectangle probability as it would be with discrete margins. This is what makes full maximum likelihood tractable without simulation, and it is the respect in which the estimation problem in this article is simpler than the case of a standard multivariate probit.
+
+We take $C_{\theta}$ Gaussian. Writing $z_{m} = \Phi^{- 1}\left( u_{m} \right)$ for $u_{m} = F_{m}\left( y_{m} \right)$, the copula density is the mixed partial derivative of $C_{\theta}(u) = \Phi_{2}\left( z_{1},z_{2};\theta \right)$. Since $z_{m}$ depends on $u_{m}$ alone, the chain rule gives $c_{\theta}(u) = \varphi_{2}(z;\theta)/\prod_{m}^{}\varphi\left( z_{m} \right)$, and substituting the normal densities, in which the factors $(2\pi)^{- 1}$ cancel,
+
+$$c_{\theta}(u) = |\Theta|^{- 1/2}\exp\left( - \frac{1}{2}z'\left( \Theta^{- 1} - \mathbf{I}_{2} \right)z \right),\quad\quad\Theta = \begin{pmatrix}
+1 & \theta \\
+\theta & 1
+\end{pmatrix}.\tag{20}$$
+
+With $|\Theta| = 1 - \theta^{2}$ and $\Theta^{- 1} = \left( 1 - \theta^{2} \right)^{- 1}\begin{pmatrix}
+1 & - \theta \\
+ - \theta & 1
+\end{pmatrix}$, the quadratic form reduces to
+
+$z'\left( \Theta^{- 1} - \mathbf{I} \right)z = \left\lbrack \theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2} \right\rbrack/\left( 1 - \theta^{2} \right)$, giving the explicit density
+
+$$c_{\theta}\left( u_{1},u_{2} \right) = \left( 1 - \theta^{2} \right)^{- 1/2}\exp\left\{ - \frac{\theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2}}{2\left( 1 - \theta^{2} \right)} \right\}.\tag{21}$$
+
+Setting $\theta = 0$ yields $c = 1$, the independence copula, as it must. The parameter $\theta$ is a correlation of latent normals and is not comparable across models with different margins, so we report alongside it Kendall's rank correlation, which for the Gaussian copula is
+
+$$\tau = \frac{2}{\pi}\arcsin(\theta),\tag{22}$$
+
+invariant to strictly increasing transformations of the margins and therefore the appropriate summary of dependence as distinct from the parameterization that generated it (Genest & Favre, 2007).
+
+### 5.4 The likelihood and its penalized, weighted form {#s-5-4}
+
+Substituting (16) into (19) and taking logarithms, the contribution of household $i$ is
+
+$$\mathcal{l}_{i} = lnc_{\theta}\left( u_{1i},u_{2i} \right) + \sum_{m = 1}^{2}\left\lbrack - ln\sigma_{m} - lny_{mi} - \frac{1}{2}\ln(2\pi) - \frac{\left( \ln y_{mi} - \mu_{mi} \right)^{2}}{2\sigma_{m}^{2}} \right\rbrack,\tag{23}$$
+
+with $u_{mi} = \Phi\left( z_{mi} \right)$, $z_{mi} = \left( \ln y_{mi} - \mu_{mi} \right)/\sigma_{m}$, and $- lny_{mi}$ the Jacobian of the transformation from $Y$ to $\ln Y$. The copula term is (21) evaluated at those $z$. The sample objective is the weighted, penalized log-likelihood
+
+$$\mathcal{l}_{p} = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\,\mathcal{l}_{i}\mspace{6mu} - \mspace{6mu}\frac{1}{2}\sum_{m,j}^{}\lambda_{mj}\,\mathbf{\gamma}_{mj}'\mathbf{P}_{mj}\mathbf{\gamma}_{mj},\tag{24}$$
+
+maximized over $\left( \mathbf{\beta}_{1},\mathbf{\beta}_{2},\sigma_{1},\sigma_{2},\theta,\mathbf{\gamma} \right)$ with $\theta = tanh(\vartheta)$ to enforce $\theta \in ( - 1,1)$ and $\sigma_{m} = exp\left( \varsigma_{m} \right)$ to enforce positivity, and with smoothing parameters selected by (18). Log-likelihoods are maximized and the penalty is subtracted; we note the sign convention explicitly because the two appear with inconsistent signs in parts of the source literature.
+
+The weights ${\widetilde{w}}_{i}$ are the EHCVM sampling weights rescaled to average one. The raw expansion weight averages 447. Passed to a likelihood routine as a frequency weight it makes the objective behave as though the sample contained 6.34 million independent households: standard errors are understated by a factor of about $\sqrt{447} \approx 21$ and information criteria inflated by the same order. This is the origin of the AIC values.
+
+### 5.5 Estimation by inference functions for margins {#s-5-5}
+
+Full joint maximization of (24) is well defined but numerically demanding. We use instead the two-step estimator of Joe and Xu (1996):
+
+*Step 1.* Estimate each margin separately,
+
+$${\widehat{\mathbf{\eta}}}_{m} = arg\max_{\mathbf{\eta}_{m}}\mspace{6mu}\sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln f_{m}\left( y_{mi};\mathbf{\eta}_{m},\mathbf{x}_{i} \right) - \frac{1}{2}\sum_{j}^{}\lambda_{mj}\mathbf{\gamma}_{mj}'\mathbf{P}_{mj}\mathbf{\gamma}_{mj},\quad\quad m = 1,2.\tag{25}$$
+
+*Step 2.* Holding the margins fixed, estimate the dependence parameter,
+
+$$\widehat{\theta} = arg\max_{\theta}\mspace{6mu}\sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln c_{\theta}\left( {\widehat{u}}_{1i},{\widehat{u}}_{2i} \right),\quad\quad{\widehat{u}}_{mi} = F_{m}\left( y_{mi};{\widehat{\mathbf{\eta}}}_{m},\mathbf{x}_{i} \right).\tag{26}$$
+
+The estimator is consistent and asymptotically normal, but its asymptotic variance must account for first-stage estimation error. Stacking the two stages' scores into $\mathbf{\psi}_{i}\left( \mathbf{\eta},\theta \right)$,
+
+$$\sqrt{N}\left( \widehat{\theta} - \theta_{0} \right)\mspace{6mu}\overset{\mspace{6mu} d\mspace{6mu}}{\rightarrow}\mspace{6mu}\mathcal{N}\left( 0,\,\mathbf{G}^{- 1} \right),\quad\quad\mathbf{G} = \mathbf{D}'\mathbf{M}^{- 1}\mathbf{D},\tag{27}$$
+
+with $\mathbf{D}\mathbb{= E}\left\lbrack - \partial\mathbf{\psi}_{i}/\partial\left( \mathbf{\eta}',\theta \right)' \right\rbrack$ and $\mathbf{M}\mathbb{= E}\left\lbrack \mathbf{\psi}_{i}\mathbf{\psi}_{i}' \right\rbrack$. Treating $\widehat{\mathbf{\eta}}$ as known understates the standard error of $\widehat{\theta}$, which is why the interval we report for $\theta$ comes from the design-based bootstrap of Section 5.6, which re-fits both margins in every replicate and therefore propagates first-stage error by construction.
+
+There is a particular reason why the two-step estimator costs little here, and it is worth stating because it is specific to this design rather than general to IFM. The two margins in (15) are specified on an identical design matrix: the same configuration dummies, the same controls, the same smooths. For a system of seemingly unrelated regressions with identical regressors, the generalized least squares estimator coincides with equation-by-equation least squares (Zellner, 1962), so in the unpenalized limit the two-step margin estimates *are* the full-information ones and the efficiency loss normally associated with IFM is absent. Equation-specific smoothing parameters break the equivalence exactly, since the penalized normal equations no longer block-diagonalize, but they do not change the character of the result: what joint estimation would buy here is not efficiency in the margins but the cross-equation covariance of their coefficients. Section 5.6 recovers that object directly, which is what makes the test of P1 available without full-information estimation.
+
+### 5.6 Inference: cluster-robust covariance, the cross-equation block, and the design bootstrap {#s-5-6}
+
+Standard errors are enumeration-area cluster-robust with the CR1 small-sample factor, over the 1,185 areas. Given the smoothing parameters, each margin of (15) is a penalized weighted least squares fit, ${\widehat{\mathbf{\delta}}}_{m} = \mathbf{A}_{m}\mathbf{X}'\mathbf{W}\mathbf{y}_{m}$ with $\mathbf{A}_{m} = \left( \mathbf{X}'\mathbf{WX} + \mathbf{S}_{m} \right)^{- 1}$. Clustering the score by area $g$ and writing $\mathbf{u}_{g}^{m} = \sum_{i \in g}^{}w_{i}\mathbf{x}_{i}e_{mi}$ for the area's score contribution,
+
+$$\widehat{Var}\left( {\widehat{\mathbf{\delta}}}_{m} \right) = \kappa_{m}\,\mathbf{A}_{m}\left( \sum_{g}^{}\mathbf{u}_{g}^{m}\mathbf{u}_{g}^{m'} \right)\mathbf{A}_{m},\quad\quad\widehat{Cov}\left( {\widehat{\mathbf{\delta}}}_{1},{\widehat{\mathbf{\delta}}}_{2} \right) = \sqrt{\kappa_{1}\kappa_{2}}\mspace{6mu}\mathbf{A}_{1}\left( \sum_{g}^{}\mathbf{u}_{g}^{1}\mathbf{u}_{g}^{2'} \right)\mathbf{A}_{2},\tag{28}$$
+
+where $\kappa_{m} = \left\lbrack G/(G - 1) \right\rbrack\left\lbrack (N - 1)/\left( N - {edf}_{m} \right) \right\rbrack$ is the CR1 factor. The first expression in (28) is the conventional cluster-robust covariance of each margin. The second is the cross-equation block, and it is the object that makes P1 testable: for configuration $c$,
+
+$$\widehat{Var}\left( {\widehat{\delta}}_{NF,c} - {\widehat{\delta}}_{F,c} \right) = \widehat{Var}\left( {\widehat{\delta}}_{NF,c} \right) + \widehat{Var}\left( {\widehat{\delta}}_{F,c} \right) - 2\,\widehat{Cov}\left( {\widehat{\delta}}_{F,c},{\widehat{\delta}}_{NF,c} \right).\tag{29}$$
+
+The cross-covariance is available because $\mathbf{X}$ is common to the two equations, which is the same feature that delivered Zellner's equivalence in Section 5.5. We validate the construction before using it: the diagonal blocks of (28) reproduce the cluster-robust standard errors obtained independently for each margin to a worst relative discrepancy of 5 × 10⁻⁴ (Table A1 of the replication output), so the off-diagonal block, computed by the same formula on the same residuals, may be relied on. The estimated cross-correlations are reported in Table 4 and are substantial: ignoring them (i.e. comparing two standard errors as though the estimates were independent) would overstate the standard error of the difference by up to a factor of 1.9 and understate the significance of P1 accordingly.
+
+As a design-based cross-check on every reported differential we use a cluster bootstrap over enumeration areas with 199 replicates, re-fitting both margins and re-estimating $\theta$ in each replicate at the main specification's smoothing parameters. Because the food and non-food coefficients come from the same resample, the bootstrap also delivers a non-parametric distribution for the difference in (29) and for the ratio of the two percentage differentials, which is a non-linear function of both and for which a delta-method interval would be unreliable. We report the number of valid replicates for every bootstrapped quantity, since a resample can in principle drop a 15-household cell entirely.
+
+### 5.7 Interpretation of the coefficients {#s-5-7}
+
+For a binary regressor with coefficient $\delta$ in (15), the conditional mean of a log-normal variable is $\mathbb{E}\left\lbrack Y \mid \mathbf{x} \right\rbrack = exp\left( \mu + \sigma^{2}/2 \right)$, so
+
+$$\frac{\mathbb{E}\left\lbrack Y \mid D = 1,\mathbf{x} \right\rbrack}{\mathbb{E}\left\lbrack Y \mid D = 0,\mathbf{x} \right\rbrack} = exp(\delta)\quad \Rightarrow \quad\%\Delta Y = 100\left( e^{\delta} - 1 \right),\tag{30}$$
+
+the $\sigma^{2}/2$ terms cancel provided the variance does not itself depend on $D$ (Halvorsen & Palmquist, 1980; Kennedy, 1981). We impose homoskedasticity in (15) and therefore adopt (30); were the residual scale to differ systematically by configuration, the percentage effects would require a correction of $100\left\lbrack \exp\left( \delta + \left( \sigma_{1}^{2} - \sigma_{0}^{2} \right)/2 \right) - 1 \right\rbrack$ instead. The linear approximation $\%\Delta Y \approx 100\delta$ is adequate only for small $\delta$ and is not used anywhere in this paper, since six of our ten configuration coefficients exceed 0.3 in absolute value and the approximation would understate the largest of them by 52 percentage points (87.5% against the exact 139.9%).
+
+### 5.8 Identification: matching, balancing and doubly-robust estimation {#s-5-8}
+
+Section 3.3 established that the configuration is chosen. We therefore state the identification problem in potential outcomes and attack it with three estimators that fail in different ways. Let $D_{i} \in \{ 0,1\}$ indicate a given configuration against the no-electricity reference and let $\left( Y_{i}(1),Y_{i}(0) \right)$ be the potential expenditures. Only $Y_{i} = D_{i}Y_{i}(1) + \left( 1 - D_{i} \right)Y_{i}(0)$ is observed, and the target is
+
+$$ATT = \mathbb{E}\left\lbrack Y_{i}(1) - Y_{i}(0) \mid D_{i} = 1 \right\rbrack.\tag{31}$$
+
+The naive contrast $\mathbb{E}\lbrack Y \mid D = 1\rbrack\mathbb{- E}\lbrack Y \mid D = 0\rbrack$ differs from (31) by the selection bias $\mathbb{E}\left\lbrack Y(0) \mid D = 1 \right\rbrack\mathbb{- E}\left\lbrack Y(0) \mid D = 0 \right\rbrack$, which is non-zero whenever electrified and non-electrified households would have differed in expenditure absent electrification, as they plainly would, since electrification tracks wealth and urban location. Identification requires conditional independence, $\left( Y_{i}(1),Y_{i}(0) \right)\bot D_{i} \mid X_{i}$ (CIA), and overlap, $0 < e\left( X_{i} \right) \equiv Pr\left( D_{i} = 1 \mid X_{i} \right) < 1$ on the support of the treated (OV).
+
+**Theorem (balancing property; Rosenbaum & Rubin, 1983).** $X_{i}\bot D_{i} \mid e\left( X_{i} \right)$*.*
+
+*Proof.* It suffices that $\Pr\left( D = 1 \mid X,e(X) \right) = Pr\left( D = 1 \mid e(X) \right)$. The left side is $\Pr(D = 1 \mid X) = e(X)$, since $e(X)$ is a function of $X$. The right side is, by the law of iterated expectations, $\mathbb{E}\left\lbrack \Pr(D = 1 \mid X) \mid e(X) \right\rbrack\mathbb{= E}\left\lbrack e(X) \mid e(X) \right\rbrack = e(X)$. The two agree.
+
+As a Corollary**,** if CIA holds given $X$ it holds given the scalar $e(X)$, so that
+
+$$ATT = \mathbb{E}_{e(X) \mid D = 1}\left\lbrack \mathbb{E}\left( Y \mid D = 1,e(X) \right)\mathbb{- E}\left( Y \mid D = 0,e(X) \right) \right\rbrack.\tag{32}$$
+
+This is the result that makes matching practicable: conditioning on a single index replaces conditioning on the full covariate vector.
+
+*Propensity-score matching.* We estimate $e(X)$ by a binary model in head's sex, age, household size, literacy, diploma, disability, 7-day and 12-month employment, round, wave and the shock indicator, with the specification chosen to achieve covariate balance rather than to maximise predictive fit, since the score's role is as a balancing device and not a forecast. Matching is greedy nearest-neighbour on the logit of the score, without replacement, inside a caliper of 0.2 standard deviations of the logit, with exact matching on region and rural residence, which are the two conditioning variables that Section 3.3 identified as feasibility rather than choice. The estimator is
+
+$${\widehat{ATT}}_{PSM} = \frac{1}{N_{1}}\sum_{i:\, D_{i} = 1}^{}\left( Y_{i} - \sum_{j\mathcal{\in J}(i)}^{}\omega_{ij}Y_{j} \right),\quad\quad\mathcal{J}(i) = \left\{ j:D_{j} = 0,\mspace{6mu}\left| {\widehat{e}}_{i} - {\widehat{e}}_{j} \right| \leq c \right\},\tag{33}$$
+
+with $\omega_{ij} \geq 0$, $\sum_{j}^{}\omega_{ij} = 1$, and $N_{1}$ counting treated units retained on common support, followed by regression adjustment on the matched sample. Two cautions attach to (33) and we observe both. Treated units with no control inside the caliper must be discarded and the estimand is correspondingly redefined as the ATT over the matched subpopulation; where the discarded fraction is large the matched estimand may differ substantively from the population ATT, so the retention rate is reported as part of the result rather than as a footnote. Additionally, Abadie and Imbens (2006, 2008) show that the standard bootstrap is in general invalid for matching estimators with a fixed number of neighbors. Our bootstrap resamples *enumeration areas* and re-runs the entire matching procedure in each replicate. We therefore report the matched estimate's bootstrap standard error with that caveat attached and rest the formal inference on the two smooth estimators below, for which the cluster bootstrap is standard.
+
+*Entropy balancing.* Matching discards information. Entropy balancing retains the whole control group and chooses weights to satisfy moment conditions exactly while deviating minimally from uniformity (Hainmueller, 2012):
+
+$$\min_{\{\omega_{j}\}}\mspace{6mu}\sum_{j:\, D_{j} = 0}^{}\omega_{j}\ln\left( \frac{\omega_{j}}{q_{j}} \right)\quad\text{s.t.}\quad\sum_{j}^{}\omega_{j}c_{r}\left( X_{j} \right) = m_{r},\mspace{6mu} r = 1,\ldots,R;\quad\sum_{j}^{}\omega_{j} = 1;\quad\omega_{j} \geq 0,\tag{34}$$
+
+where $c_{r}( \cdot )$ are moment functions and $m_{r}$ their values in the treated sample. Forming the Lagrangian and setting $\partial\mathcal{L/}\partial\omega_{j} = ln\left( \omega_{j}/q_{j} \right) + 1 - \sum_{r}^{}\nu_{r}c_{r}\left( X_{j} \right) - \varrho = 0$ gives the exponential-tilting solution
+
+$$\omega_{j} = \frac{q_{j}\exp\left( \sum_{r}^{}\nu_{r}c_{r}\left( X_{j} \right) \right)}{\sum_{\mathcal{l}}^{}q_{\mathcal{l}}\exp\left( \sum_{r}^{}\nu_{r}c_{r}\left( X_{\mathcal{l}} \right) \right)},\tag{35}$$
+
+with multipliers from a smooth, globally convex dual. We balance the means of the full covariate set together with the squares of age and household size. Balance on those moments is exact by construction, which removes the iterative specification search that score-based matching requires, and we report the worst residual imbalance as a check that the optimizer converged (Austin, 2011).
+
+*Doubly-robust estimation.* Combining the score with an outcome regression $m_{0}(X)\mathbb{= E}\lbrack Y \mid D = 0,X\rbrack$ yields an estimator consistent if *either* component is correctly specified (Robins et al., 1994; Wooldridge, 2010):
+
+$${\widehat{ATT}}_{DR} = \frac{1}{\sum_{i}^{}D_{i}}\sum_{i = 1}^{N}\left\lbrack D_{i} - \left( 1 - D_{i} \right)\frac{\widehat{e}\left( X_{i} \right)}{1 - \widehat{e}\left( X_{i} \right)} \right\rbrack\left( Y_{i} - {\widehat{m}}_{0}\left( X_{i} \right) \right).\tag{36}$$
+
+Agreement among (33), (35) and (36) is practical evidence that an estimate is not an artefact of any one specification; disagreement localizes the fragility. We therefore also report the inverse-probability-weighted estimate without the outcome-regression augmentation, since the gap between the two says how much work the augmentation is doing, and we report the overlap diagnostics that explain that gap: the support of the score in each arm, the share of controls inside the treated support, the effective sample size $\left( \sum_{j}^{}\omega_{j} \right)^{2}/\sum_{j}^{}\omega_{j}^{2}$ of the reweighted control group, and the largest single normalised weight.
+
+### 5.9 Sensitivity to unobserved confounding {#s-5-9}
+
+CIA is not testable. Two bounding exercises quantify what it would take to overturn a result, and they bound different things.
+
+**Oster's** $\mathbf{\delta}$**.** Let $\mathring{\beta},{\mathring{R}}^{2}$ be the coefficient and fit from a regression with no controls and $\widetilde{\beta},{\widetilde{R}}^{2}$ those from the controlled regression and let $R_{\max}$ be the fit attainable were all confounders observed. Under proportional selection the bias-adjusted coefficient is approximately $\beta^{*} \approx \widetilde{\beta} - \delta\left( \mathring{\beta} - \widetilde{\beta} \right)\left( R_{\max} - {\widetilde{R}}^{2} \right)/\left( {\widetilde{R}}^{2} - {\mathring{R}}^{2} \right)$. Setting $\beta^{*} = 0$ and solving,
+
+$$\delta^{*} = \frac{\widetilde{\beta}\left( {\widetilde{R}}^{2} - {\mathring{R}}^{2} \right)}{\left( \mathring{\beta} - \widetilde{\beta} \right)\left( R_{\max} - {\widetilde{R}}^{2} \right)}\tag{37}$$
+
+is the degree of selection on unobservables, relative to observables, required to nullify the estimate. Values $\left| \delta^{*} \right| > 1$ mean unobservables would have to matter *more* than the full set of observed controls, conventionally treated as robust (Oster, 2019); values below 1 mean the opposite, and such a result should be reported as an open question rather than a finding. We use $R_{\max} = 1.3{\widetilde{R}}^{2}$. One qualification: the bound is derived for a single treatment variable, and applying it dummy by dummy to a six-category treatment is an approximation, which is why we read the resulting $\delta^{*}$ as a magnitude rather than as a threshold.
+
+***Rosenbaum bounds*.** For matched pairs, suppose two households with identical observed $X$ may nonetheless differ in their odds of treatment by a factor of at most $\Gamma$:
+
+$$\frac{1}{\Gamma}\mspace{6mu} \leq \mspace{6mu}\frac{\varpi_{i}\left( 1 - \varpi_{j} \right)}{\varpi_{j}\left( 1 - \varpi_{i} \right)}\mspace{6mu} \leq \mspace{6mu}\Gamma,\quad\quad\varpi_{i} = Pr\left( D_{i} = 1 \mid X_{i},\text{unobserved} \right).\tag{38}$$
+
+For each $\Gamma$ the worst-case one-sided $p$-value of the matched treatment effect is computed from the Wilcoxon signed-rank statistic on the matched-pair differences, under the least favourable null $\varpi = \Gamma/(1 + \Gamma)$; the critical $\Gamma$ is the value at which it crosses 5% (Rosenbaum, 2002). A critical $\Gamma$ close to 1 means the result would not survive even slight hidden bias. The bound is a design-based calculation, so it is computed on unweighted matched-pair differences; survey weights enter the matched ATT, not the sensitivity statistic. We scan $\Gamma$ up to 50 so that results robust to large hidden bias are reported as a number rather than as a censored inequality.
+
+Note that the two exercises are not nested and need not agree. Oster bounds the omitted-variable bias in the *regression*; Rosenbaum bounds the hidden bias in the *matched comparison*. A result can be robust on one and fragile on the other, and in Section 6.6 we find exactly that pattern.
+
+## 6. Results {#s-6}
+
+### 6.1 Main estimates {#s-6-1}
+
+Table 3 reports the estimated copula model. Every configuration is associated with higher spending than no electricity, and the non-food differential exceeds the food differential in every case, so **P1** holds throughout, and section 6.3 tests it formally. Indeed, off-grid-only households (0_0_1) spend 15.4% more on food and 30.4% more on non-food items. Similarly, reliably connected households (1_1_0) spend 45.5% and 105.4% more. Additionally, connected households that are not regular users and hold off-grid back-up (1_0_1) show the largest non-food differential, 139.9%, with a food differential of 45.7% indistinguishable from that of the reliably connected. The informal-access group (0_1_0, n = 136) sits between off-grid-only and the connected groups (+18.3% and +37.2%), while the 15-household 1_0_0 cell gives +6.3% and +38.1% with bootstrap intervals that include zero on both margins, and we report it for completeness only.
+
+Similarly, **P2** holds accordingly, with the ordering off-grid-only \< informal use \< reliable grid being monotone on both components. Moreover, **P3** holds only for non-food spending, with 1_0_1 exceeding 1_1_0 by 34 percentage points; although statistically indistinguishable for food spending. The coping-cost channel of section 3.4 predicts these patterns, with duplicated supply raising the fixed and energy cost of the configuration, which falls on the non-food budget, without a commensurate food response.
+
+::: {.tbl-wrap}
+
+|  | Food per AE: Coef. (SE) | %Δ | \[95% CI\] | Non-food per AE: Coef. (SE) | %Δ | \[95% CI\] |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| *Electricity configuration (ref. 0_0_0)* |  |  |  |  |  |  |
+| 0_0_1 Off-grid only | 0.1429 (0.0185)\*\*\* | 15.4 | \[12.1, 20.1\] | 0.2654 (0.0170)\*\*\* | 30.4 | \[25.5, 34.2\] |
+| 0_1_0 Informal/shared use (n = 136) | 0.1682 (0.0646)\*\*\* | 18.3 | \[2.9, 35.0\] | 0.3162 (0.0591)\*\*\* | 37.2 | \[23.1, 54.2\] |
+| 1_0_0 Connected, not regular (n = 15) | 0.0613 (0.1328) | 6.3 | \[−16.1, 47.4\] | 0.3228 (0.1559)\*\* | 38.1 | \[−0.7, 90.1\] |
+| 1_0_1 Connected + back-up (n = 149) | 0.3761 (0.0625)\*\*\* | 45.7 | \[29.5, 64.0\] | 0.8751 (0.0760)\*\*\* | 139.9 | \[105.3, 172.7\] |
+| 1_1_0 Connected, regular use | 0.3748 (0.0289)\*\*\* | 45.5 | \[37.6, 53.8\] | 0.7199 (0.0277)\*\*\* | 105.4 | \[94.5, 116.0\] |
+| *Controls* |  |  |  |  |  |  |
+| Female head | −0.0722 (0.0287)\*\* | −7.0 |  | −0.1768 (0.0288)\*\*\* | −16.2 |  |
+| Primary education (ref. none) | 0.0310 (0.0220) | 3.2 |  | 0.0626 (0.0180)\*\*\* | 6.5 |  |
+| Secondary education or above | 0.1596 (0.0423)\*\*\* | 17.3 |  | 0.2467 (0.0432)\*\*\* | 28.0 |  |
+| Literate | 0.0538 (0.0205)\*\*\* | 5.5 |  | 0.1017 (0.0168)\*\*\* | 10.7 |  |
+| Holds a diploma | −0.0110 (0.0371) | −1.1 |  | 0.0342 (0.0353) | 3.5 |  |
+| Major disability | 0.0434 (0.0306) | 4.4 |  | 0.0248 (0.0283) | 2.5 |  |
+| Employed, last 7 days | 0.0889 (0.0311)\*\*\* | 9.3 |  | 0.0200 (0.0353) | 2.0 |  |
+| Employed, last 12 months | 0.0115 (0.0663) | 1.2 |  | −0.0360 (0.0745) | −3.5 |  |
+| Household size | −0.0232 (0.0024)\*\*\* | --- |  | −0.0246 (0.0024)\*\*\* | --- |  |
+| Round 2021 | 0.2302 (0.0211)\*\*\* | 25.9 |  | 0.0626 (0.0187)\*\*\* | 6.5 |  |
+| Wave 2 | −0.2607 (0.0210)\*\*\* | −22.9 |  | −0.1485 (0.0188)\*\*\* | −13.8 |  |
+| Rural | 0.0150 (0.0276) | 1.5 |  | −0.0403 (0.0227)\* | −4.0 |  |
+| Natural shock | 0.0043 (0.0178) | 0.4 |  | 0.0037 (0.0153) | 0.4 |  |
+| σ (log-normal scale) | 0.5204 |  |  | 0.4999 |  |  |
+| Copula θ (Kendall's τ) | 0.5561 (τ = 0.3754) |  | \[0.533, 0.577\] |  |  |  |
+| N; enumeration areas; total edf | 14,186; 1,185; 106.7 |  |  |  |  |  |
+
+: **Table 3.** Semiparametric bivariate copula model: log real food and non-food expenditure per adult equivalent
+
+:::
+
+::: {.tbl-notes}
+*Notes:* %Δ = 100\[exp(δ) − 1\], exact rather than approximate; see Section 5.7. Standard errors are enumeration-area cluster-robust (CR1); the %Δ confidence intervals for the configuration coefficients come from the design-based cluster bootstrap (199 replicates, all 199 valid for every coefficient), which re-fits both margins in every replicate. Bootstrap and sandwich standard errors agree to within 6% for every configuration with more than 100 households; for the 15-household 1_0_0 cell the bootstrap standard error is 13% larger than the sandwich value, which is the expected behavior of a sandwich estimator in a very small cell. Marital status enters as six dummies against the modal category and is jointly significant in both equations; branch of activity, religion and region enter as random-effect smooths. The full coefficient vector and the smooth-term summaries are in the replication output. \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10.
+:::
+
+Among the controls, the gradients are what the framework implies but considerably modest. For instance, female-headed households spend 7.0% less on food and 16.2% less on non-food per adult equivalent. Secondary education or above is associated with +17.3% food and +28.0% non-food, and literacy with +5.5% and +10.7%; while diploma holding adds nothing once education and literacy are included. Employment in the last seven days raises food spending by 9.3% but has no detectable non-food association. The 2021 round is associated with 25.9% higher real food spending and 6.5% higher non-food spending. This latter differential plausibly reflects residual price effects not captured by the deflator, since the food deflator in a shock-prone agrarian economy is the component measured with most error.
+
+Rural residence however is not distinguishable from zero once expenditure is expressed per adult equivalent and region smooths are included (+1.5% food, p = 0.59; −4.0% non-food, p = 0.08), against reported differentials of −13.2% and −25.2% per capita; although the natural-shock indicator is essentially zero on both margins (+0.4% and +0.4%, p \> 0.8). The shock result is worth stating plainly, because the control was introduced as a key contribution of this analysis: on these data, once household composition, region and round are controlled for, reported covariate natural shocks carry no measurable association with either consumption component. This finding is a null, not a confirmation, and thus bears on the policy discussion in Section 8.
+
+### 6.2 Joint dependence and model fit {#s-6-2}
+
+The residual dependence between food and non-food expenditure is positive and moderate: **θ =** 0.5561, Kendall's **τ =** 0.3754, with a cluster-bootstrap interval for θ of \[0.533, 0.577\] and a likelihood-ratio statistic against independence of 5,249.2 on one degree of freedom. These suggest that **P4** holds, as households that spend more on food than predicted by observables also tend to spend more on non-food items, which is consistent with unobserved permanent income as a common driver.
+
+Moreover, *"joint modelling"* is strongly preferred to *"independent margins"*: with the same margins and one additional parameter, the pseudo-log-likelihood rises from −21,104.5 to −18,479.9 and the pseudo-AIC falls from 42,420.3 to 37,173.1. Both quantities are weighted pseudo-likelihoods and both exclude the two marginal scale parameters from the degrees-of-freedom count, so the comparison is invariant to that convention; including them shifts both values by +4. Finally, it is worth recording that the weighting documented in Section 5.4 only affected the published standard errors and information criteria, not the point estimates.
+
+### 6.3 Is the non-food response larger? A formal cross-equation test {#s-6-3}
+
+The positive dependence just documented has a direct consequence for inference that single-equation work cannot address (Niankara, 2023). In fact, P1 is a claim about $\delta_{NF,c} - \delta_{F,c}$, and the two estimates are correlated across resamples because they are fitted to the same households on the same design. Table 4 reports the test built from the cross-equation block of (28), with the bootstrap distribution of the same difference alongside it.
+
+::: {.tbl-wrap}
+
+| Configuration | n | Difference ${\widehat{\delta}}_{NF} - {\widehat{\delta}}_{F}$ | SE (analytic) | p (analytic) | SE (bootstrap) | p (bootstrap) | Cross-equation correlation | Ratio of %Δ \[95% CI\] |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 Off-grid only | 5,226 | 0.123 | 0.0156 | 4.3 × 10⁻¹⁵ | 0.0150 | \< 0.01 | 0.62 | 1.98 \[1.63, 2.50\] |
+| 0_1_0 Informal use | 136 | 0.148 | 0.0604 | 0.014 | 0.0612 | 0.010 | 0.53 | 2.03 \[1.14, 10.20\] |
+| 1_0_0 Connected, not regular | 15 | 0.261 | 0.2049 | 0.202 | 0.2101 | 0.171 | 0.00 | 6.03 \[−39.6, 61.4\] |
+| 1_0_1 Connected + back-up | 149 | 0.499 | 0.0809 | 6.9 × 10⁻¹⁰ | 0.0805 | \< 0.01 | 0.33 | 3.06 \[2.14, 4.40\] |
+| 1_1_0 Connected, regular use | 3,388 | 0.345 | 0.0211 | \< 2.2 × 10⁻¹⁶ | 0.0207 | \< 0.01 | 0.72 | 2.32 \[2.08, 2.61\] |
+
+: **Table 4.** Test of P1: does the non-food differential exceed the food differential?
+
+:::
+
+::: {.tbl-notes}
+*Notes:* The difference is ${\widehat{\delta}}_{NF,c} - {\widehat{\delta}}_{F,c}$ in log points; the underlying coefficients are those of Table 3. The analytic standard error is the square root of (29), using the cluster-robust cross-equation covariance; the diagonal blocks of that covariance reproduce the margin-by-margin cluster-robust standard errors of Table 3 to a worst relative discrepancy of 5 × 10⁻⁴. The bootstrap column uses the 199 enumeration-area resamples, in which both margins are re-fitted together, and inverts the percentile interval; where no replicate produced a difference of the opposite sign the p-value is bounded above by 2/199 ≈ 0.01 but not estimated, and is reported as \< 0.01 rather than as zero. The ratio is %Δ_NF / %Δ_F with a bootstrap percentile interval, and is not reliably estimated in the 15-household cell.
+:::
+
+As shown in the table, **P1** holds formally in all four configurations with more than fifteen households, and the analytic and bootstrap standard errors agree to within 4% throughout, which is reassuring for a construction used here for the first time on these data. The economic magnitudes are substantial: the non-food differential exceeds the food differential by 0.12 log points for off-grid-only access, 0.35 for reliable grid service and 0.50 for the back-up group. Only the 15-household cell fails to reject, and there the point difference is the largest of all (0.26) with a standard error eight times larger, suggesting an absence of precision rather than an absence of effect.
+
+Two features of the table 4 deserve emphasis. First, the cross-equation correlations are large: 0.62 for off-grid-only and 0.72 for reliable grid service. Had we compared the two standard errors of Table 3 as though the estimates were independent (i.e. the implicit procedure when Engel margins are estimated separately), the standard error of the difference for 1_1_0 would have been $\sqrt{{0.0289}^{2} + {0.0277}^{2}} = 0.0400$ against the correct 0.0211, overstating it by 90% and understating the z-statistic from 16.3 to 8.6. The conclusion survives in this instance because the effect is large, but the procedure is not generally safe: across the five configurations, the independence calculation overstates the standard error of the difference by between 22% and 90% wherever the two estimates are positively correlated, and only coincide in the 15-household cell, where the estimated cross-correlation is zero.
+
+Second, the ratio of percentage differentials is close to 2 in the two largest configurations and materially above it for the back-up group: 1.98 \[1.63, 2.50\] for off-grid-only, 2.32 \[2.08, 2.61\] for reliable grid service and 3.06 \[2.14, 4.40\] for connected-with-back-up. The constructed intervals for the first two overlap; the interval for 1_0_1 excludes 2 at its lower end, so the composition of that group's response is distinguishable from the others', which is further evidence for the coping-cost reading of Section 7. The two very small cells give 2.03 (0_1_0, n = 136) and 6.03 (1_0_0, n = 15), neither usefully estimated, with the latter's interval spanning from −40 to +61.
+
+### 6.4 Heterogeneity {#s-6-4}
+
+For rural gradients assessment we estimate configuration × rural and configuration × female-head interactions directly, which uses the full sample for the common parameters, as the correct testing procedure. Because each moderator generates a family of five interaction coefficients, we report joint Wald tests and Holm-adjusted p-values alongside the individual estimates; since drawing conclusions from the largest of five unadjusted t-statistics is precisely the practice that makes heterogeneity results fail to replicate.
+
+The rural interactions are not significant, individually or jointly. The joint cluster-robust Wald test gives χ²(5) = 4.13 (p = 0.531) for food and χ²(5) = 8.87 (p = 0.114) for non-food. Among the ten individual rural interactions, one crosses 0.05 before adjustment, that is the 1_0_1 back-up group on non-food, −0.346 (SE 0.159, p = 0.029), however it does not survive Holm adjustment within its family of five (adjusted p = 0.146). The point estimate is the one the coping-cost story would predict, since it is urban households that hold a grid connection to begin with, and we report it as suggestive rather than established, consistent with the paper's own caution that the interaction standard errors for the small cells are wide.
+
+For the gender interaction the picture is different. The joint test rejects for non-food, χ²(5) = 13.45 (p = 0.020), and one coefficient survives adjustment: female-headed households in the reliably connected configuration spend 16.4% more on non-food items than the main effects imply (0.1518, SE 0.0485, p = 0.0018, Holm-adjusted p = 0.0089). We do not have a mechanism for this and report it as a result to be examined with the detailed modules. The food-side gender interactions are jointly insignificant, χ²(5) = 5.72 (p = 0.335).
+
+Table 5 reports the implied configuration effects in urban and rural areas with 95% confidence intervals. The urban--rural contrasts are in the expected direction for the back-up group (+153.7% urban against +79.4% rural for non-food) but are small and statistically indistinguishable for the two large configurations: off-grid-only gives +25.2% urban against +31.5% rural for non-food, and reliable grid +104.3% against +96.9%. The claim that the conversion of electricity into consumption is markedly weaker in rural areas therefore does not survive direct estimation on these data. The economic reading is that thinner rural markets for appliances and services, lower and more seasonal rural incomes and lower rural supply reliability, which are all plausible mechanisms, are either offsetting or are already absorbed by the region smooths and the adult-equivalent normalization.
+
+::: {.tbl-wrap}
+
+| Configuration | Food per AE, urban: %Δ \[95% CI\] | Food per AE, rural: %Δ \[95% CI\] | Non-food per AE, urban: %Δ \[95% CI\] | Non-food per AE, rural: %Δ \[95% CI\] |
+| :----- | -----: | -----: | -----: | -----: |
+| 0_0_1 Off-grid only | 14.1 \[5.7, 23.1\] | 15.6 \[11.1, 20.3\] | 25.2 \[17.1, 33.9\] | 31.5 \[26.7, 36.4\] |
+| 0_1_0 Informal use | 23.8 \[7.8, 42.1\] | 10.9 \[−11.4, 38.7\] | 35.4 \[18.7, 54.5\] | 37.5 \[11.1, 70.2\] |
+| 1_0_0 Connected, not regular (n = 15) | −4.2 \[−21.8, 17.3\] | 33.2 \[−31.0, 157.0\] | 27.4 \[−13.8, 88.1\] | 60.8 \[13.2, 128.3\] |
+| 1_0_1 Connected + back-up (n = 149) | 51.7 \[31.9, 74.4\] | 21.7 \[−4.7, 55.5\] | 153.7 \[118.9, 194.0\] | 79.4 \[36.0, 136.6\] |
+| 1_1_0 Connected, regular use | 45.4 \[35.6, 56.0\] | 44.1 \[29.5, 60.2\] | 104.3 \[89.9, 119.7\] | 96.9 \[79.5, 116.1\] |
+
+: **Table 5.** Implied configuration differentials by area, from the interaction model
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Computed from a single model per outcome with configuration × rural interactions, so the urban and rural columns share all other parameters. Intervals are built from the cluster-robust covariance of the interaction model and account for the covariance between the main effect and the interaction; the underlying coefficients and standard errors are in the replication output. To fix magnitudes, the urban and rural coefficients for reliable grid service are 0.3747 (SE 0.0357) and 0.3651 (0.0542) on food and 0.7142 (0.0371) and 0.6777 (0.0473) on non-food. Joint Wald tests of the five interactions: food χ²(5) = 4.13 (p = 0.531); non-food χ²(5) = 8.87 (p = 0.114). No individual rural interaction survives Holm adjustment within its family of five.
+:::
+
+Figure 1 plots these differentials with their 95% intervals.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Estimated electricity differentials on real food and non-food expenditure per adult equivalent, by area, from the interaction model. Error bars are 95% cluster-robust intervals.](figure1-en.png){fig-alt="Two bar charts: % differences in food and non-food spending by electricity configuration, urban and rural, with 95% intervals. The values are in Table 5."}
+
+:::
+
+### 6.5 Matching, balancing and doubly-robust estimates {#s-6-5}
+
+Table 6 reports the ATT estimates with the inference that Section 5.8 prescribes. The three estimators agree closely with each other and with the regression differentials, which is the main message, and the matched sets are seed-independent: re-running the matching under a different random seed reproduces 1,265 matched pairs and an adjusted ATT of 0.375848 for the 1_1_0 food comparison to six decimal places, so the greedy algorithm is not breaking ties at random.
+
+For off-grid-only access (0_0_1), the matched ATT is +13.8% on food and +31.0% on non-food, entropy balancing gives +15.5% and +36.3%, and the doubly-robust estimator +15.3% \[11.0, 18.5\] and +36.2% \[30.9, 41.8\], against regression differentials of +15.4% and +30.4%. For reliable grid service (1_1_0), the three give +45.6% / +111.6%, +55.6% / +132.5% and +54.5% \[44.1, 66.2\] / +130.7% \[112.2, 146.9\], against +45.5% / +105.4%. For the back-up group (1_0_1), +43.3% / +158.5%, +49.9% / +145.6% and +44.5% \[24.2, 68.1\] / +136.3% \[88.6, 206.0\], against +45.7% / +139.9%. Four of the six doubly-robust intervals contain the corresponding regression differential. The two that do not are both on the non-food margin and both lie *above* it: for 0_0_1 the regression differential of 30.4% sits just below the interval \[30.9, 41.8\], and for 1_1_0 the differential of 105.4% sits well below \[112.2, 146.9\]. The direction is what the estimand difference predicts. The regression coefficient is a conditional differential averaged over the whole sample; the ATT is averaged over the treated, who are disproportionately urban and better resourced. Where the differential is larger in that subpopulation (i.e. for non-food in urban areas, see Table 5) the ATT should exceed the regression coefficient, and it does.
+
+Common support is the real constraint, and it differs sharply across comparisons. For 0_0_1 against 0_0_0, 61.9% of treated households are matched inside the caliper and the worst standardized mean difference after matching is 0.060, comfortably below the 0.10 threshold. For 1_0_1, 77.2% are matched but the worst standardized difference is 0.280. For 1_1_0, only 37.3% of treated households find a match and the worst standardized difference remains 0.352. The reason is visible in Table 2: reliably connected households are 13.5% rural and no-electricity households are 87.8% rural, so exact matching on region and rural residence leaves very few comparable controls. For 1_1_0 and 1_0_1 the matched estimate should therefore not be read as the preferred estimator; entropy balancing, which achieves exact mean and second-moment balance by reweighting the entire control group (with maximum residual imbalance below 10⁻¹⁰ in every comparison) is the appropriate choice, and it agrees with the doubly-robust estimator to within 2 percentage points for the two large configurations, though the two differ by 5 points on food and 9 on non-food for the 149-household back-up group.
+
+Table 7 explains that last disagreement, and it is the reason we report overlap diagnostics rather than asserting overlap. For 0_0_1 the reweighted control group has an effective sample size of 2,054 households, 39% of the 5,272 available, and no single control carries more than 0.44% of the total weight. For 1_1_0 and 1_0_1 the effective control samples collapse to 189 and 169 households (i.e. 3.6% and 3.2% of the control pool) with maximum weight shares of 2.7% and 3.0%. For 1_0_1 only 74.9% of control households lie inside the support of the treated propensity scores, against 99.9% for 0_0_1. The doubly-robust and inverse-probability-weighted estimates differ by 0.10 log points on food and 0.13 on non-food for 1_0_1 and by at most 0.014 elsewhere, so the outcome-regression augmentation is doing real work exactly where the weights are thin. This is a limitation of the data rather than of the estimator, but it means the back-up group's ATT should be read with its interval and not as a point estimate.
+
+Rosenbaum bounds complete the picture. The critical Γ is 1.43 for the food differential of 0_0_1 and 2.19 for its non-food differential; 2.94 for the food differential of 1_1_0 and 9.89 for its non-food differential; and 2.41 and 5.68 for 1_0_1. The non-food results are therefore far more robust to hidden bias than the food results, and the food differential for off-grid-only access, which loses significance once unobserved confounding shifts the treatment odds by a factor of 1.43, is the least robust estimate in the paper. We report these as values rather than as the censored inequalities a coarser search grid would produce.
+
+::: {.tbl-wrap}
+
+| Configuration | Outcome | On support (%) | Matched %Δ | Entropy balanced: ATT (SE) | %Δ | Doubly robust: ATT (SE) | %Δ \[95% CI\] | Worst SMD | Critical Γ |
+| :----- | :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 | Food per AE | 61.9 | 13.8 | 0.144 (0.018) | 15.5 | 0.142 (0.018) | 15.3 \[11.0, 18.5\] | 0.060 | 1.43 |
+| 0_0_1 | Non-food | 61.9 | 31.0 | 0.309 (0.022) | 36.3 | 0.309 (0.022) | 36.2 \[30.9, 41.8\] | 0.060 | 2.19 |
+| 1_1_0 | Food per AE | 37.3 | 45.6 | 0.442 (0.037) | 55.6 | 0.435 (0.036) | 54.5 \[44.1, 66.2\] | 0.352 | 2.94 |
+| 1_1_0 | Non-food | 37.3 | 111.6 | 0.844 (0.050) | 132.5 | 0.836 (0.041) | 130.7 \[112.2, 146.9\] | 0.352 | 9.89 |
+| 1_0_1 | Food per AE | 77.2 | 43.3 | 0.405 (0.097) | 49.9 | 0.368 (0.086) | 44.5 \[24.2, 68.1\] | 0.280 | 2.41 |
+| 1_0_1 | Non-food | 77.2 | 158.5 | 0.899 (0.151) | 145.6 | 0.860 (0.124) | 136.3 \[88.6, 206.0\] | 0.280 | 5.68 |
+
+: **Table 6.** ATT estimates against the no-electricity group, by estimator
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Treated and matched counts are 5,226 and 3,236 for 0_0_1, 3,388 and 1,265 for 1_1_0, and 149 and 115 for 1_0_1, against 5,272 control households throughout. Matched = greedy nearest-neighbour on the logit propensity score, caliper 0.2 SD, exact on region × rural, without replacement, with regression adjustment on the matched sample; seed-independent (see text). ATT and its standard error are in log points; %Δ = 100\[exp(ATT) − 1\]. Standard errors and intervals are from a 99-replicate enumeration-area cluster bootstrap of the entire pipeline, all 99 replicates valid. Following Abadie and Imbens (2008) we do not report a bootstrap standard error for the matching estimator as though it were valid; the matched column is given as a point estimate, and the formal inference rests on the two reweighting estimators. Entropy balancing matches the treated means of the covariate set and the squares of age and household size exactly, with maximum residual imbalance below 10⁻¹⁰ throughout. SMD = standardized mean difference on a common denominator. Critical Γ = the Rosenbaum sensitivity parameter at which the matched result loses significance at 5%, from a scan to Γ = 50.
+:::
+
+::: {.tbl-wrap}
+
+| Comparison | Score range, treated | Score range, controls | Controls inside treated support (%) | Effective control sample size | As % of controls | Largest control weight (% of total) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 vs 0_0_0 | \[0.085, 0.892\] | \[0.079, 0.863\] | 99.9 | 2,054 | 39.0 | 0.44 |
+| 1_1_0 vs 0_0_0 | \[0.010, 0.990\] | \[0.006, 0.976\] | 99.7 | 189 | 3.6 | 2.68 |
+| 1_0_1 vs 0_0_0 | \[0.0006, 0.759\] | \[0.000004, 0.689\] | 74.9 | 169 | 3.2 | 3.03 |
+
+: **Table 7.** Propensity-score overlap and reweighting diagnostics
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Effective sample size is $\left( \sum_{j}^{}\omega_{j} \right)^{2}/\sum_{j}^{}\omega_{j}^{2}$ for the ATT weights $\omega_{j} = w_{j}{\widehat{e}}_{j}/\left( 1 - {\widehat{e}}_{j} \right)$ on the 5,272 control households. The diagnostics are identical for the two outcomes of a given comparison, since they depend only on the treatment model.
+:::
+
+### 6.6 Sensitivity and diagnostics {#s-6-6}
+
+*Selection on unobservables.* Oster (2019) δ\*, which represents the strength of selection on unobservables relative to selection on observables that would set a differential to zero, exceeds 1 for every configuration coefficient on both margins. For food spending, δ\* ranges from 2.35 (1_0_1) to 7.00 (1_0_0), with 2.90 for reliable grid service and 4.04 for off-grid-only; the controlled $R^{2}$ is 0.333 against 0.134 uncontrolled, with $R_{\max} = 0.433$. For non-food spending, δ\* ranges from 1.47 (1_0_0) to 2.64 (0_0_1), with 1.57 for reliable grid service and 2.30 for the back-up group; $R^{2}$ rises from 0.370 to 0.563, with $R_{\max} = 0.731$. On the conventional benchmark of δ\* = 1, none of the differentials is explained away by proportional selection; the bias-adjusted coefficients at δ = 1 remain positive and economically meaningful (for example +0.245 log points for reliable grid service on food and +0.260 on non-food). The non-food differentials have systematically lower δ\* than the food differentials, which is the opposite of the Rosenbaum ranking in Section 6.5 and is a reminder that the two exercises bound different things, as Section 5.9 anticipated.
+
+*The equivalence scale.* The configuration differentials are almost invariant to the scale elasticity. Moving $\theta_{s}$ from 0.5 to 1.0 changes the food differential for off-grid-only from 15.5% to 15.2% and for reliable grid service from 45.2% to 45.7%, and the non-food differential for the back-up group from 142.6% to 137.3%. Across all three values the total spread is well inside the corresponding confidence interval; for instance, it is at most 0.4 percentage points for off-grid-only, 0.8 for reliable grid service, and 5.3 for the 149-household back-up group. For the case of per capita consumption with $\theta_{s} = 1$, our estimates show for 1_0_1, 44.0% and 137.3% respectively.
+
+*Total consumption.* As a single-equation summary, total real consumption per adult equivalent is 22.0% higher for off-grid-only households (0.199, SE 0.016), 27.6% for informal users (0.243, SE 0.056), 24.1% for the 15-household cell (0.216, SE 0.108), 89.7% for the back-up group (0.640, SE 0.061) and 75.4% for reliably connected households (0.562, SE 0.027), all significant at 5% or better.
+
+Regarding *collinearity,* our we find that variance inflation factors are 7.24 for secondary education and 6.30 for diploma holding, against 2.15 for literacy and 4.17--4.27 for the two employment horizons. Collinearity of this degree can distort the sign and significance of individual coefficients without harming the fit of the equation as a whole. Dropping the diploma indicator moves the food primary-education coefficient from 0.0310 to 0.0290 and the secondary coefficient from 0.1596 to 0.1492, while on the non-food side both *rise*, from 0.0626 to 0.0690 and from 0.2467 to 0.2791, with the standard error on the secondary coefficient falling from 0.0432 to 0.0321. The education gradient is therefore not an artefact of the diploma control --- it is if anything stronger without it --- but the diploma coefficient itself should not be interpreted, and the correct reading of the human-capital block is the group pattern: completed secondary schooling and literacy matter, credentials add nothing.
+
+Finally, all the reported numerical findings in this paper are reproducible using our companion replication R script. As part of the replication archive, it also covers the audit of 135 quantities spanning Tables 1--7, the descriptive sections and the sensitivity statistics.
+
+## 7. Discussion {#s-7}
+
+The evidence on the predictions show that P1 holds in every configuration and is now established formally rather than by inspection: the non-food differential exceeds the food differential by 0.12 to 0.50 log points, with p \< 0.015 in all four configurations with more than fifteen households (Table 4). P4 holds (θ = 0.556). The ratio of the two percentage differentials is close to two in the two largest configurations, 1.98 and 2.32, and 3.06 in the back-up group, whose interval excludes 2. The two very small cells give 2.03 and 6.03 and are not reliably estimated. P2 is supported by the monotone ordering of configurations on both components. P3 is supported for non-food spending only: the back-up group has the largest non-food differential but a food differential indistinguishable from that of reliably connected households.
+
+Additionally, Engel's law predicts that a common rise in resources raises non-food spending more than food spending, and the roughly 2:1 ratio we observe in the two well-supported large configurations is consistent with that. Two further channels push in the same direction, and the data cannot separate them. Electricity directly adds non-food items (e.g. tariffs or solar instalments, appliances, phone charging, communication) so part of the non-food differential is the cost of the service rather than a welfare gain; and a relative-income or status channel (Duesenberry, 1949; Veblen, 1899) would concentrate the response on visible durables, which are non-food. The decisive test is the non-food differential net of own energy spending: if it remains large, the income and appliance channels dominate; if it collapses, the differential is substantially the price of the service. We cannot run that test, because our study data carry the non-food aggregate without its components, so we report this as a subject matter of a prospective primary research study on the topic.
+
+The cross-equation test sharpens what can be said in the meantime. The back-up group's ratio of 3.06, with an interval that excludes 2, is not what a pure Engel mechanism operating on released income would produce; a common resource shift would move both margins in the proportion that preferences dictate, and that proportion is estimated at about 2 in the configurations where coping costs are absent. The excess concentration of the back-up group's response in non-food is therefore evidence, but not proof that something specific to duplicated supply is operating on that margin, and the leading candidate is the cost of the duplication itself.
+
+Two readings are available to explain the highest spending of the back-up group, and they are not mutually exclusive. On a selection reading, households that remain connected despite irregular supply and invest in solar or generator back-up are, almost by construction, households with the resources to self-insure against outages, so their differential combines higher permanent income with the direct costs of duplicated supply. On a coping reading, households facing regular but poor-quality supply must spend more to obtain the same energy service, and that additional spending is a deadweight cost rather than consumption (i.e. a form of energy poverty trap in which the household pays twice for one service). Our estimates favor a mixture of the two readings. The differential is concentrated in non-food spending and in urban areas (Table 5), and its composition is statistically distinguishable from that of the reliably connected (Table 4), which fits coping costs. But Oster δ\* for this cell is 2.30 on non-food, so selection of the required magnitude cannot be ruled out on magnitude grounds alone, and the overlap diagnostics of Table 7 show that only three quarters of control households are comparable to this group at all. Both readings support the same policy conclusion: *unreliable* grid service imposes costs that fall on those who can pay to cope, while less well-off connected households simply do without. Improving reliability is therefore an equity issue as well as an efficiency issue (Chakravorty et al., 2014; Steinbuks & Foster, 2010).
+
+The Off-grid versus on-grid contrast shows that Off-grid-only households spend substantially more than households without electricity, but much less than reliably connected households: 15% against 46% on food, 30% against 105% on non-food. Off-grid solar closes roughly a third of the food gap and three-tenths of the non-food gap. Given that part of the gap reflects selection, the evidence is consistent with experimental findings of modest but real welfare gains from basic solar access (Grimm et al., 2017), and with the view that household-scale solar is not a substitute for grid-quality service.
+
+On the other hand, two null results deserve as much highlight as the above positive ones. The first of which being that there is no significant rural attenuation of the configuration differentials once interactions are estimated directly, and the joint Wald tests do not reject on either margin. This means the case for rural-specific productive-use programming cannot be made from the heterogeneity of these differentials; instead, it must rest on the level of rural access and on the mechanisms in the wider literature. The second null result is that reported covariate natural shocks carry no measurable association with either consumption component in the full specification. This means that the shock channel, introduced as a potential contribution of this analysis, is not where the action is in these data; a plausible explanation is that the binary self-reported shock indicator is too coarse, and that commune-level rainfall or conflict exposure would be a sharper measure.
+
+Finally, the study also presents limitations worth noting; among which, is the repeated cross-sectional nature of the data. Additionally, configurations are not randomly assigned, so our estimated differentials capture both the effects of electricity and the selection of better-off households into better service; the bounds in Section 6.6 quantify how strong that selection would have to be. Moreover, common support for the reliable-grid comparison is limited (i.e. 37.3% of treated households matched, and an effective control sample of 189 households under reweighting), which is why we prefer the reweighting estimators there and report their intervals rather than their point estimates alone. Furthermore, expenditure is a flow measure that may understate the welfare value of lighting and time savings. Also, non-food spending cannot be separated from own energy spending, which is the binding limitation on the interpretation of the paper's largest effect. Finally, three configurations have very small cell counts and therefore are reported for completeness only.
+
+## 8. Conclusion and policy implications {#s-8}
+
+Measuring electricity access as service configurations rather than as a binary connection reveals large and systematic differences in how Burkinabè households spend. Non-food spending differentials are roughly twice as large as food differentials in every configuration: we establish this difference by a formal cross-equation test rather than by comparing two standard errors; and find that reliable grid service is associated with much larger differentials than off-grid access, and households that must self-insure against outages record the highest non-food spending of all. The point estimates are robust across matching, entropy balancing and doubly-robust estimation, and would require selection on unobservables 1.5 to 7 times as strong as selection on observables to be explained away. Overall, three implications follow from our findings.
+
+First, electrification targets and monitoring should adopt tiered indicators (i.e. reliability, duration, capacity) rather than connection counts. Our results give this a sharp empirical form: the 149 households that hold a connection without regular use but with off-grid back-up are, on non-food spending, the most distinctive group in the sample, and a connection-count statistic classifies them identically to the 3,388 households with stable supply. The fact that the survey cannot record simultaneous grid and off-grid use among regular grid users is itself an argument for Multi-Tier-Framework-style instruments.
+
+Second, rural off-grid programmes should be paired with measures that raise the productive use of electricity such as appliance finance, market access, and capacity above lighting scale. We note explicitly that our own heterogeneity results do not support this recommendation, because we find no significant rural attenuation of the consumption differentials, individually or jointly. The case rests instead on the level of rural access (79.6% of off-grid-only households are rural, against 13.5% of reliably connected households) and on the wider evidence that consumption responses depend on whether home-based productive activity emerges. Readers should treat this as the recommendation least supported by the present estimates.
+
+Third, investment in grid reliability has distributional benefits, because it relieves the cost of self-generation that currently falls on households able to pay for it and leaves less well-off connected households without service. This is the implication our estimates support most directly.
+
+We had expected to add a fourth implication, which is "that household resilience to natural shocks should be strengthened in order to preserve the consumption gains from electrification"; however, we report instead that we cannot support it from these data, since the shock indicator carries no measurable association with either component. Establishing whether that is a true null or a measurement failure requires exposure data at commune level, which is the second priority for our prospective look into the topic.
+
+Finally, we note that electrification in Burkina Faso contributes directly to SDG 7, and the composition of the response (i.e. a doubling of the non-food share of the differential), which indicates knock-on effects on SDG 1 and SDG 8 through the diversification of the consumption basket and the acquisition of productive durables. Theoretically, the joint modelling of the two budget components enriches the household production account in a way that is more than presentational: it shows that electricity is not one good among others but an input into the whole consumption decision, and it supplies the covariance without which the central compositional claim of that account cannot be tested at all.
+
+## Declarations {#declarations}
+
+*Funding:* None
+
+*Conflicts of interest:* None.
+
+*Data availability:* EHCVM microdata are available from INSD and the World Bank Microdata Library. The analysis file and the complete replication code, including the copula, cross-equation covariance, entropy-balancing and sensitivity routines, are provided in the supplementary material.
+
+*Credit*: M. Sanogo: conceptualization, data curation, formal analysis, writing (original draft). T. D. Zoungrana: supervision, writing (review and editing). I. Niankara: methodology, supervision, writing (review and editing).
+
+*Declaration of generative AI use*: The paper benefited from the use of "Claude" to improve sentence structure, referencing and overall English Language Editing.
+
+## References {#references}
+
+::: {.refs}
+
+Abadie, A., and G. W. Imbens. 2006. "Large Sample Properties of Matching Estimators for Average Treatment Effects." *Econometrica* 74 (1): 235--267.
+
+Abadie, A., and G. W. Imbens. 2008. "On the Failure of the Bootstrap for Matching Estimators." *Econometrica* 76 (6): 1537--1557.
+
+Acheampong, A. O., E. E. O. Opoku, A. Amankwaa, and J. Dzator. 2024. "Energy Poverty and Gender Equality in Education: Unpacking the Transmission Channels." *Technological Forecasting and Social Change* 202: 123274. <https://doi.org/10.1016/j.techfore.2024.123274>
+
+African Development Bank. 2025. "Burkina Faso Energy Fact Sheet." Mission 300 Africa Energy Summit. Abidjan: African Development Bank Group.
+
+Afriyie, E., Zurek, M., Asem, F. E., Okpattah, B., Ahiakpa, J. K., & Zhu, Y. G. (2023). Consumer food storage practices and methods at the household-level: a community study in Ghana. *Frontiers in Sustainable Food Systems*, *7*, 1194321.
+
+Akakpo, A., Xinjie, S., & Huangfu, B. (2025). Influence of the rural electrification program on food security in Togo: A. Akakpo et al. *Food Security*, *17*(2), 363-386.
+
+Aklin, M., P. Bayer, S. P. Harish, and J. Urpelainen. 2017. "Does Basic Energy Access Generate Socioeconomic Benefits? A Field Experiment with Off-Grid Solar Power in India." *Science Advances* 3 (5): e1602153. <https://doi.org/10.1126/sciadv.1602153>
+
+Alby, P., J.-J. Dethier, and S. Straub. 2013. "Firms Operating under Electricity Constraints in Developing Countries." *World Bank Economic Review* 27 (1): 109--132.
+
+Austin, P. C. 2011. "An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies." *Multivariate Behavioral Research* 46 (3): 399--424.
+
+Becker, G. S. 1965. "A Theory of the Allocation of Time." *Economic Journal* 75 (299): 493--517.
+
+Bhatia, M., and N. Angelou. 2015. *Beyond Connections: Energy Access Redefined*. ESMAP Technical Report 008/15. Washington, DC: World Bank.
+
+Blimpo, M. P., and M. Cosgrove-Davies. 2019. *Electricity Access in Sub-Saharan Africa: Uptake, Reliability, and Complementary Factors for Economic Impact*. Africa Development Forum. Washington, DC: World Bank. <https://doi.org/10.1596/978-1-4648-1361-0>
+
+Blimpo, M. P., A. Postepska, and Y. Xu. 2020. "Why Is Household Electricity Uptake Low in Sub-Saharan Africa?" *World Development* 133: 105002. <https://doi.org/10.1016/j.worlddev.2020.105002>
+
+Bridge, B. A., D. Adhikari, and M. Fontenla. 2016. "Household-Level Effects of Electricity on Income." *Energy Economics* 58: 222--228. <https://doi.org/10.1016/j.eneco.2016.06.008>
+
+Candelise, C., Saccone, D., & Vallino, E. (2021). An empirical assessment of the effects of electricity access on food security. *World Development*, *141*, 105390.
+
+Chakravorty, U., M. Pelli, and B. Ural Marchand. 2014. "Does the Quality of Electricity Matter? Evidence from Rural India." *Journal of Economic Behavior & Organization* 107: 228--247. <https://doi.org/10.1016/j.jebo.2014.04.011>
+
+Deaton, A. 1997. *The Analysis of Household Surveys: A Microeconometric Approach to Development Policy*. Baltimore, MD: Johns Hopkins University Press for the World Bank.
+
+Deaton, A., and S. Zaidi. 2002. *Guidelines for Constructing Consumption Aggregates for Welfare Analysis*. LSMS Working Paper 135. Washington, DC: World Bank.
+
+Dinkelman, T. 2011. "The Effects of Rural Electrification on Employment: New Evidence from South Africa." *American Economic Review* 101 (7): 3078--3108.
+
+Duesenberry, J. S. 1949. *Income, Saving and the Theory of Consumer Behavior*. Cambridge, MA: Harvard University Press.
+
+Eilers, P. H. C., and B. D. Marx. 1996. "Flexible Smoothing with B-Splines and Penalties." *Statistical Science* 11 (2): 89--121.
+
+Genest, C., and A.-C. Favre. 2007. "Everything You Always Wanted to Know about Copula Modeling but Were Afraid to Ask." *Journal of Hydrologic Engineering* 12 (4): 347--368.
+
+Grimm, M., A. Munyehirwe, J. Peters, and M. Sievert. 2017. "A First Step up the Energy Ladder? Low Cost Solar Kits and Household's Welfare in Rural Rwanda." *World Bank Economic Review* 31 (3): 631--649.
+
+Hainmueller, J. 2012. "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies." *Political Analysis* 20 (1): 25--46.
+
+Halvorsen, R., and R. Palmquist. 1980. "The Interpretation of Dummy Variables in Semilogarithmic Equations." *American Economic Review* 70 (3): 474--475.
+
+Institut National de la Statistique et de la Démographie (INSD). 2024a. *Rapport sur les agrégats de consommation et de revenu : Enquête harmonisée sur les conditions de vie des ménages (EHCVM) 2021*. Ouagadougou: INSD, Ministère de l'Économie, des Finances et de la Prospective.
+
+Institut National de la Statistique et de la Démographie (INSD). 2024b. *Rapport général de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM) 2021*. Ouagadougou: INSD, Ministère de l'Économie, des Finances et de la Prospective.
+
+International Energy Agency (IEA), International Renewable Energy Agency (IRENA), United Nations Statistics Division (UNSD), World Bank, and World Health Organization (WHO). 2024. *Tracking SDG 7: The Energy Progress Report 2024*. Washington, DC: World Bank.
+
+Jayasinghe, M. (2024). Household electrification, food consumption and welfare nexus in Sri Lanka: an intertemporal analysis. *Journal of the Asia Pacific Economy*, *29*(2), 566-587.
+
+Joe, H. 1997. *Multivariate Models and Dependence Concepts*. London: Chapman & Hall.
+
+Joe, H., and J. J. Xu. 1996. *The Estimation Method of Inference Functions for Margins for Multivariate Models*. Technical Report 166. Vancouver: Department of Statistics, University of British Columbia.
+
+Kennedy, P. E. 1981. "Estimation with Correctly Interpreted Dummy Variables in Semilogarithmic Equations." *American Economic Review* 71 (4): 801.
+
+Khandker, S. R., D. F. Barnes, and H. A. Samad. 2013. "Welfare Impacts of Rural Electrification: A Panel Data Analysis from Vietnam." *Economic Development and Cultural Change* 61 (3): 659--692.
+
+Lee, K., E. Miguel, and C. Wolfram. 2020. "Experimental Evidence on the Economics of Rural Electrification." *Journal of Political Economy* 128 (4): 1523--1565.
+
+Lenz, L., A. Munyehirwe, J. Peters, and M. Sievert. 2017. "Does Large-Scale Infrastructure Investment Alleviate Poverty? Impacts of Rwanda's Electricity Access Roll-Out Program." *World Development* 89: 88--110. <https://doi.org/10.1016/j.worlddev.2016.08.003>
+
+Magbondé, K. G., Reilly, B., & Kauma, B. (2024). The distributional effects of rural electrification on household welfare: Evidence from Senegal. *Utilities Policy*, *91*, 101846.
+
+Marra, G., and R. Radice. 2017. "Bivariate Copula Additive Models for Location, Scale and Shape." *Computational Statistics & Data Analysis* 112: 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masera, O. R., B. D. Saatkamp, and D. M. Kammen. 2000. "From Linear Fuel Switching to Multiple Cooking Strategies: A Critique and Alternative to the Energy Ladder Model." *World Development* 28 (12): 2083--2103.
+
+McFadden, D. 1973. "Conditional Logit Analysis of Qualitative Choice Behavior." In *Frontiers in Econometrics*, edited by P. Zarembka, 105--142. New York: Academic Press.
+
+Meles, T. H. 2020. "Impact of Power Outages on Households in Developing Countries: Evidence from Ethiopia." *Energy Economics* 91: 104882. <https://doi.org/10.1016/j.eneco.2020.104882>
+
+Modigliani, F., and R. Brumberg. 1954. "Utility Analysis and the Consumption Function: An Interpretation of Cross-Section Data." In *Post-Keynesian Economics*, edited by K. K. Kurihara, 388--436. New Brunswick, NJ: Rutgers University Press.
+
+Most, H., Moner-Girona, M., Casati, P., Llorca, M., Haselip, J., & Fumagalli, E. (2025). Investigating the interplay between electricity access and food security: Insights from refugee settlements in Zambia, Malawi, and Uganda. *Energy for Sustainable Development*, *85*, 101658.
+
+Nguyen, C. P., and T. D. Su. 2021. "The 'Vicious Cycle' of Energy Poverty and Productivity: Insights from 45 Developing Countries." *Environmental Science and Pollution Research* 28 (40): 56345--56362.
+
+Niankara, I. (2023). Socioeconomic and geospatial determinants of households' food and non-food consumption dynamics within the West African Economic and Monetary Union. *Scientific African*, *20*, e01724. <https://doi.org/10.1016/j.sciaf.2023.e01724>
+
+Oseni, M. O. 2017. "Self-Generation and Households' Willingness to Pay for Reliable Electricity Service in Nigeria." *The Energy Journal* 38 (4): 165--194.
+
+Oster, E. 2019. "Unobservable Selection and Coefficient Stability: Theory and Evidence." *Journal of Business & Economic Statistics* 37 (2): 187--204.
+
+Perros, T., Allison, A. L., Tomei, J., & Parikh, P. (2022). Behavioural factors that drive stacking with traditional cooking fuels using the COM-B model. *Nature Energy*, *7*(9), 886-898.
+
+Peters, J., and M. Sievert. 2016. "Impacts of Rural Electrification Revisited: The African Context." *Journal of Development Effectiveness* 8 (3): 327--345.
+
+Robins, J. M., A. Rotnitzky, and L. P. Zhao. 1994. "Estimation of Regression Coefficients When Some Regressors Are Not Always Observed." *Journal of the American Statistical Association* 89 (427): 846--866.
+
+Rosenbaum, P. R. 2002. *Observational Studies*. 2nd ed. New York: Springer.
+
+Rosenbaum, P. R., and D. B. Rubin. 1983. "The Central Role of the Propensity Score in Observational Studies for Causal Effects." *Biometrika* 70 (1): 41--55.
+
+Sen, A. 1999. *Development as Freedom*. Oxford: Oxford University Press.
+
+Shankar, A. V., Quinn, A. K., Dickinson, K. L., Williams, K. N., Masera, O., Charron, D., \... & Rosenthal, J. P. (2020). Everybody stacks: Lessons from household energy case studies to inform design principles for clean energy transitions. *Energy Policy*, *141*, 111468.
+
+Sklar, M. 1959. "Fonctions de répartition à n dimensions et leurs marges." *Publications de l'Institut de Statistique de l'Université de Paris* 8: 229--231.
+
+Steinbuks, J., and V. Foster. 2010. "When Do Firms Generate? Evidence on In-House Electricity Supply in Africa." *Energy Economics* 32 (3): 505--514.
+
+Strmota, M., and K. Ivanda. 2022. "Electricity Access in Non-OECD Countries: Do Household Size and Composition Matter?" *Zagreb International Review of Economics and Business* 25 (1): 61--78.
+
+Tete, K. H. S., Y. M. Soro, S. F. A. Coulibaly, R. V. Jones, and S. d. S. Sidibé. 2024a. "Determinants of Urban Residential Electricity Consumption in Burkina Faso: A Study of Dwelling, Household, Socio-Economic and Appliance-Related Factors." *Buildings* 14 (3): 683. <https://doi.org/10.3390/buildings14030683>
+
+Tete, K. H. S., Y. M. Soro, D. A. Nadjingar, and R. V. Jones. 2024b. "Ownership, Patterns of Use and Electricity Consumption of Domestic Appliances in Urban Households of the West African Monetary and Economic Union: A Case Study of Ouagadougou in Burkina Faso." *Energies* 17 (15): 3656. <https://doi.org/10.3390/en17153656>
+
+Trivedi, P. K., and D. M. Zimmer. 2007. "Copula Modeling: An Introduction for Practitioners." *Foundations and Trends in Econometrics* 1 (1): 1--111. <https://doi.org/10.1561/0800000005>
+
+Trotter, P. A. 2016. "Rural Electrification, Electrification Inequality and Democratic Institutions in Sub-Saharan Africa." *Energy for Sustainable Development* 34: 111--129. <https://doi.org/10.1016/j.esd.2016.07.008>
+
+United Nations. 2015. *Transforming Our World: The 2030 Agenda for Sustainable Development*. Resolution A/RES/70/1. New York: United Nations General Assembly.
+
+van de Walle, D., M. Ravallion, V. Mendiratta, and G. Koolwal. 2017. "Long-Term Gains from Electrification in Rural India." *World Bank Economic Review* 31 (2): 385--411.
+
+van der Kroon, B., R. Brouwer, and P. J. H. van Beukering. 2013. "The Energy Ladder: Theoretical Myth or Empirical Truth? Results from a Meta-Analysis." *Renewable and Sustainable Energy Reviews* 20: 504--513. <https://doi.org/10.1016/j.rser.2012.11.045>
+
+Veblen, T. 1899. *The Theory of the Leisure Class*. New York: Macmillan.
+
+Velásquez-Giraldo, M., G. Canavire-Bacarreza, K. P. Huynh, and D. T. Jacho-Chavez. 2018. "Flexible Estimation of Demand Systems: A Copula Approach." *Journal of Applied Econometrics* 33 (7): 1109--1116.
+
+Winther, T., M. N. Matinga, K. Ulsrud, and K. Standal. 2017. "Women's Empowerment through Electricity Access: Scoping Study and Proposal for a Framework of Analysis." *Journal of Development Effectiveness* 9 (3): 389--417.
+
+Wood, S. N. 2011. "Fast Stable Restricted Maximum Likelihood and Marginal Likelihood Estimation of Semiparametric Generalized Linear Models." *Journal of the Royal Statistical Society: Series B* 73 (1): 3--36.
+
+Wood, S. N. 2017. *Generalized Additive Models: An Introduction with R*. 2nd ed. Boca Raton, FL: Chapman & Hall/CRC.
+
+Wooldridge, J. M. 2010. *Econometric Analysis of Cross Section and Panel Data*. 2nd ed. Cambridge, MA: MIT Press.
+
+World Bank. 2025. "Access to Electricity (% of Population); Access to Electricity, Urban (% of Urban Population)." World Development Indicators, SDG 7.1.1 Electrification Dataset. Washington, DC: World Bank.
+
+Zellner, A. 1962. "An Efficient Method of Estimating Seemingly Unrelated Regressions and Tests for Aggregation Bias." *Journal of the American Statistical Association* 57 (298): 348--368.
+
+Zhao, C., and Q. Wu. 2024. "The Wall between Urban and Rural: How Does the Urban--Rural Electricity Gap Inhibit the Human Development Index." *Structural Change and Economic Dynamics* 71: 289--301. <https://doi.org/10.1016/j.strueco.2024.08.002>
+
+Zhao, L., Min, S., Wang, X., & Yu, X. (2025). Unintended effect of refrigerator usage on household food waste: Evidence from rural China. *Resources, Conservation and Recycling*, *219*, 108274.
+
+
+:::

@@ -1,0 +1,50 @@
+---
+title: "Pauvreté et conditions de vie des ménages"
+description: "Résultats, données et recherches de l'enquête EHCVM 2018 et 2021 au Burkina Faso : pauvreté, eau, électricité, éducation. Results, data and research from the EHCVM household survey in Burkina Faso."
+body-classes: fullcontent
+format:
+  html:
+    include-in-header:
+      - _includes/lang-init.html
+      - text: |
+          <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EHCVM Burkina Faso","url":"https://brassbe1982.github.io/ehcvm-burkina-faso/","inLanguage":["fr","en"],"author":{"@type":"Person","name":"Ibrahim Niankara","url":"https://brassbe1982.github.io/"},"publisher":{"@type":"Organization","name":"Brass Digital Lab","url":"https://brassbe1982-bdlweb.share.connect.posit.cloud/"}}</script>
+---
+
+```{=html}
+<header class="eh-hero"><div class="eh-container">
+<h1 data-title-fr="Pauvreté et conditions de vie des ménages" data-title-en="Poverty and household living conditions"><span class="fr">Comment vivent les ménages du Burkina Faso</span><span class="en" lang="en">How households live in Burkina Faso</span></h1>
+<p><span class="fr">L'enquête harmonisée sur les conditions de vie des ménages (EHCVM) a interrogé 14 186 ménages en 2018/2019 et en 2021/2022. Ce site rassemble ses résultats publiés, cinq essais de recherche en texte intégral et les publications qui utilisent les données de l'INSD.</span><span class="en" lang="en">The Harmonised Survey on Household Living Conditions (EHCVM) interviewed 14,186 households in 2018/2019 and 2021/2022. This site brings together its published results, five full-text research essays and the publications that use INSD data.</span></p>
+<div class="eh-actions"><a class="eh-btn eh-btn-main" href="donnees/index.qmd"><span class="fr">Explorer les 663 tableaux</span><span class="en" lang="en">Explore the 663 tables</span></a><a class="eh-btn eh-btn-line" href="essais/index.qmd"><span class="fr">Lire les essais</span><span class="en" lang="en">Read the essays</span></a></div>
+</div></header>
+<section class="eh-section"><div class="eh-container">
+<h2><span class="fr">Entre 2018 et 2021, la pauvreté a peu bougé au niveau national, beaucoup selon les régions</span><span class="en" lang="en">Between 2018 and 2021, poverty moved little nationally but a lot across regions</span></h2>
+<p class="eh-lead"><span class="fr">Le taux de pauvreté passe de 41,4 % à 43,2 %. Il recule de près de 19 points au Centre-Est et progresse de près de 32 points au Sahel.</span><span class="en" lang="en">The poverty rate goes from 41.4% to 43.2%. It falls by almost 19 points in Centre-Est and rises by almost 32 points in the Sahel region.</span></p>
+<figure class="eh-chart"><figcaption class="eh-chart-title"><span class="fr">Taux de pauvreté par région (% de la population)</span><span class="en" lang="en">Poverty rate by region (% of the population)</span></figcaption><div id="g-legend"></div><div id="g-pauvrete"></div>
+<p class="eh-small" style="margin:.6rem 0 0"><span class="fr">La dernière colonne donne la variation en points. Source : INSD, <a href="https://burkinafaso.opendataforafrica.org/pawqotb/filets-sociaux-de-s%C3%A9curit%C3%A9-et-indicateurs-de-pauvret%C3%A9">portail Open Data</a> (2018) et <a href="https://www.insd.bf/sites/default/files/2024-10/EHCVM_2021_Diagnostic%20de%20la%20Pauvret%C3%A9.pdf">Diagnostic de la pauvreté 2021</a>, tableau 3-2.</span><span class="en" lang="en">The last column gives the change in points. Source: INSD, <a href="https://burkinafaso.opendataforafrica.org/pawqotb/filets-sociaux-de-s%C3%A9curit%C3%A9-et-indicateurs-de-pauvret%C3%A9">Open Data portal</a> (2018) and <a href="https://www.insd.bf/sites/default/files/2024-10/EHCVM_2021_Diagnostic%20de%20la%20Pauvret%C3%A9.pdf">2021 poverty diagnosis</a>, table 3-2.</span></p></figure>
+<p style="margin-top:1rem"><a href="chiffres/index.qmd"><span class="fr">Voir les autres chiffres clés</span><span class="en" lang="en">See the other key figures</span></a></p>
+</div></section>
+<section class="eh-section eh-sand"><div class="eh-container">
+<div class="eh-figs">
+<div class="eh-fig"><b><span class="fr">63,7 %</span><span class="en" lang="en">63.7%</span></b><span class="eh-l"><span class="fr">des ménages ont accès à l'électricité en 2021</span><span class="en" lang="en">of households have access to electricity in 2021</span></span><span class="eh-small"><span class="fr">52,7 % en 2018</span><span class="en" lang="en">52.7% in 2018</span></span></div>
+<div class="eh-fig"><b><span class="fr">42,0 %</span><span class="en" lang="en">42.0%</span></b><span class="eh-l"><span class="fr">des adultes sont alphabétisés en 2021</span><span class="en" lang="en">of adults are literate in 2021</span></span><span class="eh-small"><span class="fr">39,3 % en 2018</span><span class="en" lang="en">39.3% in 2018</span></span></div>
+<div class="eh-fig"><b><span class="fr">77,2 %</span><span class="en" lang="en">77.2%</span></b><span class="eh-l"><span class="fr">des ménages ont accès à l'eau potable en 2021</span><span class="en" lang="en">of households have access to drinking water in 2021</span></span><span class="eh-small"><span class="fr">77,1 % en 2018</span><span class="en" lang="en">77.1% in 2018</span></span></div>
+<div class="eh-fig"><b><span class="fr">28,8 %</span><span class="en" lang="en">28.8%</span></b><span class="eh-l"><span class="fr">des ménages vivent dans la promiscuité en 2021</span><span class="en" lang="en">of households live in overcrowded housing in 2021</span></span><span class="eh-small"><span class="fr">23,2 % en 2018</span><span class="en" lang="en">23.2% in 2018</span></span></div>
+</div><p class="eh-small" style="margin-top:.7rem"><span class="fr">Source : INSD, <a href="https://www.insd.bf/sites/default/files/2024-01/Principaux%20r%C3%A9sultats%20EHCVM-2021.pdf">Principaux résultats de l&#39;EHCVM 2021</a>.</span><span class="en" lang="en">Source: INSD, <a href="https://www.insd.bf/sites/default/files/2024-01/Principaux%20r%C3%A9sultats%20EHCVM-2021.pdf">Main results of the EHCVM 2021</a> (in French).</span></p>
+</div></section>
+<section class="eh-section"><div class="eh-container">
+<h2><span class="fr">Ce que vous trouverez ici</span><span class="en" lang="en">What you will find here</span></h2><div class="eh-grid" style="margin-top:1.2rem">
+<a class="eh-card" href="donnees/index.qmd"><h3><span class="fr">Explorer les données</span><span class="en" lang="en">Explore the data</span></h3><p><span class="fr">Tous les tableaux EHCVM du portail Open Data de l'INSD, avec recherche, graphiques et téléchargement.</span><span class="en" lang="en">Every EHCVM table from the INSD Open Data portal, with search, charts and downloads.</span></p></a>
+<a class="eh-card" href="enquete/index.qmd"><h3><span class="fr">L'enquête</span><span class="en" lang="en">The survey</span></h3><p><span class="fr">Échantillon, calendrier, licence et liens vers les microdonnées de la Banque mondiale et de la FAO.</span><span class="en" lang="en">Sample, calendar, licence and links to the World Bank and FAO microdata.</span></p></a>
+<a class="eh-card" href="essais/index.qmd"><h3><span class="fr">Les cinq essais</span><span class="en" lang="en">The five essays</span></h3><p><span class="fr">Eau, assainissement, électricité et bien-être : cinq articles complets, en français et en anglais.</span><span class="en" lang="en">Water, sanitation, electricity and welfare: five complete articles, in French and English.</span></p></a>
+<a class="eh-card" href="publications/index.qmd"><h3><span class="fr">Publications</span><span class="en" lang="en">Publications</span></h3><p><span class="fr">Les articles évalués par les pairs qui utilisent les enquêtes de l'INSD.</span><span class="en" lang="en">Peer-reviewed articles that use INSD surveys.</span></p></a>
+<a class="eh-card" href="plateforme/index.qmd"><h3><span class="fr">Plateforme d'analyse</span><span class="en" lang="en">Analysis platform</span></h3><p><span class="fr">L'application interactive qui calcule les indicateurs de l'enquête.</span><span class="en" lang="en">The interactive application that computes the survey indicators.</span></p></a>
+<a class="eh-card" href="insd/index.qmd"><h3><span class="fr">INSD et contacts</span><span class="en" lang="en">INSD and contacts</span></h3><p><span class="fr">L'institution qui réalise l'enquête, et comment la joindre.</span><span class="en" lang="en">The institution that runs the survey, and how to reach it.</span></p></a>
+</div>
+</div></section>
+<section class="eh-section eh-sand"><div class="eh-container">
+<h2><span class="fr">La troisième édition est attendue</span><span class="en" lang="en">The third edition is awaited</span></h2><p class="eh-prose"><span class="fr">L&#39;INSD a lancé l&#39;EHCVM-3 le 30 septembre 2025, avec deux vagues de collecte, d&#39;octobre à décembre 2025 puis d&#39;avril à juin 2026. Les résultats étaient annoncés pour décembre 2026 ; au 28 décembre 2026, nous n&#39;avons pas trouvé leur publication.</span><span class="en" lang="en">INSD launched EHCVM-3 on 30 September 2025, with two waves of fieldwork, October to December 2025 and April to June 2026. Results were announced for December 2026; as of 28 December 2026, we have not found their publication.</span> <a href="enquete/index.qmd#ehcvm3"><span class="fr">En savoir plus</span><span class="en" lang="en">Read more</span></a></p>
+</div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){var r=EHCVM_REGIONS[0];document.getElementById('g-legend').innerHTML=EH.legend();EH.redraw(function(){EH.dumbbell(document.getElementById('g-pauvrete'),r.rows,r.nat,'%','Burkina Faso');});});</script>
+<script src="data/chiffres.js"></script>
+<script src="assets/js/charts.js"></script>
+```

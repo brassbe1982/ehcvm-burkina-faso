@@ -1,0 +1,155 @@
+/*-- scss:defaults --*/
+// Identité du site EHCVM Burkina Faso : bleu nuit, latérite, or. Préfixe des classes : eh-
+$eh-ink:      #14283d;
+$eh-ink-2:    #1f3d5c;
+$eh-laterite: #a9431a;
+$eh-gold:     #e3b04b;
+$eh-paper:    #fbf9f5;
+$eh-sand:     #f3ede2;
+$eh-line:     #ddd5c7;
+$eh-muted:    #55616d;
+
+$body-bg: $eh-paper;
+$body-color: #22303c;
+$link-color: $eh-laterite;
+$primary: $eh-ink-2;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+$headings-font-family: "Outfit", "Segoe UI", system-ui, sans-serif;
+$headings-color: $eh-ink;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+$border-radius: 8px;
+
+/*-- scss:rules --*/
+:root { --eh-ink:#{$eh-ink}; --eh-laterite:#{$eh-laterite}; --eh-muted:#{$eh-muted}; --eh-line:#{$eh-line}; --s2018:#2a6fbb; --s2021:#c2571f; }
+
+// ── Langue : chaque texte existe en .fr et .en, un seul est affiché
+html:not(.lang-en) .en, html.lang-en .fr { display: none !important; }
+
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid $eh-gold; outline-offset: 2px; }
+.eh-skip { position: absolute; left: -9999px; }
+.eh-skip:focus { left: 1rem; top: 1rem; z-index: 2000; background: #fff; padding: .6rem 1rem; }
+
+.navbar .navbar-title { font-family: "Outfit"; font-weight: 700; letter-spacing: -.01em; }
+.navbar .nav-link { font-weight: 600; }
+.eh-lang-toggle { border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: .25rem .85rem !important; margin-left: .5rem; cursor: pointer; }
+.eh-note-bar { background: $eh-gold; color: #2b1d00; font-size: .88rem; text-align: center; padding: .35rem 1rem; }
+
+#title-block-header.quarto-title-block.default { margin-bottom: 0; }
+body.fullcontent #title-block-header { display: none; }
+body.fullcontent main.content { padding: 0; margin: 0; }
+body.fullcontent #quarto-content { display: block; padding: 0; max-width: none; }
+
+.eh-container { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+.eh-hero { background: $eh-ink; color: #f3efe6; padding: 4.2rem 0 3.6rem; }
+.eh-hero h1 { color: #fff; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -.02em; max-width: 19ch; margin: 0 0 1rem; text-wrap: balance; }
+.eh-hero p { max-width: 62ch; font-size: 1.12rem; margin: 0; color: #dfe5ea; }
+.eh-hero a:not(.eh-btn) { color: $eh-gold; }
+.eh-head { background: $eh-ink; color: #dfe5ea; padding: 2.6rem 0 2.2rem; }
+.eh-head h1 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.015em; margin: 0 0 .6rem; text-wrap: balance; }
+.eh-head p { max-width: 70ch; margin: 0; font-size: 1.05rem; }
+.eh-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+.eh-btn { display: inline-block; border-radius: 6px; padding: .62rem 1.15rem; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; line-height: 1.25; }
+.eh-btn-main { background: $eh-gold; color: #2b1d00; } .eh-btn-main:hover { background: #f0c469; color: #2b1d00; }
+.eh-btn-line { border-color: rgba(255,255,255,.6); color: #fff; } .eh-btn-line:hover { background: rgba(255,255,255,.12); color: #fff; }
+.eh-btn-ink { background: $eh-ink-2; color: #fff; } .eh-btn-ink:hover { background: $eh-ink; color: #fff; }
+button.eh-btn { cursor: pointer; }
+.eh-section { padding: 3rem 0; }
+.eh-section.eh-sand { background: $eh-sand; }
+.eh-section h2 { border: 0; font-size: 1.65rem; margin: 0 0 .5rem; padding: 0; letter-spacing: -.01em; }
+.eh-section h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.eh-lead { max-width: 70ch; margin: 0 0 1.5rem; }
+.eh-prose { max-width: 72ch; }
+.eh-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.eh-grid-2 { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.eh-grid > *, .eh-grid-2 > * { min-width: 0; }
+.eh-card { background: #fff; border: 1px solid $eh-line; border-radius: 10px; padding: 1.25rem 1.3rem; display: flex; flex-direction: column; }
+.eh-card p { margin: 0 0 .7rem; } .eh-card p:last-child { margin: 0; } .eh-card p + p { margin-top: auto !important; }
+a.eh-card { color: inherit; text-decoration: none; } a.eh-card:hover { border-color: $eh-laterite; } a.eh-card h3 { color: $eh-laterite; }
+.eh-small { font-size: .9rem; color: $eh-muted; }
+.eh-figs { display: grid; gap: 1px; background: $eh-line; border: 1px solid $eh-line; border-radius: 10px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.eh-fig { background: #fff; padding: 1.1rem 1.25rem; }
+.eh-fig b { display: block; font-family: "Outfit"; font-size: 2.1rem; font-weight: 700; color: $eh-ink; line-height: 1.1; }
+.eh-fig span.eh-l { display: block; margin-top: .2rem; } .eh-fig .eh-small { display: block; margin-top: .3rem; }
+
+.eh-table-wrap, .tbl-wrap { overflow-x: auto; }
+table.eh-table { width: 100%; margin: 0; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.eh-table th, .eh-table td { padding: .5rem .7rem; border-bottom: 1px solid $eh-line; text-align: left; vertical-align: top; }
+.eh-table thead th { background: $eh-ink-2; color: #fff; font-weight: 600; }
+.eh-table caption { caption-side: bottom; color: $eh-muted; font-size: .88rem; text-align: left; padding: .5rem .7rem; }
+.eh-table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eh-chart { background: #fff; border: 1px solid $eh-line; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0; position: relative; }
+.eh-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.eh-chart svg text { font-family: "Source Sans 3", sans-serif; fill: #33414d; }
+.eh-chart-title { font-family: "Outfit"; font-weight: 700; color: $eh-ink; margin: 0 0 .2rem; font-size: 1.1rem; }
+.eh-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .92rem; margin: .3rem 0 .6rem; }
+.eh-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: .4rem; vertical-align: -1px; }
+.eh-tip { position: fixed; z-index: 1500; pointer-events: none; background: $eh-ink; color: #fff; font-size: .88rem; padding: .4rem .65rem; border-radius: 6px; max-width: 300px; }
+.eh-chart details { margin-top: .6rem; } summary { cursor: pointer; }
+.eh-callout { border: 1px solid $eh-line; background: #fff; border-radius: 10px; padding: 1rem 1.2rem; }
+.eh-callout p:last-child, .eh-callout ul:last-child { margin-bottom: 0; }
+
+// ── Explorateur
+.eh-tools { display: grid; gap: .9rem; grid-template-columns: 2fr 1fr 1.6fr; margin-bottom: 1rem; }
+.eh-tools label { font-weight: 600; font-size: .92rem; display: block; margin-bottom: .2rem; }
+.eh-tools input, .eh-tools select, .eh-inline select { width: 100%; padding: .5rem .6rem; border: 1px solid #9aa5af; border-radius: 6px; background: #fff; font: inherit; color: inherit; }
+.eh-explorer { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); gap: 1.25rem; align-items: start; }
+.eh-list { max-height: 78vh; overflow: auto; background: #fff; border: 1px solid $eh-line; border-radius: 10px; }
+.eh-list h3 { position: sticky; top: 0; background: $eh-sand; margin: 0; padding: .5rem .8rem; font-size: .95rem; }
+.eh-list button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eee7db; background: #fff; padding: .55rem .8rem; font: inherit; font-size: .95rem; line-height: 1.35; color: inherit; }
+.eh-list button:hover { background: #faf6ee; } .eh-list button[aria-current=true] { background: $eh-ink-2; color: #fff; }
+.eh-view { min-width: 0; }
+.eh-view h2 { font-size: 1.3rem; }
+.eh-view .eh-table-wrap { max-height: 70vh; overflow: auto; border: 1px solid $eh-line; border-radius: 8px; }
+.eh-view thead th { position: sticky; top: 0; }
+.eh-inline { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin: .8rem 0; } .eh-inline select { width: auto; max-width: 100%; }
+@media (max-width: 860px) { .eh-tools, .eh-explorer { grid-template-columns: minmax(0, 1fr); } .eh-list { max-height: 42vh; } }
+
+// ── Plateforme
+.eh-platform { background: $eh-ink; color: #e8edf1; border-radius: 12px; overflow: hidden; }
+.eh-platform-bar { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; padding: .8rem 1.1rem; }
+.eh-platform iframe { width: 100%; height: min(860px, 85vh); border: 0; background: #fff; display: block; }
+.eh-platform-wait { background: #fff; color: #22303c; padding: clamp(2rem, 6vw, 4.5rem) 1.5rem; text-align: center; }
+.eh-platform-wait p { max-width: 58ch; margin: 0 auto .8rem; } .eh-platform-wait h3 { font-size: 1.5rem; }
+
+// ── Publications et essais
+.eh-pub { padding: 1rem 0; border-top: 1px solid $eh-line; max-width: 82ch; } .eh-pub:last-child { border-bottom: 1px solid $eh-line; }
+.eh-pub p { margin: 0 0 .35rem; }
+.eh-essay { background: #fff; border: 1px solid $eh-line; border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1.1rem; }
+.eh-essay h3 { font-size: 1.25rem; line-height: 1.25; } .eh-essay p { max-width: 78ch; }
+.eh-essay .eh-btn { margin-right: .5rem; }
+
+// ── Articles
+.essai-bandeau { background: $eh-sand; border-radius: 8px; padding: .8rem 1rem; font-size: .95rem; margin: 1rem 0 1.5rem; } .essai-bandeau p { margin: 0; }
+.article-page {
+  .quarto-title .title { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.015em; line-height: 1.15; text-wrap: balance; }
+  .abstract { background: #fff; border: 1px solid $eh-line; border-radius: 10px; padding: 1.1rem 1.3rem; }
+  main h2 { font-size: 1.5rem; border: 0; margin-top: 2.4rem; } main h3 { font-size: 1.2rem; margin-top: 1.7rem; } main h4 { font-size: 1.05rem; }
+  main p { line-height: 1.62; }
+  .tbl-wrap table { font-size: .87rem; background: #fff; width: 100%; table-layout: auto; } .tbl-wrap col { width: auto !important; }
+  .tbl-wrap caption { caption-side: top; color: $eh-ink; font-size: .98rem; text-align: left; padding: 0 0 .5rem; }
+  .tbl-wrap th { background: $eh-sand; vertical-align: bottom; } .tbl-wrap td, .tbl-wrap th { padding: .35rem .55rem; }
+  .tbl-notes { font-size: .88rem; color: $eh-muted; margin: .3rem 0 1.8rem; } .tbl-notes p { line-height: 1.45; }
+  .fig-wrap img { max-width: min(100%, 760px); background: #fff; border: 1px solid $eh-line; border-radius: 8px; } .fig-wrap figcaption { font-size: .92rem; color: $eh-muted; text-align: left; }
+  .refs { font-size: .93rem; } .refs p { padding-left: 1.6rem; text-indent: -1.6rem; margin-bottom: .55rem; overflow-wrap: anywhere; }
+  mjx-container[display="true"], .math.display { overflow-x: auto; overflow-y: hidden; max-width: 100%; display: block; }
+}
+
+.nav-footer { background: $eh-ink !important; color: #dfe5ea; border: 0 !important; }
+.nav-footer .nav-footer-center { text-align: left; max-width: 1160px; margin: 0 auto; flex: 1 1 auto; }
+.nav-footer a, .nav-footer .nav-footer-center a:not(.nav-link) { color: #f3d48f; }
+.eh-foot { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); padding: 1.2rem 0; font-size: .93rem; } .eh-foot p { margin: 0 0 .4rem; }
+.eh-foot-end { border-top: 1px solid rgba(255,255,255,.2); padding: .8rem 0; font-size: .86rem; }
+@media print { .navbar, .eh-note-bar, .nav-footer, #TOC, .eh-actions { display: none !important; } }
+@media (prefers-reduced-motion: no-preference) { a, .eh-btn, .eh-card { transition: background .15s, border-color .15s; } }
+
+/* Une formule en ligne plus large qu'un téléphone est réduite au lieu de déborder */
+mjx-container:not([display]) svg { max-width: calc(100vw - 3rem); }
+span.math.display { display: block; overflow-x: auto; overflow-y: hidden; }
+
+.eh-grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.article-page .quarto-title-meta, .article-page .quarto-title-meta-author { margin-top: 1.4rem; margin-bottom: 1.4rem; }
+.article-page #quarto-content { margin-top: 1.5rem; }
+@media (max-width: 480px) { .navbar .navbar-title { font-size: 1.02rem; } }
+body:not(.article-page) #quarto-content, body:not(.article-page) #quarto-document-content { margin-top: 0; padding-top: 0; }
+body:not(.article-page) main.content { padding-top: 0; margin-top: 0; }

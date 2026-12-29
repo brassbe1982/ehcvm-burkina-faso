@@ -1,0 +1,26 @@
+---
+title: "Publications"
+description: "Articles évalués par les pairs fondés sur les enquêtes de l'INSD : EHCVM, EDS et EMC. Peer-reviewed articles based on Burkina Faso's EHCVM, DHS and EMC surveys."
+body-classes: fullcontent
+---
+
+```{=html}
+<header class="eh-head"><div class="eh-container">
+<h1 data-title-fr="Publications" data-title-en="Publications"><span class="fr">Publications</span><span class="en" lang="en">Publications</span></h1>
+<p><span class="fr">Cinq articles évalués par les pairs, classés selon l'enquête de l'INSD qu'ils utilisent.</span><span class="en" lang="en">Five peer-reviewed articles, grouped by the INSD survey they use.</span></p>
+</div></header>
+<section class="eh-section"><div class="eh-container">
+<p class="eh-prose"><span class="fr">L'INSD réalise, seul ou avec des partenaires, les grandes enquêtes auprès des ménages du Burkina Faso : l'EHCVM, les enquêtes démographiques et de santé (EDS) et l'enquête multisectorielle continue (EMC). Les articles ci-dessous, évalués par les pairs, utilisent ces données.</span><span class="en" lang="en">INSD runs, alone or with partners, the main household surveys of Burkina Faso: the EHCVM, the Demographic and Health Surveys (DHS) and the Continuous Multisectoral Survey (EMC). The peer-reviewed articles below use these data.</span></p>
+<h2 style="margin-top:2rem"><span class="fr">Données de l'EHCVM</span><span class="en" lang="en">EHCVM data</span></h2>
+<div class="eh-pub"><p>Niankara, I. (2023). Socioeconomic and geospatial determinants of households' food and non-food consumption dynamics within the West African Economic and Monetary Union. <em>Scientific African</em>, 20, e01724. <a href="https://doi.org/10.1016/j.sciaf.2023.e01724" target="_blank" rel="noopener">https://doi.org/10.1016/j.sciaf.2023.e01724</a></p><p class="eh-small"><span class="fr">Données : EHCVM 2018/2019, première édition.</span><span class="en" lang="en">Data: EHCVM 2018/2019, first edition.</span></p></div>
+<h2 style="margin-top:2.4rem"><span class="fr">Données des enquêtes démographiques et de santé (EDS)</span><span class="en" lang="en">Demographic and Health Survey (DHS) data</span></h2>
+<div class="eh-pub"><p>Niankara, I., Rahrouh, M. N., &amp; Traoret, R. I. (2025). Formal financial inclusion and the nexus between access to mobile and smart telecommunication services and usage of mobile financial services among women in Burkina Faso post-COVID-19 era. <em>Human Behavior and Emerging Technologies</em>, 2025, Article 6040068. <a href="https://doi.org/10.1155/hbe2/6040068" target="_blank" rel="noopener">https://doi.org/10.1155/hbe2/6040068</a></p><p class="eh-small"><span class="fr">Données : cinquième EDS du Burkina Faso, 2021 (17 659 femmes), INSD et The DHS Program (ICF).</span><span class="en" lang="en">Data: fifth DHS of Burkina Faso, 2021 (17,659 women), INSD and The DHS Program (ICF).</span></p></div>
+<div class="eh-pub"><p>Niankara, I., Zoungrana, T. D., &amp; Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. <em>International Journal of Economic Policy in Emerging Economies</em>, 17(3), 307–332.</p><p class="eh-small"><span class="fr">Données : EDS 2014, INSD et The DHS Program.</span><span class="en" lang="en">Data: 2014 DHS, INSD and The DHS Program.</span></p></div>
+<h2 style="margin-top:2.4rem"><span class="fr">Données de l'enquête 2014 sur les conditions de vie des ménages (EMC)</span><span class="en" lang="en">Data from the 2014 household living conditions survey (EMC)</span></h2>
+<div class="eh-pub"><p>Niankara, I. (2022). Education's effect on food and monetary security in Burkina Faso: A joint semi-parametric and spatial analysis. <em>African Journal of Science, Technology, Innovation and Development</em>, 14(6), 1690–1706. <a href="https://doi.org/10.1080/20421338.2021.1982662" target="_blank" rel="noopener">https://doi.org/10.1080/20421338.2021.1982662</a></p><p class="eh-small"><span class="fr">Données : enquête 2014 de l'INSD, 10 411 ménages.</span><span class="en" lang="en">Data: 2014 INSD survey, 10,411 households.</span></p></div>
+<div class="eh-pub"><p>Niankara, I. (2019). Gender inequality in literacy status and its effects on households' economic well-being in Burkina Faso: A semi-parametric bivariate sample selection modelling approach. <em>International Journal of Economics and Business Research</em>, 17(2), 218–242.</p><p class="eh-small"><span class="fr">Données : enquête 2014 de l'INSD sur les conditions de vie des ménages.</span><span class="en" lang="en">Data: 2014 INSD household living conditions survey.</span></p></div>
+</div></section>
+<section class="eh-section eh-sand"><div class="eh-container">
+<h2><span class="fr">Recherches en cours</span><span class="en" lang="en">Work in progress</span></h2><p class="eh-prose"><span class="fr">Les <a href="../essais/index.qmd">cinq essais</a> sur l&#39;eau, l&#39;assainissement et l&#39;électricité prolongent ces travaux avec les éditions 2018 et 2021 de l&#39;EHCVM.</span><span class="en" lang="en">The <a href="../essais/index.qmd">five essays</a> on water, sanitation and electricity extend this work with the 2018 and 2021 rounds of the EHCVM.</span></p>
+</div></section>
+```

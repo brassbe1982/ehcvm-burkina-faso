@@ -1,0 +1,880 @@
+---
+title: "Who Holds Water All Year? Seasonal Continuity of Improved Drinking-Water Access in Burkina Faso"
+lang: en
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abu Dhabi
+        country: United Arab Emirates
+abstract: |
+  SDG 6.1 is monitored by asking households, once, what kind of drinking-water source they use. In the Sahel the answer can differ between the rainy and the dry season, and a single annual figure cannot say whether a seasonal gap reflects a small group that is persistently marginal or a large group that cycles in and out. The distinction is decisive for targeting, and it is a question about statistical dependence between two seasonal margins rather than about either margin's mean. We estimate a semiparametric Gaussian-copula bivariate probit for rainy- and dry-season use of an improved source on 14,186 households from 1,185 enumeration areas in Burkina Faso's Harmonized Survey on Household Living Conditions (EHCVM, 2018 and 2021 rounds), with penalized splines for life-cycle, regional and occupational gradients and enumeration-area-clustered, design-based inference. Three findings follow. First, measured access is *higher* in the dry season (80.2%) than in the rainy season (76.3%), and households using an improved source only in the dry season outnumber the reverse case by more than five to one (4.8% against 1.0%). The seasonal margin that the literature treats as the binding one is not where measured deprivation concentrates; the rainy-season shortfall is more consistent with substitution towards proximate unimproved sources when they are abundant than with dry-season failure. Second, residual dependence between the two seasons is very strong ($\theta = 0.9725$, Kendall's $\tau = 0.850$, Spearman's $\rho_{S} = 0.970$), so the two margins are very nearly the same latent process: imposing independence would multiply the predicted share with single-season access by 4.5, from 6.4% to 28.6%, and understate year-round access by 11.1 percentage points. Seasonal deprivation is concentrated in an identifiable minority, not spread across the population. Third, rural residence is the dominant gradient and is steeper in the rainy season ($- 16.7$ points) than in the dry season ($- 12.6$ points), which the substitution reading predicts; literacy adds about three points in both seasons, while education categories, diploma holding, employment status, household size and the gender of the head are not distinguishable from zero under design-based inference. For policy, the population needing seasonal-reliability investment is narrower and more identifiable than aggregate statistics suggest, and rainy-season non-use is a different problem --- of source choice and water quality --- from year-round non-access.
+keywords:
+  - "drinking water"
+  - "seasonality"
+  - "service continuity"
+  - "copula bivariate probit"
+  - "semiparametric estimation"
+  - "SDG 6"
+  - "Burkina Faso"
+  - "Sahel"
+description: "SDG 6.1 is monitored by asking households, once, what kind of drinking-water source they use. In the Sahel the answer can differ between the rainy and the dry season, and a single annual figure cannot say whether a seasonal gap reflects a small group that is persistently marginal or a large…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Working paper"
+  issued: 2026
+  language: en
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/en.html
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Contents
+body-classes: article-page
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/">
+---
+::: {.essai-bandeau}
+**Essay 1a. Working paper, not peer reviewed.** JEL codes: O13; O18; Q25; I31; C35. [French version](index.qmd) · [All essays](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+Universal access to safely managed drinking water is the first target of Sustainable Development Goal 6, and progress towards it is monitored by asking households what kind of source they use (WHO & UNICEF, 2023). The question is asked once. In settings where the hydrological year has two sharply distinct regimes, the answer can differ between them, and a single annual indicator cannot distinguish two situations with very different policy content: a stable minority that is marginal all year, and a larger population that moves in and out of improved-source use as the seasons turn.
+
+The distinction matters because it determines what kind of instrument is appropriate. If seasonal non-use is spread thinly across many households, the gap is a population-wide reliability problem and the right response raises average service standards. If it is concentrated in the same households that are already marginal in the other season, the gap identifies a specific, enumerable group and the right response is targeted: source rehabilitation, storage, or a second source for a known set of communities. Crucially, the two situations are indistinguishable from the marginal distributions alone. They have, by construction, identical seasonal access rates. What separates them is the *dependence* between the two seasonal margins --- and a dependence parameter cannot be recovered from two separately estimated single-equation models, however carefully each is specified.
+
+This paper estimates that dependence. We model rainy- and dry-season use of an improved drinking-water source as a bivariate system of latent household utilities linked by a Gaussian copula, with semiparametric covariate effects and design-based inference, on nationally representative data for Burkina Faso.
+
+Burkina Faso is an instructive case. It is wholly within the Sahelian and Sudano-Sahelian belt, where rainfall falls in a single season of three to five months and the dry season imposes falling water tables, reduced borehole yields and longer queues at functioning points. Dry-season water insecurity in the country has been documented qualitatively, with a pronounced gender dimension, since collection falls disproportionately on women and girls (Dickin, Segnestam & Sou Dakouré, 2021; Graham, Hirai & Kim, 2016). Seasonality also conditions how communities manage and maintain water systems (Kelly et al., 2018). The health stakes are substantial: inadequate water, sanitation and hygiene remain responsible for on the order of 829,000 diarrhoeal deaths a year in low- and middle-income countries (Prüss-Üstün et al., 2019), and intermittency is itself associated with poorer water quality at the point of use, because households that cannot rely on continuous supply store water and expose it to recontamination (Kumpel & Nelson, 2016; Cassivi et al., 2021). The economics are correspondingly first-order: unreliable supply pushes households into costly coping --- storage, purchases from vendors, longer journeys --- that consumes money and time without appearing in any access statistic (Majuru, Suhrcke & Hunter, 2016; Bartram & Cairncross, 2010).
+
+Our first result is that the seasonal pattern does not run in the direction the literature's framing implies. Measured use of an improved source is *higher* in the dry season (80.2% weighted) than in the rainy season (76.3%), and the asymmetry in the off-diagonal is pronounced: 4.8% of households use an improved source in the dry season but not the rainy season, against 1.0% in the reverse direction, a ratio of more than five to one. We do not read this as evidence that the dry season is benign. The more plausible reading, and the one the covariate gradients support, is that the rainy season offers proximate alternatives --- rainwater harvesting, recharged shallow wells, surface water --- that are free and close, and that some households substitute towards them when they are available. On that reading the rainy-season shortfall is a *source-choice* phenomenon rather than a *service-failure* phenomenon, and it raises a water-quality question that an improved/unimproved classification cannot answer.
+
+Our second result is about concentration. The residual correlation between the two seasonal margins is 0.9725, equivalent to a Kendall's $\tau$ of 0.850. The two margins are very nearly the same latent process once observables are controlled for. The consequence for the joint distribution is large: holding the fitted margins fixed and switching the copula off would predict 28.6% of households with single-season access instead of the 6.4% the dependent model predicts and the 5.8% actually observed --- a factor of 4.5. Equivalently, independence would understate year-round access by 11.1 percentage points. The households that are marginal in one season are overwhelmingly the same households that are marginal in the other, so the target population for seasonal reliability investment is both smaller and more identifiable than the aggregate seasonal gap of under four percentage points would suggest.
+
+Our third result concerns the gradients. Rural residence dominates, and it is steeper in the rainy season ($- 16.7$ percentage points) than in the dry season ($- 12.6$) --- which is what the substitution reading predicts, since proximate wet-season alternatives are more available in rural areas. Literacy is associated with about three points higher access in both seasons. Under enumeration-area-clustered inference, the education categories, diploma holding, both employment horizons, household size and the gender of the head are not distinguishable from zero. This is a substantially sparser picture than single-equation work on these data has reported, and Section 4.5 explains why: expansion weights passed to a likelihood as frequency weights understate standard errors by an order of magnitude and, less obviously, leave penalized smooths effectively unpenalized.
+
+We make four contributions. *Substantively*, we provide what is to our knowledge the first nationally representative estimate of the joint seasonal distribution of improved-source use in a Sahelian country, and we show that its dominant feature is concentration rather than churn. *Interpretively*, we document and explain a seasonal asymmetry that runs opposite to the standard presumption, and we are explicit about the measurement question it raises rather than resolving it by assumption. *Methodologically*, we show how a copula bivariate probit with penalized smooths and survey design information delivers the joint distribution of seasonal deprivation --- the object targeting requires --- together with marginal effects on it, and we document two inferential pitfalls that arise in applied work on these data. *Negatively*, we show that several gradients reported as highly significant in work that treats expansion weights as frequency weights do not survive design-based inference.
+
+Our estimates are conditional associations, not causal effects. We interpret them as a description of who is deprived, in which season, and how far the two coincide.
+
+The paper proceeds as follows. Section 2 reviews the literature and sets out the conceptual framework. Section 3 describes the data, the two seasonal outcomes and the continuity typology they generate. Section 4 presents the econometric framework. Section 5 reports the results, Section 6 the robustness checks and limitations, and Section 7 concludes.
+
+## 2. Literature and conceptual framework {#s-2}
+
+### 2.1 Determinants of improved drinking-water access {#s-2-1}
+
+A large literature documents the socio-economic gradients of improved water access in sub-Saharan Africa. Household wealth and the education of the head are the most consistent correlates (Agbadi, Darkwah & Kenney, 2019; Mulenga, Bwalya & Kaliba-Chishimba, 2017; Dhin Etia, Mvogo & Bidiasse, 2022; Boateng et al., 2025). Urban residence predicts access strongly, reflecting network economics and the fixed costs of piped systems (WHO & UNICEF, 2023). For Burkina Faso specifically, earlier work links household wealth to water and sanitation consumption (Niankara, Zoungrana & Traoret, 2023) and analyses rural water-source choice at commune level (Zoungrana, 2021).
+
+Three qualifications matter for what follows. First, the education gradient is neither uniform nor automatic: where local infrastructure is absent, the education of the head cannot by itself produce access. Second, the income gradient is plausibly bidirectional, since the time cost of water collection constrains income-generating activity, so cross-sectional gradients cannot be read as returns to income. Third, the wealth measures customary in this literature --- asset indices or current expenditure --- are poor proxies for the permanent income that should govern lumpy access investments. This motivates our use of two employment horizons, seven days and twelve months, as proxies for short-run attachment and medium-run income stability, since the EHCVM income module is incomplete for self-employment.
+
+Evidence on the gender of the household head is mixed. Female-headed households are sometimes found more likely to invest in water and hygiene, consistent with women's central role in domestic water management and the time burden of collection (Graham et al., 2016), and sometimes less likely to access capital-intensive services because of tighter resource constraints. We return to this in Section 5.1, where our estimates do not support a clear gendered pattern once design-based standard errors are used.
+
+### 2.2 Seasonality, intermittency and the continuity of service {#s-2-2}
+
+The literature on service continuity has developed largely separately from the literature on access determinants, and mostly outside economics. Its central finding is that a source classified as improved does not guarantee continuous safe water. Intermittent supply is widespread and is associated with poorer microbial quality, because pressure loss admits contamination and because households respond by storing water in containers that are themselves a contamination pathway (Kumpel & Nelson, 2016). Seasonal cohort evidence from Malawi shows post-collection contamination varying systematically across the year (Cassivi et al., 2021). Qualitative work across Ghana, Kenya and Zambia documents seasonality in both water use and the community management arrangements that keep systems functioning (Kelly et al., 2018). For Burkina Faso, Dickin et al. (2021) document dry-season water insecurity in Centre-East and its gendered burden.
+
+Households respond to unreliability in ways that are costly and largely invisible to access statistics: they store, they buy from vendors, they travel further, and they use multiple sources in parallel rather than substituting cleanly between them (Majuru et al., 2016). The last point deserves emphasis, because it is the behavioural premise of this paper. A household is not well described as holding one source; it holds a portfolio, and the composition of that portfolio shifts with the season. Whether the portfolio contains an improved source at a given moment is what the EHCVM records.
+
+What this literature has not supplied is a nationally representative quantification of how far seasonal non-use is concentrated. That is partly a data problem --- few national surveys ask the source question by season --- and partly a modelling one, since the question is about the joint distribution of two binary outcomes rather than about either one.
+
+### 2.3 Why the seasonal pair must be modelled jointly {#s-2-3}
+
+Suppose rainy- and dry-season improved-source use are each modelled by a single-equation probit. Both models can fit their own margin perfectly and still be consistent with radically different joint distributions, because a pair of marginal distributions does not determine a bivariate distribution. Formally, the four cells of the seasonal contingency table have three free probabilities, of which the two margins pin down only two; one degree of freedom remains, and it is precisely the one that carries the policy content.
+
+That remaining degree of freedom is the residual dependence between the two latent utilities. It is not a nuisance parameter. Unobserved determinants of water access --- distance to a functioning borehole, the yield and maintenance status of the nearest source, the household's position in a village's water-point catchment --- plausibly affect both seasons at once, and the strength of that common component is what determines whether seasonal deprivation is concentrated or diffuse. Ignoring the dependence produces inefficient marginal estimates and, more importantly, discards the information that targeting requires (Cappellari & Jenkins, 2003).
+
+Copula models generalize the bivariate probit by separating the marginal specifications from the dependence structure (Sklar, 1959; Joe, 1997; Nelsen, 2006; Trivedi & Zimmer, 2007), and their semiparametric versions allow flexible covariate effects through penalized splines (Radice, Marra & Wojtyś, 2016; Marra & Radice, 2017; Wood, 2017). This is the apparatus we use.
+
+### 2.4 Conceptual framework and hypotheses {#s-2-4}
+
+Section 4 estimates a system of threshold-crossing equations in latent indices. We derive that structure here rather than asserting it, because three features of the empirical model --- the linearity of the index, the presence of semiparametric terms in exactly the places they appear, and the status of the copula parameter as an object of interest rather than nuisance parameter --- are consequences of the derivation and not conveniences of estimation.
+
+The framework integrates three traditions: the capability approach (Sen, 1999), which supplies the welfare concept; the theory of household production (Becker, 1965), which supplies the mechanism by which a service becomes valuable; and the random utility model (McFadden, 1974), which converts the resulting comparison into an estimable choice probability.
+
+#### 2.4.1 Utility, household production, and why an improved water source has value {#s-2-4-1}
+
+Household $i$ derives utility from market consumption $C_{i}$ and from a vector of *functionings* $F_{i}$ --- the valued states it achieves, such as being in good health or having children in school:
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+with $U$ twice continuously differentiable and quasi-concave, so that the first-order conditions below characterise a maximum rather than a saddle point.
+
+Functionings are not purchased. They are produced within the household from market goods $G_{i}$, time $T_{i}$, and the services to which the household has access, $S_{i}$:
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+The third inequality is the substantive content of the framework: **a public service is a productivity shifter in the household's technology, not merely an argument of its utility.** An improved drinking-water source raises $\phi$ by cutting the time spent collecting water and by lowering the disease burden that depletes effective labour time. This is what makes access an economic object rather than a consumption amenity, and the remainder of the derivation monetises it.
+
+The household faces a time budget and a money budget. Writing $T$ for the total time endowment, allocated between market work $T_{i}^{m}$, household production $T_{i}$, and leisure $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+With $w_{i}$ the wage, $N_{i}$ non-labour income, $p$ and $q$ the price vectors of consumption goods and production inputs, and $\pi\left( S_{i} \right)$ the monetary cost of obtaining access --- connection fee, tariff, installation --- the money budget is $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. Substituting $T_{i}^{m}$ from (3) gives the full-income constraint in Becker's sense:
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+Equation (4) is the formal device that matters here. Time spent in household production is now priced at its opportunity cost $w_{i}$, so the *time-saving* benefit of a service --- the hours not spent hauling water, the days not lost to illness --- becomes a monetary benefit on the same footing as a reduction in the tariff.
+
+Conditional on an access configuration $S_{i}$, the household solves $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ subject to (4), with Lagrange multiplier $\lambda_{i}$. The first-order conditions are
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+Dividing the third condition into the second eliminates both the marginal utility of functionings and the multiplier, leaving the marginal rate of technical substitution between purchased inputs and time in household production, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.4.2 The value of access: an envelope result {#s-2-4-2}
+
+Let the solution be $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ and define the conditional indirect utility function
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+By the envelope theorem, differentiating with respect to $S_{i}$ at the optimum ignores the induced changes in the choice variables, since those satisfy (5). Hence
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+The first term is the household's marginal willingness to pay for access, expressed in money by division by the marginal utility of income; the second is the marginal monetary cost. Since $\lambda_{i} > 0$, welfare rises with access whenever marginal benefit exceeds marginal cost. Equation (7) is the point at which the productivity channel of (2) becomes a magnitude a household can weigh against a price.
+
+#### 2.4.3 Capabilities, conversion factors, and the warrant for the index {#s-2-4-3}
+
+What determines $MB_{i}$ is not income alone. In Sen's (1999) terms the household commands a *capability set* --- the functioning vectors attainable given its resources and the factors that mediate their conversion into opportunities. Summarising that set by a scalar $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+where $X_{i}$ collects socio-economic determinants (income stability, human capital, household composition) and $V_{i}$ collects conversion factors (gender, disability, religion, region, urban or rural location). Two households with identical resources need not have identical capabilities: a female-headed household facing restrictive norms, or a household in a region whose boreholes fail in the dry season, converts the same resources into fewer opportunities.
+
+To connect (8) to an estimable index, specify the conversion mapping as a constant-elasticity technology, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. Taking logarithms,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+Equation (9) is the formal justification for the linear index $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ used throughout Section 4: log-capability is linear in the logarithms of resources and conversion factors. It also tells us precisely where that justification *fails*. Where a conversion factor is categorical and unordered --- region, religion, branch of activity --- a constant elasticity is not merely restrictive but meaningless, since there is no scale on which to differentiate. The restriction must then be dropped and the term replaced by an unrestricted function estimated from the data. **This is the theoretical warrant for the semiparametric terms of Section 4.2, and it explains why they appear on exactly those covariates and not on others.**
+
+#### 2.4.4 From willingness to pay to the latent access index {#s-2-4-4}
+
+For a binary service the household compares two conditional indirect utilities. Define its willingness to pay $B_{i}$ implicitly by
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+so that $B_{i}$ is the sum which, deducted from full income, leaves the household exactly indifferent between having access and not having it. $B_{i}$ exists and is unique because $V$ is continuous and strictly increasing in income; by (7) it is the monetised value of the productivity gain the service delivers, and it is therefore increasing in capabilities $K_{i}$ and decreasing in the constraints the household faces. Since $V$ is strictly increasing in income, the household takes the service if and only if $B_{i} \geq \pi_{i}$. Defining the latent index as the **net benefit of access**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+and decomposing $S_{i}^{*}$ into a part explained by observables --- linear in the parametric block by (9), unrestricted in the categorical block --- and a residual $\varepsilon_{i}$ collecting preferences, information, and unmeasured infrastructure quality, gives the threshold-crossing form estimated in Section 4. Assuming $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Two consequences are carried forward. First, (12) depends on $\mathbf{\beta}$ and $\sigma$ only through the ratio $\mathbf{\beta}/\sigma$, so the two are not separately identified and the normalisation $\sigma = 1$ is imposed throughout. Probit coefficients are therefore not probabilities and are not comparable across equations with different error scales, which is why every substantive effect in this paper is reported as a marginal effect. Second, the residual $\varepsilon_{i}$ is not a nuisance: it is the part of the net benefit the analyst cannot see, and when several access margins are modelled together it is the vehicle through which they are related.
+
+#### 2.4.5 The dependence parameter and its capability interpretation {#s-2-4-5}
+
+That last point is what the copula does, and it is central to this paper. The unexplained components of the two seasonal net benefits are linked by a single parameter $\theta$ that measures, net of observables, how far the same unobserved circumstances govern both seasons. A value near one says the household's seasonal outcomes are driven by one persistent latent circumstance --- most plausibly the infrastructure available at its location --- so that seasonal deprivation is concentrated in an identifiable minority. A value near zero would say seasonal outcomes are close to independent draws, so that the identity of the deprived changes with the season. The two cases have, by construction, identical seasonal access rates and opposite policy implications, which is why the dependence parameter rather than either margin is the object of this paper.
+
+Figure 1 summarises the framework.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Conceptual framework for seasonal drinking-water access. Observable conversion factors (top) enter the systematic part of two latent seasonal utilities, each carrying an unobserved component; the utilities generate the two observed access indicators through the threshold rule of eq. (14). The copula parameter linking the two unobserved components is the object of this paper: it governs how far seasonal deprivation is concentrated in the same households, and the panel at the foot of the figure reports what it implies for the continuity typology.](figure1-en.png){fig-alt="Diagram: observable factors act on the latent utility of an improved source in the rainy and dry seasons; the random components of the two seasons are linked by theta = 0.9725."}
+
+:::
+
+Three expectations follow.
+
+**H1 (concentration).** Residual dependence between the two seasonal margins is strongly positive, because the same unobserved local infrastructure serves both seasons. Under H1 the observed seasonal gap understates how concentrated deprivation is.
+
+**H2 (asymmetry and its direction).** Seasonal non-use is not symmetric. If the dry season were the binding constraint, households using an improved source only in the rainy season would outnumber the reverse. If instead the rainy season offers proximate unimproved alternatives, the reverse holds. H2 is therefore a directional test that discriminates between a service-failure and a source-substitution account of the seasonal gap.
+
+**H3 (gradient asymmetry).** If the substitution account is right, the covariates that proxy for the availability of proximate alternatives --- rural residence above all --- should carry a *steeper* gradient in the rainy season than in the dry, since the alternatives are more available where households are more dispersed and less networked.
+
+H2 and H3 are joint tests of the same interpretive claim from two different parts of the model: H2 from the off-diagonal of the joint distribution, H3 from the marginal coefficient vectors. Agreement between them is informative; disagreement would be a reason to doubt the reading.
+
+## 3. Data {#s-3}
+
+### 3.1 The EHCVM survey {#s-3-1}
+
+We use the Harmonised Survey on Household Living Conditions (*Enquête Harmonisée sur les Conditions de Vie des Ménages*, EHCVM), implemented by Burkina Faso's National Institute of Statistics and Demography (INSD) under the WAEMU harmonisation programme with World Bank support. The survey uses a stratified two-stage area sample and is representative at the national, urban/rural and regional levels. It is fielded in two visits (waves) per round.
+
+Our analytical sample pools the first round, fielded in 2018/19, and the second, fielded in 2021/22, and contains 14,186 households with complete information on the variables used here: 7,010 households (49.0% weighted) from the 2018 round and 7,176 (51.0%) from the 2021 round. The households are drawn from 1,185 enumeration areas, 585 in the first round and 600 in the second. No enumeration area appears in both rounds, so the two rounds are independent repeated cross-sections rather than a panel, and they are pooled with round and wave fixed effects. All descriptive statistics are weighted by the household sampling weight, which has mean 446.94 and standard deviation 420.08 and sums to 6.34 million households. For estimation the weights are rescaled to average one and standard errors are clustered on enumeration areas (Section 4.5).
+
+### 3.2 The two seasonal outcomes and the continuity typology {#s-3-2}
+
+The survey asks separately about the household's drinking-water source in the rainy season and in the dry season. We code two binary indicators for the use of an improved source, following the JMP classification: `eauboi_sp` for the rainy season and `eauboi_ss` for the dry season.
+
+Crossing the two yields a four-cell continuity typology, which is the object of this paper and which Table 1 reports in full. Three features stand out.
+
+First, **measured access is higher in the dry season than in the rainy season**: 80.21% against 76.34%, a gap of 3.87 percentage points in the direction opposite to the one the seasonality literature's framing would lead one to expect.
+
+Second, **the off-diagonal is strongly asymmetric**. Households using an improved source in the dry season only number 605 unweighted (4.26% of the sample; 4.82% weighted); those using one in the rainy season only number 113 (0.80%; 0.95% weighted). The ratio is 5.4 to 1 unweighted and 5.1 to 1 weighted. This is the direct test of H2, and it falls on the substitution side.
+
+Third, **the diagonal dominates**. 79.06% of households use an improved source in both seasons and 15.87% in neither; together, 94.94% of households are in the same state in both seasons. Only one household in twenty changes state across the year. Whether this is high or low is exactly the question the dependence parameter answers, since the answer must be judged against what independence would predict rather than against intuition --- and Section 5.4 shows that independence would predict nearly five times as much switching.
+
+::: {.tbl-wrap}
+
+|  | Unweighted N | Unweighted % | Weighted % |
+| :----- | -----: | -----: | -----: |
+| **Marginal access** |  |  |  |
+| Improved source, rainy season (`eauboi_sp`) | 11,329 | 79.86 | 76.34 |
+| Improved source, dry season (`eauboi_ss`) | 11,821 | 83.33 | 80.21 |
+| **Continuity typology** |  |  |  |
+| Improved source in **both** seasons (year-round) | 11,216 | 79.06 | 75.39 |
+| Improved source in the **dry season only** | 605 | 4.26 | 4.82 |
+| Improved source in the **rainy season only** | 113 | 0.80 | 0.95 |
+| Improved source in **neither** season | 2,252 | 15.87 | 18.85 |
+| *Total* | *14,186* | *100.00* | *100.00* |
+| **Derived** |  |  |  |
+| Same state in both seasons (diagonal) | 13,468 | 94.94 | 94.24 |
+| Changes state across the year (off-diagonal) | 718 | 5.06 | 5.76 |
+| Asymmetry ratio, dry-only : rainy-only | 5.35 : 1 |  | 5.09 : 1 |
+
+: **Table 1.** Seasonal improved-water access and the continuity typology
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. "Improved" follows the JMP source-type classification. Weighted shares use the household sampling weight. Unweighted percentages are reported alongside because the distinction matters for reconciling earlier tabulations of these data (Section 3.3). Derived rows are computed from unrounded values and may differ in the last displayed digit from the sum of the rounded components.
+:::
+
+### 3.3 Measurement provenance and two caveats {#s-3-3}
+
+Two measurement issues must be stated plainly, because both bear on how the numbers in Table 1 should be read and because both have caused confusion in earlier work on this survey.
+
+**The recoded variables are not a second definition.** The data file also carries two derived variables, `eauboi_sp2` and `eauboi_ss2`, constructed as $\mathbb{1}\{\text{eauboi\_sp} = 1\}$ and $2 \times \mathbb{1}\{\text{eauboi\_ss} = 1\}$, whose sum indexes the four cells of the continuity typology. These are *scale shifts* used to build the typology, not stricter indicators. There is accordingly only one improved-source indicator per season in these data, and no combination of the recoded variables yields seasonal shares materially different from those in Table 1. We note this because an alternative set of seasonal shares has circulated for this survey; of those figures, the only one that reproduces is 4.26, which is the *unweighted* dry-season-only share reported in Table 1, not a weighted access rate.
+
+**Source type is not service quality.** The EHCVM records the *type* of source, which maps onto the JMP "improved" category but not onto "safely managed". It carries no information on round-trip collection time, on water quality at the point of use, on continuity of supply within a season, or on affordability (WHO & UNICEF, 2023). Our outcome is therefore a service-type indicator and the gradients we estimate are gradients in service type. This limitation is acute for a paper about continuity, and it bounds what our second finding can mean: we observe seasonal switching between source *categories*, not seasonal variation in the reliability of a given source. A household whose borehole runs for four hours a day in the dry season is recorded as using an improved source, and we cannot see the shortfall. Our estimates of concentration are therefore a *lower* bound on the concentration of true service deprivation, since within-category quality variation is unobserved and is itself likely to be correlated across seasons for the same household.
+
+### 3.4 Covariates {#s-3-4}
+
+The covariates follow the conceptual framework. *Resources and human capital:* the head's level of education (three categories: none, primary, secondary or above), whether the head holds any diploma, literacy, branch of activity, and employment in the last 7 days and the last 12 months. *Conversion factors:* household size, and the head's gender, age, marital status, religion and major disability. *Opportunity set:* rural residence, region (13 regions), survey round and survey wave.
+
+Categorical variables that enter parametrically do so as factors with explicit reference categories: no formal education for schooling, monogamous marriage for marital status, and --- in the fixed-effects specification of Section 6.3 --- Boucle du Mouhoun for region. In the main specification, region, religion and branch of activity enter as random-effect smooths, which have no reference category by construction (Section 4.2). The head's sex enters as an explicit indicator for a female head and residence as an explicit indicator for rural, which removes the ambiguity created in earlier work on these data by entering the EHCVM numeric codes (1 = male, 2 = female; 1 = urban, 2 = rural) directly as continuous regressors.
+
+On average, heads are 46.1 years old (SD 14.6), 14.0% of households are female-headed, 72.0% of heads have no formal education, 38.2% are literate, 17.7% hold a diploma, 51.6% work mainly in agriculture, and 69.4% of households are rural. Mean household size is 6.6 (SD 4.0). The two employment horizons are nested in these data --- employment over seven days is a subset of employment over twelve months, and no household reports the former without the latter --- which constrains how their coefficients may be read (Sections 4.6 and 5.1). Summary statistics for all covariates appear in Appendix Table A1.
+
+## 4. Econometric framework {#s-4}
+
+The model is a bivariate system of latent seasonal utilities with semiparametric covariate effects, linked by a copula, estimated under the survey design. We set it out in the order it is built: the random utility foundation (4.1); the semiparametric components and the effective dimension they consume (4.2); the copula and the four seasonal cells it generates (4.3); estimation (4.4); inference (4.5); marginal effects (4.6); diagnostics (4.7); and what the estimates identify (4.8).
+
+### 4.1 Random utility foundation {#s-4-1}
+
+**The domain and its margins.** Write $d = P$ for the service domain --- $P$ for drinking water (*potable*) --- and index households by $i = 1,\ldots,N$. The domain comprises $m_{d} = 2$ access margins, use of an improved source in the rainy season ($j = 1$) and in the dry season ($j = 2$). For margin $j$, household $i$ attaches a latent net benefit
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,2,\tag{13}$$
+
+and reaches the margin when that benefit is positive:
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Equations (13)--(14) are the empirical counterpart of the derivation of Section 2.4: $U_{ji}^{*}$ is the net benefit $B_{i} - \pi_{i}$ of eq. (11), $V_{ji}$ is the part of it explained by observables, and $\varepsilon_{ji}$ collects preferences, information, and unmeasured local infrastructure quality. The threshold at zero is a normalisation, since only the sign of $U_{ji}^{*}$ is observed. This formulation is what makes the substitution reading of H2 and H3 testable: a wet-season alternative that is free and close does not change the household's resources or its preferences; it raises the *outside option*, which lowers $U_{1i}^{*}$ without lowering $U_{2i}^{*}$, and so shows up as an asymmetric shift between the two margins.
+
+**The deterministic part.** Following the conversion-technology argument of Section 2.4.3, $V_{ji}$ is linear in the resources and ordered conversion factors and unrestricted in the categorical ones:
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+where $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ is the vector of parametric covariates of Section 3.4 --- economic, socio-demographic and temporal --- and the survey design enters through the weights of Section 4.4 rather than through the index. The four remaining terms are the semiparametric components: $g_{j}( \cdot )$, $u_{j}( \cdot )$ and $b_{j}( \cdot )$ are random-effect smooths over the 13 regions, the religion categories and the branches of activity, and $s_{j}( \cdot )$ is a thin-plate regression spline in the age of the head. Their presence is not a flexibility device adopted for its own sake. Region, religion and branch are unordered categorical conversion factors, for which the constant-elasticity restriction behind (9) has no content; age is ordered, but there is no reason to expect the life-cycle profile of a lumpy durable investment to be log-linear. Section 4.2 gives their bases and penalties and reports the effective dimension each consumes.
+
+Throughout the rest of the paper we write
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+for the right-hand side of (15) in compact form, with the intercept absorbed into $\mathbf{x}_{i}$ and the four smooths collected in the sum. The coefficient vectors $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{2}$ are estimated separately, so the margins are free to have genuinely different determinants; H3 is a test on the difference between them.
+
+**Margins.** With $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ after the scale normalisation of Section 2.4.4, each margin is a probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+and the probability-integral transform of the latent error,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+holds by construction for any continuous error distribution. It is on the pair $\left( u_{1i},u_{2i} \right)$ that the copula of Section 4.3 operates.
+
+### 4.2 Semiparametric components: bases, penalties and effective dimension {#s-4-2}
+
+Each smooth is represented in a finite basis and its roughness penalised, rather than estimated unrestrictedly. For a generic term with basis functions $\{ B_{1}(z),\ldots,B_{B}(z)\}$,
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk}.\tag{19}$$
+
+The basis dimension is set generously, so that the fit is not constrained by the basis, and flexibility is controlled instead by a quadratic penalty
+
+$$\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\quad\quad\lambda_{jk} \geq 0,\tag{20}$$
+
+with $\mathbf{P}_{jk}$ a known positive semi-definite matrix. Two cases arise.
+
+**The continuous argument.** For the head's age we use a thin-plate regression spline, whose penalty is the integrated squared second derivative. The discrete analogue of the P-spline tradition (Eilers & Marx, 1996) penalises second differences of adjacent coefficients,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{21}$$
+
+so that $\lambda \rightarrow \infty$ drives the fit to a straight line and $\lambda \rightarrow 0$ to the unpenalised spline. The life-cycle profile of water access is therefore not assumed either linear or curved: the data choose, and the choice is reported.
+
+**Unordered categories.** For region, religion and branch of activity, $\mathbf{B}(z)$ is the indicator vector of the category to which $i$ belongs and $\mathbf{P} = \mathbf{I}_{B}$, so the penalty is $\lambda\sum_{b}^{}\gamma_{b}^{2}$. This is formally identical to treating the category effects as
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2},\tag{22}$$
+
+which is the sense in which penalised regression and mixed-model estimation coincide. The practical consequence is shrinkage: regions with few observations have their effects pulled towards zero, stabilising estimation across 13 regions. Because the penalty is symmetric in the categories, a random-effect smooth has no reference level --- relevant to how Table 2 is read, and the respect in which the main specification differs from the fixed-effects variant of Section 6.3.
+
+Each smooth is subject to a centring constraint $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$ to separate it from the intercept; absorbing the constraint reduces the basis dimension by one.
+
+**Effective degrees of freedom.** Under penalisation the nominal parameter count overstates the flexibility used. Writing $\mathbf{\delta}_{j}$ for the full coefficient vector of season $j$, $\mathbf{H}$ for the Hessian of the unpenalised log-likelihood and $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$ for the total penalty,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{23}$$
+
+which replaces the parameter count in the information criteria of Section 4.7 and indicates whether a term is effectively linear ($edf \approx 1$) or genuinely non-linear ($edf \gg 1$).
+
+**Selecting the smoothing parameters.** The $\lambda$'s are estimated. Treating $\mathbf{\gamma}$ as random with the prior implied by (20) and integrating it out under a Laplace approximation gives the restricted marginal likelihood
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{24}$$
+
+with $| \cdot |_{+}$ the product of the positive eigenvalues; maximising over $\mathbf{\lambda}$ gives the REML estimate (Wood, 2011, 2017). Equation (24) is also where the weighting problem of Section 4.5 does its damage: $\ell_{p}$ scales with the effective sample size while the penalty terms do not, so inflating the former by a constant factor shifts the optimum towards smaller $\lambda$ and hence towards spuriously wiggly smooths.
+
+### 4.3 The copula and the four seasonal cells {#s-4-3}
+
+**Sklar's theorem** (Sklar, 1959; Joe, 1997) states that any bivariate distribution $H$ with marginals $F_{1},F_{2}$ admits a copula $C:\lbrack 0,1\rbrack^{2} \rightarrow \lbrack 0,1\rbrack$ with $H\left( t_{1},t_{2} \right) = C\{ F_{1}\left( t_{1} \right),F_{2}\left( t_{2} \right)\}$, unique when the marginals are continuous, and conversely that any copula combined with any marginals defines a valid joint distribution. It is the converse direction we use: it licenses choosing the seasonal marginals and the seasonal dependence separately. Applied to the latent errors of (13),
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i} \right) = C_{\theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right) \right\}.\tag{25}$$
+
+Our baseline is the Gaussian copula,
+
+$$C_{\theta}\left( u_{1},u_{2} \right) = \Phi_{2}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right);\,\theta \right\},\tag{26}$$
+
+with $\Phi_{2}( \cdot \,;\theta)$ the standardised bivariate normal distribution function and $\theta \in ( - 1,1)$ the single association parameter that the paper is about. Writing $z_{j} = \Phi^{- 1}\left( u_{j} \right)$, the copula density follows from the chain rule, since $\partial z_{j}/\partial u_{j} = 1/\varphi\left( z_{j} \right)$, as the ratio of the bivariate normal density to the product of its margins; the factors $(2\pi)^{- 1}$ cancel and the exponents combine to give
+
+$$c_{\theta}\left( u_{1},u_{2} \right) = \left( 1 - \theta^{2} \right)^{- 1/2}\exp\left\{ - \frac{\theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2}}{2\left( 1 - \theta^{2} \right)} \right\},\tag{27}$$
+
+which reduces to the independence copula at $\theta = 0$, as it must.
+
+**From copula to the four seasonal cells.** Our margins are discrete, so the probability of an observed seasonal pattern is not a density but a rectangle probability. By (14), $y_{ji} = 1$ if and only if $u_{ji} > \Phi\left( - \eta_{ji} \right)$, so each response confines $u_{ji}$ to an interval, and the probability of the resulting rectangle is given by inclusion--exclusion over its four corners,
+
+$$\Pr\left( y_{1i} = k_{1},y_{2i} = k_{2} \right) = \sum_{v_{1} = 0}^{1}{\sum_{v_{2} = 0}^{1}( - 1)^{\, 2 - v_{1} - v_{2}}}\, C_{\theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}} \right),\tag{28}$$
+
+with $w_{j}^{1}$ and $w_{j}^{0}$ the upper and lower endpoints. Equation (28) is the bivariate case of the generalisation of $\Pr(a < X \leq b) = F(b) - F(a)$ (Genest & MacKay, 1986; Joe, 1997), and the sign convention is fixed by requiring that it reduce to that identity in one dimension and that the four cells sum to one.
+
+For the Gaussian copula, (28) collapses to a single bivariate normal evaluation.
+
+> **Proposition 1.** Let $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$. Then under (13)--(17) and (26),
+>
+> $$\Pr\left( y_{1i} = k_{1},y_{2i} = k_{2} \right) = \Phi_{2}\left( q_{1i}\eta_{1i},\mspace{6mu} q_{2i}\eta_{2i};\mspace{6mu} q_{1i}q_{2i}\theta \right).\quad\quad\text{(29)}$$
+
+*Proof.* Define ${\widetilde{\varepsilon}}_{ji} = - q_{ji}\varepsilon_{ji}$. If $y_{ji} = 1$ then $q_{ji} = 1$ and the event $\varepsilon_{ji} > - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} < \eta_{ji} = q_{ji}\eta_{ji}$. If $y_{ji} = 0$ then $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, and the event $\varepsilon_{ji} \leq - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. In both cases the event is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Since $\left( \varepsilon_{1i},\varepsilon_{2i} \right)$ is bivariate standard normal with correlation $\theta$ and the transformation is linear with diagonal matrix $- diag\left( q_{1i},q_{2i} \right)$, the pair $\left( {\widetilde{\varepsilon}}_{1i},{\widetilde{\varepsilon}}_{2i} \right)$ is bivariate standard normal with correlation $q_{1i}q_{2i}\theta$. $▫$
+
+Proposition 1 makes the sign structure transparent: a season recorded as non-use flips the sign of that season's index *and* of the correlation. Writing the four cells out explicitly, with $\eta_{1i}$ the rainy-season index and $\eta_{2i}$ the dry-season index, gives the continuity typology of Table 1 as a model object:
+
+$$\begin{matrix}
+\Pr\left( \text{both seasons} \right) & = \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{rainy only} \right) & = \Phi\left( \eta_{1i} \right) - \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{dry only} \right) & = \Phi\left( \eta_{2i} \right) - \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{neither season} \right) & = 1 - \Phi\left( \eta_{1i} \right) - \Phi\left( \eta_{2i} \right) + \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right),
+\end{matrix}\tag{30}$$
+
+which sum to one by construction. System (30) carries the paper's entire argument, and three features of it should be noted.
+
+First, the quantity of policy interest --- year-round access --- is the first line, and the gap between it and the independence benchmark $\Phi\left( \eta_{1i} \right)\Phi\left( \eta_{2i} \right)$ measures how far seasonal deprivation is concentrated in the same households rather than spread across them. Define that gap as the **excess joint probability**
+
+$$\Delta_{i} = \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right) - \Phi\left( \eta_{1i} \right)\Phi\left( \eta_{2i} \right).\tag{31}$$
+
+Second, because the four cells share two margins and one association parameter, $\Delta_{i}$ describes all four: the "both" and "neither" cells each rise by $\Delta_{i}$ relative to independence and the two single-season cells each fall by $\Delta_{i}$. The excess joint probability is therefore not one statistic among several but a complete summary of what dependence does to the joint distribution, expressed in percentage points of households --- the form in which we report it.
+
+Third, the two single-season cells differ only in which marginal index is subtracted. Their *ratio* is therefore governed by the difference between the two seasonal indices, not by $\theta$. This is why H2 (the asymmetry) and H1 (the dependence) are logically separate claims that the same model delivers: $\theta$ determines how much switching there is in total, and $\eta_{2i} - \eta_{1i}$ determines which direction it runs.
+
+**Scale-free measures of dependence.** $\theta$ is a correlation of latent normal errors and is not comparable across models with different margins. We therefore report alongside it two measures invariant to strictly increasing transformations of the margins (Genest & Favre, 2007),
+
+$$\tau = \frac{2}{\pi}\arcsin\theta,\quad\quad\rho_{S} = \frac{6}{\pi}\arcsin\frac{\theta}{2},\tag{32}$$
+
+Kendall's and Spearman's rank correlations respectively.
+
+### 4.4 Estimation {#s-4-4}
+
+**The objective.** By Proposition 1 the log-likelihood is available in closed form up to a bivariate normal distribution function. Survey weights must enter if the parameters are to describe the population rather than the sample, giving the weighted pseudo log-likelihood
+
+$$\ell_{w}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{1i},y_{2i} \mid \mathbf{x}_{i},\theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l = 1}^{N}w_{l}},\tag{33}$$
+
+and, adding the penalties of (20), the objective actually maximised,
+
+$$\ell_{p}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{34}$$
+
+with $\mathbf{\lambda}$ selected by REML as in (24). The constraint $\theta \in ( - 1,1)$ is imposed by the Fisher-$z$ parameterisation $\theta = \tanh(\vartheta)$, $\vartheta \in \mathbb{R}$.
+
+The normalisation of the weights in (33) is not cosmetic, and Section 4.5 returns to it. We state the consequence here because it belongs to the definition of the estimator: raw expansion weights make the likelihood behave as though the sample size were $\sum_{i}^{}w_{i}$ --- of the order of six million rather than fourteen thousand in these data --- so that standard errors are understated by roughly the square root of that ratio, information criteria are inflated by the same factor, and, through (24), REML selects far too small a smoothing parameter. Normalised weights leave the point estimates exactly unchanged while restoring the correct effective sample size.
+
+**Two-stage estimation.** We estimate (34) in two stages, the inference-functions-for-margins (IFM) estimator of Joe and Xu (1996); see Joe (1997, ch. 10). In the first stage each seasonal margin is fitted by penalised likelihood with `mgcv` (Wood, 2017), with REML selection of the smoothing parameters and weights rescaled as in (33). In the second stage $\theta$ is estimated by maximum likelihood holding the marginal indices fixed. IFM is consistent and asymptotically normal, and for Gaussian copulas it is typically close to full information maximum likelihood. The two-stage route is what makes the penalised smooths tractable: it allows the first stage to use the established REML machinery, which has no counterpart inside a joint copula likelihood with several smooths per margin. Because a bivariate system is small enough to maximise jointly, we do not rely on this: Section 6.2 re-estimates the whole system by full maximum likelihood over marginal coefficients and $\theta$ simultaneously, and reports the difference.
+
+**Computation of the bivariate normal probability.** $\Phi_{2}$ is computed with the Genz (2004) sine-substitution quadrature, which remains accurate as $\theta \rightarrow \pm 1$ --- a property that matters decisively here, since $\widehat{\theta}$ exceeds 0.97 and a routine that degrades near the boundary would corrupt both the likelihood and every joint probability built from it. Our implementation reproduces four exact closed-form identities for $\Phi_{2}$ to within $1.7 \times 10^{- 16}$ and the two degenerate limits at $\theta = \pm 1$ to within $2.3 \times 10^{- 7}$; the self-test output is in the replication file `engine_selftests.txt`.
+
+A note on simulation is in order, because the multivariate probit literature more often estimates these models by maximum simulated likelihood using the Geweke--Hajivassiliou--Keane simulator (Geweke, 1991; Keane, 1994; Hajivassiliou & McFadden, 1998; Cappellari & Jenkins, 2003). GHK is unbiased for the probability but not for its logarithm, and by Jensen's inequality the simulated log-likelihood carries a downward bias of order $R^{- 1}$ in the number of draws, so consistency requires $R \rightarrow \infty$ with $N/R \rightarrow 0$ (Train, 2009). In two dimensions the rectangle probability is available exactly, so simulation is unnecessary and we avoid that bias entirely rather than controlling it. This is a genuine advantage of restricting attention to the seasonal pair.
+
+### 4.5 Inference {#s-4-5}
+
+**Asymptotic distribution.** Collecting the parameters of a margin in $\mathbf{\delta}$, under standard regularity conditions
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{35}$$
+
+with $A$ the expected negative Hessian and $B$ the variance of the score. Under correct specification and simple random sampling $A = B$ and (35) reduces to the inverse information. Under the EHCVM design it does not, and the sandwich form must be used with $B$ estimated by the cluster-robust outer product over enumeration areas,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{36}$$
+
+summing over the $G = 1,185$ enumeration areas, with $\mathbf{s}_{i}$ the score, $p$ the effective number of parameters from (23) and the leading factor the conventional CR1 small-sample correction (Cameron & Miller, 2015).
+
+Clustering is not optional here, and for this outcome it is unusually consequential. Water infrastructure is a village-level asset: whether a functioning borehole exists within reach is common to every household in an enumeration area, so the within-cluster correlation of the residuals is high. Taking the rural coefficient as the benchmark, the ratio of clustered to model-based standard errors is 2.02 in the rainy-season equation and 2.00 in the dry-season equation --- an implied design effect of about four. These are the largest design effects among the eight access margins available in this survey, which is what one would expect of a service delivered at the level of the settlement rather than the household.
+
+**Expansion weights are not frequency weights.** The EHCVM household weight is an expansion factor averaging 447. Passed to a likelihood-based routine through a `weights=` argument, it is treated as a frequency weight, so the log-likelihood is evaluated as though the sample contained 6.34 million independent households rather than 14,186. Coefficients remain consistent, but the information matrix is inflated by about 447, standard errors are understated by roughly $\sqrt{447} \approx 21$ before any design effect, and information criteria are inflated by the same order. Fitting the rainy-season equation with raw weights gives AIC = 5,761,507 and a rural standard error of 0.0021, against AIC = 12,523 and 0.0447 with normalised weights --- a ratio of 0.05, as the $1/\sqrt{447} = 0.047$ benchmark predicts. The same arithmetic means penalised smooths are effectively unpenalised: in (24) the data term dominates the penalty by a factor of 447, so smoothing-parameter selection returns near-saturated smooths. The strongly non-linear age profiles (effective degrees of freedom near 9) reported in earlier work on these data are an artefact of that inflation; with normalised weights the age spline has 1.01 effective degrees of freedom in the rainy-season equation and 1.26 in the dry-season equation, so the life-cycle effect on water access is, to a very good approximation, linear.
+
+**Confidence intervals for** $\theta$ come from a design-based cluster bootstrap that resamples enumeration areas with replacement within design strata (region $\times$ area $\times$ round) and re-fits both margins and the association in every replicate, with the smoothing parameters held at their full-sample values; 199 replicates are used. A bootstrap is preferred to an analytic sandwich for $\widehat{\theta}$ because the second-stage variance of a two-stage estimator must account for first-stage estimation error. Section 6.2 compares these intervals with a cheaper variant that re-estimates only the association.
+
+### 4.6 Marginal effects {#s-4-6}
+
+Probit coefficients are not marginal effects. For a binary covariate $x_{k}$ the effect on season $j$ is the discrete difference between the two counterfactual states, and the average marginal effect (AME) is its weighted sample mean,
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{37}$$
+
+with the modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ for a continuous covariate.
+
+The distinctive output of the copula model, however, is the effect on the *continuity* outcomes of (30) --- the probability of year-round access, and of access in neither season. These follow from the identity $\partial\Phi_{2}(a,b;\theta)/\partial a = \varphi(a)\,\Phi\left\{ (b - \theta a)/\sqrt{1 - \theta^{2}} \right\}$, giving
+
+$$\frac{\partial\Pr\left( \text{both seasons} \right)}{\partial x_{ik}} = \beta_{1k}\,\varphi\left( \eta_{1i} \right)\,\Phi\left( \frac{\eta_{2i} - \theta\eta_{1i}}{\sqrt{1 - \theta^{2}}} \right) + \beta_{2k}\,\varphi\left( \eta_{2i} \right)\,\Phi\left( \frac{\eta_{1i} - \theta\eta_{2i}}{\sqrt{1 - \theta^{2}}} \right),\tag{38}$$
+
+which decomposes the effect on year-round access into the contribution operating through each season, each weighted by the conditional probability that the other season is also satisfied. As $\theta \rightarrow 1$ the two conditional probabilities approach indicator functions and the decomposition concentrates on whichever season binds --- a limit worth keeping in view given our estimate.
+
+Standard errors for both are obtained by posterior simulation from the cluster-robust covariance (1,000 draws for the marginal AMEs; 400 for the continuity AMEs, which additionally draw $\theta$ from its bootstrap distribution). Simulation is preferred to the delta method because (37) and (38) are non-linear in the parameters and the latter's gradients are cumbersome.
+
+**Counterfactual support.** An AME of the form (37) averages $\Phi( \cdot )$ over two states and is interpretable only where both occur among households otherwise like those averaged over. This condition fails for the two employment horizons, which are nested in these data: no household reports seven-day employment without twelve-month employment, so forcing the latter to zero while leaving the former at its observed value evaluates $\Phi( \cdot )$ in a region the data never visit. We report the share of the sample observed in each counterfactual state alongside every AME, flag contrasts that fail the test, and for employment report in addition the contrast that does not --- employed on both horizons versus neither.
+
+### 4.7 Specification tests and diagnostics {#s-4-7}
+
+Independence between the seasons, $H_{0}:\theta = 0$, is tested by the likelihood-ratio statistic $LR = 2\{\ell_{p}\left( \widehat{\theta} \right) - \ell_{p}(0)\}$, asymptotically $\chi_{1}^{2}$. Competing specifications --- alternative copula families, alternative basis dimensions --- are compared by
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{39}$$
+
+with $edf$ from (23) in place of a raw parameter count, since penalisation means the model uses fewer effective parameters than it nominally contains. Multicollinearity among the parametric covariates is monitored by variance inflation factors computed on the weighted design matrix, with the Fox--Monette (1992) generalised VIF for multi-column factor terms (Section 6.4). Four further checks are reported rather than asserted: the self-tests of the bivariate normal routine (Section 4.4); the cell-by-cell agreement between fitted and observed continuity probabilities (Table 4); the agreement between the two-stage and full-ML estimates of $\theta$ (Section 6.2); and the stability of $\theta$ across rounds and across urban and rural sub-samples (Section 6.3).
+
+### 4.8 Identification and interpretation {#s-4-8}
+
+The paper is descriptive-structural rather than causal. Education and employment are themselves outcomes of long-run household decisions, and region and rural residence absorb supply-side differences in infrastructure. We interpret the coefficients as conditional associations characterising who uses an improved source, in which season, and $\theta$ as a measure of residual *co-deprivation* --- the extent to which seasonal shortfalls coincide in the same households once observables are held constant.
+
+Two consequences should be kept in view. First, because the EHCVM carries no supply-side variables --- distance to the nearest functioning source, its yield, its maintenance status --- $\theta$ mixes household-level persistence with unobserved local infrastructure. For the paper's purpose this is not a defect but part of the quantity of interest: a targeting rule does not need to know whether a household is persistently deprived because of where it lives or because of who it is, only that it is persistently deprived. It does, however, mean that $\theta$ should not be read as a behavioural parameter. Second, the round indicator absorbs price deflation, questionnaire implementation and the security crisis simultaneously, and is treated throughout as a control rather than as an estimate of a time effect.
+
+## 5. Results {#s-5}
+
+### 5.1 Determinants of improved-source use, by season {#s-5-1}
+
+Table 2 reports the bivariate system. The two seasonal equations are estimated with separate coefficient vectors, so they are free to differ; the striking feature is how similar they are in sign and significance and how systematically they differ in magnitude.
+
+**Rural residence dominates both seasons.** The coefficients are $- 0.717$ in the rainy season and $- 0.604$ in the dry season, with average marginal effects of $- 16.7$ percentage points (SE 1.8) and $- 12.6$ points (SE 1.7). No other covariate approaches this magnitude. The result is unsurprising in direction --- network water is an urban technology --- but its size is worth registering: rural residence is associated with a shortfall three to five times larger than the entire seasonal gap, which puts the paper's seasonal findings in proportion. Seasonality is a second-order feature of a distribution whose first-order feature is spatial.
+
+**The rural gradient is steeper in the rainy season**, by 4.0 percentage points (16.7 against 12.6) and by 0.113 in coefficient terms. This is the direction H3 predicts under the substitution reading: wet-season alternatives --- rainwater, recharged shallow wells, surface water --- are more available where settlement is dispersed and networks are absent, so rural households defect from improved sources in the rains more than urban ones do. We report this as a point difference rather than a test. A formal test requires the cross-equation covariance of the two estimates, which the bootstrap replicates can supply but which we do not report here. We note explicitly that the two confidence intervals overlap, and equally that this is *not* evidence against H3: the two equations are fitted to the same households and their residuals are very strongly positively correlated ($\widehat{\theta} = 0.97$), so the variance of the difference is far smaller than a naive comparison of two separate intervals implies. The honest statement is that the sign of the asymmetry is as predicted, its magnitude is economically meaningful, and the paired test is a computation the replication package can perform.
+
+**Human capital operates through literacy, not credentials.** Literacy is associated with about three points higher access in both seasons (3.20, SE 1.27, rainy; 2.88, SE 1.20, dry) and is significant at 5% in each. Neither education category is distinguishable from no formal education once literacy and diploma holding are controlled for, and diploma holding itself is significant only in the dry season and only at 10% (3.91 points, SE 2.16). Section 6.4 shows that the three human-capital measures are strongly collinear, which is the right way to read the flat ordinal education gradient: the group pattern --- literacy matters, credentials add nothing --- is identified even though the individual coefficients are not well separated.
+
+The flat education gradient nonetheless deserves a substantive candidate explanation alongside the statistical one, because it runs against the literature summarised in Section 2.1. Better-off, more educated urban households may purchase water from vendors or use sources that the EHCVM does not classify as improved, so that the measured indicator misses part of their consumption. This is testable with the detailed source modules, which we do not hold, and we flag it rather than resolving it.
+
+**Nothing else is distinguishable from zero.** Household size, the gender of the head, both employment horizons, marital status and survey wave carry coefficients that are small relative to their design-based standard errors in both seasons. On gender specifically, our estimates give no support for a gendered pattern in either direction: the female-head AME is $+ 0.98$ points (SE 1.91) in the rainy season and $- 0.78$ (SE 1.76) in the dry season. The literature reporting that female-headed households invest more in water, and the literature reporting the reverse, are both consistent with a null here once design-based standard errors are used, and we draw no conclusion.
+
+Two further results require comment.
+
+*Major disability of the head carries a positive association with improved water*, significant in the dry season ($+ 3.8$ points, SE 1.9). We see two candidate explanations --- targeted WASH assistance reaching households with a disabled head, and a concentration of such households in urban areas that the rural indicator and region smooths do not fully absorb --- and we report it as an open question rather than a finding, since the disability variable is a single self-reported item.
+
+*The 2021 round is associated with 3.9 points lower rainy-season access* (SE 1.8) and with no detectable change in the dry season ($- 1.2$ points, SE 1.7). We do not read this as a time effect; the round indicator absorbs price deflation, questionnaire implementation and the security crisis simultaneously. It is worth noting, however, that the asymmetry runs in the same direction as the paper's main asymmetry: whatever the round indicator is capturing, it moves rainy-season use and leaves dry-season use alone.
+
+*The life-cycle profile is essentially linear.* The age spline has 1.01 effective degrees of freedom in the rainy-season equation and 1.26 in the dry-season equation. As Section 4.5 explains, the strongly curved age profiles reported in earlier work on these data (edf near 9) are an artefact of frequency-weighting, not a feature of water access.
+
+::: {.tbl-wrap}
+
+|  | Rainy season Coef. (SE) | AME, pp (SE) | Dry season Coef. (SE) | AME, pp (SE) |
+| :----- | -----: | -----: | -----: | -----: |
+| **Parametric coefficients** |  |  |  |  |
+| Intercept | 1.404 (0.138)\*\*\* |  | 1.306 (0.141)\*\*\* |  |
+| Female head | 0.038 (0.076) | 0.98 (1.91) | −0.033 (0.076) | −0.78 (1.76) |
+| Single (ref. married monogamous) | −0.089 (0.140) |  | −0.063 (0.130) |  |
+| Married, polygamous | −0.039 (0.049) |  | −0.051 (0.048) |  |
+| Widowed | −0.034 (0.098) |  | 0.008 (0.096) |  |
+| Primary education (ref. none) | −0.049 (0.068) | −1.26 (1.81) | −0.014 (0.072) | −0.32 (1.70) |
+| Secondary or above | −0.003 (0.137) | −0.09 (3.48) | −0.035 (0.132) | −0.82 (3.08) |
+| Literate | 0.126 (0.049)\*\* | 3.20 (1.27)\*\* | 0.127 (0.052)\*\* | 2.88 (1.20)\*\* |
+| Holds a diploma | 0.115 (0.121) | 2.88 (2.87) | 0.177 (0.105)\* | 3.91 (2.16)\* |
+| Major disability | 0.114 (0.080) | 2.85 (1.96) | 0.175 (0.092)\* | 3.82 (1.88)\*\* |
+| Employed, last 7 days ^†^ | 0.043 (0.126) | 1.11 (3.40) | 0.142 (0.130) | 3.38 (3.12) |
+| Employed, last 12 months ^†^ | 0.041 (0.167) | 1.07 (4.15) | 0.041 (0.162) | 0.97 (3.73) |
+| Household size | −0.004 (0.005) | −0.10 (0.14) | −0.004 (0.006) | −0.08 (0.14) |
+| Round 2021 (ref. 2018) | −0.150 (0.070)\*\* | −3.85 (1.78)\*\* | −0.050 (0.073) | −1.16 (1.69) |
+| Wave 2 (ref. wave 1) | 0.004 (0.068) | 0.10 (1.78) | 0.050 (0.071) | 1.14 (1.68) |
+| Rural (ref. urban) | −0.717 (0.090)\*\*\* | −16.65 (1.84)\*\*\* | −0.604 (0.092)\*\*\* | −12.61 (1.66)\*\*\* |
+| **Smooth terms: edf (χ²)** |  |  |  |  |
+| s(Age of head) | 1.01 (11.1)\*\*\* |  | 1.26 (19.3)\*\*\* |  |
+| s(Religion) | 1.98 (91.9)\*\* |  | 2.92 (103.7)\*\* |  |
+| s(Branch of activity) | 8.26 (101.1)\*\*\* |  | 7.00 (100.5)\*\*\* |  |
+| s(Region) | 11.86 (1,388.6)\*\*\* |  | 11.86 (1,928.8)\*\*\* |  |
+| **Seasonal dependence** |  |  |  |  |
+| Gaussian copula θ | 0.9725 |  |  |  |
+| Kendall's τ | 0.850 |  |  |  |
+| Spearman's ρ~S~ | 0.970 |  |  |  |
+| Excess joint probability Δ | +11.1 pp |  |  |  |
+| LR test vs independence (χ²~1~) | 7,286.4 (p \< 0.001) |  |  |  |
+| **Design** |  |  |  |  |
+| Clustered / model-based SE ratio (rural) | 2.02 |  | 2.00 |  |
+| N; enumeration areas | 14,186; 1,185 |  |  |  |
+
+: **Table 2.** Copula bivariate probit: use of an improved drinking-water source, by season
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Probit coefficients with enumeration-area cluster-robust (CR1) standard errors in parentheses. AME = average marginal effect on the probability of using an improved source in that season, in percentage points, with standard errors simulated from the clustered covariance (1,000 draws). Survey weights rescaled to average one. \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10. Stars on a coefficient and on its AME can differ because they test different functions of the same estimate. Region, religion and branch of activity enter as random-effect smooths and therefore have no reference category. ^†^ The two employment horizons are nested in these data, so their separate AMEs are evaluated off support and should not be read individually (Sections 4.6 and 6.4).
+:::
+
+### 5.2 Seasonal dependence {#s-5-2}
+
+The association parameter is $\widehat{\theta} = 0.9725$, with Kendall's $\tau = 0.850$ and Spearman's $\rho_{S} = 0.970$. The cluster-bootstrap standard error is 0.0039 and the 95% percentile interval is $\lbrack 0.9645,0.9796\rbrack$; in rank terms the interval for $\tau$ is $\lbrack 0.830,0.871\rbrack$. Independence is rejected overwhelmingly: $LR = 7,286.4$ on one degree of freedom.
+
+Consistent with H1, the unobserved determinants of improved-source use are very nearly shared across the two seasons. A correlation of 0.97 between the latent utilities means that, conditional on everything the model observes --- rural residence, region, religion, branch, education, literacy, the life cycle --- knowing a household's rainy-season state is very nearly sufficient to know its dry-season state. Whatever is doing the work is a persistent household-or-location circumstance, not a seasonally varying one.
+
+This is also, usefully, a sanity check on the measurement caveat of Section 3.3. A high $\theta$ is what one expects if the binding constraint is the existence of a functioning improved source within reach, which does not change between visits. It would be hard to reconcile with a world in which seasonal source failure were widespread and idiosyncratic.
+
+It is worth setting the magnitude against the dependence between water and other services, which we estimate on the same margins for scale. The residual association between dry-season water access and grid electricity connection is 0.195; between dry-season water and safe excreta disposal, 0.114; between dry-season water and off-grid electricity, $- 0.041$, which is not distinguishable from zero once the clustering of households within enumeration areas is taken into account ($p = 0.18$). The seasonal association within water is therefore five to twenty-four times larger than water's association with any other service. Seasonal persistence is a far stronger structural feature of these data than cross-service complementarity, and a model that pooled seasons in order to study cross-service links would discard the larger of the two effects.
+
+### 5.3 The joint distribution of seasonal access {#s-5-3}
+
+Table 3 reports the fitted continuity typology against the observed one and against the independence counterfactual, which holds the fitted margins fixed and sets $\theta = 0$.
+
+The fitted model reproduces the observed distribution closely: 75.07% against 75.39% for year-round access, 18.53% against 18.85% for neither season, and agreement within 0.32 percentage points in every cell. Since the two margins are fitted and the single association parameter is the only additional degree of freedom (Section 4.3), this agreement is a genuine test rather than an accounting identity, and the model passes it.
+
+The independence counterfactual is where the result lies. Holding the same margins fixed and switching the copula off would predict 63.96% with year-round access instead of 75.07%, and 7.42% with access in neither season instead of 18.53%. Equivalently, it would predict 28.63% of households with single-season access against the 6.40% the dependent model predicts and the 5.76% observed --- a factor of 4.5. In the notation of (31), the excess joint probability is $\Delta = + 11.11$ percentage points, and because the margins are held fixed this single number describes all four cells: dependence moves 11.11% of households out of the two single-season cells and into the two year-round cells, adding 11.11 points to "both" and 11.11 to "neither".
+
+The substantive reading is direct. The aggregate seasonal gap --- 3.87 percentage points between dry- and rainy-season access rates --- is small, and a reader looking only at the margins might conclude that seasonality is a minor issue affecting a modest and shifting share of households. The joint distribution says otherwise in both directions. Seasonality affects fewer households than independence would imply (5.8% actually switch state, against 28.6% under independence), but those households are a stable, identifiable group rather than a rotating sample of the population, and the 18.9% with no improved source in either season are a separate and larger problem that the seasonal framing obscures entirely.
+
+For targeting this is good news. A programme aimed at seasonal reliability does not face a diffuse population of millions cycling in and out; it faces roughly one household in twenty, concentrated where the model says they are. The corollary is that national seasonal averages are the wrong monitoring instrument: a four-point gap in a national average is consistent with both the concentrated world we estimate and the diffuse world independence would imply, and only the joint distribution separates them.
+
+::: {.tbl-wrap}
+
+| Continuity outcome | Fitted model | Observed | Under independence | Fitted − observed (pp) | Fitted − independence (pp) |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Improved source in **both** seasons | 75.07 | 75.39 | 63.96 | −0.32 | **+11.11** |
+| Improved source in **neither** season | 18.53 | 18.85 | 7.42 | −0.32 | **+11.11** |
+| Improved source, **rainy season only** | 1.27 | 0.95 | 12.38 | +0.32 | **−11.11** |
+| Improved source, **dry season only** | 5.13 | 4.82 | 16.25 | +0.31 | **−11.11** |
+| *Single season (either), derived* | *6.40* | *5.76* | *28.63* | *+0.64* | *−22.23* |
+
+: **Table 3.** The continuity typology: fitted, observed and under independence (weighted %)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* "Under independence" holds the fitted margins fixed and sets $\theta = 0$. Because the margins are held fixed, the fitted-versus-independence difference is a single quantity in absolute value across all four cells --- the excess joint probability $\Delta$ of eq. (31), equal to $+ 11.11$ percentage points. Derived rows are computed from unrounded values.
+:::
+
+### 5.4 Effects on continuity {#s-5-4}
+
+Table 4 reports average marginal effects on the two continuity outcomes that matter for policy --- year-round access and access in neither season --- computed from (38).
+
+Rural residence lowers the probability of year-round improved-source use by 16.5 percentage points and raises the probability of using an improved source in neither season by 12.8 points. The 2021 round lowers year-round access by 3.2 points and raises no-access-in-either-season by 1.8 points. The rural effect on year-round access (16.5 points) is very close to its effect on the rainy-season margin alone (16.7 points), which is exactly what a near-unit $\theta$ implies: when the two seasons are almost the same latent process, the binding season determines the joint outcome, and the decomposition in (38) concentrates on whichever margin is tighter. The rainy season is the tighter margin here, which is a second, independent reflection of the asymmetry documented in Section 3.2.
+
+::: {.tbl-wrap}
+
+| Continuity outcome | Rural residence | Round 2021 |
+| :----- | -----: | -----: |
+| Improved source in both seasons (year-round) | −16.5 | −3.2 |
+| Improved source in neither season | +12.8 | +1.8 |
+
+: **Table 4.** Average marginal effects on seasonal continuity (percentage points)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Computed from eq. (38) at the fitted margins and $\widehat{\theta} = 0.9725$, weighted by the survey weights. Standard errors for these quantities are produced by the posterior-simulation routine described in Section 4.6, which draws the marginal coefficients from the cluster-robust covariance and $\theta$ from its bootstrap distribution; they are reported in the replication output file `A1_AME_joint.csv` and should be inserted here before submission. The point estimates are those of the estimation run; the comparison with the marginal AMEs of Table 2 does not depend on them.
+:::
+
+## 6. Robustness and limitations {#s-6}
+
+### 6.1 Alternative copula families {#s-6-1}
+
+The Gaussian copula is a modelling choice, and for binary margins several families can be fitted on identical margins, so that AIC differences isolate the dependence specification alone. Table 5 reports the comparison.
+
+The Gumbel copula attains the lowest AIC (17,250), 24 points ahead of the Gaussian (17,274), with Frank, Clayton, rotated Clayton and Joe following and independence far behind (24,559). The ranking is informative rather than decisive, and its direction is interpretable. Gumbel has upper-tail dependence, so it fits a pattern in which households that are nearly certain to use an improved source in one season are even more strongly tied together than the Gaussian copula allows, while the lower tail is comparatively loose. Our substantive conclusion --- that seasonal deprivation is concentrated --- is therefore strengthened, not weakened: the implied Kendall's $\tau$ under Gumbel is 0.879, above the Gaussian 0.850.
+
+We retain the Gaussian specification as the main model because its association parameter has the latent-correlation interpretation that Section 2.4 requires, because it nests independence as an interior point so that the LR test of $H_{0}:\theta = 0$ is standard, and because the comparison with the other two service domains studied on these data uses the same family. Readers who prefer the best-fitting family should read every concentration result in this paper as a conservative one.
+
+::: {.tbl-wrap}
+
+| Family | Parameter | Kendall's τ | Log-likelihood | AIC | ΔAIC vs Gaussian |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Gumbel | 8.231 | 0.879 | −8,624.2 | 17,250.4 | −24.0 |
+| Gaussian (retained) | 0.9725 | 0.850 | −8,636.2 | 17,274.4 | 0.0 |
+| Frank | 27.688 | 0.864 | −8,687.5 | 17,377.0 | +102.6 |
+| Clayton | 6.447 | 0.763 | −8,690.9 | 17,383.8 | +109.4 |
+| Clayton, rotated 180° | 19.210 | 0.906 | −8,717.6 | 17,437.2 | +162.8 |
+| Joe | 20.039 | 0.906 | −8,718.3 | 17,438.6 | +164.2 |
+| Independence | --- | 0 | −12,279.4 | 24,558.9 | +7,284.5 |
+
+: **Table 5.** Copula families on common margins, ranked by AIC
+
+:::
+
+::: {.tbl-notes}
+*Notes:* All families fitted on identical margins. The parameter is each family's natural association parameter and is not comparable in level across families; Kendall's τ is. Joe's τ has no elementary closed form and is obtained by one-dimensional quadrature of $\tau = 1 + \left( 4/\theta^{2} \right)\int_{0}^{1}\ln(1 - u)(1 - u)u^{2/\theta - 2}\, du$, verified against the analytic value $\tau = 2 - \pi^{2}/6 = 0.355066$ at $\theta = 2$. Rank correlation and fit need not move together: Joe and rotated Clayton imply the highest τ of any family while fitting worst on AIC.
+:::
+
+### 6.2 Two-step versus full maximum likelihood, and the bootstrap shortcut {#s-6-2}
+
+The IFM estimator conditions $\theta$ on fitted margins. Because the system is bivariate we can check this directly rather than appealing to asymptotics, by maximising the joint likelihood over the marginal coefficients and $\theta$ simultaneously, on a parametric version of the specification in which the age spline is replaced by a natural cubic spline basis and the random-effect smooths by fixed effects.
+
+Three estimates result: $\widehat{\theta} = 0.9725$ for the two-step estimator with penalized-spline margins, 0.9733 for the two-step estimator with parametric margins, and 0.9768 for full maximum likelihood on the same parametric margins ($\tau$ of 0.850, 0.852 and 0.863). The gap between two-step and full ML is 0.0043, of the same order as the bootstrap standard error (0.0039), so the two-step estimator is not materially biased here. The comparison also isolates the contribution of the semiparametric terms: replacing the smooths by their parametric counterparts moves $\widehat{\theta}$ by only 0.0008, so the dependence estimate is not an artefact of penalisation.
+
+We also compare the full cluster bootstrap, which re-fits both margins in every replicate, with a faster variant that holds the marginal indices fixed and re-estimates only $\theta$. The full bootstrap gives a standard error of 0.00390 and an interval of $\lbrack 0.9645,0.9796\rbrack$; the fast variant, with 499 replicates, gives 0.00335 and $\lbrack 0.9658,0.9791\rbrack$. The fast variant is slightly optimistic, as expected since it ignores marginal estimation error, but by about 15% of the standard error rather than by an order of magnitude.
+
+### 6.3 Sub-samples and the treatment of region {#s-6-3}
+
+Table 6 re-estimates $\theta$ separately by round and by area. The pattern is stable and two gradients are worth noting. Seasonal dependence is higher in urban areas (0.9895) than rural (0.9692), and slightly higher in 2021 (0.9784) than 2018 (0.9711). The urban--rural contrast is consistent with the substitution reading: where piped systems dominate, there is no proximate unimproved alternative to defect to in the rains, so the two seasons coincide almost perfectly; where they do not, a little genuine seasonal switching appears. Seasonal persistence is, if anything, strongest exactly where infrastructure is strongest --- which is a reminder that a high $\theta$ measures the persistence of a household's circumstances, not the adequacy of them.
+
+We also re-estimate both margins with region entered as 13 fixed effects instead of a random-effect smooth. The rural coefficients are unchanged to three decimal places in the rainy-season equation ($- 0.717$ under both) and move by 0.001 in the dry-season equation ($- 0.604$ against $- 0.605$), with cluster-robust standard errors of 0.091 and 0.092. None of our conclusions depends on the random-effect treatment of region; that specification is also the only one in which a reference region is meaningful.
+
+::: {.tbl-wrap}
+
+| Sub-sample | N | θ (rainy, dry) |
+| :----- | -----: | -----: |
+| All households | 14,186 | 0.9725 |
+| 2018 round | 7,010 | 0.9711 |
+| 2021 round | 7,176 | 0.9784 |
+| Urban | 6,494 | 0.9895 |
+| Rural | 7,692 | 0.9692 |
+
+: **Table 6.** Seasonal dependence by sub-sample
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Each row re-fits both seasonal margins and the association on the stated sub-sample, with weights renormalised within it. The round indicator is constant within each round split and rural residence within each area split, so those terms are dropped from the corresponding specifications rather than retained as collinear regressors.
+:::
+
+### 6.4 Collinearity and counterfactual support {#s-6-4}
+
+Education, diploma holding and literacy are strongly collinear in these data --- variance inflation factors of 7.2 for secondary education and 6.4 for diploma holding, against 2.0 for literacy --- as are the two employment horizons, at 3.9 for the twelve-month and 3.8 for the seven-day indicator. Collinearity of this degree can distort the sign and significance of individual coefficients without harming the fit of the equation as a whole, which is the right way to read the flat ordinal education gradient of Section 5.1. Variance inflation factors are computed on the weighted design matrix actually used in estimation; the unweighted values differ by at most 0.4 and are reported alongside them in the replication output, and the Fox--Monette generalised VIF for the three-category education term as a whole is 8.4. We retain all three human-capital measures because each has a distinct policy interpretation, and we report the group pattern rather than interpreting individual coefficients in isolation.
+
+The two employment horizons raise a distinct and more serious problem, which is not collinearity but absence of support. As Section 4.6 explains, seven-day employment is nested inside twelve-month employment in these data: no household reports the former without the latter. The separate AMEs for the two variables therefore evaluate the probit in a region the data never visit, and should not be read individually. In the water equations this does no damage to the paper's conclusions, since neither employment variable is distinguishable from zero in either season on any reading; we flag it because the same diagnostic matters a great deal in other applications of this survey, and because reporting an off-support contrast without saying so is how such effects enter the literature.
+
+### 6.5 Limitations {#s-6-5}
+
+First, the data are repeated cross-sections and the covariates are not exogenous, so the results are conditional associations.
+
+Second, and most important for this paper, the outcome is source *type* and not service quality, continuity within a season, collection time or affordability (Section 3.3). We observe seasonal switching between source categories, not seasonal variation in the reliability of a given source. Our concentration estimate is therefore a lower bound on the concentration of true service deprivation, since within-category quality variation is unobserved and is itself likely to persist across seasons for the same household.
+
+Third, supply-side variables --- distance to the nearest functioning source, its yield, its maintenance status --- are absent from the EHCVM and only partly absorbed by region and rural residence, so $\theta$ mixes household persistence with unobserved local infrastructure. For a targeting purpose this is not disabling (Section 4.8), but it precludes a behavioural reading.
+
+Fourth, the survey records the household's source in each season but not the number of sources it uses, so we cannot observe portfolio behaviour directly. The substitution interpretation of the asymmetry documented in Section 3.2 is therefore an inference from the sign of the asymmetry and from the gradient pattern of H3, not a direct observation. A survey instrument that recorded all sources in use, by season, would settle it.
+
+Fifth, the sample contains only 113 households using an improved source in the rainy season alone. Any analysis conditioning on that cell --- for example, a study of what distinguishes rainy-only from dry-only households --- would be underpowered on these data, and we do not attempt it.
+
+## 7. Conclusion and policy implications {#s-7}
+
+Monitoring SDG 6.1 by a single annual question conceals two things that matter for policy, and modelling the two seasons jointly recovers both.
+
+The first is the direction of the seasonal gap. In Burkina Faso, measured use of an improved drinking-water source is higher in the dry season than in the rainy season, and households using one only in the dry season outnumber the reverse case by more than five to one. The dry season is not where measured improved-source use falls away. The more plausible account of the rainy-season shortfall is substitution towards proximate alternatives that are available only when it rains, and the covariate evidence supports it: the rural gradient, which proxies the availability of such alternatives, is steeper in the rainy season than in the dry. This does not mean the rainy season is the season of deprivation. It means the rainy-season shortfall is a question about source choice and water quality, not about infrastructure failure, and should be investigated as such.
+
+The second is the concentration of seasonal deprivation. Residual dependence between the two seasons is 0.97. Imposing independence on the same margins would predict four and a half times as much seasonal switching as the data contain. The households that lack an improved source in one season are overwhelmingly the same households that are marginal in the other, and the 18.9% with no improved source in either season are a distinct and larger population than the seasonal framing reveals at all.
+
+Three implications follow.
+
+**First, monitor the joint distribution, not the seasonal averages.** A four-point gap between two annual access rates is consistent with a concentrated minority and with a diffuse majority, and the two call for opposite instruments. The continuity typology of Table 1 --- four cells, reported as a cross-tabulation rather than two marginal rates --- costs nothing additional to produce from a survey that already asks the seasonal question, and it is the statistic that distinguishes them. We recommend it be reported routinely wherever the seasonal question is asked.
+
+**Second, target seasonal reliability narrowly, and year-round deprivation broadly.** These are different problems with different populations. Roughly one household in twenty changes state across the year, and they are identifiable: rural, in specific regions, with the covariate profile Table 2 describes. Source rehabilitation, storage and second-source provision for that group is a tractable, bounded intervention. The 18.9% with no improved source in either season need infrastructure, not reliability, and nothing in the seasonal statistics speaks to them.
+
+**Third, treat rainy-season non-use as a water-quality question.** If the rainy-season shortfall is substitution towards free proximate sources rather than loss of access, then the welfare question is whether those sources are safe --- which an improved/unimproved classification cannot answer, and which matters precisely because the rainy season is when diarrhoeal transmission is typically highest. Household water treatment and safe storage promotion, timed to the rains, is a different instrument from borehole construction and is aimed at a different failure.
+
+A methodological implication generalises beyond this application. The joint distribution of two binary outcomes is not recoverable from two well-specified single-equation models, and the missing degree of freedom is frequently the one with the policy content. Where a survey asks the same question twice --- across seasons, across waves, across members of a household --- estimating the pair jointly is cheap and recovers an object that no amount of care with the marginal specifications can deliver. We would add that three checks are worth reporting as a matter of course in such models: whether the weights were normalised before entering the likelihood, what the design effect on the key coefficient actually is, and whether each reported marginal effect is evaluated on the support of its own regressors. Each changed what we could report here.
+
+Future work should pursue three extensions: survey instruments that record all sources in use by season, which would convert our substitution inference into an observation; service-quality and continuity indicators of the kind the JMP "safely managed" ladder specifies, which would let the concentration result be restated in terms of service rather than source type; and linkage to commune-level rainfall and conflict exposure, which would turn the round indicator from a control into an estimate and allow the seasonal asymmetry to be related to hydrological conditions directly.
+
+## Declarations {#declarations}
+
+**Funding:** Brass Digital Lab. **Conflicts of interest:** None. **Data availability:** The EHCVM microdata are available from INSD and the World Bank Microdata Library under their standard access conditions. The analysis file and the complete replication code, including the copula estimation routines, the bivariate-normal self-tests and the counterfactual-support diagnostics, are provided in the online supplementary material. **CRediT:** M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). D. T. Zoungrana: supervision, writing (review and editing). I. O. Niankara: methodology, supervision, writing (review and editing).
+
+## References {#references}
+
+::: {.refs}
+
+Agbadi, P., Darkwah, E., & Kenney, P. L. (2019). A multilevel analysis of regressors of access to improved drinking water and sanitation facilities in Ghana. *Journal of Environmental and Public Health*, 2019, 3983869. <https://doi.org/10.1155/2019/3983869>
+
+Bartram, J., & Cairncross, S. (2010). Hygiene, sanitation, and water: Forgotten foundations of health. *PLoS Medicine*, 7(11), e1000367. <https://doi.org/10.1371/journal.pmed.1000367>
+
+Boateng, E. N. K., Adjakloe, Y. A., Adu-Gyamfi, A. B., Apraku, A., Mariwah, S., & Gyasi, R. M. (2025). Socio-economic determinants and spatial analysis of access to sanitation among older adults in Ghana. *Discover Social Science and Health*, 5(1), 12. <https://doi.org/10.1007/s44155-025-00160-1>
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Cassivi, A., Tilley, E., Waygood, E. O. D., & Dorea, C. (2021). Household practices in accessing drinking water and post collection contamination: A seasonal cohort study in Malawi. *Water Research*, 189, 116607. <https://doi.org/10.1016/j.watres.2020.116607>
+
+Dhin Etia, F. C., Mvogo, G., & Bidiasse, H. (2022). Les déterminants d'accès à l'eau potable au Cameroun. *African Development Review*, 34(1), 154--170. <https://doi.org/10.1111/1467-8268.12624>
+
+Dickin, S., Segnestam, L., & Sou Dakouré, M. (2021). Women's vulnerability to climate-related risks to household water security in Centre-East, Burkina Faso. *Climate and Development*, 13(5), 443--453. <https://doi.org/10.1080/17565529.2020.1790335>
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Graham, J. P., Hirai, M., & Kim, S.-S. (2016). An analysis of water collection labor among women and children in 24 sub-Saharan African countries. *PLoS ONE*, 11(6), e0155981. <https://doi.org/10.1371/journal.pone.0155981>
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Kelly, E., Shields, K. F., Cronk, R., Lee, K., Behnke, N., Klug, T., & Bartram, J. (2018). Seasonality, water use and community management of water systems in rural settings: Qualitative evidence from Ghana, Kenya and Zambia. *Science of the Total Environment*, 628--629, 715--721. <https://doi.org/10.1016/j.scitotenv.2018.02.045>
+
+Kumpel, E., & Nelson, K. L. (2016). Intermittent water supply: Prevalence, practice, and microbial water quality. *Environmental Science & Technology*, 50(2), 542--553. <https://doi.org/10.1021/acs.est.5b03973>
+
+Majuru, B., Suhrcke, M., & Hunter, P. R. (2016). How do households respond to unreliable water supplies? A systematic review. *International Journal of Environmental Research and Public Health*, 13(12), 1222. <https://doi.org/10.3390/ijerph13121222>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Mulenga, J. N., Bwalya, B. B., & Kaliba-Chishimba, K. (2017). Determinants and inequalities in access to improved water sources and sanitation among the Zambian households. *International Journal of Development and Sustainability*, 6(8), 746--762.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Prüss-Üstün, A., Wolf, J., Bartram, J., Clasen, T., Cumming, O., Freeman, M. C., Gordon, B., Hunter, P. R., Medlicott, K., & Johnston, R. (2019). Burden of disease from inadequate water, sanitation and hygiene for selected adverse health outcomes: An updated analysis with a focus on low- and middle-income countries. *International Journal of Hygiene and Environmental Health*, 222(5), 765--777. <https://doi.org/10.1016/j.ijheh.2019.05.004>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+WHO & UNICEF. (2023). *Progress on household drinking water, sanitation and hygiene 2000--2022: Special focus on gender*. WHO/UNICEF Joint Monitoring Programme.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+Zoungrana, T. D. (2021). Les déterminants du choix d'approvisionnement en eau potable des ménages ruraux de la commune de Koudougou au Burkina Faso. *Économie rurale*, 377, 65--81. <https://doi.org/10.4000/economierurale.9135>
+
+:::
+
+## Appendix {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistic |
+| :----- | -----: |
+| **Continuous** |  |
+| Age of head (years) | mean 46.11; SD 14.57; range 16--114 |
+| Household size | mean 6.59; SD 3.97; range 1--51 |
+| **Binary (share = 1)** |  |
+| Female head | 14.04% |
+| Literate head | 38.19% |
+| Head holds a diploma | 17.67% |
+| Major disability | 5.39% |
+| Employed, last 7 days | 86.27% |
+| Employed, last 12 months | 89.59% |
+| Employed on both horizons | 86.27% |
+| Rural residence | 69.37% |
+| Survey round 2021 | 50.99% |
+| Survey wave 2 | 48.14% |
+| **Education of head (full code book)** |  |
+| None | 71.98% |
+| Pre-school | 0.01% |
+| Primary | 12.96% |
+| Lower secondary, general | 6.92% |
+| Lower secondary, technical | 0.10% |
+| Upper secondary, general | 3.38% |
+| Upper secondary, technical | 0.48% |
+| Post-secondary, non-university | 0.32% |
+| University | 3.85% |
+| *Total* | *100.00%* |
+| *Collapsed for estimation: none / primary / secondary or above* | *71.98% / 12.97% / 15.05%* |
+| **Marital status of head** |  |
+| Married, monogamous | 59.99% |
+| Married, polygamous | 24.63% |
+| Widowed | 7.88% |
+| Single | 3.88% |
+| Cohabiting | 2.02% |
+| Separated | 0.94% |
+| Divorced | 0.66% |
+| *Total* | *100.00%* |
+| **Religion of head** |  |
+| Muslim | 63.84% |
+| Christian | 28.59% |
+| Traditional/animist | 7.06% |
+| None | 0.43% |
+| Other | 0.08% |
+| *Total* | *100.00%* |
+| **Activity** |  |
+| Main branch: agriculture | 51.60% |
+| Head economically inactive | 9.77% |
+| **Design** |  |
+| Sampling weight (raw expansion factor) | mean 446.94; SD 420.08; sum 6,340,336 |
+| Enumeration areas / design strata | 1,185 / 52 |
+
+: **Table A1.** Summary statistics of covariates (weighted)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. Weighted by household sampling weights; the raw weight is reported unweighted in the final block. Education, marital-status and religion blocks list every code-book category and sum to 100%. Shares for the 13 regions, which enter the model as a random-effect smooth, are reported in the replication output file `A1_appendix_summary.csv`. Employment on both horizons equals employment over seven days because the two indicators are nested in these data (Section 3.4).
+:::
+
+::: {.tbl-wrap}
+
+| Check | Where reported | Outcome |
+| :----- | :----- | :----- |
+| Bivariate normal routine: four closed-form identities | `engine_selftests.txt`; Section 4.4 | exact to 1.7 × 10^−16^ |
+| Bivariate normal routine: two degenerate limits at θ = ±1 | `engine_selftests.txt`; Section 4.4 | exact to 2.3 × 10^−7^ |
+| Survey weights normalised before entering the likelihood | Section 4.5 | mean weight 1.000 |
+| Design effect on the key coefficient | Section 4.5; Table 2 | clustered/model SE ratio 2.02 (rainy), 2.00 (dry) |
+| Fitted versus observed continuity cells | Table 3 | agreement within 0.32 pp in all four cells |
+| Two-step versus full maximum likelihood | Section 6.2 | Δθ = 0.0043, within one bootstrap SE |
+| Semiparametric versus parametric margins | Section 6.2 | Δθ = 0.0008 |
+| Full versus fast cluster bootstrap | Section 6.2 | SE 0.00390 versus 0.00335 |
+| Dependence stability across rounds and areas | Table 6 | θ ∈ \[0.969, 0.990\] |
+| Region: random-effect smooth versus 13 fixed effects | Section 6.3 | rural coefficient moves ≤ 0.001 |
+| Copula family comparison on common margins | Table 5 | Gumbel lowest AIC; Gaussian retained, 24 points behind |
+| Counterfactual support for every binary AME | Sections 4.6, 6.4 | fails for the two employment horizons |
+| Collinearity (VIF, generalised VIF) | Section 6.4 | max 7.2 (secondary education) |
+
+: **Table A2.** Diagnostic checks reported with the estimates
+
+:::
+
+::: {.tbl-notes}
+*Notes:* The replication package writes each of these checks to a named output file; see the Data availability statement. Checks that fail are reported as failures in the text rather than suppressed.
+
+:::
+
+## Corrections in the online version {#corrections}
+
+This version corrects the manuscript (29 December 2026): Table 1, asymmetry ratio (5.09); Section 5.2, significance of the association between dry-season water and off-grid electricity; Table A1, inactive heads (9.77%). The main findings are unchanged.

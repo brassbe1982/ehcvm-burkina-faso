@@ -1,0 +1,312 @@
+/* Chiffres clés par région et alphabétisation depuis 1961. Sources : voir SOURCES.md */
+window.EHCVM_REGIONS=[
+ {
+  "fr": "Taux de pauvreté",
+  "en": "Poverty rate",
+  "rows": [
+   [
+    "Boucle du Mouhoun",
+    50.6,
+    56.1
+   ],
+   [
+    "Cascades",
+    20.6,
+    36.9
+   ],
+   [
+    "Centre",
+    5.3,
+    8.0
+   ],
+   [
+    "Centre-Est",
+    53.3,
+    34.7
+   ],
+   [
+    "Centre-Nord",
+    60.8,
+    49.6
+   ],
+   [
+    "Centre-Ouest",
+    53.9,
+    44.6
+   ],
+   [
+    "Centre-Sud",
+    26.1,
+    44.4
+   ],
+   [
+    "Est",
+    45.1,
+    53.9
+   ],
+   [
+    "Hauts-Bassins",
+    34,
+    37.4
+   ],
+   [
+    "Nord",
+    70.9,
+    67.5
+   ],
+   [
+    "Plateau-Central",
+    34.2,
+    45.5
+   ],
+   [
+    "Sahel",
+    44.2,
+    76.1
+   ],
+   [
+    "Sud-Ouest",
+    45,
+    43.5
+   ]
+  ],
+  "nat": [
+   41.4,
+   43.2
+  ],
+  "srcFr": "INSD : portail Open Data (2018) et Diagnostic de la pauvreté 2021, tableau 3-2.",
+  "srcEn": "INSD: Open Data portal (2018) and 2021 poverty diagnosis, table 3-2."
+ },
+ {
+  "fr": "Taux d'alphabétisation des 15 ans et plus",
+  "en": "Literacy rate, aged 15 and over",
+  "rows": [
+   [
+    "Boucle du Mouhoun",
+    38.2,
+    36.3
+   ],
+   [
+    "Cascades",
+    36.5,
+    36.8
+   ],
+   [
+    "Centre",
+    75.9,
+    65.2
+   ],
+   [
+    "Centre-Est",
+    29.7,
+    35.7
+   ],
+   [
+    "Centre-Nord",
+    22.1,
+    39.3
+   ],
+   [
+    "Centre-Ouest",
+    31.7,
+    39.7
+   ],
+   [
+    "Centre-Sud",
+    32.4,
+    40.9
+   ],
+   [
+    "Est",
+    29.4,
+    32.9
+   ],
+   [
+    "Hauts-Bassins",
+    43.1,
+    49.5
+   ],
+   [
+    "Nord",
+    27.5,
+    38.4
+   ],
+   [
+    "Plateau-Central",
+    32.4,
+    30.9
+   ],
+   [
+    "Sahel",
+    21.4,
+    19.9
+   ],
+   [
+    "Sud-Ouest",
+    29.8,
+    29.9
+   ]
+  ],
+  "nat": [
+   39.3,
+   42.0
+  ],
+  "srcFr": "INSD, portail Open Data.",
+  "srcEn": "INSD, Open Data portal."
+ },
+ {
+  "fr": "Taux d'achèvement du primaire",
+  "en": "Primary school completion rate",
+  "rows": [
+   [
+    "Boucle du Mouhoun",
+    30.2,
+    40.4
+   ],
+   [
+    "Cascades",
+    40,
+    38.4
+   ],
+   [
+    "Centre",
+    69.4,
+    66.4
+   ],
+   [
+    "Centre-Est",
+    44.2,
+    47
+   ],
+   [
+    "Centre-Nord",
+    24.9,
+    31.7
+   ],
+   [
+    "Centre-Ouest",
+    41.1,
+    48.1
+   ],
+   [
+    "Centre-Sud",
+    57.3,
+    56.5
+   ],
+   [
+    "Est",
+    30.7,
+    38.2
+   ],
+   [
+    "Hauts-Bassins",
+    43.3,
+    53.6
+   ],
+   [
+    "Nord",
+    41.3,
+    43.4
+   ],
+   [
+    "Plateau-Central",
+    50.2,
+    51
+   ],
+   [
+    "Sahel",
+    8.2,
+    7.5
+   ],
+   [
+    "Sud-Ouest",
+    39.5,
+    35.9
+   ]
+  ],
+  "nat": [
+   41.3,
+   45.7
+  ],
+  "srcFr": "INSD, portail Open Data. Le rapport de l'EHCVM-2 donne 47,8 % pour l'ensemble du pays en 2021.",
+  "srcEn": "INSD, Open Data portal. The EHCVM-2 report gives 47.8% for the whole country in 2021."
+ },
+ {
+  "fr": "Taux de chômage au sens large",
+  "en": "Unemployment rate, broad definition",
+  "rows": [
+   [
+    "Boucle du Mouhoun",
+    3.4,
+    3.1
+   ],
+   [
+    "Cascades",
+    2.2,
+    3.6
+   ],
+   [
+    "Centre",
+    4.6,
+    6.8
+   ],
+   [
+    "Centre-Est",
+    2.3,
+    2.7
+   ],
+   [
+    "Centre-Nord",
+    1,
+    7.3
+   ],
+   [
+    "Centre-Ouest",
+    0.9,
+    1.3
+   ],
+   [
+    "Centre-Sud",
+    0.3,
+    3
+   ],
+   [
+    "Est",
+    6.5,
+    2
+   ],
+   [
+    "Hauts-Bassins",
+    3.2,
+    3.8
+   ],
+   [
+    "Nord",
+    4.4,
+    2.3
+   ],
+   [
+    "Plateau-Central",
+    1.6,
+    5.6
+   ],
+   [
+    "Sahel",
+    0.4,
+    3.4
+   ],
+   [
+    "Sud-Ouest",
+    1.1,
+    1.7
+   ]
+  ],
+  "nat": [
+   2.9,
+   3.9
+  ],
+  "srcFr": "INSD, portail Open Data.",
+  "srcEn": "INSD, Open Data portal."
+ }
+];
+window.EHCVM_ALPHA=[[1961, 2.6], [1975, 6.4], [1985, 10.6], [1991, 15.5], [1994, 18.9], [1996, 19.5], [1998, 20.7], [2003, 21.8], [2005, 23.6], [2007, 28.3], [2009, 28.2], [2014, 34.5], [2018, 39.3], [2021, 42.0]];

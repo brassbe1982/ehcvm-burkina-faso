@@ -1,0 +1,881 @@
+---
+title: "Qui a de l'eau toute l'année ? Continuité saisonnière de l'accès à une source d'eau de boisson améliorée au Burkina Faso"
+lang: fr
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abou Dhabi
+        country: Émirats arabes unis
+abstract: |
+  Le suivi de la cible 6.1 des ODD consiste à demander aux ménages, une seule fois, quel type de source d'eau de boisson ils utilisent. Au Sahel, la réponse peut différer entre la saison des pluies et la saison sèche, et un chiffre annuel unique ne peut pas dire si un écart saisonnier reflète un petit groupe durablement marginalisé ou un groupe nombreux qui entre et sort de l'accès. La distinction est décisive pour le ciblage, et elle porte sur la dépendance statistique entre deux marges saisonnières, non sur la moyenne de l'une ou de l'autre. Nous estimons un probit bivarié semi-paramétrique à copule gaussienne pour l'utilisation d'une source améliorée en saison des pluies et en saison sèche, sur 14 186 ménages de 1 185 zones de dénombrement de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM, éditions 2018 et 2021) du Burkina Faso, avec des splines pénalisées pour les gradients de cycle de vie, de région et de profession, et une inférence fondée sur le plan de sondage, avec regroupement par zone de dénombrement. Trois résultats en ressortent. Premièrement, l'accès mesuré est *plus élevé* en saison sèche (80,2 %) qu'en saison des pluies (76,3 %), et les ménages qui n'utilisent une source améliorée qu'en saison sèche sont plus de cinq fois plus nombreux que dans le cas inverse (4,8 % contre 1,0 %). La marge saisonnière que la littérature traite comme contraignante n'est pas celle où se concentre la privation mesurée ; le déficit de la saison des pluies s'explique mieux par une substitution vers des sources proches non améliorées, lorsqu'elles sont abondantes, que par une défaillance en saison sèche. Deuxièmement, la dépendance résiduelle entre les deux saisons est très forte ($\theta = 0{,}9725$, $\tau = 0{,}850$ de Kendall, $\rho_{S} = 0{,}970$ de Spearman), de sorte que les deux marges relèvent presque du même processus latent : imposer l'indépendance multiplierait par 4,5 la part prédite des ménages ayant accès pendant une seule saison, de 6,4 % à 28,6 %, et sous-estimerait l'accès toute l'année de 11,1 points de pourcentage. La privation saisonnière est concentrée dans une minorité identifiable, et non répartie dans la population. Troisièmement, la résidence en milieu rural est le gradient dominant ; il est plus prononcé en saison des pluies ($- 16{,}7$ points) qu'en saison sèche ($- 12{,}6$ points), ce que prédit la lecture par la substitution ; l'alphabétisation ajoute environ trois points dans les deux saisons, tandis que les niveaux d'instruction, la possession d'un diplôme, la situation d'emploi, la taille du ménage et le sexe du chef de ménage ne se distinguent pas de zéro avec une inférence fondée sur le plan de sondage. Pour l'action publique, la population qui a besoin d'investissements dans la fiabilité saisonnière est plus restreinte et plus identifiable que ne le suggèrent les statistiques agrégées, et la non-utilisation en saison des pluies est un problème différent --- de choix de la source et de qualité de l'eau --- de l'absence d'accès toute l'année.
+keywords:
+  - "eau de boisson"
+  - "saisonnalité"
+  - "continuité du service"
+  - "probit bivarié à copule"
+  - "estimation semi-paramétrique"
+  - "ODD 6"
+  - "Burkina Faso"
+  - "Sahel"
+description: "Le suivi de la cible 6.1 des ODD consiste à demander aux ménages, une seule fois, quel type de source d'eau de boisson ils utilisent. Au Sahel, la réponse peut différer entre la saison des pluies et la saison sèche, et un chiffre annuel unique ne peut pas dire si un écart saisonnier reflète un…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Document de travail"
+  issued: 2026
+  language: fr
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Sommaire
+body-classes: article-page
+language:
+  title-block-author-plural: Auteurs
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1a/">
+---
+::: {.essai-bandeau}
+**Essai 1a. Document de travail, non évalué par les pairs.** Codes JEL : O13 ; O18 ; Q25 ; I31 ; C35. Version française traduite de l'original anglais, relue et approuvée. En cas d'écart, la [version anglaise](en.qmd) fait foi. [Tous les essais](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+L'accès universel à une eau de boisson gérée en toute sécurité est la première cible de l'Objectif de développement durable 6, et les progrès sont suivis en demandant aux ménages quel type de source ils utilisent (WHO & UNICEF, 2023). La question est posée une seule fois. Là où l'année hydrologique comporte deux régimes nettement distincts, la réponse peut différer de l'un à l'autre, et un indicateur annuel unique ne permet pas de distinguer deux situations au contenu politique très différent : une minorité stable, marginalisée toute l'année, et une population plus large qui entre dans l'utilisation d'une source améliorée et en sort au fil des saisons.
+
+La distinction importe parce qu'elle détermine le type d'instrument approprié. Si la non-utilisation saisonnière est diffuse entre de nombreux ménages, l'écart est un problème de fiabilité qui touche toute la population et la bonne réponse consiste à relever le niveau moyen de service. Si elle est concentrée chez les ménages déjà marginalisés pendant l'autre saison, l'écart désigne un groupe précis et dénombrable et la bonne réponse est ciblée : réhabilitation de sources, stockage ou seconde source pour un ensemble connu de communautés. Point essentiel, les deux situations sont impossibles à distinguer à partir des seules distributions marginales. Elles ont, par construction, des taux d'accès saisonniers identiques. Ce qui les sépare est la *dépendance* entre les deux marges saisonnières --- et un paramètre de dépendance ne peut pas être retrouvé à partir de deux modèles à une équation estimés séparément, quel que soit le soin apporté à leur spécification.
+
+Cet article estime cette dépendance. Nous modélisons l'utilisation d'une source d'eau de boisson améliorée en saison des pluies et en saison sèche comme un système bivarié d'utilités latentes des ménages, reliées par une copule gaussienne, avec des effets semi-paramétriques des covariables et une inférence fondée sur le plan de sondage, à partir de données nationales représentatives du Burkina Faso.
+
+Le Burkina Faso est un cas instructif. Il se situe entièrement dans la bande sahélienne et soudano-sahélienne, où les pluies tombent en une seule saison de trois à cinq mois et où la saison sèche entraîne une baisse des nappes, une réduction du débit des forages et un allongement des files d'attente aux points d'eau fonctionnels. L'insécurité hydrique en saison sèche y a été documentée par des travaux qualitatifs, avec une dimension de genre marquée, puisque la collecte incombe de façon disproportionnée aux femmes et aux filles (Dickin, Segnestam & Sou Dakouré, 2021 ; Graham, Hirai & Kim, 2016). La saisonnalité conditionne aussi la manière dont les communautés gèrent et entretiennent les systèmes d'eau (Kelly et al., 2018). Les enjeux sanitaires sont considérables : l'insuffisance de l'eau, de l'assainissement et de l'hygiène reste responsable de l'ordre de 829 000 décès par diarrhée chaque année dans les pays à revenu faible ou intermédiaire (Prüss-Üstün et al., 2019), et l'intermittence est elle-même associée à une moins bonne qualité de l'eau au point d'utilisation, parce que les ménages qui ne peuvent pas compter sur un approvisionnement continu stockent l'eau et l'exposent à une recontamination (Kumpel & Nelson, 2016 ; Cassivi et al., 2021). Les enjeux économiques sont tout aussi importants : un approvisionnement peu fiable contraint les ménages à des stratégies d'adaptation coûteuses --- stockage, achats à des revendeurs, trajets plus longs --- qui consomment de l'argent et du temps sans apparaître dans aucune statistique d'accès (Majuru, Suhrcke & Hunter, 2016 ; Bartram & Cairncross, 2010).
+
+Notre premier résultat est que le profil saisonnier ne va pas dans le sens que suppose la littérature. L'utilisation mesurée d'une source améliorée est *plus élevée* en saison sèche (80,2 % en données pondérées) qu'en saison des pluies (76,3 %), et l'asymétrie hors diagonale est marquée : 4,8 % des ménages utilisent une source améliorée en saison sèche mais pas en saison des pluies, contre 1,0 % dans le sens inverse, soit un rapport de plus de cinq pour un. Nous n'y voyons pas la preuve que la saison sèche serait clémente. La lecture la plus plausible, que soutiennent les gradients des covariables, est que la saison des pluies offre des solutions de proximité --- collecte des eaux de pluie, puits peu profonds rechargés, eaux de surface --- gratuites et proches, et que certains ménages s'y reportent lorsqu'elles sont disponibles. Dans cette lecture, le déficit de la saison des pluies est un phénomène de *choix de la source* plutôt que de *défaillance du service*, et il soulève une question de qualité de l'eau à laquelle une classification améliorée/non améliorée ne peut pas répondre.
+
+Notre deuxième résultat porte sur la concentration. La corrélation résiduelle entre les deux marges saisonnières est de 0,9725, ce qui équivaut à un $\tau$ de Kendall de 0,850. Une fois les caractéristiques observables prises en compte, les deux marges relèvent presque du même processus latent. La conséquence pour la distribution jointe est importante : en maintenant les marges ajustées et en désactivant la copule, on prédirait 28,6 % de ménages ayant accès pendant une seule saison, au lieu des 6,4 % prédits par le modèle avec dépendance et des 5,8 % effectivement observés --- un facteur de 4,5. De façon équivalente, l'indépendance sous-estimerait l'accès toute l'année de 11,1 points de pourcentage. Les ménages marginalisés pendant une saison sont, dans leur très grande majorité, les mêmes que ceux qui le sont pendant l'autre ; la population cible des investissements de fiabilité saisonnière est donc à la fois plus petite et plus identifiable que ne le laisserait penser l'écart saisonnier agrégé, inférieur à quatre points de pourcentage.
+
+Notre troisième résultat concerne les gradients. La résidence en milieu rural domine, et son effet est plus prononcé en saison des pluies ($- 16{,}7$ points de pourcentage) qu'en saison sèche ($- 12{,}6$) --- ce que prédit la lecture par la substitution, puisque les solutions de proximité de la saison humide sont plus disponibles en milieu rural. L'alphabétisation est associée à un accès supérieur d'environ trois points dans les deux saisons. Avec une inférence regroupée par zone de dénombrement, les niveaux d'instruction, la possession d'un diplôme, les deux horizons d'emploi, la taille du ménage et le sexe du chef de ménage ne se distinguent pas de zéro. Ce tableau est nettement plus dépouillé que celui des travaux à une équation sur ces données, et la section 4.5 explique pourquoi : des poids d'extrapolation transmis à une vraisemblance comme poids de fréquence sous-estiment les erreurs-types d'un ordre de grandeur et, de façon moins évidente, laissent les termes lisses pénalisés pratiquement sans pénalité.
+
+Nos contributions sont au nombre de quatre. *Sur le fond*, nous fournissons, à notre connaissance, la première estimation nationale représentative de la distribution saisonnière jointe de l'utilisation d'une source améliorée dans un pays sahélien, et nous montrons que son trait dominant est la concentration plutôt que la rotation. *Sur l'interprétation*, nous documentons et expliquons une asymétrie saisonnière contraire à la présomption habituelle, et nous exposons explicitement la question de mesure qu'elle soulève au lieu de la trancher par hypothèse. *Sur la méthode*, nous montrons comment un probit bivarié à copule avec termes lisses pénalisés et information sur le plan de sondage fournit la distribution jointe de la privation saisonnière --- l'objet dont le ciblage a besoin --- ainsi que les effets marginaux sur celle-ci, et nous documentons deux pièges d'inférence rencontrés dans les travaux appliqués sur ces données. *Par la négative*, nous montrons que plusieurs gradients présentés comme très significatifs dans des travaux qui traitent les poids d'extrapolation comme des poids de fréquence ne résistent pas à une inférence fondée sur le plan de sondage.
+
+Nos estimations sont des associations conditionnelles, non des effets causaux. Nous les interprétons comme une description de qui est privé d'accès, pendant quelle saison, et dans quelle mesure les deux privations coïncident.
+
+La suite de l'article est organisée comme suit. La section 2 passe en revue la littérature et expose le cadre conceptuel. La section 3 décrit les données, les deux variables saisonnières et la typologie de continuité qu'elles génèrent. La section 4 présente le cadre économétrique. La section 5 expose les résultats, la section 6 les tests de robustesse et les limites, et la section 7 conclut.
+
+## 2. Littérature et cadre conceptuel {#s-2}
+
+### 2.1 Déterminants de l'accès à une eau de boisson améliorée {#s-2-1}
+
+Une abondante littérature documente les gradients socio-économiques de l'accès à une eau améliorée en Afrique subsaharienne. La richesse du ménage et l'instruction du chef de ménage en sont les corrélats les plus constants (Agbadi, Darkwah & Kenney, 2019 ; Mulenga, Bwalya & Kaliba-Chishimba, 2017 ; Dhin Etia, Mvogo & Bidiasse, 2022 ; Boateng et al., 2025). La résidence urbaine prédit fortement l'accès, ce qui reflète l'économie des réseaux et les coûts fixes des systèmes d'adduction (WHO & UNICEF, 2023). Pour le Burkina Faso en particulier, des travaux antérieurs relient la richesse des ménages à la consommation d'eau et d'assainissement (Niankara, Zoungrana & Traoret, 2023) et analysent le choix de la source d'eau en milieu rural à l'échelle communale (Zoungrana, 2021).
+
+Trois réserves comptent pour la suite. Premièrement, le gradient d'instruction n'est ni uniforme ni automatique : là où l'infrastructure locale est absente, l'instruction du chef de ménage ne peut pas à elle seule produire l'accès. Deuxièmement, le gradient de revenu est vraisemblablement bidirectionnel, puisque le temps consacré à la collecte de l'eau limite les activités génératrices de revenus ; les gradients en coupe transversale ne peuvent donc pas se lire comme des rendements du revenu. Troisièmement, les mesures de richesse habituelles dans cette littérature --- indices d'actifs ou dépenses courantes --- sont de mauvaises approximations du revenu permanent qui devrait gouverner des investissements d'accès indivisibles. Cela motive notre recours à deux horizons d'emploi, sept jours et douze mois, comme approximations de l'insertion à court terme et de la stabilité du revenu à moyen terme, le module revenu de l'EHCVM étant incomplet pour l'emploi indépendant.
+
+Les résultats sur le sexe du chef de ménage sont partagés. Les ménages dirigés par une femme se révèlent parfois plus enclins à investir dans l'eau et l'hygiène, ce qui cadre avec le rôle central des femmes dans la gestion domestique de l'eau et avec le temps que prend la collecte (Graham et al., 2016), et parfois moins susceptibles d'accéder à des services à forte intensité de capital en raison de contraintes de ressources plus fortes. Nous y revenons à la section 5.1, où nos estimations ne confirment aucun profil genré net une fois utilisées des erreurs-types fondées sur le plan de sondage.
+
+### 2.2 Saisonnalité, intermittence et continuité du service {#s-2-2}
+
+La littérature sur la continuité du service s'est développée en grande partie séparément de celle sur les déterminants de l'accès, et surtout en dehors de l'économie. Son résultat central est qu'une source classée comme améliorée ne garantit pas une eau sûre en continu. L'intermittence de l'approvisionnement est répandue et associée à une moins bonne qualité microbienne, parce que les pertes de pression laissent entrer la contamination et parce que les ménages réagissent en stockant l'eau dans des récipients qui sont eux-mêmes une voie de contamination (Kumpel & Nelson, 2016). Une étude de cohorte saisonnière au Malawi montre que la contamination après collecte varie systématiquement au cours de l'année (Cassivi et al., 2021). Des travaux qualitatifs au Ghana, au Kenya et en Zambie documentent la saisonnalité à la fois de l'utilisation de l'eau et des modes de gestion communautaire qui maintiennent les systèmes en état de marche (Kelly et al., 2018). Pour le Burkina Faso, Dickin et al. (2021) documentent l'insécurité hydrique en saison sèche dans le Centre-Est et le poids qu'elle fait porter aux femmes.
+
+Les ménages réagissent au manque de fiabilité de façons coûteuses et largement invisibles dans les statistiques d'accès : ils stockent, achètent à des revendeurs, vont plus loin et utilisent plusieurs sources en parallèle au lieu de passer nettement de l'une à l'autre (Majuru et al., 2016). Ce dernier point mérite d'être souligné, car il est la prémisse comportementale de cet article. On décrit mal un ménage en disant qu'il dispose d'une source ; il dispose d'un portefeuille, dont la composition change avec la saison. Ce que l'EHCVM enregistre, c'est si ce portefeuille contient une source améliorée à un moment donné.
+
+Ce que cette littérature n'a pas fourni, c'est une quantification nationale représentative du degré de concentration de la non-utilisation saisonnière. C'est en partie un problème de données --- peu d'enquêtes nationales posent la question de la source par saison --- et en partie un problème de modélisation, puisque la question porte sur la distribution jointe de deux variables binaires et non sur l'une ou l'autre.
+
+### 2.3 Pourquoi la paire saisonnière doit être modélisée conjointement {#s-2-3}
+
+Supposons que l'utilisation d'une source améliorée en saison des pluies et en saison sèche soit modélisée, pour chaque saison, par un probit à une équation. Les deux modèles peuvent ajuster parfaitement leur propre marge tout en restant compatibles avec des distributions jointes radicalement différentes, car deux distributions marginales ne déterminent pas une distribution bivariée. Formellement, les quatre cellules du tableau de contingence saisonnier ont trois probabilités libres, dont les deux marges ne fixent que deux ; il reste un degré de liberté, et c'est précisément celui qui porte le contenu politique.
+
+Ce degré de liberté restant est la dépendance résiduelle entre les deux utilités latentes. Ce n'est pas un paramètre de nuisance. Les déterminants non observés de l'accès à l'eau --- distance à un forage fonctionnel, débit et état d'entretien de la source la plus proche, position du ménage dans l'aire de desserte des points d'eau du village --- agissent vraisemblablement sur les deux saisons à la fois, et la force de cette composante commune détermine si la privation saisonnière est concentrée ou diffuse. Ignorer la dépendance produit des estimations marginales inefficaces et, plus grave, écarte l'information dont le ciblage a besoin (Cappellari & Jenkins, 2003).
+
+Les modèles à copules généralisent le probit bivarié en séparant la spécification des marges de la structure de dépendance (Sklar, 1959 ; Joe, 1997 ; Nelsen, 2006 ; Trivedi & Zimmer, 2007), et leurs versions semi-paramétriques autorisent des effets flexibles des covariables au moyen de splines pénalisées (Radice, Marra & Wojtyś, 2016 ; Marra & Radice, 2017 ; Wood, 2017). C'est cet appareil que nous utilisons.
+
+### 2.4 Cadre conceptuel et hypothèses {#s-2-4}
+
+La section 4 estime un système d'équations à seuil portant sur des indices latents. Nous dérivons ici cette structure au lieu de l'affirmer, parce que trois caractéristiques du modèle empirique --- la linéarité de l'indice, la présence de termes semi-paramétriques exactement là où ils apparaissent, et le statut du paramètre de copule comme objet d'intérêt et non comme paramètre de nuisance --- sont des conséquences de la dérivation et non des commodités d'estimation.
+
+Le cadre intègre trois traditions : l'approche par les capabilités (Sen, 1999), qui fournit le concept de bien-être ; la théorie de la production domestique (Becker, 1965), qui fournit le mécanisme par lequel un service prend de la valeur ; et le modèle d'utilité aléatoire (McFadden, 1974), qui convertit la comparaison qui en résulte en une probabilité de choix estimable.
+
+#### 2.4.1 Utilité, production domestique et valeur d'une source d'eau améliorée {#s-2-4-1}
+
+Le ménage $i$ tire son utilité de la consommation marchande $C_{i}$ et d'un vecteur de *fonctionnements* $F_{i}$ --- les états valorisés qu'il atteint, comme être en bonne santé ou avoir ses enfants à l'école :
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+où $U$ est deux fois continûment différentiable et quasi concave, de sorte que les conditions du premier ordre ci-dessous caractérisent un maximum et non un point-selle.
+
+Les fonctionnements ne s'achètent pas. Ils sont produits au sein du ménage à partir de biens marchands $G_{i}$, de temps $T_{i}$ et des services auxquels le ménage a accès, $S_{i}$ :
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+La troisième inégalité est le contenu substantiel du cadre : **un service public est un facteur de productivité dans la technologie du ménage, et pas simplement un argument de son utilité.** Une source d'eau de boisson améliorée accroît $\phi$ en réduisant le temps passé à collecter l'eau et en allégeant la charge de morbidité qui entame le temps de travail effectif. C'est ce qui fait de l'accès un objet économique et non un simple agrément de consommation, et la suite de la dérivation lui donne une valeur monétaire.
+
+Le ménage est soumis à un budget de temps et à un budget monétaire. En notant $T$ la dotation totale de temps, répartie entre le travail marchand $T_{i}^{m}$, la production domestique $T_{i}$ et le loisir $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+Avec $w_{i}$ le salaire, $N_{i}$ le revenu non salarial, $p$ et $q$ les vecteurs de prix des biens de consommation et des intrants de production, et $\pi\left( S_{i} \right)$ le coût monétaire de l'accès --- frais de branchement, tarif, installation ---, le budget monétaire est $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. En remplaçant $T_{i}^{m}$ à partir de (3), on obtient la contrainte de revenu complet au sens de Becker :
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+L'équation (4) est le dispositif formel qui compte ici. Le temps consacré à la production domestique est désormais valorisé à son coût d'opportunité $w_{i}$, de sorte que le bénéfice d'un service en *gain de temps* --- les heures qui ne sont plus passées à transporter l'eau, les jours qui ne sont plus perdus par maladie --- devient un bénéfice monétaire au même titre qu'une baisse du tarif.
+
+Étant donné une configuration d'accès $S_{i}$, le ménage résout $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ sous la contrainte (4), avec le multiplicateur de Lagrange $\lambda_{i}$. Les conditions du premier ordre sont
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+En divisant la troisième condition par la deuxième, on élimine à la fois l'utilité marginale des fonctionnements et le multiplicateur, et il reste le taux marginal de substitution technique entre intrants achetés et temps dans la production domestique, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.4.2 La valeur de l'accès : un résultat d'enveloppe {#s-2-4-2}
+
+Notons $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ la solution et définissons la fonction d'utilité indirecte conditionnelle
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+D'après le théorème de l'enveloppe, la dérivée par rapport à $S_{i}$ à l'optimum ne tient pas compte des variations induites des variables de choix, puisque celles-ci satisfont (5). D'où
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+Le premier terme est la disposition marginale du ménage à payer pour l'accès, exprimée en monnaie par division par l'utilité marginale du revenu ; le second est le coût monétaire marginal. Comme $\lambda_{i} > 0$, le bien-être augmente avec l'accès chaque fois que le bénéfice marginal dépasse le coût marginal. L'équation (7) est le point où le canal de productivité de (2) devient une grandeur qu'un ménage peut comparer à un prix.
+
+#### 2.4.3 Capabilités, facteurs de conversion et justification de l'indice {#s-2-4-3}
+
+Ce qui détermine $MB_{i}$ n'est pas le seul revenu. Dans les termes de Sen (1999), le ménage dispose d'un *ensemble de capabilités* --- les vecteurs de fonctionnements atteignables compte tenu de ses ressources et des facteurs qui régissent leur conversion en opportunités. En résumant cet ensemble par un scalaire $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+où $X_{i}$ rassemble les déterminants socio-économiques (stabilité du revenu, capital humain, composition du ménage) et $V_{i}$ les facteurs de conversion (sexe, handicap, religion, région, localisation urbaine ou rurale). Deux ménages aux ressources identiques n'ont pas nécessairement les mêmes capabilités : un ménage dirigé par une femme confronté à des normes restrictives, ou un ménage d'une région dont les forages tarissent en saison sèche, convertit les mêmes ressources en moins d'opportunités.
+
+Pour relier (8) à un indice estimable, on spécifie la fonction de conversion comme une technologie à élasticité constante, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. En passant aux logarithmes,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+L'équation (9) est la justification formelle de l'indice linéaire $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ utilisé tout au long de la section 4 : la log-capabilité est linéaire dans les logarithmes des ressources et des facteurs de conversion. Elle indique aussi précisément où cette justification *échoue*. Lorsqu'un facteur de conversion est catégoriel et non ordonné --- région, religion, branche d'activité ---, une élasticité constante n'est pas seulement restrictive mais dépourvue de sens, puisqu'il n'existe pas d'échelle sur laquelle dériver. Il faut alors lever la restriction et remplacer le terme par une fonction non contrainte estimée à partir des données. **C'est la justification théorique des termes semi-paramétriques de la section 4.2, et elle explique pourquoi ils portent exactement sur ces covariables et non sur d'autres.**
+
+#### 2.4.4 De la disposition à payer à l'indice latent d'accès {#s-2-4-4}
+
+Pour un service binaire, le ménage compare deux utilités indirectes conditionnelles. Sa disposition à payer $B_{i}$ est définie implicitement par
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+de sorte que $B_{i}$ est la somme qui, déduite du revenu complet, laisse le ménage exactement indifférent entre avoir accès et ne pas avoir accès. $B_{i}$ existe et est unique parce que $V$ est continue et strictement croissante en fonction du revenu ; d'après (7), c'est la valeur monétaire du gain de productivité qu'apporte le service, et elle est donc croissante avec les capabilités $K_{i}$ et décroissante avec les contraintes auxquelles le ménage est confronté. Comme $V$ est strictement croissante en fonction du revenu, le ménage prend le service si et seulement si $B_{i} \geq \pi_{i}$. En définissant l'indice latent comme le **bénéfice net de l'accès**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+et en décomposant $S_{i}^{*}$ en une partie expliquée par les observables --- linéaire dans le bloc paramétrique d'après (9), non contrainte dans le bloc catégoriel --- et un résidu $\varepsilon_{i}$ qui rassemble les préférences, l'information et la qualité non mesurée des infrastructures, on obtient la forme à seuil estimée à la section 4. En supposant $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Deux conséquences sont retenues pour la suite. Premièrement, (12) ne dépend de $\mathbf{\beta}$ et $\sigma$ que par le rapport $\mathbf{\beta}/\sigma$ ; les deux ne sont donc pas identifiés séparément et la normalisation $\sigma = 1$ est imposée partout. Les coefficients du probit ne sont donc pas des probabilités et ne sont pas comparables entre équations dont les échelles d'erreur diffèrent ; c'est pourquoi chaque effet de fond de cet article est présenté sous forme d'effet marginal. Deuxièmement, le résidu $\varepsilon_{i}$ n'est pas une nuisance : c'est la part du bénéfice net que l'analyste ne voit pas et, lorsque plusieurs marges d'accès sont modélisées ensemble, c'est par lui qu'elles sont reliées.
+
+#### 2.4.5 Le paramètre de dépendance et son interprétation en termes de capabilités {#s-2-4-5}
+
+Ce dernier point est précisément le rôle de la copule, et il est central dans cet article. Les composantes inexpliquées des deux bénéfices nets saisonniers sont reliées par un paramètre unique $\theta$ qui mesure, une fois les observables pris en compte, dans quelle mesure les mêmes circonstances non observées gouvernent les deux saisons. Une valeur proche de un signifie que les résultats saisonniers du ménage découlent d'une même circonstance latente persistante --- très probablement l'infrastructure disponible là où il vit ---, de sorte que la privation saisonnière est concentrée dans une minorité identifiable. Une valeur proche de zéro signifierait que les résultats saisonniers sont presque des tirages indépendants, de sorte que l'identité des ménages privés d'accès change avec la saison. Les deux cas ont, par construction, des taux d'accès saisonniers identiques et des implications opposées pour l'action publique ; c'est pourquoi l'objet de cet article est le paramètre de dépendance et non l'une ou l'autre marge.
+
+La figure 1 résume le cadre.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Cadre conceptuel de l'accès saisonnier à l'eau de boisson. Les facteurs de conversion observables (en haut) entrent dans la partie systématique de deux utilités saisonnières latentes, dont chacune comporte une composante non observée ; les utilités génèrent les deux indicateurs d'accès observés par la règle de seuil de l'éq. (14). Le paramètre de copule qui relie les deux composantes non observées est l'objet de cet article : il détermine dans quelle mesure la privation saisonnière se concentre dans les mêmes ménages, et le cadre au bas de la figure présente ce qu'il implique pour la typologie de continuité.](figure1-fr.svg){fig-alt="Schéma : les facteurs observables agissent sur l'utilité latente d'une source améliorée en saison des pluies et en saison sèche ; les composantes aléatoires des deux saisons sont liées par θ = 0,9725."}
+
+:::
+
+Trois attentes en découlent.
+
+**H1 (concentration).** La dépendance résiduelle entre les deux marges saisonnières est fortement positive, parce que la même infrastructure locale non observée dessert les deux saisons. Sous H1, l'écart saisonnier observé sous-estime la concentration de la privation.
+
+**H2 (asymétrie et sens de l'asymétrie).** La non-utilisation saisonnière n'est pas symétrique. Si la saison sèche était la contrainte déterminante, les ménages n'utilisant une source améliorée qu'en saison des pluies seraient plus nombreux que dans le cas inverse. Si, au contraire, la saison des pluies offre des solutions de proximité non améliorées, c'est l'inverse. H2 est donc un test directionnel qui départage une explication par la défaillance du service et une explication par la substitution de source.
+
+**H3 (asymétrie des gradients).** Si l'explication par la substitution est la bonne, les covariables qui approchent la disponibilité de solutions de proximité --- avant tout la résidence rurale --- devraient avoir un gradient *plus prononcé* en saison des pluies qu'en saison sèche, puisque ces solutions sont plus disponibles là où les ménages sont plus dispersés et moins raccordés aux réseaux.
+
+H2 et H3 testent conjointement la même interprétation à partir de deux parties différentes du modèle : H2 à partir des cellules hors diagonale de la distribution jointe, H3 à partir des vecteurs de coefficients des marges. Leur accord est instructif ; leur désaccord serait une raison de douter de cette lecture.
+
+## 3. Données {#s-3}
+
+### 3.1 L'enquête EHCVM {#s-3-1}
+
+Nous utilisons l'*Enquête harmonisée sur les conditions de vie des ménages* (EHCVM), réalisée par l'Institut national de la statistique et de la démographie (INSD) du Burkina Faso dans le cadre du programme d'harmonisation de l'UEMOA, avec l'appui de la Banque mondiale. L'enquête repose sur un sondage aréolaire stratifié à deux degrés et est représentative aux niveaux national, urbain/rural et régional. Chaque édition est réalisée en deux passages (vagues).
+
+Notre échantillon d'analyse regroupe la première édition, réalisée en 2018/19, et la deuxième, réalisée en 2021/22, et comprend 14 186 ménages pour lesquels toutes les variables utilisées ici sont renseignées : 7 010 ménages (49,0 % en données pondérées) de l'édition 2018 et 7 176 (51,0 %) de l'édition 2021. Les ménages sont tirés de 1 185 zones de dénombrement, 585 pour la première édition et 600 pour la deuxième. Aucune zone de dénombrement n'apparaît dans les deux éditions ; celles-ci sont donc des coupes transversales répétées indépendantes et non un panel, et elles sont empilées avec des effets fixes d'édition et de vague. Toutes les statistiques descriptives sont pondérées par le poids de sondage du ménage, de moyenne 446,94 et d'écart-type 420,08, dont la somme est de 6,34 millions de ménages. Pour l'estimation, les poids sont ramenés à une moyenne de un et les erreurs-types sont regroupées par zone de dénombrement (section 4.5).
+
+### 3.2 Les deux variables saisonnières et la typologie de continuité {#s-3-2}
+
+L'enquête interroge séparément sur la source d'eau de boisson du ménage en saison des pluies et en saison sèche. Nous codons deux indicateurs binaires d'utilisation d'une source améliorée, selon la classification du JMP : `eauboi_sp` pour la saison des pluies et `eauboi_ss` pour la saison sèche.
+
+Le croisement des deux donne une typologie de continuité à quatre cellules, qui est l'objet de cet article et que le tableau 1 présente en entier. Trois traits se dégagent.
+
+Premièrement, **l'accès mesuré est plus élevé en saison sèche qu'en saison des pluies** : 80,21 % contre 76,34 %, soit un écart de 3,87 points de pourcentage dans le sens opposé à celui que laisse attendre la littérature sur la saisonnalité.
+
+Deuxièmement, **les cellules hors diagonale sont fortement asymétriques**. Les ménages utilisant une source améliorée en saison sèche seulement sont au nombre de 605 sans pondération (4,26 % de l'échantillon ; 4,82 % en données pondérées) ; ceux qui en utilisent une en saison des pluies seulement sont 113 (0,80 % ; 0,95 % en données pondérées). Le rapport est de 5,4 pour 1 sans pondération et de 5,1 pour 1 avec pondération. C'est le test direct de H2, et il penche du côté de la substitution.
+
+Troisièmement, **la diagonale domine**. 79,06 % des ménages utilisent une source améliorée dans les deux saisons et 15,87 % dans aucune ; au total, 94,94 % des ménages sont dans la même situation dans les deux saisons. Seul un ménage sur vingt change de situation au cours de l'année. Que ce soit beaucoup ou peu est exactement la question à laquelle répond le paramètre de dépendance, puisque la réponse doit s'apprécier par rapport à ce que l'indépendance prédirait et non par rapport à l'intuition --- et la section 5.4 montre que l'indépendance prédirait près de cinq fois plus de changements.
+
+::: {.tbl-wrap}
+
+|  | N non pondéré | % non pondéré | % pondéré |
+| :----- | -----: | -----: | -----: |
+| **Accès marginal** |  |  |  |
+| Source améliorée, saison des pluies (`eauboi_sp`) | 11 329 | 79,86 | 76,34 |
+| Source améliorée, saison sèche (`eauboi_ss`) | 11 821 | 83,33 | 80,21 |
+| **Typologie de la continuité** |  |  |  |
+| Source améliorée aux **deux** saisons (toute l'année) | 11 216 | 79,06 | 75,39 |
+| Source améliorée en **saison sèche seulement** | 605 | 4,26 | 4,82 |
+| Source améliorée en **saison des pluies seulement** | 113 | 0,80 | 0,95 |
+| Source améliorée à **aucune** saison | 2 252 | 15,87 | 18,85 |
+| *Total* | *14 186* | *100,00* | *100,00* |
+| **Grandeurs dérivées** |  |  |  |
+| Même état aux deux saisons (diagonale) | 13 468 | 94,94 | 94,24 |
+| Change d'état au cours de l'année (hors diagonale) | 718 | 5,06 | 5,76 |
+| Rapport d'asymétrie, sèche seulement : pluies seulement | 5,35 : 1 |  | 5,09 : 1 |
+
+: **Tableau 1.** Accès saisonnier à une eau améliorée et typologie de continuité
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. « Améliorée » suit la classification des types de sources du JMP. Les parts pondérées utilisent le poids de sondage du ménage. Les pourcentages non pondérés sont présentés à côté parce que la distinction compte pour rapprocher des tabulations antérieures de ces données (section 3.3). Les lignes dérivées sont calculées à partir de valeurs non arrondies et peuvent différer, au dernier chiffre affiché, de la somme des composantes arrondies.
+:::
+
+### 3.3 Origine des mesures et deux mises en garde {#s-3-3}
+
+Deux questions de mesure doivent être énoncées clairement, parce qu'elles conditionnent la lecture des chiffres du tableau 1 et qu'elles ont toutes deux été source de confusion dans des travaux antérieurs sur cette enquête.
+
+**Les variables recodées ne constituent pas une seconde définition.** Le fichier de données contient aussi deux variables dérivées, `eauboi_sp2` et `eauboi_ss2`, construites comme $\mathbb{1}\{\text{eauboi\_sp} = 1\}$ et $2 \times \mathbb{1}\{\text{eauboi\_ss} = 1\}$, dont la somme indexe les quatre cellules de la typologie de continuité. Ce sont des *changements d'échelle* servant à construire la typologie, et non des indicateurs plus stricts. Il n'y a donc qu'un seul indicateur de source améliorée par saison dans ces données, et aucune combinaison des variables recodées ne donne des parts saisonnières sensiblement différentes de celles du tableau 1. Nous le précisons parce qu'un autre jeu de parts saisonnières a circulé pour cette enquête ; parmi ces chiffres, le seul qui se reproduise est 4,26, c'est-à-dire la part *non pondérée* de la saison sèche seulement présentée au tableau 1, et non un taux d'accès pondéré.
+
+**Le type de source n'est pas la qualité du service.** L'EHCVM enregistre le *type* de source, qui correspond à la catégorie « améliorée » du JMP mais pas à « gérée en toute sécurité ». Elle ne contient aucune information sur la durée du trajet aller-retour, sur la qualité de l'eau au point d'utilisation, sur la continuité de l'approvisionnement au cours d'une saison, ni sur son caractère abordable (WHO & UNICEF, 2023). Notre variable est donc un indicateur de type de service, et les gradients que nous estimons sont des gradients de type de service. Cette limite est particulièrement sensible pour un article sur la continuité, et elle borne ce que notre deuxième résultat peut signifier : nous observons des changements saisonniers entre *catégories* de sources, non des variations saisonnières de la fiabilité d'une source donnée. Un ménage dont le forage fonctionne quatre heures par jour en saison sèche est enregistré comme utilisant une source améliorée, et nous ne pouvons pas voir l'insuffisance. Nos estimations de la concentration sont donc une borne *inférieure* de la concentration de la véritable privation de service, puisque la variation de qualité à l'intérieur d'une catégorie n'est pas observée et qu'elle est elle-même vraisemblablement corrélée d'une saison à l'autre pour un même ménage.
+
+### 3.4 Covariables {#s-3-4}
+
+Les covariables suivent le cadre conceptuel. *Ressources et capital humain :* le niveau d'instruction du chef de ménage (trois catégories : aucun, primaire, secondaire ou plus), la possession d'un diplôme, l'alphabétisation, la branche d'activité, et l'emploi au cours des 7 derniers jours et des 12 derniers mois. *Facteurs de conversion :* la taille du ménage, ainsi que le sexe, l'âge, la situation matrimoniale, la religion et le handicap majeur du chef de ménage. *Ensemble des opportunités :* la résidence rurale, la région (13 régions), l'édition et la vague de l'enquête.
+
+Les variables catégorielles qui entrent de façon paramétrique le font sous forme de facteurs avec des catégories de référence explicites : aucune instruction formelle pour la scolarité, mariage monogame pour la situation matrimoniale et --- dans la spécification à effets fixes de la section 6.3 --- Boucle du Mouhoun pour la région. Dans la spécification principale, la région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires, qui n'ont par construction pas de catégorie de référence (section 4.2). Le sexe du chef de ménage entre comme un indicateur explicite de chef de ménage femme et la résidence comme un indicateur explicite de milieu rural, ce qui lève l'ambiguïté créée dans des travaux antérieurs sur ces données par l'introduction directe des codes numériques de l'EHCVM (1 = homme, 2 = femme ; 1 = urbain, 2 = rural) comme régresseurs continus.
+
+En moyenne, les chefs de ménage ont 46,1 ans (écart-type 14,6), 14,0 % des ménages sont dirigés par une femme, 72,0 % des chefs de ménage n'ont aucune instruction formelle, 38,2 % sont alphabétisés, 17,7 % ont un diplôme, 51,6 % travaillent principalement dans l'agriculture et 69,4 % des ménages sont ruraux. La taille moyenne des ménages est de 6,6 (écart-type 4,0). Les deux horizons d'emploi sont emboîtés dans ces données --- l'emploi sur sept jours est un sous-ensemble de l'emploi sur douze mois, et aucun ménage ne déclare le premier sans le second ---, ce qui limite la lecture de leurs coefficients (sections 4.6 et 5.1). Les statistiques descriptives de toutes les covariables figurent au tableau A1 de l'annexe.
+
+## 4. Cadre économétrique {#s-4}
+
+Le modèle est un système bivarié d'utilités saisonnières latentes avec des effets semi-paramétriques des covariables, reliées par une copule, et estimé en tenant compte du plan de sondage. Nous l'exposons dans l'ordre de sa construction : le fondement d'utilité aléatoire (4.1) ; les composantes semi-paramétriques et la dimension effective qu'elles consomment (4.2) ; la copule et les quatre cellules saisonnières qu'elle engendre (4.3) ; l'estimation (4.4) ; l'inférence (4.5) ; les effets marginaux (4.6) ; les diagnostics (4.7) ; et ce que les estimations identifient (4.8).
+
+### 4.1 Fondement d'utilité aléatoire {#s-4-1}
+
+**Le domaine et ses marges.** Notons $d = P$ le domaine de service --- $P$ pour l'eau de boisson (*potable*) --- et indexons les ménages par $i = 1,\ldots,N$. Le domaine comprend $m_{d} = 2$ marges d'accès, l'utilisation d'une source améliorée en saison des pluies ($j = 1$) et en saison sèche ($j = 2$). Pour la marge $j$, le ménage $i$ associe un bénéfice net latent
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,2,\tag{13}$$
+
+et atteint la marge lorsque ce bénéfice est positif :
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Les équations (13)--(14) sont la contrepartie empirique de la dérivation de la section 2.4 : $U_{ji}^{*}$ est le bénéfice net $B_{i} - \pi_{i}$ de l'éq. (11), $V_{ji}$ en est la part expliquée par les observables, et $\varepsilon_{ji}$ rassemble les préférences, l'information et la qualité non mesurée des infrastructures locales. Le seuil à zéro est une normalisation, puisque seul le signe de $U_{ji}^{*}$ est observé. C'est cette formulation qui rend testable la lecture par la substitution de H2 et H3 : une solution de saison humide gratuite et proche ne change ni les ressources du ménage ni ses préférences ; elle améliore l'*option extérieure*, ce qui abaisse $U_{1i}^{*}$ sans abaisser $U_{2i}^{*}$, et se manifeste donc par un déplacement asymétrique entre les deux marges.
+
+**La partie déterministe.** Conformément à l'argument de technologie de conversion de la section 2.4.3, $V_{ji}$ est linéaire dans les ressources et les facteurs de conversion ordonnés, et non contrainte dans les facteurs catégoriels :
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+où $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ est le vecteur des covariables paramétriques de la section 3.4 --- économiques, sociodémographiques et temporelles --- et où le plan de sondage intervient par les poids de la section 4.4 et non par l'indice. Les quatre termes restants sont les composantes semi-paramétriques : $g_{j}( \cdot )$, $u_{j}( \cdot )$ et $b_{j}( \cdot )$ sont des termes lisses à effets aléatoires sur les 13 régions, les catégories de religion et les branches d'activité, et $s_{j}( \cdot )$ est une spline de régression de type plaque mince sur l'âge du chef de ménage. Leur présence n'est pas un artifice de flexibilité adopté pour lui-même. La région, la religion et la branche sont des facteurs de conversion catégoriels non ordonnés, pour lesquels la restriction d'élasticité constante qui sous-tend (9) n'a pas de contenu ; l'âge est ordonné, mais il n'y a aucune raison de s'attendre à ce que le profil de cycle de vie d'un investissement durable indivisible soit log-linéaire. La section 4.2 donne leurs bases et leurs pénalités et indique la dimension effective que chacun consomme.
+
+Dans tout le reste de l'article, nous écrivons
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+pour le membre de droite de (15) sous forme compacte, la constante étant absorbée dans $\mathbf{x}_{i}$ et les quatre termes lisses étant rassemblés dans la somme. Les vecteurs de coefficients $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{2}$ sont estimés séparément, de sorte que les marges peuvent avoir des déterminants réellement différents ; H3 est un test sur la différence entre eux.
+
+**Marges.** Avec $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ après la normalisation d'échelle de la section 2.4.4, chaque marge est un probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+et la transformation intégrale de probabilité de l'erreur latente,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+est vérifiée par construction pour toute distribution d'erreur continue. C'est sur la paire $\left( u_{1i},u_{2i} \right)$ qu'opère la copule de la section 4.3.
+
+### 4.2 Composantes semi-paramétriques : bases, pénalités et dimension effective {#s-4-2}
+
+Chaque terme lisse est représenté dans une base finie et sa rugosité est pénalisée, au lieu d'être estimé sans contrainte. Pour un terme générique de fonctions de base $\{ B_{1}(z),\ldots,B_{B}(z)\}$,
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk}.\tag{19}$$
+
+La dimension de la base est choisie large, de sorte que l'ajustement n'est pas contraint par la base, et la flexibilité est contrôlée par une pénalité quadratique
+
+$$\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\quad\quad\lambda_{jk} \geq 0,\tag{20}$$
+
+où $\mathbf{P}_{jk}$ est une matrice semi-définie positive connue. Deux cas se présentent.
+
+**L'argument continu.** Pour l'âge du chef de ménage, nous utilisons une spline de régression de type plaque mince, dont la pénalité est l'intégrale du carré de la dérivée seconde. L'analogue discret, dans la tradition des P-splines (Eilers & Marx, 1996), pénalise les différences secondes des coefficients adjacents,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{21}$$
+
+de sorte que $\lambda \rightarrow \infty$ ramène l'ajustement à une droite et $\lambda \rightarrow 0$ à la spline non pénalisée. Le profil de cycle de vie de l'accès à l'eau n'est donc supposé ni linéaire ni courbe : les données choisissent, et ce choix est présenté.
+
+**Catégories non ordonnées.** Pour la région, la religion et la branche d'activité, $\mathbf{B}(z)$ est le vecteur indicateur de la catégorie à laquelle appartient $i$ et $\mathbf{P} = \mathbf{I}_{B}$, de sorte que la pénalité est $\lambda\sum_{b}^{}\gamma_{b}^{2}$. Cela revient formellement à traiter les effets de catégorie comme
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2},\tag{22}$$
+
+ce qui est le sens dans lequel la régression pénalisée et l'estimation de modèles mixtes coïncident. La conséquence pratique est un rétrécissement : les effets des régions comptant peu d'observations sont ramenés vers zéro, ce qui stabilise l'estimation sur les 13 régions. Comme la pénalité est symétrique entre les catégories, un terme lisse à effets aléatoires n'a pas de niveau de référence --- ce qui compte pour la lecture du tableau 2, et c'est en cela que la spécification principale diffère de la variante à effets fixes de la section 6.3.
+
+Chaque terme lisse est soumis à une contrainte de centrage $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$ pour le séparer de la constante ; l'absorption de cette contrainte réduit d'une unité la dimension de la base.
+
+**Degrés de liberté effectifs.** Sous pénalisation, le nombre nominal de paramètres surestime la flexibilité utilisée. En notant $\mathbf{\delta}_{j}$ le vecteur complet des coefficients de la saison $j$, $\mathbf{H}$ la hessienne de la log-vraisemblance non pénalisée et $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$ la pénalité totale,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{23}$$
+
+ce qui remplace le nombre de paramètres dans les critères d'information de la section 4.7 et indique si un terme est effectivement linéaire ($edf \approx 1$) ou réellement non linéaire ($edf \gg 1$).
+
+**Choix des paramètres de lissage.** Les $\lambda$ sont estimés. En traitant $\mathbf{\gamma}$ comme aléatoire, avec la loi a priori qu'implique (20), et en l'éliminant par intégration sous une approximation de Laplace, on obtient la vraisemblance marginale restreinte
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{24}$$
+
+où $| \cdot |_{+}$ désigne le produit des valeurs propres positives ; la maximisation par rapport à $\mathbf{\lambda}$ donne l'estimation REML (Wood, 2011, 2017). C'est aussi dans l'équation (24) que le problème de pondération de la section 4.5 fait ses dégâts : $\ell_{p}$ croît avec la taille effective de l'échantillon alors que les termes de pénalité n'en dépendent pas ; gonfler la première d'un facteur constant déplace donc l'optimum vers des $\lambda$ plus petits, et par suite vers des termes lisses artificiellement ondulés.
+
+### 4.3 La copule et les quatre cellules saisonnières {#s-4-3}
+
+Le **théorème de Sklar** (Sklar, 1959 ; Joe, 1997) énonce que toute distribution bivariée $H$ de marges $F_{1},F_{2}$ admet une copule $C:\lbrack 0,1\rbrack^{2} \rightarrow \lbrack 0,1\rbrack$ telle que $H\left( t_{1},t_{2} \right) = C\{ F_{1}\left( t_{1} \right),F_{2}\left( t_{2} \right)\}$, unique lorsque les marges sont continues, et réciproquement que toute copule combinée à des marges quelconques définit une distribution jointe valide. C'est le sens réciproque que nous utilisons : il autorise à choisir séparément les marges saisonnières et la dépendance saisonnière. Appliqué aux erreurs latentes de (13),
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i} \right) = C_{\theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right) \right\}.\tag{25}$$
+
+Notre référence est la copule gaussienne,
+
+$$C_{\theta}\left( u_{1},u_{2} \right) = \Phi_{2}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right);\,\theta \right\},\tag{26}$$
+
+où $\Phi_{2}( \cdot \,;\theta)$ est la fonction de répartition normale bivariée centrée réduite et $\theta \in ( - 1,1)$ le paramètre d'association unique sur lequel porte l'article. En notant $z_{j} = \Phi^{- 1}\left( u_{j} \right)$, la densité de la copule découle de la règle de dérivation en chaîne, puisque $\partial z_{j}/\partial u_{j} = 1/\varphi\left( z_{j} \right)$, comme rapport de la densité normale bivariée au produit de ses marges ; les facteurs $(2\pi)^{- 1}$ s'éliminent et les exposants se combinent pour donner
+
+$$c_{\theta}\left( u_{1},u_{2} \right) = \left( 1 - \theta^{2} \right)^{- 1/2}\exp\left\{ - \frac{\theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2}}{2\left( 1 - \theta^{2} \right)} \right\},\tag{27}$$
+
+qui se réduit à la copule d'indépendance pour $\theta = 0$, comme il se doit.
+
+**De la copule aux quatre cellules saisonnières.** Nos marges sont discrètes ; la probabilité d'un profil saisonnier observé n'est donc pas une densité mais une probabilité de rectangle. D'après (14), $y_{ji} = 1$ si et seulement si $u_{ji} > \Phi\left( - \eta_{ji} \right)$ ; chaque réponse confine donc $u_{ji}$ dans un intervalle, et la probabilité du rectangle qui en résulte s'obtient par inclusion-exclusion sur ses quatre sommets,
+
+$$\Pr\left( y_{1i} = k_{1},y_{2i} = k_{2} \right) = \sum_{v_{1} = 0}^{1}{\sum_{v_{2} = 0}^{1}( - 1)^{\, 2 - v_{1} - v_{2}}}\, C_{\theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}} \right),\tag{28}$$
+
+où $w_{j}^{1}$ et $w_{j}^{0}$ sont les bornes supérieure et inférieure. L'équation (28) est le cas bivarié de la généralisation de $\Pr(a < X \leq b) = F(b) - F(a)$ (Genest & MacKay, 1986 ; Joe, 1997), et la convention de signe est fixée en exigeant qu'elle se réduise à cette identité en dimension un et que la somme des quatre cellules soit égale à un.
+
+Pour la copule gaussienne, (28) se ramène à une seule évaluation de la loi normale bivariée.
+
+> **Proposition 1.** Soit $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$. Alors, sous (13)--(17) et (26),
+>
+> $$\Pr\left( y_{1i} = k_{1},y_{2i} = k_{2} \right) = \Phi_{2}\left( q_{1i}\eta_{1i},\mspace{6mu} q_{2i}\eta_{2i};\mspace{6mu} q_{1i}q_{2i}\theta \right).\quad\quad\text{(29)}$$
+
+*Démonstration.* Posons ${\widetilde{\varepsilon}}_{ji} = - q_{ji}\varepsilon_{ji}$. Si $y_{ji} = 1$, alors $q_{ji} = 1$ et l'événement $\varepsilon_{ji} > - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} < \eta_{ji} = q_{ji}\eta_{ji}$. Si $y_{ji} = 0$, alors $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, et l'événement $\varepsilon_{ji} \leq - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Dans les deux cas, l'événement est ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Comme $\left( \varepsilon_{1i},\varepsilon_{2i} \right)$ suit une loi normale bivariée centrée réduite de corrélation $\theta$ et que la transformation est linéaire, de matrice diagonale $- diag\left( q_{1i},q_{2i} \right)$, la paire $\left( {\widetilde{\varepsilon}}_{1i},{\widetilde{\varepsilon}}_{2i} \right)$ suit une loi normale bivariée centrée réduite de corrélation $q_{1i}q_{2i}\theta$. $▫$
+
+La proposition 1 rend la structure des signes transparente : une saison enregistrée comme non-utilisation inverse le signe de l'indice de cette saison *et* celui de la corrélation. En écrivant explicitement les quatre cellules, avec $\eta_{1i}$ l'indice de la saison des pluies et $\eta_{2i}$ celui de la saison sèche, on obtient la typologie de continuité du tableau 1 comme objet du modèle :
+
+$$\begin{matrix}
+\Pr\left( \text{deux saisons} \right) & = \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{pluies seulement} \right) & = \Phi\left( \eta_{1i} \right) - \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{saison sèche seulement} \right) & = \Phi\left( \eta_{2i} \right) - \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right), \\
+\Pr\left( \text{aucune saison} \right) & = 1 - \Phi\left( \eta_{1i} \right) - \Phi\left( \eta_{2i} \right) + \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right),
+\end{matrix}\tag{30}$$
+
+dont la somme est égale à un par construction. Le système (30) porte tout l'argument de l'article, et trois de ses propriétés sont à noter.
+
+Premièrement, la grandeur qui intéresse l'action publique --- l'accès toute l'année --- est la première ligne, et l'écart entre celle-ci et la référence d'indépendance $\Phi\left( \eta_{1i} \right)\Phi\left( \eta_{2i} \right)$ mesure dans quelle mesure la privation saisonnière est concentrée dans les mêmes ménages plutôt que répartie entre eux. Cet écart est par définition l'**excès de probabilité jointe**
+
+$$\Delta_{i} = \Phi_{2}\left( \eta_{1i},\eta_{2i};\theta \right) - \Phi\left( \eta_{1i} \right)\Phi\left( \eta_{2i} \right).\tag{31}$$
+
+Deuxièmement, comme les quatre cellules partagent deux marges et un paramètre d'association, $\Delta_{i}$ les décrit toutes les quatre : les cellules « les deux » et « aucune » augmentent chacune de $\Delta_{i}$ par rapport à l'indépendance, et les deux cellules à une seule saison diminuent chacune de $\Delta_{i}$. L'excès de probabilité jointe n'est donc pas une statistique parmi d'autres mais un résumé complet de l'effet de la dépendance sur la distribution jointe, exprimé en points de pourcentage de ménages --- la forme sous laquelle nous le présentons.
+
+Troisièmement, les deux cellules à une seule saison ne diffèrent que par l'indice marginal qui est soustrait. Leur *rapport* est donc gouverné par la différence entre les deux indices saisonniers, et non par $\theta$. C'est pourquoi H2 (l'asymétrie) et H1 (la dépendance) sont des affirmations logiquement distinctes que fournit le même modèle : $\theta$ détermine l'ampleur totale des changements, et $\eta_{2i} - \eta_{1i}$ détermine leur sens.
+
+**Mesures de dépendance sans échelle.** $\theta$ est une corrélation d'erreurs normales latentes et n'est pas comparable entre modèles aux marges différentes. Nous présentons donc en complément deux mesures invariantes aux transformations strictement croissantes des marges (Genest & Favre, 2007),
+
+$$\tau = \frac{2}{\pi}\arcsin\theta,\quad\quad\rho_{S} = \frac{6}{\pi}\arcsin\frac{\theta}{2},\tag{32}$$
+
+soit respectivement les corrélations de rang de Kendall et de Spearman.
+
+### 4.4 Estimation {#s-4-4}
+
+**La fonction objectif.** D'après la proposition 1, la log-vraisemblance est disponible sous forme fermée à une fonction de répartition normale bivariée près. Les poids de sondage doivent intervenir si les paramètres doivent décrire la population et non l'échantillon, ce qui donne la pseudo-log-vraisemblance pondérée
+
+$$\ell_{w}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{1i},y_{2i} \mid \mathbf{x}_{i},\theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l = 1}^{N}w_{l}},\tag{33}$$
+
+et, en ajoutant les pénalités de (20), la fonction objectif effectivement maximisée,
+
+$$\ell_{p}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{34}$$
+
+où $\mathbf{\lambda}$ est choisi par REML comme en (24). La contrainte $\theta \in ( - 1,1)$ est imposée par la paramétrisation $z$ de Fisher $\theta = \tanh(\vartheta)$, $\vartheta \in \mathbb{R}$.
+
+La normalisation des poids dans (33) n'est pas cosmétique, et la section 4.5 y revient. Nous en énonçons la conséquence ici parce qu'elle fait partie de la définition de l'estimateur : avec des poids d'extrapolation bruts, la vraisemblance se comporte comme si la taille de l'échantillon était $\sum_{i}^{}w_{i}$ --- de l'ordre de six millions au lieu de quatorze mille dans ces données ---, de sorte que les erreurs-types sont sous-estimées d'environ la racine carrée de ce rapport, que les critères d'information sont gonflés du même facteur et que, par (24), le REML choisit un paramètre de lissage beaucoup trop petit. Des poids normalisés laissent les estimations ponctuelles exactement inchangées tout en rétablissant la bonne taille effective de l'échantillon.
+
+**Estimation en deux étapes.** Nous estimons (34) en deux étapes, au moyen de l'estimateur des fonctions d'inférence pour les marges (IFM) de Joe et Xu (1996) ; voir Joe (1997, chap. 10). Dans la première étape, chaque marge saisonnière est ajustée par vraisemblance pénalisée avec `mgcv` (Wood, 2017), avec choix des paramètres de lissage par REML et poids normalisés comme en (33). Dans la seconde étape, $\theta$ est estimé par maximum de vraisemblance, les indices marginaux étant maintenus fixes. L'IFM est convergent et asymptotiquement normal et, pour les copules gaussiennes, il est généralement proche du maximum de vraisemblance à information complète. C'est la procédure en deux étapes qui rend praticables les termes lisses pénalisés : elle permet à la première étape d'utiliser l'appareil REML éprouvé, qui n'a pas d'équivalent dans une vraisemblance jointe à copule comportant plusieurs termes lisses par marge. Un système bivarié étant assez petit pour être maximisé conjointement, nous ne nous en remettons pas à cet argument : la section 6.2 réestime l'ensemble du système par maximum de vraisemblance complet, simultanément sur les coefficients marginaux et sur $\theta$, et présente la différence.
+
+**Calcul de la probabilité normale bivariée.** $\Phi_{2}$ est calculée par la quadrature à substitution sinus de Genz (2004), qui reste précise lorsque $\theta \rightarrow \pm 1$ --- une propriété décisive ici, puisque $\widehat{\theta}$ dépasse 0,97 et qu'une routine qui se dégrade près de la borne fausserait à la fois la vraisemblance et toutes les probabilités jointes qui en découlent. Notre programme reproduit quatre identités exactes sous forme fermée pour $\Phi_{2}$ à $1{,}7 \times 10^{- 16}$ près et les deux limites dégénérées en $\theta = \pm 1$ à $2{,}3 \times 10^{- 7}$ près ; le résultat de l'autotest se trouve dans le fichier de réplication `engine_selftests.txt`.
+
+Une remarque sur la simulation s'impose, car la littérature sur le probit multivarié estime plus souvent ces modèles par maximum de vraisemblance simulé avec le simulateur de Geweke--Hajivassiliou--Keane (Geweke, 1991 ; Keane, 1994 ; Hajivassiliou & McFadden, 1998 ; Cappellari & Jenkins, 2003). Le GHK est sans biais pour la probabilité mais pas pour son logarithme et, d'après l'inégalité de Jensen, la log-vraisemblance simulée comporte un biais négatif d'ordre $R^{- 1}$ en fonction du nombre de tirages ; la convergence exige donc $R \rightarrow \infty$ avec $N/R \rightarrow 0$ (Train, 2009). En dimension deux, la probabilité du rectangle est disponible exactement ; la simulation est donc inutile et nous évitons entièrement ce biais au lieu de le contrôler. C'est un avantage réel du choix de se limiter à la paire saisonnière.
+
+### 4.5 Inférence {#s-4-5}
+
+**Distribution asymptotique.** En rassemblant les paramètres d'une marge dans $\mathbf{\delta}$, sous les conditions de régularité usuelles
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{35}$$
+
+où $A$ est l'opposé de la hessienne attendue et $B$ la variance du score. Sous spécification correcte et sondage aléatoire simple, $A = B$ et (35) se réduit à l'inverse de l'information. Avec le plan de sondage de l'EHCVM ce n'est pas le cas, et il faut utiliser la forme sandwich, $B$ étant estimé par le produit extérieur robuste au regroupement par zone de dénombrement,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{36}$$
+
+où la somme porte sur les $G = 1\,185$ zones de dénombrement, avec $\mathbf{s}_{i}$ le score, $p$ le nombre effectif de paramètres d'après (23) et le facteur de tête la correction usuelle CR1 pour petits échantillons (Cameron & Miller, 2015).
+
+Le regroupement n'est pas facultatif ici et, pour cette variable, ses conséquences sont exceptionnellement fortes. L'infrastructure hydraulique est un bien du village : l'existence d'un forage fonctionnel à portée est commune à tous les ménages d'une zone de dénombrement, de sorte que la corrélation des résidus au sein d'une grappe est élevée. En prenant le coefficient de la résidence rurale comme repère, le rapport entre erreurs-types regroupées et erreurs-types fondées sur le modèle est de 2,02 dans l'équation de la saison des pluies et de 2,00 dans celle de la saison sèche --- un effet de plan implicite d'environ quatre. Ce sont les effets de plan les plus élevés parmi les huit marges d'accès disponibles dans cette enquête, ce à quoi on s'attend d'un service fourni à l'échelle de la localité et non du ménage.
+
+**Les poids d'extrapolation ne sont pas des poids de fréquence.** Le poids de ménage de l'EHCVM est un facteur d'extrapolation de 447 en moyenne. Transmis à une routine fondée sur la vraisemblance par l'argument `weights=`, il est traité comme un poids de fréquence, de sorte que la log-vraisemblance est évaluée comme si l'échantillon contenait 6,34 millions de ménages indépendants au lieu de 14 186. Les coefficients restent convergents, mais la matrice d'information est gonflée d'environ 447, les erreurs-types sont sous-estimées d'environ $\sqrt{447} \approx 21$ avant tout effet de plan, et les critères d'information sont gonflés du même ordre. L'ajustement de l'équation de la saison des pluies avec des poids bruts donne un AIC = 5 761 507 et une erreur-type de la résidence rurale de 0,0021, contre un AIC = 12 523 et 0,0447 avec des poids normalisés --- un rapport de 0,05, comme le prédit la référence $1/\sqrt{447} = 0{,}047$. La même arithmétique implique que les termes lisses pénalisés ne sont pratiquement plus pénalisés : dans (24), le terme des données domine la pénalité d'un facteur 447, de sorte que le choix du paramètre de lissage renvoie des termes presque saturés. Les profils d'âge fortement non linéaires (degrés de liberté effectifs proches de 9) présentés dans des travaux antérieurs sur ces données sont un artefact de cette inflation ; avec des poids normalisés, la spline de l'âge a 1,01 degré de liberté effectif dans l'équation de la saison des pluies et 1,26 dans celle de la saison sèche, de sorte que l'effet du cycle de vie sur l'accès à l'eau est, en très bonne approximation, linéaire.
+
+**Les intervalles de confiance de** $\theta$ proviennent d'un bootstrap par grappes fondé sur le plan de sondage, qui rééchantillonne les zones de dénombrement avec remise au sein des strates de sondage (région $\times$ milieu $\times$ édition) et réajuste les deux marges et l'association à chaque réplication, les paramètres de lissage étant maintenus à leurs valeurs de l'échantillon complet ; 199 réplications sont utilisées. Un bootstrap est préféré à un sandwich analytique pour $\widehat{\theta}$ parce que la variance de seconde étape d'un estimateur en deux étapes doit tenir compte de l'erreur d'estimation de la première étape. La section 6.2 compare ces intervalles à une variante moins coûteuse qui ne réestime que l'association.
+
+### 4.6 Effets marginaux {#s-4-6}
+
+Les coefficients du probit ne sont pas des effets marginaux. Pour une covariable binaire $x_{k}$, l'effet sur la saison $j$ est la différence discrète entre les deux états contrefactuels, et l'effet marginal moyen (AME, *average marginal effect*) est sa moyenne pondérée sur l'échantillon,
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{37}$$
+
+avec la modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ pour une covariable continue.
+
+L'apport propre du modèle à copule est toutefois l'effet sur les variables de *continuité* de (30) --- la probabilité d'un accès toute l'année et celle d'un accès dans aucune saison. Il découle de l'identité $\partial\Phi_{2}(a,b;\theta)/\partial a = \varphi(a)\,\Phi\left\{ (b - \theta a)/\sqrt{1 - \theta^{2}} \right\}$, qui donne
+
+$$\frac{\partial\Pr\left( \text{deux saisons} \right)}{\partial x_{ik}} = \beta_{1k}\,\varphi\left( \eta_{1i} \right)\,\Phi\left( \frac{\eta_{2i} - \theta\eta_{1i}}{\sqrt{1 - \theta^{2}}} \right) + \beta_{2k}\,\varphi\left( \eta_{2i} \right)\,\Phi\left( \frac{\eta_{1i} - \theta\eta_{2i}}{\sqrt{1 - \theta^{2}}} \right),\tag{38}$$
+
+ce qui décompose l'effet sur l'accès toute l'année en la contribution passant par chaque saison, chacune pondérée par la probabilité conditionnelle que l'autre saison soit aussi satisfaite. Lorsque $\theta \rightarrow 1$, les deux probabilités conditionnelles tendent vers des fonctions indicatrices et la décomposition se concentre sur la saison contraignante --- une limite à garder à l'esprit compte tenu de notre estimation.
+
+Les erreurs-types des deux sont obtenues par simulation a posteriori à partir de la covariance robuste au regroupement (1 000 tirages pour les AME marginaux ; 400 pour les AME de continuité, qui tirent en plus $\theta$ dans sa distribution bootstrap). La simulation est préférée à la méthode delta parce que (37) et (38) sont non linéaires en les paramètres et que les gradients de la seconde sont lourds à écrire.
+
+**Support contrefactuel.** Un AME de la forme (37) est une moyenne de $\Phi( \cdot )$ sur deux états et n'est interprétable que si les deux se rencontrent parmi des ménages par ailleurs semblables à ceux sur lesquels porte la moyenne. Cette condition n'est pas remplie pour les deux horizons d'emploi, qui sont emboîtés dans ces données : aucun ménage ne déclare un emploi sur sept jours sans emploi sur douze mois ; ramener le second à zéro en laissant le premier à sa valeur observée évalue donc $\Phi( \cdot )$ dans une région que les données ne visitent jamais. Nous indiquons à côté de chaque AME la part de l'échantillon observée dans chaque état contrefactuel, signalons les contrastes qui échouent au test et, pour l'emploi, présentons en plus le contraste qui n'échoue pas --- occupé sur les deux horizons contre aucun.
+
+### 4.7 Tests de spécification et diagnostics {#s-4-7}
+
+L'indépendance entre les saisons, $H_{0}:\theta = 0$, est testée par la statistique du rapport de vraisemblance $LR = 2\{\ell_{p}\left( \widehat{\theta} \right) - \ell_{p}(0)\}$, asymptotiquement $\chi_{1}^{2}$. Les spécifications concurrentes --- autres familles de copules, autres dimensions de base --- sont comparées au moyen de
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{39}$$
+
+avec l'$edf$ de (23) à la place d'un simple décompte des paramètres, puisque la pénalisation signifie que le modèle utilise moins de paramètres effectifs qu'il n'en contient nominalement. La multicolinéarité entre les covariables paramétriques est surveillée par des facteurs d'inflation de la variance calculés sur la matrice de plan pondérée, avec le VIF généralisé de Fox--Monette (1992) pour les facteurs à plusieurs colonnes (section 6.4). Quatre contrôles supplémentaires sont présentés plutôt qu'affirmés : les autotests de la routine normale bivariée (section 4.4) ; l'accord cellule par cellule entre probabilités de continuité ajustées et observées (tableau 4) ; l'accord entre les estimations de $\theta$ en deux étapes et par maximum de vraisemblance complet (section 6.2) ; et la stabilité de $\theta$ entre éditions et entre sous-échantillons urbain et rural (section 6.3).
+
+### 4.8 Identification et interprétation {#s-4-8}
+
+L'article est descriptif et structurel, non causal. L'instruction et l'emploi résultent eux-mêmes de décisions de long terme des ménages, et la région et la résidence rurale absorbent des différences d'infrastructure du côté de l'offre. Nous interprétons les coefficients comme des associations conditionnelles caractérisant qui utilise une source améliorée, et pendant quelle saison, et $\theta$ comme une mesure de *co-privation* résiduelle --- la mesure dans laquelle les déficits saisonniers coïncident dans les mêmes ménages une fois les observables maintenus constants.
+
+Deux conséquences sont à garder à l'esprit. Premièrement, comme l'EHCVM ne contient aucune variable d'offre --- distance à la source fonctionnelle la plus proche, son débit, son état d'entretien ---, $\theta$ mêle la persistance au niveau du ménage et l'infrastructure locale non observée. Pour l'objet de l'article, ce n'est pas un défaut mais une partie de la grandeur d'intérêt : une règle de ciblage n'a pas besoin de savoir si un ménage est durablement privé d'accès à cause de l'endroit où il vit ou à cause de ce qu'il est, seulement qu'il l'est durablement. Cela signifie en revanche que $\theta$ ne doit pas se lire comme un paramètre de comportement. Deuxièmement, l'indicateur d'édition absorbe à la fois la déflation des prix, la mise en œuvre du questionnaire et la crise sécuritaire, et il est traité partout comme une variable de contrôle et non comme l'estimation d'un effet temporel.
+
+## 5. Résultats {#s-5}
+
+### 5.1 Déterminants de l'utilisation d'une source améliorée, par saison {#s-5-1}
+
+Le tableau 2 présente le système bivarié. Les deux équations saisonnières sont estimées avec des vecteurs de coefficients distincts et sont donc libres de différer ; ce qui frappe, c'est à quel point elles se ressemblent en signe et en significativité et à quel point elles diffèrent systématiquement en ampleur.
+
+**La résidence rurale domine dans les deux saisons.** Les coefficients sont de $- 0{,}717$ en saison des pluies et de $- 0{,}604$ en saison sèche, avec des effets marginaux moyens de $- 16{,}7$ points de pourcentage (ET 1,8) et de $- 12{,}6$ points (ET 1,7). Aucune autre covariable n'approche cette ampleur. Le sens du résultat n'est pas surprenant --- l'eau de réseau est une technologie urbaine --- mais sa taille mérite d'être relevée : la résidence rurale est associée à un déficit trois à cinq fois plus grand que l'écart saisonnier tout entier, ce qui remet les résultats saisonniers de l'article en proportion. La saisonnalité est un trait de second ordre d'une distribution dont le trait de premier ordre est spatial.
+
+**Le gradient rural est plus prononcé en saison des pluies**, de 4,0 points de pourcentage (16,7 contre 12,6) et de 0,113 en termes de coefficient. C'est le sens que prédit H3 dans la lecture par la substitution : les solutions de la saison humide --- eau de pluie, puits peu profonds rechargés, eaux de surface --- sont plus disponibles là où l'habitat est dispersé et les réseaux absents, de sorte que les ménages ruraux délaissent les sources améliorées pendant les pluies davantage que les ménages urbains. Nous présentons ce résultat comme une différence ponctuelle et non comme un test. Un test formel requiert la covariance entre équations des deux estimations, que les réplications bootstrap peuvent fournir mais que nous ne présentons pas ici. Nous notons explicitement que les deux intervalles de confiance se chevauchent, et tout autant que cela n'est *pas* une preuve contre H3 : les deux équations sont ajustées sur les mêmes ménages et leurs résidus sont très fortement corrélés positivement ($\widehat{\theta} = 0{,}97$), de sorte que la variance de la différence est bien plus petite que ne le laisse croire une comparaison naïve de deux intervalles séparés. En toute honnêteté, le signe de l'asymétrie est conforme à la prédiction, son ampleur est économiquement significative, et le test apparié est un calcul que le dossier de réplication permet d'effectuer.
+
+**Le capital humain agit par l'alphabétisation, non par les diplômes.** L'alphabétisation est associée à un accès supérieur d'environ trois points dans les deux saisons (3,20, ET 1,27, saison des pluies ; 2,88, ET 1,20, saison sèche) et elle est significative à 5 % dans chacune. Aucun des deux niveaux d'instruction ne se distingue de l'absence d'instruction formelle une fois pris en compte l'alphabétisation et la possession d'un diplôme, et cette dernière n'est elle-même significative qu'en saison sèche et seulement à 10 % (3,91 points, ET 2,16). La section 6.4 montre que les trois mesures du capital humain sont fortement colinéaires, ce qui est la bonne façon de lire le gradient d'instruction ordinal plat : le profil d'ensemble --- l'alphabétisation compte, les diplômes n'ajoutent rien --- est identifié même si les coefficients individuels ne sont pas bien séparés.
+
+Le gradient d'instruction plat mérite néanmoins une explication de fond possible à côté de l'explication statistique, parce qu'il va à l'encontre de la littérature résumée à la section 2.1. Des ménages urbains plus aisés et plus instruits peuvent acheter de l'eau à des revendeurs ou utiliser des sources que l'EHCVM ne classe pas comme améliorées, de sorte que l'indicateur mesuré manque une partie de leur consommation. Cela est vérifiable avec les modules détaillés sur les sources, dont nous ne disposons pas, et nous le signalons sans le trancher.
+
+**Rien d'autre ne se distingue de zéro.** La taille du ménage, le sexe du chef de ménage, les deux horizons d'emploi, la situation matrimoniale et la vague d'enquête ont dans les deux saisons des coefficients faibles par rapport à leurs erreurs-types fondées sur le plan de sondage. Sur le sexe en particulier, nos estimations n'appuient aucun profil genré dans un sens ou dans l'autre : l'AME du chef de ménage femme est de $+ 0{,}98$ point (ET 1,91) en saison des pluies et de $- 0{,}78$ (ET 1,76) en saison sèche. La littérature selon laquelle les ménages dirigés par une femme investissent davantage dans l'eau, et celle qui affirme l'inverse, sont toutes deux compatibles avec un effet nul ici une fois utilisées des erreurs-types fondées sur le plan de sondage, et nous n'en tirons aucune conclusion.
+
+Deux autres résultats appellent un commentaire.
+
+*Le handicap majeur du chef de ménage est associé positivement à l'eau améliorée*, de façon significative en saison sèche ($+ 3{,}8$ points, ET 1,9). Nous voyons deux explications possibles --- une aide EAH ciblée qui atteint les ménages dont le chef est handicapé, et une concentration de ces ménages dans des zones urbaines que l'indicateur rural et les termes lisses de région n'absorbent pas entièrement --- et nous le présentons comme une question ouverte et non comme un résultat, la variable de handicap reposant sur une seule question autodéclarée.
+
+*L'édition 2021 est associée à un accès inférieur de 3,9 points en saison des pluies* (ET 1,8) et à aucun changement décelable en saison sèche ($- 1{,}2$ point, ET 1,7). Nous n'y lisons pas un effet temporel ; l'indicateur d'édition absorbe à la fois la déflation des prix, la mise en œuvre du questionnaire et la crise sécuritaire. Il est toutefois à noter que l'asymétrie va dans le même sens que l'asymétrie principale de l'article : quoi que capte l'indicateur d'édition, il modifie l'utilisation en saison des pluies et laisse inchangée celle de la saison sèche.
+
+*Le profil de cycle de vie est pratiquement linéaire.* La spline de l'âge a 1,01 degré de liberté effectif dans l'équation de la saison des pluies et 1,26 dans celle de la saison sèche. Comme l'explique la section 4.5, les profils d'âge fortement courbés présentés dans des travaux antérieurs sur ces données (edf proche de 9) sont un artefact de la pondération par fréquence, et non une caractéristique de l'accès à l'eau.
+
+::: {.tbl-wrap}
+
+|  | Saison des pluies Coef. (ET) | AME, pp (ET) | Saison sèche Coef. (ET) | AME, pp (ET) |
+| :----- | -----: | -----: | -----: | -----: |
+| **Coefficients paramétriques** |  |  |  |  |
+| Constante | 1,404 (0,138)\*\*\* |  | 1,306 (0,141)\*\*\* |  |
+| Femme chef de ménage | 0,038 (0,076) | 0,98 (1,91) | −0,033 (0,076) | −0,78 (1,76) |
+| Célibataire (réf. marié monogame) | −0,089 (0,140) |  | −0,063 (0,130) |  |
+| Marié, polygame | −0,039 (0,049) |  | −0,051 (0,048) |  |
+| Veuf ou veuve | −0,034 (0,098) |  | 0,008 (0,096) |  |
+| Enseignement primaire (réf. aucun) | −0,049 (0,068) | −1,26 (1,81) | −0,014 (0,072) | −0,32 (1,70) |
+| Secondaire ou plus | −0,003 (0,137) | −0,09 (3,48) | −0,035 (0,132) | −0,82 (3,08) |
+| Alphabétisé | 0,126 (0,049)\*\* | 3,20 (1,27)\*\* | 0,127 (0,052)\*\* | 2,88 (1,20)\*\* |
+| Possède un diplôme | 0,115 (0,121) | 2,88 (2,87) | 0,177 (0,105)\* | 3,91 (2,16)\* |
+| Handicap majeur | 0,114 (0,080) | 2,85 (1,96) | 0,175 (0,092)\* | 3,82 (1,88)\*\* |
+| Occupé, 7 derniers jours ^†^ | 0,043 (0,126) | 1,11 (3,40) | 0,142 (0,130) | 3,38 (3,12) |
+| Occupé, 12 derniers mois ^†^ | 0,041 (0,167) | 1,07 (4,15) | 0,041 (0,162) | 0,97 (3,73) |
+| Taille du ménage | −0,004 (0,005) | −0,10 (0,14) | −0,004 (0,006) | −0,08 (0,14) |
+| Édition 2021 (réf. 2018) | −0,150 (0,070)\*\* | −3,85 (1,78)\*\* | −0,050 (0,073) | −1,16 (1,69) |
+| Vague 2 (réf. vague 1) | 0,004 (0,068) | 0,10 (1,78) | 0,050 (0,071) | 1,14 (1,68) |
+| Rural (réf. urbain) | −0,717 (0,090)\*\*\* | −16,65 (1,84)\*\*\* | −0,604 (0,092)\*\*\* | −12,61 (1,66)\*\*\* |
+| **Termes lisses : edf (χ²)** |  |  |  |  |
+| s(Âge du chef de ménage) | 1,01 (11,1)\*\*\* |  | 1,26 (19,3)\*\*\* |  |
+| s(Religion) | 1,98 (91,9)\*\* |  | 2,92 (103,7)\*\* |  |
+| s(Branche d'activité) | 8,26 (101,1)\*\*\* |  | 7,00 (100,5)\*\*\* |  |
+| s(Région) | 11,86 (1 388,6)\*\*\* |  | 11,86 (1 928,8)\*\*\* |  |
+| **Dépendance saisonnière** |  |  |  |  |
+| θ de la copule gaussienne | 0,9725 |  |  |  |
+| τ de Kendall | 0,850 |  |  |  |
+| ρ~S~ de Spearman | 0,970 |  |  |  |
+| Excès de probabilité jointe Δ | +11,1 pp |  |  |  |
+| Test LR contre l'indépendance (χ²~1~) | 7 286,4 (p \< 0,001) |  |  |  |
+| **Plan de sondage** |  |  |  |  |
+| Rapport ET regroupée / fondée sur le modèle (rural) | 2,02 |  | 2,00 |  |
+| N ; zones de dénombrement | 14 186 ; 1 185 |  |  |  |
+
+: **Tableau 2.** Probit bivarié à copule : utilisation d'une source d'eau de boisson améliorée, par saison
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Coefficients du probit avec erreurs-types robustes au regroupement par zone de dénombrement (CR1) entre parenthèses. AME = effet marginal moyen sur la probabilité d'utiliser une source améliorée pendant la saison considérée, en points de pourcentage, avec erreurs-types simulées à partir de la covariance regroupée (1 000 tirages). Poids de sondage ramenés à une moyenne de un. \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10. Les étoiles d'un coefficient et de son AME peuvent différer parce qu'elles testent des fonctions différentes de la même estimation. La région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires et n'ont donc pas de catégorie de référence. ^†^ Les deux horizons d'emploi sont emboîtés dans ces données ; leurs AME séparés sont donc évalués hors support et ne doivent pas se lire individuellement (sections 4.6 et 6.4).
+:::
+
+### 5.2 Dépendance saisonnière {#s-5-2}
+
+Le paramètre d'association est $\widehat{\theta} = 0{,}9725$, avec un $\tau = 0{,}850$ de Kendall et un $\rho_{S} = 0{,}970$ de Spearman. L'erreur-type du bootstrap par grappes est de 0,0039 et l'intervalle percentile à 95 % est $\lbrack 0{,}9645,0{,}9796\rbrack$ ; en termes de rang, l'intervalle de $\tau$ est $\lbrack 0{,}830,0{,}871\rbrack$. L'indépendance est rejetée très nettement : $LR = 7,286{,}4$ pour un degré de liberté.
+
+Conformément à H1, les déterminants non observés de l'utilisation d'une source améliorée sont presque entièrement communs aux deux saisons. Une corrélation de 0,97 entre les utilités latentes signifie que, compte tenu de tout ce que le modèle observe --- résidence rurale, région, religion, branche, instruction, alphabétisation, cycle de vie ---, connaître la situation d'un ménage en saison des pluies suffit presque pour connaître sa situation en saison sèche. Ce qui est à l'œuvre est une circonstance persistante du ménage ou du lieu, et non une circonstance qui varie avec les saisons.
+
+C'est aussi, utilement, un contrôle de cohérence de la mise en garde de la section 3.3 sur la mesure. Un $\theta$ élevé est ce à quoi on s'attend si la contrainte déterminante est l'existence d'une source améliorée fonctionnelle à portée, qui ne change pas d'une visite à l'autre. Il serait difficile à concilier avec un monde où les défaillances saisonnières des sources seraient répandues et idiosyncratiques.
+
+Il est utile de comparer cette ampleur à la dépendance entre l'eau et d'autres services, que nous estimons sur les mêmes marges pour donner l'échelle. L'association résiduelle entre l'accès à l'eau en saison sèche et le raccordement au réseau électrique est de 0,195 ; entre l'eau en saison sèche et l'évacuation sûre des excreta, de 0,114 ; entre l'eau en saison sèche et l'électricité hors réseau, de $- 0{,}041$, valeur qui ne se distingue pas de zéro une fois pris en compte le regroupement des ménages par zone de dénombrement ($p = 0{,}18$). L'association saisonnière au sein de l'eau est donc cinq à vingt-quatre fois plus grande que l'association de l'eau avec tout autre service. La persistance saisonnière est un trait structurel bien plus fort de ces données que la complémentarité entre services, et un modèle qui agrégerait les saisons pour étudier les liens entre services écarterait le plus grand des deux effets.
+
+### 5.3 La distribution jointe de l'accès saisonnier {#s-5-3}
+
+Le tableau 3 compare la typologie de continuité ajustée à celle observée et au contrefactuel d'indépendance, qui maintient les marges ajustées et fixe $\theta = 0$.
+
+Le modèle ajusté reproduit de près la distribution observée : 75,07 % contre 75,39 % pour l'accès toute l'année, 18,53 % contre 18,85 % pour aucune saison, et un accord à 0,32 point de pourcentage près dans chaque cellule. Comme les deux marges sont ajustées et que le paramètre d'association unique est le seul degré de liberté supplémentaire (section 4.3), cet accord est un véritable test et non une identité comptable, et le modèle le réussit.
+
+C'est dans le contrefactuel d'indépendance que réside le résultat. En maintenant les mêmes marges et en désactivant la copule, on prédirait 63,96 % de ménages ayant accès toute l'année au lieu de 75,07 %, et 7,42 % n'ayant accès dans aucune saison au lieu de 18,53 %. De façon équivalente, on prédirait 28,63 % de ménages ayant accès pendant une seule saison contre les 6,40 % prédits par le modèle avec dépendance et les 5,76 % observés --- un facteur de 4,5. Dans la notation de (31), l'excès de probabilité jointe est $\Delta = + 11{,}11$ points de pourcentage et, comme les marges sont maintenues fixes, ce seul nombre décrit les quatre cellules : la dépendance fait passer 11,11 % des ménages des deux cellules à une seule saison vers les deux cellules annuelles, en ajoutant 11,11 points à « les deux » et 11,11 à « aucune ».
+
+La lecture de fond est directe. L'écart saisonnier agrégé --- 3,87 points de pourcentage entre les taux d'accès de la saison sèche et de la saison des pluies --- est faible, et un lecteur qui ne regarderait que les marges pourrait conclure que la saisonnalité est une question mineure touchant une part modeste et changeante des ménages. La distribution jointe dit le contraire sur les deux plans. La saisonnalité touche moins de ménages que l'indépendance ne l'impliquerait (5,8 % changent effectivement de situation, contre 28,6 % sous indépendance), mais ces ménages forment un groupe stable et identifiable et non un échantillon tournant de la population, et les 18,9 % sans source améliorée dans aucune saison constituent un problème distinct et plus vaste que le cadrage saisonnier masque entièrement.
+
+Pour le ciblage, c'est une bonne nouvelle. Un programme visant la fiabilité saisonnière n'est pas face à une population diffuse de millions de personnes qui entrent et sortent de l'accès ; il est face à environ un ménage sur vingt, concentré là où le modèle l'indique. Le corollaire est que les moyennes saisonnières nationales sont le mauvais instrument de suivi : un écart de quatre points dans une moyenne nationale est compatible aussi bien avec le monde concentré que nous estimons qu'avec le monde diffus qu'impliquerait l'indépendance, et seule la distribution jointe les sépare.
+
+::: {.tbl-wrap}
+
+| Situation de continuité | Modèle ajusté | Observé | Sous indépendance | Ajusté − observé (pp) | Ajusté − indépendance (pp) |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Source améliorée aux **deux** saisons | 75,07 | 75,39 | 63,96 | −0,32 | **+11,11** |
+| Source améliorée à **aucune** saison | 18,53 | 18,85 | 7,42 | −0,32 | **+11,11** |
+| Source améliorée, **saison des pluies seulement** | 1,27 | 0,95 | 12,38 | +0,32 | **−11,11** |
+| Source améliorée, **saison sèche seulement** | 5,13 | 4,82 | 16,25 | +0,31 | **−11,11** |
+| *Une seule saison (l'une ou l'autre), dérivé* | *6,40* | *5,76* | *28,63* | *+0,64* | *−22,23* |
+
+: **Tableau 3.** La typologie de continuité : ajustée, observée et sous indépendance (% pondérés)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* « Sous indépendance » maintient les marges ajustées et fixe $\theta = 0$. Comme les marges sont maintenues fixes, la différence entre valeur ajustée et indépendance est une même quantité en valeur absolue dans les quatre cellules --- l'excès de probabilité jointe $\Delta$ de l'éq. (31), égal à $+ 11{,}11$ points de pourcentage. Les lignes dérivées sont calculées à partir de valeurs non arrondies.
+:::
+
+### 5.4 Effets sur la continuité {#s-5-4}
+
+Le tableau 4 présente les effets marginaux moyens sur les deux variables de continuité qui comptent pour l'action publique --- l'accès toute l'année et l'accès dans aucune saison ---, calculés à partir de (38).
+
+La résidence rurale abaisse de 16,5 points de pourcentage la probabilité d'utiliser une source améliorée toute l'année et accroît de 12,8 points celle de n'en utiliser dans aucune saison. L'édition 2021 abaisse l'accès toute l'année de 3,2 points et accroît l'absence d'accès dans les deux saisons de 1,8 point. L'effet de la résidence rurale sur l'accès toute l'année (16,5 points) est très proche de son effet sur la seule marge de la saison des pluies (16,7 points), ce qui est exactement ce qu'implique un $\theta$ proche de l'unité : lorsque les deux saisons sont presque le même processus latent, la saison contraignante détermine le résultat joint, et la décomposition de (38) se concentre sur la marge la plus serrée. Ici, la marge la plus serrée est la saison des pluies, ce qui est un second reflet, indépendant, de l'asymétrie documentée à la section 3.2.
+
+::: {.tbl-wrap}
+
+| Situation de continuité | Résidence rurale | Édition 2021 |
+| :----- | -----: | -----: |
+| Source améliorée aux deux saisons (toute l'année) | −16,5 | −3,2 |
+| Source améliorée à aucune saison | +12,8 | +1,8 |
+
+: **Tableau 4.** Effets marginaux moyens sur la continuité saisonnière (points de pourcentage)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Calculés à partir de l'éq. (38) aux marges ajustées et à $\widehat{\theta} = 0{,}9725$, pondérés par les poids de sondage. Les erreurs-types de ces grandeurs sont produites par la routine de simulation a posteriori décrite à la section 4.6, qui tire les coefficients marginaux dans la covariance robuste au regroupement et $\theta$ dans sa distribution bootstrap ; elles figurent dans le fichier de réplication `A1_AME_joint.csv` et devraient être insérées ici avant soumission. Les estimations ponctuelles sont celles de l'exécution d'estimation ; la comparaison avec les AME marginaux du tableau 2 n'en dépend pas.
+:::
+
+## 6. Robustesse et limites {#s-6}
+
+### 6.1 Autres familles de copules {#s-6-1}
+
+La copule gaussienne est un choix de modélisation et, pour des marges binaires, plusieurs familles peuvent être ajustées sur des marges identiques, de sorte que les différences d'AIC isolent la seule spécification de la dépendance. Le tableau 5 présente la comparaison.
+
+La copule de Gumbel obtient l'AIC le plus bas (17 250), 24 points devant la gaussienne (17 274), suivie de Frank, Clayton, Clayton pivotée et Joe, l'indépendance étant très loin derrière (24 559). Ce classement est instructif plus que décisif, et son sens est interprétable. La copule de Gumbel présente une dépendance de queue supérieure ; elle convient donc à un profil où les ménages presque certains d'utiliser une source améliorée pendant une saison sont liés encore plus étroitement que ne le permet la copule gaussienne, tandis que la queue inférieure est relativement lâche. Notre conclusion de fond --- la privation saisonnière est concentrée --- en sort donc renforcée et non affaiblie : le $\tau$ de Kendall implicite sous Gumbel est de 0,879, au-dessus des 0,850 de la gaussienne.
+
+Nous conservons la spécification gaussienne comme modèle principal parce que son paramètre d'association a l'interprétation de corrélation latente qu'exige la section 2.4, parce qu'elle contient l'indépendance comme point intérieur, de sorte que le test LR de $H_{0}:\theta = 0$ est standard, et parce que la comparaison avec les deux autres domaines de service étudiés sur ces données utilise la même famille. Les lecteurs qui préfèrent la famille la mieux ajustée doivent lire tous les résultats de concentration de cet article comme prudents.
+
+::: {.tbl-wrap}
+
+| Famille | Paramètre | τ de Kendall | Log-vraisemblance | AIC | ΔAIC par rapport à la gaussienne |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Gumbel | 8,231 | 0,879 | −8 624,2 | 17 250,4 | −24,0 |
+| Gaussienne (retenue) | 0,9725 | 0,850 | −8 636,2 | 17 274,4 | 0,0 |
+| Frank | 27,688 | 0,864 | −8 687,5 | 17 377,0 | +102,6 |
+| Clayton | 6,447 | 0,763 | −8 690,9 | 17 383,8 | +109,4 |
+| Clayton, rotation de 180° | 19,210 | 0,906 | −8 717,6 | 17 437,2 | +162,8 |
+| Joe | 20,039 | 0,906 | −8 718,3 | 17 438,6 | +164,2 |
+| Indépendance | --- | 0 | −12 279,4 | 24 558,9 | +7 284,5 |
+
+: **Tableau 5.** Familles de copules sur des marges communes, classées par AIC
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Toutes les familles sont ajustées sur des marges identiques. Le paramètre est le paramètre d'association naturel de chaque famille et n'est pas comparable en niveau d'une famille à l'autre ; le τ de Kendall l'est. Le τ de Joe n'a pas de forme fermée élémentaire et s'obtient par quadrature unidimensionnelle de $\tau = 1 + \left( 4/\theta^{2} \right)\int_{0}^{1}\ln(1 - u)(1 - u)u^{2/\theta - 2}\, du$, vérifiée par rapport à la valeur analytique $\tau = 2 - \pi^{2}/6 = 0{,}355066$ pour $\theta = 2$. Corrélation de rang et qualité d'ajustement ne vont pas nécessairement de pair : Joe et Clayton pivotée impliquent les τ les plus élevés de toutes les familles tout en ayant l'ajustement le moins bon selon l'AIC.
+:::
+
+### 6.2 Deux étapes ou maximum de vraisemblance complet, et raccourci bootstrap {#s-6-2}
+
+L'estimateur IFM conditionne $\theta$ aux marges ajustées. Le système étant bivarié, nous pouvons le vérifier directement au lieu d'invoquer l'asymptotique, en maximisant la vraisemblance jointe simultanément sur les coefficients marginaux et $\theta$, pour une version paramétrique de la spécification où la spline de l'âge est remplacée par une base de splines cubiques naturelles et les termes lisses à effets aléatoires par des effets fixes.
+
+On obtient trois estimations : $\widehat{\theta} = 0{,}9725$ pour l'estimateur en deux étapes avec marges à splines pénalisées, 0,9733 pour l'estimateur en deux étapes avec marges paramétriques, et 0,9768 pour le maximum de vraisemblance complet sur les mêmes marges paramétriques ($\tau$ de 0,850, 0,852 et 0,863). L'écart entre deux étapes et maximum de vraisemblance complet est de 0,0043, du même ordre que l'erreur-type bootstrap (0,0039) ; l'estimateur en deux étapes n'est donc pas sensiblement biaisé ici. La comparaison isole aussi la contribution des termes semi-paramétriques : remplacer les termes lisses par leurs équivalents paramétriques ne déplace $\widehat{\theta}$ que de 0,0008, de sorte que l'estimation de la dépendance n'est pas un artefact de la pénalisation.
+
+Nous comparons aussi le bootstrap complet par grappes, qui réajuste les deux marges à chaque réplication, à une variante plus rapide qui maintient fixes les indices marginaux et ne réestime que $\theta$. Le bootstrap complet donne une erreur-type de 0,00390 et un intervalle de $\lbrack 0{,}9645,0{,}9796\rbrack$ ; la variante rapide, avec 499 réplications, donne 0,00335 et $\lbrack 0{,}9658,0{,}9791\rbrack$. La variante rapide est légèrement optimiste, comme attendu puisqu'elle ignore l'erreur d'estimation des marges, mais d'environ 15 % de l'erreur-type et non d'un ordre de grandeur.
+
+### 6.3 Sous-échantillons et traitement de la région {#s-6-3}
+
+Le tableau 6 réestime $\theta$ séparément par édition et par milieu. Le profil est stable et deux gradients sont à relever. La dépendance saisonnière est plus élevée en milieu urbain (0,9895) qu'en milieu rural (0,9692), et légèrement plus élevée en 2021 (0,9784) qu'en 2018 (0,9711). Le contraste urbain-rural est conforme à la lecture par la substitution : là où dominent les réseaux d'adduction, il n'existe pas de solution de proximité non améliorée vers laquelle se tourner pendant les pluies, et les deux saisons coïncident donc presque parfaitement ; là où ils ne dominent pas, un peu de véritable changement saisonnier apparaît. La persistance saisonnière est, si l'on peut dire, la plus forte précisément là où l'infrastructure est la plus solide --- ce qui rappelle qu'un $\theta$ élevé mesure la persistance de la situation d'un ménage, et non son caractère satisfaisant.
+
+Nous réestimons aussi les deux marges avec la région introduite sous forme de 13 effets fixes au lieu d'un terme lisse à effets aléatoires. Les coefficients de la résidence rurale sont inchangés à trois décimales dans l'équation de la saison des pluies ($- 0{,}717$ dans les deux cas) et varient de 0,001 dans celle de la saison sèche ($- 0{,}604$ contre $- 0{,}605$), avec des erreurs-types robustes au regroupement de 0,091 et 0,092. Aucune de nos conclusions ne dépend du traitement de la région par effets aléatoires ; cette spécification est aussi la seule dans laquelle une région de référence a un sens.
+
+::: {.tbl-wrap}
+
+| Sous-échantillon | N | θ (pluies, sèche) |
+| :----- | -----: | -----: |
+| Tous les ménages | 14 186 | 0,9725 |
+| Édition 2018 | 7 010 | 0,9711 |
+| Édition 2021 | 7 176 | 0,9784 |
+| Urbain | 6 494 | 0,9895 |
+| Rural | 7 692 | 0,9692 |
+
+: **Tableau 6.** Dépendance saisonnière par sous-échantillon
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Chaque ligne réajuste les deux marges saisonnières et l'association sur le sous-échantillon indiqué, avec des poids renormalisés en son sein. L'indicateur d'édition est constant au sein de chaque édition et la résidence rurale au sein de chaque milieu ; ces termes sont donc retirés des spécifications correspondantes au lieu d'être conservés comme régresseurs colinéaires.
+:::
+
+### 6.4 Colinéarité et support contrefactuel {#s-6-4}
+
+L'instruction, la possession d'un diplôme et l'alphabétisation sont fortement colinéaires dans ces données --- facteurs d'inflation de la variance de 7,2 pour l'enseignement secondaire et de 6,4 pour la possession d'un diplôme, contre 2,0 pour l'alphabétisation --- de même que les deux horizons d'emploi, à 3,9 pour l'indicateur sur douze mois et 3,8 pour celui sur sept jours. Une colinéarité de ce degré peut fausser le signe et la significativité de coefficients individuels sans nuire à l'ajustement de l'équation dans son ensemble, ce qui est la bonne façon de lire le gradient d'instruction ordinal plat de la section 5.1. Les facteurs d'inflation de la variance sont calculés sur la matrice de plan pondérée effectivement utilisée dans l'estimation ; les valeurs non pondérées diffèrent d'au plus 0,4 et figurent à leur côté dans les fichiers de réplication, et le VIF généralisé de Fox--Monette pour le terme d'instruction à trois catégories pris dans son ensemble est de 8,4. Nous conservons les trois mesures du capital humain parce que chacune a une interprétation propre pour l'action publique, et nous présentons le profil d'ensemble au lieu d'interpréter isolément les coefficients individuels.
+
+Les deux horizons d'emploi posent un problème distinct et plus sérieux, qui n'est pas la colinéarité mais l'absence de support. Comme l'explique la section 4.6, l'emploi sur sept jours est emboîté dans l'emploi sur douze mois dans ces données : aucun ménage ne déclare le premier sans le second. Les AME séparés des deux variables évaluent donc le probit dans une région que les données ne visitent jamais, et ne doivent pas se lire individuellement. Dans les équations de l'eau, cela ne nuit pas aux conclusions de l'article, puisque aucune des deux variables d'emploi ne se distingue de zéro dans l'une ou l'autre saison, quelle que soit la lecture ; nous le signalons parce que le même diagnostic compte beaucoup dans d'autres applications de cette enquête, et parce que présenter un contraste hors support sans le dire est la façon dont de tels effets entrent dans la littérature.
+
+### 6.5 Limites {#s-6-5}
+
+Premièrement, les données sont des coupes transversales répétées et les covariables ne sont pas exogènes ; les résultats sont donc des associations conditionnelles.
+
+Deuxièmement, et c'est le plus important pour cet article, la variable mesure le *type* de source et non la qualité du service, la continuité au cours d'une saison, le temps de collecte ou le caractère abordable (section 3.3). Nous observons des changements saisonniers entre catégories de sources, et non des variations saisonnières de la fiabilité d'une source donnée. Notre estimation de la concentration est donc une borne inférieure de la concentration de la véritable privation de service, puisque la variation de qualité à l'intérieur d'une catégorie n'est pas observée et qu'elle persiste elle-même vraisemblablement d'une saison à l'autre pour un même ménage.
+
+Troisièmement, les variables d'offre --- distance à la source fonctionnelle la plus proche, son débit, son état d'entretien --- sont absentes de l'EHCVM et ne sont que partiellement absorbées par la région et la résidence rurale, de sorte que $\theta$ mêle la persistance des ménages et l'infrastructure locale non observée. Pour un objectif de ciblage, ce n'est pas rédhibitoire (section 4.8), mais cela exclut une lecture comportementale.
+
+Quatrièmement, l'enquête enregistre la source du ménage à chaque saison mais pas le nombre de sources qu'il utilise ; nous ne pouvons donc pas observer directement le comportement de portefeuille. L'interprétation par la substitution de l'asymétrie documentée à la section 3.2 est donc une inférence tirée du signe de l'asymétrie et du profil des gradients de H3, et non une observation directe. Un questionnaire qui enregistrerait toutes les sources utilisées, par saison, trancherait la question.
+
+Cinquièmement, l'échantillon ne contient que 113 ménages utilisant une source améliorée en saison des pluies uniquement. Toute analyse conditionnée à cette cellule --- par exemple une étude de ce qui distingue les ménages de la saison des pluies seulement de ceux de la saison sèche seulement --- manquerait de puissance sur ces données, et nous ne l'entreprenons pas.
+
+## 7. Conclusion et implications pour l'action publique {#s-7}
+
+Suivre la cible 6.1 des ODD par une seule question annuelle masque deux éléments qui comptent pour l'action publique, et modéliser conjointement les deux saisons permet de retrouver l'un et l'autre.
+
+Le premier est le sens de l'écart saisonnier. Au Burkina Faso, l'utilisation mesurée d'une source d'eau de boisson améliorée est plus élevée en saison sèche qu'en saison des pluies, et les ménages qui n'en utilisent une qu'en saison sèche sont plus de cinq fois plus nombreux que dans le cas inverse. Ce n'est pas en saison sèche que l'utilisation mesurée d'une source améliorée recule. L'explication la plus plausible du déficit de la saison des pluies est la substitution vers des solutions de proximité qui ne sont disponibles que lorsqu'il pleut, et les covariables l'appuient : le gradient rural, qui approche la disponibilité de ces solutions, est plus prononcé en saison des pluies qu'en saison sèche. Cela ne signifie pas que la saison des pluies soit la saison de la privation. Cela signifie que le déficit de la saison des pluies est une question de choix de la source et de qualité de l'eau, non de défaillance des infrastructures, et qu'il devrait être étudié comme tel.
+
+Le second est la concentration de la privation saisonnière. La dépendance résiduelle entre les deux saisons est de 0,97. Imposer l'indépendance aux mêmes marges prédirait quatre fois et demie plus de changements saisonniers que n'en contiennent les données. Les ménages dépourvus d'une source améliorée pendant une saison sont, dans leur très grande majorité, les mêmes que ceux qui sont marginalisés pendant l'autre, et les 18,9 % sans source améliorée dans aucune saison forment une population distincte et plus nombreuse que ne le révèle le cadrage saisonnier.
+
+Trois implications en découlent.
+
+**Premièrement, suivre la distribution jointe et non les moyennes saisonnières.** Un écart de quatre points entre deux taux d'accès annuels est compatible avec une minorité concentrée comme avec une majorité diffuse, et les deux appellent des instruments opposés. La typologie de continuité du tableau 1 --- quatre cellules, présentées sous forme de tableau croisé et non de deux taux marginaux --- ne coûte rien de plus à produire à partir d'une enquête qui pose déjà la question saisonnière, et c'est la statistique qui les distingue. Nous recommandons de la publier systématiquement partout où la question saisonnière est posée.
+
+**Deuxièmement, cibler étroitement la fiabilité saisonnière et largement la privation toute l'année.** Ce sont des problèmes différents, touchant des populations différentes. Environ un ménage sur vingt change de situation au cours de l'année, et ces ménages sont identifiables : ruraux, dans des régions précises, avec le profil de covariables que décrit le tableau 2. La réhabilitation des sources, le stockage et la fourniture d'une seconde source pour ce groupe constituent une intervention réalisable et délimitée. Les 18,9 % sans source améliorée dans aucune saison ont besoin d'infrastructures, non de fiabilité, et rien dans les statistiques saisonnières ne parle d'eux.
+
+**Troisièmement, traiter la non-utilisation en saison des pluies comme une question de qualité de l'eau.** Si le déficit de la saison des pluies est une substitution vers des sources proches et gratuites et non une perte d'accès, la question de bien-être est de savoir si ces sources sont sûres --- ce à quoi une classification améliorée/non améliorée ne peut pas répondre, et qui importe précisément parce que la saison des pluies est généralement celle où la transmission des maladies diarrhéiques est la plus forte. La promotion du traitement de l'eau à domicile et du stockage sûr, calée sur les pluies, est un instrument différent de la construction de forages et vise une défaillance différente.
+
+Une implication méthodologique dépasse cette application. La distribution jointe de deux variables binaires ne peut pas être retrouvée à partir de deux modèles à une équation bien spécifiés, et le degré de liberté manquant est souvent celui qui porte le contenu politique. Lorsqu'une enquête pose deux fois la même question --- entre saisons, entre vagues, entre membres d'un ménage ---, estimer la paire conjointement coûte peu et fournit un objet qu'aucun soin apporté aux spécifications marginales ne peut livrer. Nous ajouterions que trois contrôles méritent d'être présentés systématiquement dans ces modèles : si les poids ont été normalisés avant d'entrer dans la vraisemblance, quel est réellement l'effet de plan sur le coefficient clé, et si chaque effet marginal présenté est évalué sur le support de ses propres régresseurs. Chacun a changé ce que nous pouvions présenter ici.
+
+Les travaux futurs devraient poursuivre trois prolongements : des questionnaires d'enquête qui enregistrent toutes les sources utilisées par saison, ce qui transformerait notre inférence sur la substitution en observation ; des indicateurs de qualité et de continuité du service du type que définit l'échelle « gérée en toute sécurité » du JMP, ce qui permettrait de reformuler le résultat de concentration en termes de service et non de type de source ; et l'appariement avec les précipitations et l'exposition aux conflits à l'échelle communale, ce qui ferait passer l'indicateur d'édition du statut de contrôle à celui d'estimation et permettrait de relier directement l'asymétrie saisonnière aux conditions hydrologiques.
+
+## Déclarations {#declarations}
+
+**Financement :** Brass Digital Lab. **Conflits d'intérêts :** Aucun. **Disponibilité des données :** Les microdonnées de l'EHCVM sont disponibles auprès de l'INSD et de la Microdata Library de la Banque mondiale, selon leurs conditions d'accès habituelles. Le fichier d'analyse et le code de réplication complet, y compris les routines d'estimation des copules, les autotests de la loi normale bivariée et les diagnostics de support contrefactuel, sont fournis dans le matériel supplémentaire en ligne. **CRediT :** M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). D. T. Zoungrana : supervision, rédaction (relecture et révision). I. O. Niankara : méthodologie, supervision, rédaction (relecture et révision).
+
+## Références {#references}
+
+::: {.refs}
+
+Agbadi, P., Darkwah, E., & Kenney, P. L. (2019). A multilevel analysis of regressors of access to improved drinking water and sanitation facilities in Ghana. *Journal of Environmental and Public Health*, 2019, 3983869. <https://doi.org/10.1155/2019/3983869>
+
+Bartram, J., & Cairncross, S. (2010). Hygiene, sanitation, and water: Forgotten foundations of health. *PLoS Medicine*, 7(11), e1000367. <https://doi.org/10.1371/journal.pmed.1000367>
+
+Boateng, E. N. K., Adjakloe, Y. A., Adu-Gyamfi, A. B., Apraku, A., Mariwah, S., & Gyasi, R. M. (2025). Socio-economic determinants and spatial analysis of access to sanitation among older adults in Ghana. *Discover Social Science and Health*, 5(1), 12. <https://doi.org/10.1007/s44155-025-00160-1>
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Cassivi, A., Tilley, E., Waygood, E. O. D., & Dorea, C. (2021). Household practices in accessing drinking water and post collection contamination: A seasonal cohort study in Malawi. *Water Research*, 189, 116607. <https://doi.org/10.1016/j.watres.2020.116607>
+
+Dhin Etia, F. C., Mvogo, G., & Bidiasse, H. (2022). Les déterminants d'accès à l'eau potable au Cameroun. *African Development Review*, 34(1), 154--170. <https://doi.org/10.1111/1467-8268.12624>
+
+Dickin, S., Segnestam, L., & Sou Dakouré, M. (2021). Women's vulnerability to climate-related risks to household water security in Centre-East, Burkina Faso. *Climate and Development*, 13(5), 443--453. <https://doi.org/10.1080/17565529.2020.1790335>
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Graham, J. P., Hirai, M., & Kim, S.-S. (2016). An analysis of water collection labor among women and children in 24 sub-Saharan African countries. *PLoS ONE*, 11(6), e0155981. <https://doi.org/10.1371/journal.pone.0155981>
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Kelly, E., Shields, K. F., Cronk, R., Lee, K., Behnke, N., Klug, T., & Bartram, J. (2018). Seasonality, water use and community management of water systems in rural settings: Qualitative evidence from Ghana, Kenya and Zambia. *Science of the Total Environment*, 628--629, 715--721. <https://doi.org/10.1016/j.scitotenv.2018.02.045>
+
+Kumpel, E., & Nelson, K. L. (2016). Intermittent water supply: Prevalence, practice, and microbial water quality. *Environmental Science & Technology*, 50(2), 542--553. <https://doi.org/10.1021/acs.est.5b03973>
+
+Majuru, B., Suhrcke, M., & Hunter, P. R. (2016). How do households respond to unreliable water supplies? A systematic review. *International Journal of Environmental Research and Public Health*, 13(12), 1222. <https://doi.org/10.3390/ijerph13121222>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Mulenga, J. N., Bwalya, B. B., & Kaliba-Chishimba, K. (2017). Determinants and inequalities in access to improved water sources and sanitation among the Zambian households. *International Journal of Development and Sustainability*, 6(8), 746--762.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Prüss-Üstün, A., Wolf, J., Bartram, J., Clasen, T., Cumming, O., Freeman, M. C., Gordon, B., Hunter, P. R., Medlicott, K., & Johnston, R. (2019). Burden of disease from inadequate water, sanitation and hygiene for selected adverse health outcomes: An updated analysis with a focus on low- and middle-income countries. *International Journal of Hygiene and Environmental Health*, 222(5), 765--777. <https://doi.org/10.1016/j.ijheh.2019.05.004>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+WHO & UNICEF. (2023). *Progress on household drinking water, sanitation and hygiene 2000--2022: Special focus on gender*. WHO/UNICEF Joint Monitoring Programme.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+Zoungrana, T. D. (2021). Les déterminants du choix d'approvisionnement en eau potable des ménages ruraux de la commune de Koudougou au Burkina Faso. *Économie rurale*, 377, 65--81. <https://doi.org/10.4000/economierurale.9135>
+
+:::
+
+## Annexe {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistique |
+| :----- | -----: |
+| **Variables continues** |  |
+| Âge du chef de ménage (années) | moyenne 46,11 ; écart-type 14,57 ; étendue 16--114 |
+| Taille du ménage | moyenne 6,59 ; écart-type 3,97 ; étendue 1--51 |
+| **Variables binaires (part = 1)** |  |
+| Femme chef de ménage | 14,04 % |
+| Chef de ménage alphabétisé | 38,19 % |
+| Chef de ménage diplômé | 17,67 % |
+| Handicap majeur | 5,39 % |
+| Occupé, 7 derniers jours | 86,27 % |
+| Occupé, 12 derniers mois | 89,59 % |
+| Occupé sur les deux horizons | 86,27 % |
+| Résidence rurale | 69,37 % |
+| Édition 2021 de l'enquête | 50,99 % |
+| Vague 2 de l'enquête | 48,14 % |
+| **Instruction du chef de ménage (nomenclature complète)** |  |
+| Aucun | 71,98 % |
+| Préscolaire | 0,01 % |
+| Primaire | 12,96 % |
+| Secondaire 1er cycle, général | 6,92 % |
+| Secondaire 1er cycle, technique | 0,10 % |
+| Secondaire 2nd cycle, général | 3,38 % |
+| Secondaire 2nd cycle, technique | 0,48 % |
+| Post-secondaire non universitaire | 0,32 % |
+| Supérieur | 3,85 % |
+| *Total* | *100,00 %* |
+| *Regroupé pour l'estimation : aucun / primaire / secondaire ou plus* | *71,98 % / 12,97 % / 15,05 %* |
+| **Situation matrimoniale du chef de ménage** |  |
+| Marié, monogame | 59,99 % |
+| Marié, polygame | 24,63 % |
+| Veuf ou veuve | 7,88 % |
+| Célibataire | 3,88 % |
+| Union libre | 2,02 % |
+| Séparé | 0,94 % |
+| Divorcé | 0,66 % |
+| *Total* | *100,00 %* |
+| **Religion du chef de ménage** |  |
+| Musulman | 63,84 % |
+| Chrétien | 28,59 % |
+| Traditionnelle/animiste | 7,06 % |
+| Aucun | 0,43 % |
+| Autre | 0,08 % |
+| *Total* | *100,00 %* |
+| **Activité** |  |
+| Branche principale : agriculture | 51,60 % |
+| Chef de ménage économiquement inactif | 9,77 % |
+| **Plan de sondage** |  |
+| Poids de sondage (facteur d'extrapolation brut) | moyenne 446,94 ; écart-type 420,08 ; somme 6 340 336 |
+| Zones de dénombrement / strates de sondage | 1 185 / 52 |
+
+: **Tableau A1.** Statistiques descriptives des covariables (pondérées)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. Données pondérées par les poids de sondage des ménages ; le poids brut est présenté sans pondération dans le dernier bloc. Les blocs instruction, situation matrimoniale et religion énumèrent toutes les catégories du dictionnaire des codes et totalisent 100 %. Les parts des 13 régions, qui entrent dans le modèle comme terme lisse à effets aléatoires, figurent dans le fichier de réplication `A1_appendix_summary.csv`. L'emploi sur les deux horizons est égal à l'emploi sur sept jours parce que les deux indicateurs sont emboîtés dans ces données (section 3.4).
+:::
+
+::: {.tbl-wrap}
+
+| Contrôle | Où il est présenté | Résultat |
+| :----- | :----- | :----- |
+| Routine normale bivariée : quatre identités sous forme fermée | `engine_selftests.txt` ; section 4.4 | exact à 1,7 × 10^−16^ près |
+| Routine normale bivariée : deux limites dégénérées en θ = ±1 | `engine_selftests.txt` ; section 4.4 | exact à 2,3 × 10^−7^ près |
+| Poids de sondage normalisés avant d'entrer dans la vraisemblance | section 4.5 | poids moyen 1,000 |
+| Effet de plan sur le coefficient clé | section 4.5 ; tableau 2 | rapport ET regroupée/modèle 2,02 (pluies), 2,00 (sèche) |
+| Cellules de continuité ajustées et observées | tableau 3 | accord à 0,32 pp près dans les quatre cellules |
+| Deux étapes et maximum de vraisemblance complet | section 6.2 | Δθ = 0,0043, moins d'une ET bootstrap |
+| Marges semi-paramétriques et paramétriques | section 6.2 | Δθ = 0,0008 |
+| Bootstrap par grappes complet et rapide | section 6.2 | ET 0,00390 contre 0,00335 |
+| Stabilité de la dépendance entre éditions et milieux | tableau 6 | θ ∈ \[0,969 ; 0,990\] |
+| Région : terme lisse à effets aléatoires et 13 effets fixes | section 6.3 | le coefficient rural varie de ≤ 0,001 |
+| Comparaison des familles de copules à marges communes | tableau 5 | AIC le plus bas pour Gumbel ; gaussienne retenue, 24 points derrière |
+| Support contrefactuel de chaque AME binaire | sections 4.6, 6.4 | échoue pour les deux horizons d'emploi |
+| Colinéarité (VIF, VIF généralisé) | section 6.4 | max. 7,2 (enseignement secondaire) |
+
+: **Tableau A2.** Contrôles de diagnostic présentés avec les estimations
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Le dossier de réplication écrit chacun de ces contrôles dans un fichier de sortie nommé ; voir la déclaration de disponibilité des données. Les contrôles qui échouent sont signalés comme tels dans le texte et non passés sous silence.
+:::
+
+## Corrections de la version en ligne {#corrections}
+
+Cette version corrige le manuscrit (29 décembre 2026) : tableau 1, rapport d'asymétrie (5,09) ; section 5.2, significativité de l'association entre l'eau en saison sèche et l'électricité hors réseau ; tableau A1, chefs de ménage inactifs (9,77 %). Les résultats principaux sont inchangés.

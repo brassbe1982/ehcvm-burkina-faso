@@ -1,0 +1,938 @@
+---
+title: "Substitutes, Not Rungs: Grid Connection, Regular Use and Off-Grid Adoption in Burkina Faso"
+lang: en
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abu Dhabi
+        country: United Arab Emirates
+abstract: |
+  Whether household solar and generators are a step towards the grid or a substitute for a grid that is not coming is a first-order question for how SDG 7 is financed, and it is a question about the dependence between two adoption margins rather than about either one's level. We estimate a trivariate Gaussian-copula probit for registered connection to the national grid, regular grid use and use of an off-grid source, on 14,186 households from 1,185 enumeration areas in Burkina Faso's Harmonized Survey on Household Living Conditions (EHCVM, 2018 and 2021 rounds), with penalized splines and enumeration-area-clustered, design-based inference. Three findings follow. First, the three margins do not form a ladder. Connection and regular use are near-perfectly complementary ($\theta = 0.993$, Kendall's $\tau = 0.927$): 95.4% of connected households use the grid regularly, and only 15 of 14,186 are connected without either regular use or a back-up source, so the two margins are close to one. Connection and off-grid use are strongly negatively dependent ($\theta = - 0.786$, $\tau = - 0.576$) after conditioning on covariates, and every covariate that raises one lowers the other --- rural residence by $- 25.2$ and $+ 19.3$ percentage points, secondary education by $+ 12.7$ and $- 8.0$, the 2021 round by $- 5.1$ and $+ 17.2$. Off-grid capacity in Burkina Faso is a substitute for an inaccessible grid, not a rung beneath it. Second, the third association --- between regular grid use and off-grid use --- is not estimable: no household in the survey reports both, so the joint cell that would identify it is empty and the pairwise likelihood has no interior maximum. A value of $\theta_{23} \approx - 0.89$ has been reported for these data; we show it is not merely unidentified but *inadmissible*, since the two parameters that are identified confine any valid third element to $( - 0.852, - 0.710)$, and the matrix implied by $- 0.89$ has a negative eigenvalue. Third, and more constructively, that same bound is substantively informative: although the data cannot identify $\theta_{23}$ directly, they confine it indirectly to a narrow and entirely negative interval, so the qualitative substitution claim survives even though the number does not. The empty cell is itself a finding about the instrument rather than about behaviour: the EHCVM records a household's main mode of electricity use, so it cannot by construction observe back-up capacity among regular grid users --- which is an argument for Multi-Tier-Framework-style questionnaires that record each source separately.
+keywords:
+  - "electricity access"
+  - "off-grid solar"
+  - "grid connection"
+  - "technology substitution"
+  - "trivariate probit"
+  - "copula"
+  - "partial identification"
+  - "SDG 7"
+  - "Burkina Faso"
+description: "Whether household solar and generators are a step towards the grid or a substitute for a grid that is not coming is a first-order question for how SDG 7 is financed, and it is a question about the dependence between two adoption margins rather than about either one's level. We estimate a…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Working paper"
+  issued: 2026
+  language: en
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/en.html
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Contents
+body-classes: article-page
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/">
+---
+::: {.essai-bandeau}
+**Essay 1c. Working paper, not peer reviewed.** JEL codes: O13; O18; Q41; Q42; L94; C35. [French version](index.qmd) · [All essays](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+Sustainable Development Goal 7.1.1 is monitored as a binary: a household either has access to electricity or does not. The limitation has been recognised for a decade, and the ESMAP Multi-Tier Framework was designed to replace the binary with tiers of capacity, duration, reliability, quality, affordability and safety (Bhatia & Angelou, 2015). Both the binary and the tiers, however, share a structural assumption: that household electricity situations can be placed on a single ordered scale. A household is either higher or lower on it.
+
+That assumption embeds a particular theory of how electrification proceeds --- the energy ladder, on which households climb from no electricity, through small off-grid devices, to a grid connection, to reliable grid service. If the theory holds, off-grid solar is a transitional technology and public money spent on it buys progress towards eventual grid connection. If instead off-grid capacity is adopted by households *because* the grid is absent or unreliable, and abandoned when the grid arrives, then it is a substitute, its users are not on their way anywhere, and the financing logic is different: off-grid provision is a permanent parallel system requiring its own regulation, quality standards and consumer protection rather than a bridge.
+
+Distinguishing the two is not a question about levels. Both theories are consistent with any given pair of grid and off-grid adoption rates. What separates them is whether the two margins are positively or negatively dependent once observable circumstances are held constant --- that is, whether households with unobserved characteristics favouring grid connection also tend to adopt off-grid capacity, or tend not to. That is a parameter of the joint distribution of two binary outcomes, and no amount of care with two separately estimated single-equation models will recover it.
+
+This paper estimates it. We model three electricity-inclusion margins jointly --- registered connection to the national utility SONABEL, regular use of grid electricity, and use of an off-grid source (solar kit or generator) --- as a trivariate system of latent household utilities linked by a Gaussian copula, with semiparametric covariate effects and design-based inference, on nationally representative data for Burkina Faso.
+
+Burkina Faso is a useful case because both technologies are present at scale and neither dominates. In our data 20.2% of households hold a registered grid connection, 20.2% report regular grid use, and 38.5% use an off-grid source --- so off-grid capacity is nearly twice as common as the grid. The country is landlocked, largely rural, and has faced since 2019 a security crisis that has disrupted network extension and maintenance in several regions, which makes the grid/off-grid margin consequential rather than academic.
+
+**Our first result is that the three margins do not form a ladder, and collapse to two.** Connection and regular use are near-perfectly complementary ($\theta_{12} = 0.993$, $\tau = 0.927$), and the configuration profile shows why: of 3,552 connected households, 3,388 report regular use, and only 15 households in the entire sample are connected with neither regular use nor a back-up source. For practical purposes "connected" and "uses the grid regularly" are one margin in these data. Connection and off-grid use, by contrast, are strongly *negatively* dependent ($\theta_{13} = - 0.786$, $\tau = - 0.576$), and the covariate evidence runs the same way on every margin that matters: rural residence lowers grid connection by 25.2 percentage points and raises off-grid use by 19.3; secondary education raises connection by 12.7 and lowers off-grid use by 8.0; the 2021 round lowers connection by 5.1 and raises off-grid use by 17.2. The education result is the sharpest micro-evidence against the ladder: the better-educated do not add off-grid capacity on their way to the grid, they connect and do not adopt off-grid at all.
+
+**Our second result is a negative one about a parameter that has been reported.** The third pairwise association --- between regular grid use and off-grid use --- is not estimable on these data, because no household reports both. The joint cell on which the parameter depends is empty, the remaining cells are monotone in it, and the pairwise likelihood runs to its boundary; whatever an optimiser returns is determined by its bounds, not by the data. A value of $\theta_{23} \approx - 0.89$ has circulated for this survey. We show it fails on a second and independent ground that does not rely on the empty-cell argument at all: given the two parameters that *are* identified, positive-definiteness confines any admissible third element to $( - 0.852, - 0.710)$, and the correlation matrix implied by $- 0.89$ has determinant $- 0.0072$ and smallest eigenvalue $- 0.0113$. It is not a correlation matrix. Because the three associations in a trivariate system estimated pairwise are not jointly constrained by the estimator, this check is not automatic, and we argue it should be routine.
+
+**Our third result turns the second into something constructive.** The same admissibility bound that rejects $- 0.89$ is itself informative about the parameter it cannot identify. The interval $( - 0.852, - 0.710)$ is narrow --- width 0.14 --- and lies entirely below zero. The data therefore do say something about the unidentified association: if the pair could be observed jointly at all, their residual dependence would have to be strongly negative. This is partial identification arising not from a sampling limitation but from the internal consistency of a correlation matrix, and it means the substitution claim of H3 survives for this pair even though no point estimate of it can be reported.
+
+The empty cell deserves one further comment, because it is informative about measurement rather than behaviour. Households elsewhere routinely hold a grid connection and a back-up generator; that zero of 14,186 Burkinabè households report both regular grid use and an off-grid source is implausible as a behavioural fact. The more plausible reading is that the EHCVM records a household's *main* mode of electricity use rather than the set of sources it holds. Consistent with this, the only households in our data who register both technologies are the 149 whose grid use is *irregular* --- precisely those for whom the off-grid source is the main mode often enough to be recorded. The survey cannot by construction observe back-up capacity among reliable grid users, which is an argument for Multi-Tier-Framework-style instruments that record each source separately (Bhatia & Angelou, 2015).
+
+We make four contributions. *Substantively*, we provide the first nationally representative joint analysis of the three electricity-inclusion margins in a Sahelian country, with a complete configuration profile, and we document a substitution pattern that is consistent across the dependence parameter, every major covariate and the survey round. *Methodologically*, we set out two distinct conditions under which an association parameter in a multivariate binary system fails --- an empty joint cell and an inadmissible assembled matrix --- and show that both bind in a published application. *Constructively*, we show that the admissibility constraint delivers informative bounds on a parameter that point estimation cannot reach. *Negatively*, we show that several gradients reported as highly significant in single-equation work on these data do not survive design-based inference, and we are explicit that the fitted model's weakest point is the sparse grid-and-off-grid cell, which it overstates by a factor of 2.7.
+
+Our estimates are conditional associations, not causal effects.
+
+Section 2 reviews the literature and develops the framework. Section 3 describes the data and the configuration profile. Section 4 presents the econometric framework, with identification in Section 4.5. Section 5 reports the results, Section 6 robustness and limitations, and Section 7 concludes.
+
+## 2. Literature and conceptual framework {#s-2}
+
+### 2.1 Measuring electricity access: binary, ladder, tiers {#s-2-1}
+
+The binary access indicator underlying SDG 7.1.1 counts a household as having access if it is connected to a source of electricity. Its inadequacy is well documented: connection does not imply supply, supply does not imply reliability, and reliability does not imply affordability. In rural Kenya, Lee et al. (2016) found large numbers of "under grid" households living beneath a low-voltage line without a connection, and subsequent experimental work showed that subsidising connections for such households generated returns well below cost (Lee, Miguel & Wolfram, 2020). Across sub-Saharan Africa, uptake depends jointly on connection costs, income and the reliability of supply (Blimpo & Cosgrove-Davies, 2019).
+
+The Multi-Tier Framework responds by replacing the binary with a multidimensional tier assignment (Bhatia & Angelou, 2015). It is a substantial improvement, and it is the standard against which our data fall short in the ways Section 3.4 describes. But the MTF assigns each household a single tier, so it remains an ordering: it describes *how much* electricity service a household has, not *which combination of sources* it holds. A household with a solar home system and no grid, and a household with an unreliable grid connection and no back-up, can occupy the same tier while facing entirely different policy problems.
+
+### 2.2 Grid and off-grid: step or substitute? {#s-2-2}
+
+The energy-ladder tradition treats small off-grid devices as a rung: households acquire a solar lantern, then a larger kit, then a connection. The empirical literature is more equivocal. Randomised evidence from rural Rwanda finds that low-cost solar kits deliver real but modest welfare gains and function as a stand-alone solution rather than a transition (Grimm et al., 2017); a field experiment in India similarly finds that basic off-grid access generates limited socio-economic spillovers (Aklin et al., 2017). The common thread is that off-grid capacity at household scale substitutes for lighting and phone charging, not for the productive-use capacity a grid connection supplies, and that where the grid is absent households do not treat solar as temporary.
+
+For Burkina Faso, earlier work documents the determinants of residential electricity consumption in urban areas (Tete et al., 2024) and links household wealth to energy, water and sanitation consumption more broadly (Niankara, Zoungrana & Traoret, 2023). Neither addresses the grid/off-grid margin jointly, which is the gap this paper fills.
+
+Two observations frame our hypotheses. First, the substitution question is about *conditional* dependence. Unconditionally, grid and off-grid adoption are both higher among richer, more urban households, which induces positive correlation and can mask substitution entirely. Only after conditioning on observables does the sign of the residual association answer the question. Second, the question has a clean covariate counterpart: if the two technologies are substitutes, covariates should carry *opposite-signed* effects on them. That prediction is testable margin by margin and does not depend on the copula at all, which makes it a valuable independent check on the dependence estimate.
+
+### 2.3 Why the three margins must be modelled jointly {#s-2-3}
+
+Three single-equation probits for connection, regular use and off-grid adoption assume the unobservable determinants of each are independent of the others. That is implausible: proximity to the low-voltage network, the local reliability of supply, the household's unmeasured wealth and its tolerance for interruption plausibly affect all three. Ignoring the dependence produces inefficient estimates and discards the information that the sign and size of residual correlation carry (Cappellari & Jenkins, 2003) --- which in this application is not incidental information but the object of interest.
+
+Copula models generalise the multivariate probit by separating marginal specifications from the dependence structure (Sklar, 1959; Joe, 1997; Nelsen, 2006; Trivedi & Zimmer, 2007), and their semiparametric versions allow flexible covariate effects through penalized splines (Radice, Marra & Wojtyś, 2016; Marra & Radice, 2017; Wood, 2017).
+
+### 2.4 Conceptual framework and hypotheses {#s-2-4}
+
+Section 4 estimates a system of threshold-crossing equations in latent indices. We derive that structure here rather than asserting it, because three features of the empirical model --- the linearity of the index, the presence of semiparametric terms in exactly the places they appear, and the status of the copula parameters as objects of interest rather than nuisance parameters --- are consequences of the derivation and not conveniences of estimation.
+
+The framework integrates three traditions: the capability approach (Sen, 1999), which supplies the welfare concept; the theory of household production (Becker, 1965), which supplies the mechanism by which a service becomes valuable; and the random utility model (McFadden, 1974), which converts the resulting comparison into an estimable choice probability.
+
+#### 2.4.1 Utility, household production, and why electricity has value {#s-2-4-1}
+
+Household $i$ derives utility from market consumption $C_{i}$ and from a vector of *functionings* $F_{i}$ --- the valued states it achieves, such as being in good health or having children in school:
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+with $U$ twice continuously differentiable and quasi-concave, so that the first-order conditions below characterise a maximum rather than a saddle point.
+
+Functionings are not purchased. They are produced within the household from market goods $G_{i}$, time $T_{i}$, and the services to which the household has access, $S_{i}$:
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+The third inequality is the substantive content of the framework: **a public service is a productivity shifter in the household's technology, not merely an argument of its utility.** Electricity raises $\phi$ by making an hour of domestic production more productive --- lighting that extends the usable day, refrigeration that preserves food, power that substitutes for hand labour. This is what makes access an economic object rather than a consumption amenity, and the remainder of the derivation monetises it.
+
+The household faces a time budget and a money budget. Writing $T$ for the total time endowment, allocated between market work $T_{i}^{m}$, household production $T_{i}$, and leisure $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+With $w_{i}$ the wage, $N_{i}$ non-labour income, $p$ and $q$ the price vectors of consumption goods and production inputs, and $\pi\left( S_{i} \right)$ the monetary cost of obtaining access --- connection fee, tariff, installation --- the money budget is $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. Substituting $T_{i}^{m}$ from (3) gives the full-income constraint in Becker's sense:
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+Equation (4) is the formal device that matters here. Time spent in household production is now priced at its opportunity cost $w_{i}$, so the *time-saving* benefit of a service --- the hours not spent collecting firewood, the evening hours made usable --- becomes a monetary benefit on the same footing as a reduction in the tariff.
+
+Conditional on an access configuration $S_{i}$, the household solves $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ subject to (4), with Lagrange multiplier $\lambda_{i}$. The first-order conditions are
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+Dividing the third condition into the second eliminates both the marginal utility of functionings and the multiplier, leaving the marginal rate of technical substitution between purchased inputs and time in household production, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.4.2 The value of access: an envelope result {#s-2-4-2}
+
+Let the solution be $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ and define the conditional indirect utility function
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+By the envelope theorem, differentiating with respect to $S_{i}$ at the optimum ignores the induced changes in the choice variables, since those satisfy (5). Hence
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+The first term is the household's marginal willingness to pay for access, expressed in money by division by the marginal utility of income; the second is the marginal monetary cost. Since $\lambda_{i} > 0$, welfare rises with access whenever marginal benefit exceeds marginal cost. Equation (7) is the point at which the productivity channel of (2) becomes a magnitude a household can weigh against a price.
+
+#### 2.4.3 Capabilities, conversion factors, and the warrant for the index {#s-2-4-3}
+
+What determines $MB_{i}$ is not income alone. In Sen's (1999) terms the household commands a *capability set* --- the functioning vectors attainable given its resources and the factors that mediate their conversion into opportunities. Summarising that set by a scalar $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+where $X_{i}$ collects socio-economic determinants (income stability, human capital, household composition) and $V_{i}$ collects conversion factors (gender, disability, religion, region, urban or rural location). Two households with identical resources need not have identical capabilities: a female-headed household facing restrictive norms, or a household in a region the low-voltage network does not reach, converts the same resources into fewer opportunities.
+
+To connect (8) to an estimable index, specify the conversion mapping as a constant-elasticity technology, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. Taking logarithms,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+Equation (9) is the formal justification for the linear index $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ used throughout Section 4: log-capability is linear in the logarithms of resources and conversion factors. It also tells us precisely where that justification *fails*. Where a conversion factor is categorical and unordered --- region, religion, branch of activity --- a constant elasticity is not merely restrictive but meaningless, since there is no scale on which to differentiate. The restriction must then be dropped and the term replaced by an unrestricted function estimated from the data. **This is the theoretical warrant for the semiparametric terms of Section 4.2, and it explains why they appear on exactly those covariates and not on others.**
+
+#### 2.4.4 From willingness to pay to the latent access index {#s-2-4-4}
+
+For a binary service the household compares two conditional indirect utilities. Define its willingness to pay $B_{i}$ implicitly by
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+so that $B_{i}$ is the sum which, deducted from full income, leaves the household exactly indifferent between having access and not having it. $B_{i}$ exists and is unique because $V$ is continuous and strictly increasing in income; by (7) it is the monetised value of the productivity gain the service delivers, and it is therefore increasing in capabilities $K_{i}$ and decreasing in the constraints the household faces. Since $V$ is strictly increasing in income, the household takes the service if and only if $B_{i} \geq \pi_{i}$. Defining the latent index as the **net benefit of access**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+and decomposing $S_{i}^{*}$ into a part explained by observables --- linear in the parametric block by (9), unrestricted in the categorical block --- and a residual $\varepsilon_{i}$ collecting preferences, information, and unmeasured infrastructure quality, gives the threshold-crossing form estimated in Section 4. Assuming $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Two consequences are carried forward. First, (12) depends on $\mathbf{\beta}$ and $\sigma$ only through the ratio $\mathbf{\beta}/\sigma$, so the two are not separately identified and the normalisation $\sigma = 1$ is imposed throughout. Probit coefficients are therefore not probabilities and are not comparable across equations with different error scales, which is why every substantive effect in this paper is reported as a marginal effect. Second, the residual $\varepsilon_{i}$ is not a nuisance: it is the part of the net benefit the analyst cannot see, and when several access margins are modelled together it is the vehicle through which they are related.
+
+#### 2.4.5 The dependence parameters and their capability interpretation {#s-2-4-5}
+
+That last point is what the copula does, and it is central to this paper. The unexplained components of the three inclusion net benefits are linked by pairwise parameters that measure, net of observables, whether two technologies are complements ($\theta > 0$) or substitutes ($\theta < 0$). The substitution hypothesis has a direct reading in this structure: if two technologies realise the same capability, then the unobserved circumstances that raise the net benefit of one --- most obviously the absence of a usable alternative --- lower the net benefit of the other, so the latent errors are negatively correlated. That is a statement about $corr\left( \varepsilon_{1i},\varepsilon_{3i} \right)$ rather than about any coefficient, and no amount of care with separately estimated single-equation models will recover it.
+
+Figure 1 summarises the framework.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Conceptual framework for electricity inclusion. Observable conversion factors (top) enter the systematic part of three latent inclusion utilities, each carrying an unobserved component; the utilities generate the three observed indicators through the threshold rule of eq. (14). The copula parameters linking the unobserved components carry the paper's argument: one is strongly positive (complements), one strongly negative (substitutes), and the third is not identified because no household reports both outcomes. The panel at the foot reports the configuration profile and the admissibility bound of eq. (34).](figure1-en.png){fig-alt="Diagram: observable factors act on grid connection, regular grid use and off-grid source; the association between connection and off-grid is negative."}
+
+:::
+
+Four hypotheses follow.
+
+**H1 (complementarity within the grid).** Registered connection and regular grid use are strongly positively dependent, because the same unobserved circumstances --- proximity to the network, ability to pay the tariff --- drive both.
+
+**H2 (substitution between technologies).** Grid connection and off-grid use are negatively dependent, conditional on observables, because the two realise the same capability.
+
+**H3 (covariate corroboration).** If H2 holds, covariates should carry opposite signs on the grid and off-grid margins. This is a test of the same proposition from the marginal equations rather than from the copula, and agreement between them is informative in a way that either alone is not.
+
+**H4 (estimability).** Each reported association parameter requires both a non-empty joint cell and an assembled matrix that is a valid correlation matrix. We treat this as a hypothesis rather than an assumption because, as Section 5.6 shows, it fails in this system --- and because the failure has gone unremarked in work on these data.
+
+H4 is unusual as a hypothesis in an applied paper. We state it as one deliberately: in a trivariate binary system estimated pairwise, estimability is a property of the data and the estimator jointly, it is cheap to check, and the consequence of not checking it is a published parameter that cannot exist.
+
+## 3. Data {#s-3}
+
+### 3.1 The EHCVM survey {#s-3-1}
+
+We use the Harmonised Survey on Household Living Conditions (*Enquête Harmonisée sur les Conditions de Vie des Ménages*, EHCVM), implemented by Burkina Faso's National Institute of Statistics and Demography (INSD) under the WAEMU harmonisation programme with World Bank support. The survey uses a stratified two-stage area sample, is representative at the national, urban/rural and regional levels, and is fielded in two visits (waves) per round.
+
+Our analytical sample pools the first round, fielded in 2018/19, and the second, fielded in 2021/22, and contains 14,186 households: 7,010 (49.0% weighted) from 2018 and 7,176 (51.0%) from 2021, drawn from 1,185 enumeration areas (585 and 600). No enumeration area appears in both rounds, so the rounds are independent repeated cross-sections rather than a panel, pooled with round and wave fixed effects. Descriptive statistics are weighted by the household sampling weight, which has mean 446.94 and standard deviation 420.08 and sums to 6.34 million households. For estimation the weights are rescaled to average one and standard errors are clustered on enumeration areas (Section 4.6).
+
+### 3.2 Three electricity-inclusion margins {#s-3-2}
+
+We construct three binary indicators: a registered connection to the SONABEL national grid (`elec_ac`), regular use of grid electricity (`elec_ur`), and use of an alternative source, solar kit or generator (`elec_ua`). Table 1 reports weighted prevalence.
+
+Grid connection and regular grid use have almost identical national rates --- 20.22% and 20.21% --- while off-grid use is nearly twice as common at 38.47%. The near-equality of the first two is the first sign of the structure Section 3.3 documents: they are not two independent 20% groups but very nearly the same 20% of households.
+
+::: {.tbl-wrap}
+
+| Margin | Households (N) | Holds (=1) | Does not hold (=0) |
+| :----- | -----: | -----: | -----: |
+| Registered SONABEL grid connection (`elec_ac`) | 3,552 | 20.22 | 79.78 |
+| Regular grid electricity use (`elec_ur`) | 3,524 | 20.21 | 79.79 |
+| Off-grid source: solar kit or generator (`elec_ua`) | 5,375 | 38.47 | 61.53 |
+
+: **Table 1.** Weighted prevalence of electricity-inclusion margins (%)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. Proportions weighted by household sampling weights.
+:::
+
+### 3.3 The configuration profile {#s-3-3}
+
+Because the three indicators are binary, every household occupies one of eight configurations. Table 2 reports the complete profile. Only six are observed, and the distribution within those six is highly concentrated.
+
+Four features organise everything that follows.
+
+**Connection and regular use are nearly the same margin.** Of 3,552 households with a registered connection, 3,388 (95.38%) report regular use. The configuration "connected, irregular use, no back-up" contains 15 households in a sample of 14,186 --- 0.11%, against an independence benchmark of 11.69%. Being connected and not using the grid is, in these data, almost never observed unless the household has an alternative source.
+
+**A small group uses the grid regularly without a registered connection.** 136 households, 3.86% of all regular users, report regular grid use with no registered connection. This cell is substantively interesting: it is the signature of informal, shared or unmetered connections, and it is the one configuration in which grid service is obtained outside the utility's commercial relationship with the household. The companion welfare analysis on these data treats it as a separate category and finds its consumption premium well below that of a registered reliable connection.
+
+**Two configurations are logically excluded.** No household reports both regular grid use and an off-grid source, so the cells $(0,1,1)$ and $(1,1,1)$ are empty. This is the fact that drives Sections 4.5 and 5.6, and Section 3.4 argues it is a property of the instrument rather than of behaviour.
+
+**Off-grid-only is the modal electrified configuration.** 5,226 households (36.84%) hold an off-grid source and nothing else --- more than the 3,388 (23.88%) with a reliable grid connection. The single largest group, 5,272 households (37.16%), has no electricity at all.
+
+::: {.tbl-wrap}
+
+| Configuration (connection, regular use, off-grid) | Interpretation | Observed N | Observed % | Expected % under independence | Observed / expected |
+| :----- | :----- | -----: | -----: | -----: | -----: |
+| (0, 0, 0) | No electricity | 5,272 | 37.16 | 34.99 | 1.06 |
+| (0, 0, 1) | Off-grid only | 5,226 | 36.84 | 21.35 | 1.73 |
+| (0, 1, 0) | Regular grid use, no registered connection | 136 | 0.96 | 11.57 | 0.08 |
+| (0, 1, 1) | --- logically excluded in these data | 0 | 0.00 | 7.06 | 0.00 |
+| (1, 0, 0) | Connected, irregular use, no back-up | 15 | 0.11 | 11.69 | 0.01 |
+| (1, 0, 1) | Connected, irregular use, off-grid back-up | 149 | 1.05 | 7.13 | 0.15 |
+| (1, 1, 0) | Connected, regular use | 3,388 | 23.88 | 3.86 | **6.19** |
+| (1, 1, 1) | --- logically excluded in these data | 0 | 0.00 | 2.36 | 0.00 |
+| *Total* |  | *14,186* | *100.00* | *100.00* |  |
+
+: **Table 2.** Electricity configuration profile: all eight cells, observed and under independence
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Unweighted counts and shares. Cells are recovered from the three marginal counts, the three pairwise joint counts and the triple joint count by inclusion--exclusion; all three marginal totals and all three pairwise totals reproduce exactly. "Independence" multiplies the three unweighted marginal rates and the eight cells sum to unity by construction. The independence column is reported to show the scale of the departure, not as a serious null: with associations of the magnitude estimated in Section 5.5, independence is rejected overwhelmingly. The two excluded cells are the subject of Sections 3.4 and 5.6.
+:::
+
+### 3.4 Two structural features of the instrument {#s-3-4}
+
+Two features of Table 2 are properties of the survey rather than of household behaviour, and both must be stated before the estimates are interpreted.
+
+**The exclusion of simultaneous regular grid use and off-grid use.** That zero of 14,186 households report both is not credible as a behavioural fact. Households in comparable settings routinely hold a grid connection and a generator, and the practice is common precisely where supply is unreliable. The reading we adopt is that the EHCVM elicits the household's *main* mode of electricity use rather than the full set of sources it holds, so that a household with a reliable connection and a seldom-used back-up records only the grid. The internal evidence supports this: the only 149 households that register both technologies are those whose grid use is *irregular* --- exactly the households for whom the off-grid source is the main mode often enough to be captured. The practical consequence is that our estimates speak to the grid/off-grid margin as *primary* modes, and are silent on back-up capacity among reliable grid users. That is a real limitation and it bounds the policy reading in Section 7.
+
+**The indicator is of source type, not of service quality.** The EHCVM records a registered connection and self-reported regular use, with no information on hours of supply, voltage stability, outage frequency, connection cost or tariff burden --- the dimensions the Multi-Tier Framework was designed to capture (Bhatia & Angelou, 2015). "Regular use" is a self-assessment. Our outcomes are therefore inclusion indicators rather than service-quality measures, and the gradients we estimate are gradients in inclusion.
+
+### 3.5 Covariates {#s-3-5}
+
+The covariates follow the conceptual framework. *Resources and human capital:* the head's level of education (none, primary, secondary or above), whether the head holds any diploma, literacy, branch of activity, and employment in the last 7 days and the last 12 months. *Conversion factors:* household size, and the head's gender, age, marital status, religion and major disability. *Opportunity set:* rural residence, region (13 regions), survey round and survey wave.
+
+Categorical variables entering parametrically do so as factors with explicit reference categories: no formal education for schooling, monogamous marriage for marital status, and --- in the fixed-effects specification of Section 6.2 --- Boucle du Mouhoun for region. In the main specification region, religion and branch of activity enter as random-effect smooths, which have no reference category by construction (Section 4.2). The head's sex enters as an explicit female-head indicator and residence as an explicit rural indicator. This matters more here than elsewhere in the literature on these data: entering the EHCVM `hgender` code (1 = male, 2 = female) directly as a continuous regressor, as earlier work has done, makes a negative coefficient look like a male-head effect when it is a female-head effect. Section 5.3 shows that this reverses the one clearly significant gender result in the paper.
+
+The **two employment horizons** are nested in these data --- seven-day employment is a subset of twelve-month employment, and no household reports the former without the latter --- so their separate marginal effects are evaluated off support; Sections 4.7 and 5.4 address this. Neither is distinguishable from zero on any electricity margin, so nothing in our conclusions turns on it.
+
+On average, heads are 46.1 years old (SD 14.6), 14.0% of households are female-headed, 72.0% of heads have no formal education, 38.2% are literate, 17.7% hold a diploma, 51.6% work mainly in agriculture, and 69.4% of households are rural. Mean household size is 6.6 (SD 4.0). Summary statistics appear in Appendix Table A1.
+
+## 4. Econometric framework {#s-4}
+
+The model is a trivariate system of latent inclusion utilities with semiparametric covariate effects, linked by a Gaussian copula and estimated under the survey design. Section 4.5, on the identification and admissibility of the association parameters, carries more weight in this paper than in most applications and is set out at length.
+
+### 4.1 Random utility foundation {#s-4-1}
+
+**The domain and its margins.** Write $d = E$ for the service domain --- $E$ for electrical inclusion --- and index households by $i = 1,\ldots,N$. The domain comprises $m_{d} = 3$ access margins, ordered grid connection ($j = 1$), regular grid use ($j = 2$) and off-grid source ($j = 3$). For margin $j$, household $i$ attaches a latent net benefit
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,3,\tag{13}$$
+
+and reaches the margin when that benefit is positive:
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Equations (13)--(14) are the empirical counterpart of the derivation of Section 2.4: $U_{ji}^{*}$ is the net benefit $B_{i} - \pi_{i}$ of eq. (11), $V_{ji}$ is the part of it explained by observables, and $\varepsilon_{ji}$ collects preferences, information, and unmeasured local infrastructure quality. The threshold at zero is a normalisation, since only the sign of $U_{ji}^{*}$ is observed.
+
+**The deterministic part.** Following the conversion-technology argument of Section 2.4.3, $V_{ji}$ is linear in the resources and ordered conversion factors and unrestricted in the categorical ones:
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+where $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ is the vector of parametric covariates of Section 3.5 --- economic, socio-demographic and temporal --- and the survey design enters through the weights of Section 4.6 rather than through the index. The four remaining terms are the semiparametric components: $g_{j}( \cdot )$, $u_{j}( \cdot )$ and $b_{j}( \cdot )$ are random-effect smooths over the 13 regions, the religion categories and the branches of activity, and $s_{j}( \cdot )$ is a thin-plate regression spline in the age of the head. Their presence is not a flexibility device adopted for its own sake. Region, religion and branch are unordered categorical conversion factors, for which the constant-elasticity restriction behind (9) has no content; age is ordered, but there is no reason to expect the life-cycle profile of a lumpy durable investment to be log-linear. Section 4.2 gives their bases and penalties and reports the effective dimension each consumes.
+
+Throughout the rest of the paper we write
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+for the right-hand side of (15) in compact form, with the intercept absorbed into $\mathbf{x}_{i}$ and the four smooths collected in the sum. The coefficient vectors $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{3}$ are estimated separately, so the margins are free to have genuinely different determinants; H3 --- opposite covariate signs across technologies --- is a test on the differences between them.
+
+**Margins.** With $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ after the scale normalisation of Section 2.4.4, each margin is a probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+and the probability-integral transform of the latent error,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+holds by construction for any continuous error distribution. It is on $\mathbf{u}_{i} = \left( u_{1i},u_{2i},u_{3i} \right)^{\top}$ that the copula of Section 4.3 operates.
+
+### 4.2 Semiparametric components {#s-4-2}
+
+Each smooth is represented in a finite basis with its roughness penalised:
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk},\quad\quad\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk}.\tag{19}$$
+
+For the head's age we use a thin-plate regression spline, whose penalty is the integrated squared second derivative; the discrete analogue of the P-spline tradition (Eilers & Marx, 1996) penalises second differences,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{20}$$
+
+so $\lambda \rightarrow \infty$ gives a straight line and $\lambda \rightarrow 0$ the unpenalised spline. This matters in this application: electricity adoption is the one domain in these data where the life-cycle profile turns out to be genuinely curved rather than effectively linear (Section 5.1), and that conclusion is only credible if the degree of curvature was estimated rather than imposed. For region, religion and branch, $\mathbf{B}(z)$ is the category indicator vector and $\mathbf{P} = \mathbf{I}_{B}$, equivalent to
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2},\tag{21}$$
+
+which shrinks sparsely-observed categories towards zero and leaves the term without a reference level. Each smooth carries a centring constraint $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$.
+
+Under penalisation the nominal parameter count overstates flexibility. With $\mathbf{H}$ the Hessian of the unpenalised log-likelihood and $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{22}$$
+
+which replaces the parameter count in the information criteria of Section 4.8. The smoothing parameters are estimated by maximising the restricted marginal likelihood,
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{23}$$
+
+(Wood, 2011, 2017). Equation (23) is where the weighting problem of Section 4.6 bites: $\ell_{p}$ scales with the effective sample size while the penalty terms do not, so inflating the former drives $\lambda$ down and the smooths towards saturation.
+
+### 4.3 The trivariate copula and the eight configuration probabilities {#s-4-3}
+
+**Sklar's theorem** (Sklar, 1959; Joe, 1997) licenses choosing marginals and dependence separately. Applied to the latent errors,
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i},\varepsilon_{3i} \right) = C_{\Theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right),\Phi\left( \varepsilon_{3i} \right) \right\},\tag{24}$$
+
+with the Gaussian copula
+
+$$C_{\Theta}\left( \mathbf{u} \right) = \Phi_{3}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right),\Phi^{- 1}\left( u_{3} \right);\,\Theta \right\},\quad\quad\Theta = \begin{pmatrix}
+1 & \theta_{12} & \theta_{13} \\
+\theta_{12} & 1 & \theta_{23} \\
+\theta_{13} & \theta_{23} & 1
+\end{pmatrix},\tag{25}$$
+
+where $\theta_{12}$ links connection and regular use (H1), $\theta_{13}$ connection and off-grid use (H2), and $\theta_{23}$ regular use and off-grid use (the parameter of Sections 4.5 and 5.6).
+
+The margins are discrete, so the probability of a configuration is a rectangle probability obtained by inclusion--exclusion over the eight corners,
+
+$$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \sum_{\mathbf{v} \in \{ 0,1\}^{3}}^{}( - 1)^{\, 3 - \sum_{m}^{}v_{m}}\, C_{\Theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}},w_{3}^{v_{3}} \right),\tag{26}$$
+
+with $w_{j}^{1},w_{j}^{0}$ the upper and lower endpoints and the sign convention fixed by requiring reduction to $F(b) - F(a)$ in one dimension and that the eight cells sum to one (Genest & MacKay, 1986; Joe, 1997). For the Gaussian copula, (26) collapses to a single trivariate normal evaluation.
+
+> **Proposition 1.** Let $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$ and $Q_{i} = diag\left( q_{1i},q_{2i},q_{3i} \right)$. Then under (13)--(17) and (25),
+>
+> $$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \Phi_{3}\left( q_{1i}\eta_{1i},\, q_{2i}\eta_{2i},\, q_{3i}\eta_{3i};\mspace{6mu} Q_{i}\Theta Q_{i} \right).\quad\quad\text{(27)}$$
+
+*Proof.* Define $\widetilde{\mathbf{\varepsilon}} = - Q_{i}\mathbf{\varepsilon}$. If $y_{ji} = 1$ then $q_{ji} = 1$, ${\widetilde{\varepsilon}}_{ji} = - \varepsilon_{ji}$, and the event $\varepsilon_{ji} > - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} < q_{ji}\eta_{ji}$. If $y_{ji} = 0$ then $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, and the event $\varepsilon_{ji} \leq - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. In both cases the event is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Since $\mathbf{\varepsilon} \sim \mathcal{N}_{3}\left( \mathbf{0},\Theta \right)$ and the transformation is linear, $\widetilde{\mathbf{\varepsilon}} \sim \mathcal{N}_{3}\left( \mathbf{0},Q_{i}\Theta Q_{i} \right)$, whose $(j,l)$ element is $q_{ji}q_{li}\theta_{jl}$ and whose diagonal is unity. $▫$
+
+Proposition 1 is what makes the identification argument of Section 4.5 transparent, because it shows exactly how each $\theta_{jl}$ enters each cell: through the off-diagonal $q_{ji}q_{li}\theta_{jl}$, whose sign flips with the response pattern.
+
+**Scale-free measures.** Each $\theta_{jl}$ is a latent correlation, so we report alongside it the rank correlations invariant to increasing transformations of the margins (Genest & Favre, 2007),
+
+$$\tau_{jl} = \frac{2}{\pi}\arcsin\theta_{jl},\quad\quad\rho_{S,jl} = \frac{6}{\pi}\arcsin\frac{\theta_{jl}}{2}.\tag{28}$$
+
+### 4.4 Estimation {#s-4-4}
+
+**The objective.** Survey weights must enter for the parameters to describe the population:
+
+$$\ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( \mathbf{y}_{i} \mid \mathbf{x}_{i},\Theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l}^{}w_{l}},\tag{29}$$
+
+and, adding the penalties of (19),
+
+$$\ell_{p}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{30}$$
+
+with $\mathbf{\lambda}$ selected by REML as in (23). Normalising the weights to mean one leaves the point estimates exactly unchanged while restoring the correct effective sample size.
+
+**Two-stage estimation and composite likelihood.** We estimate (30) in two stages, the inference-functions-for-margins (IFM) estimator of Joe and Xu (1996); see Joe (1997, ch. 10). Each margin is first fitted by penalised likelihood with `mgcv` (Wood, 2017) under REML smoothing-parameter selection; the associations are then estimated holding the marginal indices fixed, by maximising the pairwise composite likelihood
+
+$$\ell_{CL}(\Theta) = \sum_{1 \leq j < l \leq 3}^{}\ \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{ji},y_{li} \mid \mathbf{x}_{i},\theta_{jl} \right),\tag{31}$$
+
+which is consistent and asymptotically normal for the pairwise parameters and standard for multivariate probit systems (Varin, Reid & Firth, 2011). Pairwise estimation has a specific advantage in this application that outweighs its general ones: it isolates each $\theta_{jl}$ in its own bivariate likelihood, so that a pair failing the estimability conditions of Section 4.5 can be detected and declared non-estimable *without contaminating the other two*. A full trivariate estimator confronted with the same empty cell would either run to a boundary in all three parameters or fail to converge, and in neither case would the diagnosis be as clean.
+
+Bivariate normal probabilities are computed with the Genz (2004) sine-substitution quadrature, which remains accurate as $\theta \rightarrow \pm 1$ --- indispensable here, since ${\widehat{\theta}}_{12}$ exceeds 0.99. Our implementation reproduces four exact closed-form identities for $\Phi_{2}$ to within $1.7 \times 10^{- 16}$ and the two degenerate limits at $\theta = \pm 1$ to within $2.3 \times 10^{- 7}$; the self-test output is in the replication file `engine_selftests.txt`.
+
+**Why not simulation.** The multivariate probit literature more often uses maximum simulated likelihood with the Geweke--Hajivassiliou--Keane simulator (Geweke, 1991; Keane, 1994; Hajivassiliou & McFadden, 1998; Cappellari & Jenkins, 2003; Masarotto & Varin, 2012; Nikoloulopoulos, 2013). GHK is unbiased for $P_{i}$ but not for $\ln P_{i}$, and the simulated log-likelihood carries a downward bias
+
+$$\mathbb{E}\left\lbrack \ln{\widehat{P}}_{i} \right\rbrack - \ln P_{i} \approx - \frac{1}{2R}\,\frac{Var\left( {\widehat{P}}_{i}^{r} \right)}{P_{i}^{2}} = O\left( R^{- 1} \right),\tag{32}$$
+
+requiring $R \rightarrow \infty$ with $N/R \rightarrow 0$ (Train, 2009). The bias scales with $P_{i}^{- 2}$ and is therefore worst in near-empty cells --- which is precisely where this system's content lies, with two cells at exactly zero and two more at 15 and 149 households. A simulated likelihood would be least trustworthy exactly where the identification question arises, and could easily return a finite-looking estimate for a parameter that is not identified at all. Exact bivariate probabilities avoid (32) entirely.
+
+### 4.5 Identification of the association parameters {#s-4-5}
+
+An association parameter in a multivariate binary system can fail in two distinct ways, and because they are logically independent, both must be checked. This section states them; Section 5.6 applies them.
+
+**(i) An empty joint cell.** Consider the pair $(j,l)$ and suppose no household in the sample reports $y_{ji} = y_{li} = 1$. By Proposition 1, the four cells of that pair's $2 \times 2$ table are $\Phi_{2}\left( q_{j}\eta_{j},q_{l}\eta_{l};q_{j}q_{l}\theta_{jl} \right)$, and $\theta_{jl}$ enters each with a sign determined by $q_{j}q_{l}$. The $(1,1)$ cell is the only one in which the parameter enters with the orientation that would bound its location *from above*; the other three are monotone in $\theta_{jl}$ over the admissible range. With the $(1,1)$ cell empty, the pairwise log-likelihood is therefore monotone in $\theta_{jl}$ and attains no interior maximum: it increases without bound towards $- 1$. Any value an optimiser returns is determined by its bounds and stopping rule rather than by the data, and the usual standard error --- computed from a curvature that does not exist --- is meaningless. Such a parameter is **not estimable** and must be declared so.
+
+This failure is detectable before estimation, by a cross-tabulation, and we recommend it be run cell by cell as a matter of course.
+
+**(ii) An inadmissible assembled matrix.** When the three pairwise associations of a trivariate system are estimated separately, as in (31), nothing in the estimation constrains them jointly. The assembled $\widehat{\Theta}$ therefore need not be a valid correlation matrix, and positive definiteness must be verified *ex post*. $\widehat{\Theta} \succ 0$ if and only if all leading principal minors are positive:
+
+$$1 > 0,\quad\quad 1 - {\widehat{\theta}}_{12}^{2} > 0,\quad\quad\left| \widehat{\Theta} \right| = 1 - {\widehat{\theta}}_{12}^{2} - {\widehat{\theta}}_{13}^{2} - {\widehat{\theta}}_{23}^{2} + 2{\widehat{\theta}}_{12}{\widehat{\theta}}_{13}{\widehat{\theta}}_{23} > 0.\tag{33}$$
+
+The determinant condition is a quadratic in any one element given the other two, so it confines each parameter to an interval. Solving for $\theta_{23}$:
+
+$$\theta_{23} \in \left( \theta_{12}\theta_{13} - \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)},\ \ \theta_{12}\theta_{13} + \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)} \right).\tag{34}$$
+
+Condition (34) has three uses, and the third is the one this paper exploits.
+
+As a **check**, it rejects any reported third parameter lying outside the interval, whatever the estimator that produced it.
+
+As a **measure of how demanding the check is**, the width of the interval, $2\sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)}$, says how much room the data leave. When the two known parameters are weak the interval approaches $( - 1,1)$ and the check is nearly vacuous; when they are strong it narrows sharply. The check is therefore most informative exactly in systems with strong dependence --- which is the case here, and is not the case in the sanitation system estimated on the same survey, where the analogous interval has width 1.87.
+
+As a **partial-identification device**, (34) delivers bounds on a parameter that point estimation cannot reach. If a pair fails condition (i), no point estimate exists; but if the other two parameters are identified, (34) still confines the third to an interval. That interval is a genuine inference from the data --- it uses only the two identified estimates and the requirement that a correlation matrix exist --- and when it lies wholly on one side of zero, the *sign* of the unidentified association is determined even though its magnitude is not. Section 5.6 shows this is what happens here.
+
+We are not aware of this use of the positive-definiteness constraint being made in the applied multivariate-probit literature, though the constraint itself is elementary. It costs nothing, it requires no additional data, and in systems with one strongly dependent pair it converts a reported failure into a usable result.
+
+### 4.6 Inference {#s-4-6}
+
+**Asymptotic distribution.** Collecting a margin's parameters in $\mathbf{\delta}$,
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{35}$$
+
+with $A$ the expected negative Hessian and $B$ the variance of the score, estimated by the cluster-robust outer product over enumeration areas,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{36}$$
+
+over the $G = 1,185$ areas, with $p$ the effective parameter count from (22) and the leading factor the conventional CR1 correction (Cameron & Miller, 2015). Grid extension proceeds by low-voltage line and reaches whole settlements at once, so the enumeration area is close to the unit of treatment for the two grid margins. Taking the rural coefficient as the benchmark, the ratio of clustered to model-based standard errors is 1.85 for connection, 1.88 for regular use and 1.83 for off-grid use.
+
+**Expansion weights are not frequency weights.** The EHCVM household weight is an expansion factor averaging 447; passed to a likelihood through a `weights=` argument it is treated as a frequency weight, so the log-likelihood behaves as though the sample contained 6.34 million independent households rather than 14,186. Coefficients remain consistent, but standard errors are understated by roughly $\sqrt{447} \approx 21$ before any design effect and information criteria inflated by about 447. A single access equation fitted with raw weights on these data returns an AIC of 5,761,507 against 12,523 with normalised weights, and a rural standard error of 0.0021 against 0.0447 --- a ratio of 0.05, matching the $1/\sqrt{447} = 0.047$ benchmark. Through (23) the same arithmetic leaves the smooths effectively unpenalised; reported age-spline effective degrees of freedom near 9 on these data are an artefact of that inflation, and with normalised weights our three equations consume 4.13, 4.05 and 2.31.
+
+**Confidence intervals for the identified association parameters** come from a design-based cluster bootstrap resampling enumeration areas with replacement within design strata (region $\times$ area $\times$ round) and re-fitting both the margins and the associations in every replicate, with the smoothing parameters held at their full-sample values; 199 replicates are used. No interval is reported for the non-estimable parameter, since there is nothing to resample around.
+
+### 4.7 Marginal effects and counterfactual support {#s-4-7}
+
+For a binary covariate $x_{k}$ the average marginal effect on margin $j$ is
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{37}$$
+
+with the modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ for a continuous covariate, and standard errors by posterior simulation from the cluster-robust covariance (1,000 draws).
+
+For the joint outcomes that the copula delivers --- holding the grid without off-grid, and off-grid without the grid --- the derivative follows from $\partial\Phi_{2}(a,b;\theta)/\partial a = \varphi(a)\,\Phi\{(b - \theta a)/\sqrt{1 - \theta^{2}}\}$,
+
+$$\frac{\partial\Pr\left( y_{1i} = 1,y_{3i} = 0 \right)}{\partial x_{ik}} = \beta_{1k}\,\varphi\left( \eta_{1i} \right)\,\Phi\left( \frac{- \eta_{3i} + \theta_{13}\eta_{1i}}{\sqrt{1 - \theta_{13}^{2}}} \right) - \beta_{3k}\,\varphi\left( \eta_{3i} \right)\,\Phi\left( \frac{\eta_{1i} - \theta_{13}\eta_{3i}}{\sqrt{1 - \theta_{13}^{2}}} \right),\tag{38}$$
+
+which decomposes the effect on the single-technology outcome into the contribution operating through each margin. The two terms enter with opposite signs, which is the analytical counterpart of substitution: a covariate that raises grid connection and lowers off-grid use raises the grid-only probability twice over.
+
+**Counterfactual support.** An AME of the form (37) is interpretable only where both counterfactual states occur among comparable households. This fails for the two employment horizons, which are nested in these data: no household reports seven-day employment without twelve-month employment, so forcing the latter to zero while leaving the former at its observed value evaluates $\Phi( \cdot )$ where the data never go. We report the share of the sample observed in each counterfactual state alongside every AME and flag the contrasts that fail. In this system neither employment variable is distinguishable from zero on any margin, so the diagnostic changes no conclusion; we report it because the same contrast is badly misleading in the sanitation system estimated on this survey.
+
+### 4.8 Specification tests and diagnostics {#s-4-8}
+
+Independence within an identified pair is tested by the likelihood-ratio statistic on the corresponding bivariate likelihood, asymptotically $\chi_{1}^{2}$. Specifications are compared by
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{39}$$
+
+with $edf$ from (22). Multicollinearity is monitored by variance inflation factors on the weighted design matrix with the Fox--Monette (1992) generalised VIF for factor terms. Five further checks are reported rather than asserted: the self-tests of the bivariate normal routine (Section 4.4); the cell-by-cell emptiness diagnostic of Section 4.5(i); the admissibility check of Section 4.5(ii); the agreement between fitted and observed joint probabilities (Section 5.7); and the stability of the identified associations across rounds and areas (Section 6.1).
+
+### 4.9 Identification and interpretation {#s-4-9}
+
+The paper is descriptive-structural rather than causal. Education and employment are outcomes of long-run household decisions, and region and rural residence absorb supply-side differences in network coverage. We interpret the coefficients as conditional associations and $\theta_{13}$ as a measure of residual substitution --- the extent to which, within a given place and for households with the same observable characteristics, holding one technology coincides with not holding the other.
+
+Two consequences matter for how the substitution claim should be read. First, because the EHCVM carries no supply-side variables --- distance to the low-voltage network, local outage frequency, connection charge --- the region smooth and the rural indicator stand in for network availability, and $\theta_{13}$ measures substitution *net of* the coarse geography they capture. A negative $\theta_{13}$ therefore says that even among observationally similar households in similar places, the two technologies do not go together. That is the strong form of the substitution claim and the one relevant to policy. Second, the round indicator absorbs price deflation, questionnaire implementation and the security crisis simultaneously; we interpret its striking reversal across technologies in Section 5.4, but as a control rather than as an estimate of a time effect.
+
+## 5. Results {#s-5}
+
+Table 3 reports the trivariate system. We take the three margins in turn (5.1--5.3), then assemble the substitution evidence from the marginal equations (5.4), then turn to the dependence structure (5.5), the non-estimable parameter (5.6) and the joint distribution (5.7).
+
+### 5.1 Grid connection {#s-5-1}
+
+Rural residence lowers the probability of a registered SONABEL connection by 25.2 percentage points (SE 1.7) against a national rate of 20.2%. This is the largest single covariate effect in the entire system and, indeed, the largest among the eight access margins available in this survey. A grid connection is an urban good in Burkina Faso to a degree that no other service matches.
+
+Human capital matters and does so through the two margins the literature would expect: secondary schooling or above raises connection by 12.7 points (SE 2.8) and literacy by 6.2 points (SE 1.1), both at 1%. Holding a diploma adds nothing beyond these (1.6 points, SE 1.7). Household size raises connection by 0.17 points per member (SE 0.10, significant at 10%), a small effect we return to in Section 5.4 because its sign matters for the interpretation.
+
+Two features of the smooth terms are distinctive to this domain. **The life-cycle profile is genuinely curved.** The age spline consumes 4.13 effective degrees of freedom with a $\chi^{2}$ of 105.9, against 1.01 to 2.61 in the water and sanitation equations estimated on the same households and the same specification. Electricity is the one domain in these data where the age effect is substantively non-linear rather than effectively a straight line --- consistent with connection being a durable investment made at a particular stage of household formation. As Section 4.6 notes, this conclusion is only credible because the degree of curvature was estimated by REML rather than imposed; reported age-spline degrees of freedom near 9 on these data are a frequency-weighting artefact.
+
+**Branch of activity dominates.** With 9.88 effective degrees of freedom and a $\chi^{2}$ of 414.8, it is the largest single term in the connection equation, larger even than the region smooth (333.9). Occupational structure --- formal versus informal, agricultural versus not --- predicts grid connection more strongly than geography does, which is what one would expect of a service whose binding constraint is a recurrent tariff payment rather than mere physical proximity.
+
+The 2021 round is associated with 5.1 points lower connection (SE 1.3), and the second wave with no detectable change.
+
+### 5.2 Regular grid use {#s-5-2}
+
+The regular-use equation is, to a very close approximation, the connection equation again. Every coefficient has the same sign, almost every one the same magnitude: rural $- 25.15$ against $- 25.18$; secondary education $+ 12.26$ against $+ 12.70$; literacy $+ 5.96$ against $+ 6.22$; branch of activity $\chi^{2}$ of 391.4 against 414.8; age spline 4.05 effective degrees of freedom against 4.13. The only coefficient that differs materially is the 2021 round, which is somewhat more negative for regular use ($- 6.6$ points) than for connection ($- 5.1$).
+
+This is not a coincidence of estimation but a feature of the data, and Section 3.3 showed why: 95.4% of connected households report regular use, and only 15 households in 14,186 are connected without either regular use or a back-up source. The two margins are very nearly the same 20% of households. We report both equations for completeness and because the dependence parameter between them is one of the paper's results, but we do not interpret them separately, and we would discourage others from treating "connection" and "regular use" as distinct policy targets in this setting. Where they come apart --- the 136 households using the grid regularly without a registered connection, and the 164 connected households not using it regularly --- the numbers are too small to support separate analysis.
+
+The one substantive asymmetry worth recording is that the 2021 round reduces regular use by more than it reduces connection (6.6 against 5.1 points). If the round indicator is picking up deterioration in service delivery, this is the expected ordering: supply interruptions curtail use before they cause disconnection.
+
+### 5.3 Off-grid adoption {#s-5-3}
+
+The off-grid equation is where this paper's content lies, and almost every coefficient reverses.
+
+Rural residence *raises* off-grid use by 19.3 percentage points (SE 2.1), against a national rate of 38.5%. Secondary education *lowers* it by 8.0 points (SE 3.6). The 2021 round *raises* it by 17.2 points (SE 1.6) --- the second-largest effect in the system after the rural grid penalty, and larger in absolute terms than the entire round effect on both grid margins combined. The second wave raises it by 3.4 points (SE 1.6).
+
+**Female-headed households are 8.7 points less likely to use an off-grid source** (SE 2.1) and are not distinguishable from male-headed households on either grid margin. This is the one clearly significant gender gradient anywhere in this system, and it reverses a reading that has circulated on these data. Earlier work entered the EHCVM `hgender` code --- which runs from 1 for male to 2 for female --- directly as a continuous regressor, so that a negative coefficient was read as a male-head effect. With an explicit female-head indicator the sign is unambiguous: female-headed households are *disadvantaged* on off-grid adoption, not advantaged. Given that off-grid capacity is the accessible technology for most rural households, this is a substantively important disadvantage, and it is invisible in the grid equations where the gender gradient is null.
+
+Major disability of the head lowers off-grid use by 6.7 points (SE 2.2) and is likewise null on the grid margins. Household size raises it by 0.84 points per member (SE 0.14), five times its effect on grid connection.
+
+The smooth terms reverse too, and informatively. **Branch of activity, which dominates the grid equations (**$\chi^{2} = 414.8$**), nearly vanishes for off-grid (**$\chi^{2} = 34.6$**)** --- a twelvefold difference. Occupational structure predicts who connects to the grid; it barely predicts who buys a solar kit. **The region smooth, conversely, is larger for off-grid (**$\chi^{2} = 809.0$**) than for connection (333.9)**, and is the largest single term anywhere in the three equations. Off-grid adoption is *more* spatially structured than grid connection, which is exactly what the substitution account implies: solar kits and generators cluster where the grid is not, and the geography of grid absence is sharper than the geography of grid presence.
+
+### 5.4 The substitution pattern in the marginal equations {#s-5-4}
+
+Table 4 assembles the cross-margin comparison, which is the test of H3 and is independent of the copula.
+
+Six of nine covariates carry opposite signs on grid connection and off-grid use, and the four with both sides significant are the four that matter: rural residence ($- 25.2$ against $+ 19.3$), the 2021 round ($- 5.1$ against $+ 17.2$), secondary education ($+ 12.7$ against $- 8.0$) and the survey wave ($- 1.7$ against $+ 3.4$). The pattern is not subtle and it does not depend on any distributional assumption about the dependence structure.
+
+**The education result is the cleanest evidence against the ladder.** On an energy-ladder account, households with more human capital should be further up the ladder, which in a cross-section means more likely to hold *either* technology, and certainly not less likely to hold the lower rung while more likely to hold the higher one. What we observe is that secondary schooling raises grid connection by 12.7 points and simultaneously lowers off-grid adoption by 8.0 points, both significant. The better-educated do not accumulate off-grid capacity on their way to a connection. They connect, and they do not adopt off-grid at all. A rung that people skip as soon as they can is not a rung.
+
+**The three same-signed covariates are not counter-evidence, and sharpen the hypothesis.** Literacy raises both margins (6.2 and 1.5, the latter not significant), disability lowers both (−1.5 and −6.7), and household size raises both (0.17 and 0.84). The common feature is that none of these indexes *the availability of the grid*; they index the household's demand for electricity or its general capacity to obtain services. A covariate that raises the demand for electricity in general should raise the probability of holding either technology, and substitution says nothing to the contrary. Substitution is a prediction about covariates that change the *relative* attainability of the two technologies --- location, time, and the resources that specifically unlock a tariff-paying connection --- and on those the prediction holds without exception.
+
+This refinement is worth stating because it is a stronger claim than "all covariates reverse", which would in fact be evidence against any sensible demand model. Household size is the clearest case: a larger household wants more lighting and charging, and can realise that more cheaply with an additional solar panel than with a grid connection, so its effect is positive on both and five times larger on off-grid. That is substitution operating on the margin of *how* additional demand is met, within a positive overall demand effect.
+
+::: {.tbl-wrap}
+
+| Covariate | Grid connection | Regular grid use | Off-grid source | Grid vs off-grid |
+| :----- | -----: | -----: | -----: | :----- |
+| **Covariates indexing grid availability** |  |  |  |  |
+| Rural residence | −25.18\*\*\* | −25.15\*\*\* | +19.30\*\*\* | **opposite** |
+| Round 2021 | −5.08\*\*\* | −6.62\*\*\* | +17.17\*\*\* | **opposite** |
+| Wave 2 | −1.70 | −1.73 | +3.38\*\* | **opposite** |
+| Secondary education or above | +12.70\*\*\* | +12.26\*\*\* | −8.02\*\* | **opposite** |
+| Holds a diploma | +1.56 | +1.40 | −2.15 | opposite (both n.s.) |
+| Female head | +2.15 | 0.00 | −8.69\*\*\* | opposite |
+| **Covariates indexing demand or general capacity** |  |  |  |  |
+| Literate | +6.22\*\*\* | +5.96\*\*\* | +1.50 | same |
+| Major disability | −1.45 | −0.72 | −6.70\*\*\* | same |
+| Household size (+1 member) | +0.17\* | +0.07 | +0.84\*\*\* | same |
+| *Weighted prevalence* | *20.22%* | *20.21%* | *38.47%* |  |
+
+: **Table 4.** Cross-margin gradient comparison: average marginal effects (percentage points)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Average marginal effects in percentage points, with significance from enumeration-area cluster-robust standard errors (Table 3). \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10. The grouping into the two panels is the refinement of H3 set out in Section 5.4 and is a conceptual classification, not a statistical partition. The two employment horizons are omitted because their separate contrasts are evaluated off support (Section 4.7); neither is distinguishable from zero on any margin.
+:::
+
+::: {.tbl-wrap}
+
+|  | Grid connection Coef. (SE) | AME, pp (SE) | Regular grid use Coef. (SE) | AME, pp (SE) | Off-grid source Coef. (SE) | AME, pp (SE) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Intercept | −0.725\*\*\* (0.177) |  | −0.560\*\*\* (0.171) |  | −1.070\*\*\* (0.110) |  |
+| Female head | 0.144 (0.090) | 2.15 (1.36) | 0.000 (0.083) | 0.00 (1.20) | −0.266\*\*\* (0.067) | −8.69\*\*\* (2.08) |
+| Primary education (ref. none) | 0.123 (0.077) | 1.92 (1.20) | 0.087 (0.077) | 1.38 (1.25) | 0.097 (0.060) | 3.32 (2.11) |
+| Secondary or above | 0.716\*\*\* (0.132) | 12.70\*\*\* (2.75) | 0.679\*\*\* (0.129) | 12.26\*\*\* (2.69) | −0.245\*\* (0.113) | −8.02\*\* (3.61) |
+| Literate | 0.396\*\*\* (0.063) | 6.22\*\*\* (1.07) | 0.371\*\*\* (0.066) | 5.96\*\*\* (1.12) | 0.045 (0.050) | 1.50 (1.67) |
+| Holds a diploma | 0.103 (0.113) | 1.56 (1.70) | 0.091 (0.110) | 1.40 (1.74) | −0.064 (0.102) | −2.15 (3.25) |
+| Major disability | −0.101 (0.086) | −1.45 (1.17) | −0.048 (0.089) | −0.72 (1.34) | −0.205\*\*\* (0.071) | −6.70\*\*\* (2.21) |
+| Employed, last 7 days ^†^ | 0.040 (0.165) | 0.58 (2.37) | 0.067 (0.149) | 1.00 (2.18) | 0.058 (0.081) | 1.94 (2.64) |
+| Employed, last 12 months ^†^ | 0.293 (0.225) | 4.11 (2.91) | 0.200 (0.210) | 2.92 (3.01) | −0.183 (0.112) | −6.21 (3.84) |
+| Household size | 0.012\* (0.007) | 0.17\* (0.10) | 0.004 (0.006) | 0.07 (0.09) | 0.025\*\*\* (0.005) | 0.84\*\*\* (0.14) |
+| Round 2021 | −0.342\*\*\* (0.084) | −5.08\*\*\* (1.27) | −0.433\*\*\* (0.083) | −6.62\*\*\* (1.28) | 0.504\*\*\* (0.049) | 17.17\*\*\* (1.64) |
+| Wave 2 | −0.116 (0.083) | −1.70 (1.19) | −0.115 (0.081) | −1.73 (1.20) | 0.101\*\* (0.049) | 3.38\*\* (1.59) |
+| Rural | −1.261\*\*\* (0.081) | −25.18\*\*\* (1.73) | −1.235\*\*\* (0.082) | −25.15\*\*\* (1.74) | 0.592\*\*\* (0.068) | 19.30\*\*\* (2.13) |
+| s(Age): edf (χ²) | 4.13\*\*\* (105.9) |  | 4.05\*\*\* (88.4) |  | 2.31\*\*\* (118.1) |  |
+| s(Religion): edf (χ²) | 0.01 (0.0) |  | 0.26 (0.4) |  | 2.04\*\*\* (77.4) |  |
+| s(Branch): edf (χ²) | 9.88\*\*\* (414.8) |  | 9.79\*\*\* (391.4) |  | 7.63\*\*\* (34.6) |  |
+| s(Region): edf (χ²) | 11.56\*\*\* (333.9) |  | 11.60\*\*\* (376.2) |  | 11.82\*\*\* (809.0) |  |
+| Clustered / model SE ratio (rural) | 1.85 |  | 1.88 |  | 1.83 |  |
+| Weighted prevalence | 20.22% |  | 20.21% |  | 38.47% |  |
+| N; enumeration areas | 14,186; 1,185 |  |  |  |  |  |
+
+: **Table 3.** Copula trivariate probit: electricity inclusion
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Probit coefficients with enumeration-area cluster-robust (CR1) standard errors in parentheses. AME = average marginal effect in percentage points, with standard errors simulated from the clustered covariance (1,000 draws). Survey weights rescaled to average one. \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10. Stars on a coefficient and on its AME can differ because they test different functions of the same estimate. Marital-status categories are included but not shown. Region, religion and branch of activity enter as random-effect smooths and have no reference category. ^†^ The two employment horizons are nested in these data, so their separate AMEs are evaluated off support (Section 4.7); neither is distinguishable from zero on any margin.
+:::
+
+### 5.5 Dependence: two identified parameters {#s-5-5}
+
+Table 5 reports the association structure.
+
+**H1 is supported emphatically.** Grid connection and regular grid use have $\theta_{12} = 0.9934$, Kendall's $\tau = 0.927$, Spearman's $\rho_{S} = 0.993$, with a cluster-bootstrap standard error of 0.0014 and interval $\lbrack 0.9904,0.9960\rbrack$. Independence is rejected with $LR = 5,703.9$. A latent correlation of 0.993 is as close to unity as any parameter in this survey, and it confirms from the dependence side what Section 3.3 showed from the configuration profile: these are not two margins but one.
+
+**H2 is supported.** Grid connection and off-grid use have $\theta_{13} = - 0.7858$, $\tau = - 0.576$, $\rho_{S} = - 0.771$, with bootstrap standard error 0.0218 and interval $\lbrack - 0.831, - 0.747\rbrack$. Independence is rejected with $LR = 1,792.8$. Conditional on rural residence, region, religion, branch of activity, education, literacy, household composition and the life cycle, households whose unobserved circumstances favour a grid connection are substantially *less* likely to hold an off-grid source. Off-grid capacity in Burkina Faso is a substitute for the grid, not a rung beneath it.
+
+It is worth registering the magnitude. A residual correlation of $- 0.79$ between two technologies that serve the same function is a strong structural statement: it says that the unobserved determinants of the two are close to mirror images. For comparison, the residual association between the two seasonal margins of drinking-water access on the same households and the same specification is $+ 0.97$, and among the three sanitation sub-services it runs from $+ 0.13$ to $+ 0.26$. The electricity system contains both the strongest positive and the strongest negative dependence in the survey.
+
+::: {.tbl-wrap}
+
+| Pair | n holding both | θ | Kendall's τ | Spearman's ρ~S~ | LR vs independence | 95% bootstrap interval | Bootstrap SE |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Connection & regular use | 3,388 | 0.9934 | 0.927 | 0.993 | 5,703.9\*\*\* | \[0.9904, 0.9960\] | 0.0014 |
+| Connection & off-grid | 149 | −0.7858 | −0.576 | −0.771 | 1,792.8\*\*\* | \[−0.831, −0.747\] | 0.0218 |
+| Regular use & off-grid | **0** | **not identified** | --- | --- | --- | none --- see Section 5.6 | --- |
+| **Admissibility of the assembled Θ** |  |  |  |  |  |  |  |
+| Interval implied for θ~23~ by eq. (34) |  | (−0.8515, −0.7098), width 0.1417 |  |  |  |  |  |
+| Value reported in earlier work on these data |  | −0.891 |  |  |  |  |  |
+| Determinant and smallest eigenvalue at that value |  | −0.0072; −0.0113 |  |  |  |  |  |
+| Admissible? |  | **No** |  |  |  |  |  |
+
+: **Table 5.** Association structure of the electricity system
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Associations estimated by pairwise composite likelihood (eq. 17) on the fitted margins. \*\*\* p \< 0.001 against $H_{0}:\theta = 0$ on one degree of freedom. Bootstrap intervals from 199 design-based replicates resampling enumeration areas within strata and re-fitting both margins and associations. Kendall's τ and Spearman's ρ~S~ computed from θ by eq. (28). The admissibility block implements eqs. (33)--(34) using the two identified parameters.
+:::
+
+### 5.6 The third parameter: not identified, and not admissible {#s-5-6}
+
+The pair (regular grid use, off-grid source) fails on both of the grounds set out in Section 4.5, and the two failures are logically independent, so each would suffice on its own.
+
+**Failure (i): the joint cell is empty.** No household in the survey reports both regular grid use and an off-grid source --- zero of 14,186. By Proposition 1 the $(1,1)$ cell is the only one of the four in which $\theta_{23}$ enters with the orientation that bounds its location from above; with that cell empty the pairwise log-likelihood is monotone in $\theta_{23}$ towards the boundary and has no interior maximum. Whatever an optimiser returns is its lower bound, and the curvature from which a standard error would be computed does not exist. A value of $\theta_{23} \approx - 0.89$, with a confidence interval excluding zero, has been reported for these data. It cannot be an estimate.
+
+**Failure (ii): the value reported is inadmissible.** This argument does not rely on the empty cell at all, and would apply to a value obtained from any estimator. The two parameters that *are* identified are ${\widehat{\theta}}_{12} = 0.9934$ and ${\widehat{\theta}}_{13} = - 0.7858$. Substituting into the interval condition (34),
+
+$$\theta_{23} \in ( - 0.8515,\  - 0.7098),$$
+
+so any third element compatible with these two must lie in an interval of width 0.142. The reported $- 0.891$ lies below the lower bound. The correlation matrix it implies has determinant $- 0.0072$ and smallest eigenvalue $- 0.0113$: it is not positive semi-definite, and therefore not a correlation matrix. No trivariate distribution has those three pairwise associations.
+
+We emphasise that this second check is cheap, requires nothing beyond the two identified estimates, and would have caught the problem even if the empty cell had gone unnoticed. Because a pairwise composite likelihood does not constrain its three parameters jointly, the check is not performed by the estimator and must be added by the analyst. We recommend it be routine in any trivariate binary system estimated pairwise.
+
+**The constructive consequence.** Having rejected the reported value, we are not left with nothing. The interval $( - 0.8515, - 0.7098)$ is itself an inference, drawn from the two identified parameters and the requirement that a correlation matrix exist. Three things follow.
+
+First, it is narrow: 0.142 wide, against the $( - 1,1)$ range a priori. The admissibility constraint is informative here precisely because the two known parameters are strong --- the interval width is $2\sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)}$, which collapses as either parameter approaches $\pm 1$, and ${\widehat{\theta}}_{12} = 0.993$ nearly does. In the sanitation system estimated on the same survey, where the associations are weak, the analogous interval has width 1.87 and the check is nearly vacuous.
+
+Second, it lies **entirely below zero**. The data therefore do determine the *sign* of the association they cannot identify: if regular grid use and off-grid use could be observed jointly, their residual dependence would have to be strongly negative. The substitution claim of H2 extends to this pair even though no point estimate of it exists.
+
+Third, it is centred close to ${\widehat{\theta}}_{13} = - 0.786$, which is itself inside the interval. That is unsurprising given that connection and regular use are nearly the same margin: whatever association off-grid use has with one, it must have with the other. The admissibility bound is in effect recovering, from the geometry of correlation matrices, the implication that near-perfect complementarity between margins 1 and 2 forces margins 1 and 3 and margins 2 and 3 to behave alike.
+
+**What the empty cell means substantively.** None of the above explains why the cell is empty, and the explanation is not behavioural. Households in comparable settings routinely hold a grid connection and a back-up generator, especially where supply is unreliable. Our own data contain 149 households holding both technologies --- but every one of them is an *irregular* grid user. The pattern is exactly what one would expect if the survey records the household's main mode of electricity use rather than the set of sources it holds: a household with reliable grid service and a seldom-used solar kit records the grid and nothing else, while a household whose grid service fails often enough records both. The EHCVM therefore cannot, by construction, observe back-up capacity among reliable grid users, and the "exclusion" is a property of the instrument. This is a concrete argument for Multi-Tier-Framework-style questionnaires that record each source separately (Bhatia & Angelou, 2015), and it bounds what our substitution finding can claim: we establish substitution between *primary modes*, and are silent on complementary back-up holding.
+
+### 5.7 The joint distribution, and where the model fits worst {#s-5-7}
+
+Table 6 reports the fitted joint distribution of grid connection and off-grid use against the observed distribution and the independence counterfactual.
+
+Dependence moves households out of the overlap and into single-technology states. Under independence with the same margins, 5.70% of households would hold both technologies and 46.93% neither; the fitted model puts these at 1.99% and 43.22%. In the notation of the excess joint probability, $\Delta = - 3.71$ percentage points, and because the margins are held fixed this single number describes all four cells: the two overlap-and-neither cells each fall by 3.71 points relative to independence and the two single-technology cells each rise by 3.71.
+
+**The model's weakest point should be stated plainly.** Against the *observed* distribution the fit is good in three cells and poor in the fourth: the model matches grid-only, off-grid-only and neither to within 1.2 percentage points, but puts 1.99% of households in the "both" cell against 0.75% observed --- an overstatement by a factor of 2.7. This is a specification limitation rather than an error, and its cause is identifiable: a one-parameter Gaussian copula cannot simultaneously reproduce two margins and an off-diagonal cell this sparse, because the Gaussian family has no asymmetric tail behaviour to deploy. A copula with lower-tail asymmetry would fit the cell better.
+
+The direction of the misfit is conservative for the paper's argument --- the true overlap is *smaller* than the model implies, so substitution is if anything stronger than $\theta_{13} = - 0.786$ conveys --- but the cell should be read as an upper bound on joint holding rather than as an estimate, and any quantitative use of it should carry that caveat.
+
+::: {.tbl-wrap}
+
+| Joint outcome | Fitted model | Observed | Under independence | Fitted − observed (pp) | Fitted − independence (pp) |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Grid connection **and** off-grid | 1.99 | 0.75 | 5.70 | +1.24 | **−3.71** |
+| Grid connection, **no** off-grid | 18.26 | 19.48 | 14.56 | −1.22 | **+3.70** |
+| Off-grid **only**, no grid | 36.53 | 37.73 | 32.82 | −1.20 | **+3.71** |
+| **Neither** grid nor off-grid | 43.22 | 42.05 | 46.93 | +1.17 | **−3.71** |
+
+: **Table 6.** Joint distribution of grid connection and off-grid use (weighted %)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* "Under independence" holds the fitted margins fixed and sets $\theta_{13} = 0$. Because the margins are held fixed, the fitted-versus-independence difference is a single quantity in absolute value across all four cells --- the excess joint probability $\Delta = - 3.71$ pp. The fitted margins reproduce the observed margins closely (20.25% against 20.22% for connection; 38.52% against 38.47% for off-grid), so the fourth column is a genuine test of the dependence specification rather than of the margins. See the text on the overlap cell.
+:::
+
+Average marginal effects on the two single-technology outcomes make the policy content concrete. Rural residence lowers the probability of holding the grid without off-grid by 23.2 percentage points and raises the probability of holding off-grid without the grid by 21.3 points. The 2021 round lowers grid-without-off-grid by 6.1 points and raises off-grid-without-grid by 16.2 points. Both pairs move in opposite directions and by comparable magnitudes, which is the decomposition in eq. (38) working as substitution predicts: the two terms enter with opposite signs, so a covariate that raises one technology and lowers the other shifts the single-technology probabilities twice over.
+
+### 5.8 Beyond the electricity system: does off-grid capacity support other services? {#s-5-8}
+
+The substitution finding concerns the two technologies as sources of electricity. A separate and policy-relevant question is whether they are equivalent *inputs* to other household services --- most obviously water, through motorised pumping and treatment. If they are, the composition shift documented in Section 5.4 is a matter of indifference beyond the electricity sector; if they are not, a shift from grid to off-grid carries consequences for water and sanitation that no electricity statistic records.
+
+Estimating the same Gaussian association on the same margins, now across domains, gives a clear answer. Grid connection is positively associated with every other service margin available in this survey: with safe refuse disposal, $\theta = 0.457$ ($\tau = 0.302$, LR = 434.2); with safe excreta disposal, $\theta = 0.311$ ($\tau = 0.201$, LR = 189.8); and with dry-season improved water, $\theta = 0.195$ ($\tau = 0.125$, LR = 49.2), all rejecting independence at $p < 0.001$. Off-grid use is not: its association with dry-season improved water is $\theta = - 0.041$ ($\tau = - 0.026$), an order of magnitude smaller and slightly negative. Once the clustering of households within enumeration areas is taken into account, it is not distinguishable from zero ($p = 0.18$; 95% interval $- 0.101$ to $0.019$), and it is far too small to carry economic content.
+
+The contrast is between $+ 0.195$ and $- 0.041$ for the same water margin. Whatever complementarity exists between electricity and water provision in Burkina Faso operates through the grid and not through household solar. This is readily explicable --- a lighting-scale solar kit cannot run a pump --- but it has a direct implication that Section 7 takes up: the substitution documented in this paper is not welfare-neutral, because the two technologies are substitutes for lighting and charging and are not substitutes for productive use.
+
+## 6. Robustness and limitations {#s-6}
+
+### 6.1 Sub-samples {#s-6-1}
+
+Table 7 re-estimates the grid/off-grid association by round and by area. It is negative and strong everywhere, and two gradients are worth noting. Substitution is stronger in urban areas ($- 0.862$) than rural ($- 0.740$), which is consistent with urban households facing a genuine choice between the two technologies while many rural households face only one. And it weakened between rounds, from $- 0.862$ in 2018 to $- 0.759$ in 2021, which is consistent with off-grid capacity becoming less exclusively a rural substitute as pay-as-you-go markets spread. Neither contrast is large relative to the full-sample bootstrap standard error (0.022) once the sub-sample sizes are taken into account, and we report them as descriptive.
+
+::: {.tbl-wrap}
+
+| Sub-sample | N | θ (connection, off-grid) |
+| :----- | -----: | -----: |
+| All households | 14,186 | −0.786 |
+| 2018 round | 7,010 | −0.862 |
+| 2021 round | 7,176 | −0.759 |
+| Urban | 6,494 | −0.862 |
+| Rural | 7,692 | −0.740 |
+
+: **Table 7.** Grid / off-grid association by sub-sample
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Each row re-fits both margins and the association on the stated sub-sample with weights renormalised within it. The round indicator is constant within each round split and rural residence within each area split, so those terms are dropped from the corresponding specifications rather than retained as collinear regressors.
+:::
+
+### 6.2 The treatment of region {#s-6-2}
+
+Because the region smooth carries the largest single $\chi^{2}$ in the off-grid equation, we re-estimate all three margins with region entered as 13 fixed effects instead of a random-effect smooth. The rural coefficients are unchanged to three decimal places for connection ($- 1.261$ under both), move by 0.001 for regular use ($- 1.235$ against $- 1.236$) and by 0.004 for off-grid use ($+ 0.592$ against $+ 0.596$), with cluster-robust standard errors of 0.082, 0.082 and 0.069. None of our conclusions depends on the random-effect treatment of region; that specification is also the only one in which a reference region is meaningful.
+
+### 6.3 Collinearity and counterfactual support {#s-6-3}
+
+Education, diploma holding and literacy are collinear --- variance inflation factors of 7.2 for secondary education and 6.4 for diploma holding, against 2.0 for literacy --- as are the two employment horizons, at 3.9 for the twelve-month and 3.8 for the seven-day indicator. Variance inflation factors are computed on the weighted design matrix actually used in estimation; the unweighted values differ by at most 0.4 and are reported alongside them in the replication output, and the Fox--Monette generalised VIF for the three-category education term as a whole is 8.4. We retain all three human-capital measures because each has a distinct policy interpretation and report the group pattern rather than interpreting individual coefficients in isolation. The key education result of Section 5.4 is robust to this concern in the relevant sense: collinearity affects the precision with which the three measures are separated, not the sign reversal between the grid and off-grid equations, which involves the *same* coefficient in two different equations rather than two coefficients in one.
+
+The two employment horizons raise the distinct problem of absent support described in Section 4.7. In this system neither is distinguishable from zero on any margin, so no conclusion turns on it; we flag it because the same contrast produces a badly misleading estimate in the sanitation system on this survey.
+
+### 6.4 Limitations {#s-6-4}
+
+First, the data are repeated cross-sections and the covariates are not exogenous, so the results are conditional associations.
+
+Second, and most consequentially, the survey records main mode of use rather than the full source portfolio (Sections 3.4 and 5.6). Our substitution finding concerns primary modes. A household that holds a reliable connection and a rarely-used solar kit is recorded as grid-only, and we cannot see it.
+
+Third, the outcomes are inclusion indicators, not service-quality measures. We observe a registered connection and self-reported regular use, with no information on hours of supply, outage frequency, connection cost or tariff burden --- the dimensions the Multi-Tier Framework specifies.
+
+Fourth, the EHCVM carries no supply-side variables. Distance to the low-voltage network, local reliability and the connection charge are absorbed into the region smooth and the rural indicator, so $\theta_{13}$ measures substitution net of coarse geography only.
+
+Fifth, the fitted model overstates the grid-and-off-grid cell by a factor of 2.7 (Section 5.7). Quantitative statements about joint holding should be read as upper bounds.
+
+Sixth, the third association parameter is not identified, and the bound we report for it is derived from the two identified parameters rather than estimated. It is a valid inference but a weaker object than a point estimate with a confidence interval, and it would be wrong to present it as equivalent to one.
+
+## 7. Conclusion and policy implications {#s-7}
+
+Three electricity-inclusion margins, modelled jointly, do not form a ladder.
+
+Registered connection and regular grid use are one margin, not two: 95.4% of connected households use the grid regularly, only 15 households in 14,186 are connected without either regular use or a back-up source, and the residual association between them is 0.993. Treating them as separate policy targets in this setting would be a distinction without a difference.
+
+Grid connection and off-grid adoption are substitutes, and the evidence converges from three directions that do not share assumptions. The residual association is $- 0.786$. Six of nine covariates carry opposite signs across the two technologies, including all four whose effects are significant on both sides. And the covariate most diagnostic of the ladder theory behaves exactly as the ladder predicts it should not: secondary education raises grid connection by 12.7 points while *lowering* off-grid adoption by 8.0 points. Households with the resources to connect do not accumulate off-grid capacity first; they connect instead.
+
+The third association cannot be estimated, because no household in the survey reports both regular grid use and an off-grid source. A value has nonetheless been reported for it in work on these data, and it is inadmissible as well as unidentified: the two parameters that are identified confine any valid third element to $( - 0.852, - 0.710)$, and the matrix implied by the reported $- 0.891$ has a negative eigenvalue. That same bound, however, is informative. It is narrow and lies entirely below zero, so the data determine the sign of an association they cannot identify, and the substitution finding extends to the pair that point estimation cannot reach.
+
+Five implications follow.
+
+**First, treat off-grid solar as structural, not transitional --- while recognising what it does not substitute for.** The financing and regulatory logic for a bridge technology differs from that for a permanent parallel system, and our estimates say Burkina Faso has the second. But Section 5.8 shows the substitution is confined to the electricity function itself: grid connection is positively associated with improved dry-season water ($\theta = 0.195$) and with both sanitation margins ($\theta = 0.311$ and $0.457$), whereas off-grid use shows no statistically clear association with water ($\theta = - 0.041$, $p = 0.18$). A household that substitutes a solar kit for a connection keeps its lighting and loses the productive-use capacity that supports water provision. Policy should therefore distinguish lighting-scale kits from the dedicated capacity solar pumping requires, and should not read rising off-grid adoption as electrification achieved.
+
+**Second, treat the off-grid sector as a governed sector.** The financing and regulatory logic for a bridge technology differs from that for a permanent parallel system. Our estimates say Burkina Faso has the second. Pay-as-you-go markets, quality-of-service standards and consumer protection for off-grid providers are not interim measures pending grid extension; they are the governance of a sector that a large and growing share of households will rely on indefinitely. The 2021 round, which saw grid connection fall by 5.1 points and off-grid adoption rise by 17.2, is a sharp illustration of how fast the composition can move.
+
+**Third, plan the two technologies against each other, not in sequence.** Because they are substitutes, a grid extension programme and an off-grid programme in the same locality are in part competing for the same households, and their benefits are not additive. Spatial targeting that routes each technology to the places the other will not reach is worth more than either programme optimised alone, and our region estimates --- off-grid adoption is *more* spatially structured than grid connection --- indicate that the relevant geography is already sharply defined.
+
+**Fourth, the gender result deserves attention because it falls on the accessible technology.** Female-headed households are 8.7 points less likely to use an off-grid source and are indistinguishable from male-headed households on both grid margins. Since off-grid capacity is the realistic option for most rural households, a disadvantage located there is a disadvantage in electricity access for exactly the population with the fewest alternatives. We note that this reverses a reading previously circulated on these data, which arose from entering the EHCVM sex code as a continuous regressor, and that it is the only clearly significant gender gradient in the system.
+
+**Fifth, revise the instrument.** The single most consequential limitation of this analysis is that the survey records a household's main mode of electricity use rather than its source portfolio, which is why a parameter of direct policy interest --- the association between reliable grid use and back-up capacity --- is not merely imprecisely estimated but unobservable. Multi-Tier-Framework-style questionnaires that record each source separately would make it estimable at negligible marginal cost.
+
+A methodological point generalises beyond electricity. In a multivariate binary system estimated pairwise, an association parameter requires two things that the estimator does not supply: a non-empty joint cell, and an assembled matrix that is a valid correlation matrix. Both are cheap to check and neither is standard practice. In this application both fail for the same parameter, and a published estimate exists for it. We would add that the positive-definiteness constraint, usually invoked only as a validity check, is also a source of inference: where one pair of margins is strongly dependent it delivers narrow bounds on the remaining parameters, and those bounds can settle the sign of an association that no estimator can reach.
+
+Future work should pursue three extensions: survey instruments recording all electricity sources in use, which would make the third association estimable and test the main-mode interpretation of the empty cell directly; linkage to utility network data on low-voltage line locations and outage frequency, which would replace the region smooth with measured supply-side variation and allow $\theta_{13}$ to be interpreted structurally; and linkage of the round indicator to commune-level conflict exposure, which would turn a control into an estimate of how service disruption reallocates households between technologies.
+
+## Declarations {#declarations}
+
+**Funding:** Brass Digital Lab. **Conflicts of interest:** None. **Data availability:** The EHCVM microdata are available from INSD and the World Bank Microdata Library under their standard access conditions. The analysis file and the complete replication code, including the copula estimation routines, the bivariate-normal self-tests, the empty-cell and association-matrix admissibility diagnostics and the counterfactual-support checks, are provided in the online supplementary material. **CRediT:** M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). D. T. Zoungrana: supervision, writing (review and editing). I. O. Niankara: methodology, supervision, writing (review and editing).
+
+## References {#references}
+
+::: {.refs}
+
+Aklin, M., Bayer, P., Harish, S. P., & Urpelainen, J. (2017). Does basic energy access generate socioeconomic benefits? A field experiment with off-grid solar power in India. *Science Advances*, 3(5), e1602153. <https://doi.org/10.1126/sciadv.1602153>
+
+Bhatia, M., & Angelou, N. (2015). *Beyond connections: Energy access redefined* (ESMAP Technical Report 008/15). World Bank.
+
+Blimpo, M. P., & Cosgrove-Davies, M. (2019). *Electricity access in sub-Saharan Africa: Uptake, reliability, and complementary factors for economic impact*. Africa Development Forum. World Bank.
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Grimm, M., Munyehirwe, A., Peters, J., & Sievert, M. (2017). A first step up the energy ladder? Low cost solar kits and household's welfare in rural Rwanda. *World Bank Economic Review*, 31(3), 631--649. <https://doi.org/10.1093/wber/lhw052>
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Lee, K., Brewer, E., Christiano, C., Meyo, F., Miguel, E., Podolsky, M., Rosa, J., & Wolfram, C. (2016). Electrification for "under grid" households in rural Kenya. *Development Engineering*, 1, 26--35. <https://doi.org/10.1016/j.deveng.2015.12.001>
+
+Lee, K., Miguel, E., & Wolfram, C. (2020). Experimental evidence on the economics of rural electrification. *Journal of Political Economy*, 128(4), 1523--1565. <https://doi.org/10.1086/705417>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masarotto, G., & Varin, C. (2012). Gaussian copula marginal regression. *Electronic Journal of Statistics*, 6, 1517--1549. <https://doi.org/10.1214/12-EJS721>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Nikoloulopoulos, A. K. (2013). On the estimation of normal copula discrete regression models using the continuous extension and simulated likelihood. *Journal of Statistical Planning and Inference*, 143(11), 1923--1937. <https://doi.org/10.1016/j.jspi.2013.06.015>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Tete, K. H. S., Soro, Y. M., Coulibaly, S. F. A., Jones, R. V., & Sidibé, S. d. S. (2024). Determinants of urban residential electricity consumption in Burkina Faso: A study of dwelling, household, socio-economic and appliance-related factors. *Buildings*, 14(3), 683. <https://doi.org/10.3390/buildings14030683>
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+Varin, C., Reid, N., & Firth, D. (2011). An overview of composite likelihood methods. *Statistica Sinica*, 21(1), 5--42.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+:::
+
+## Appendix {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistic |
+| :----- | -----: |
+| **Continuous** |  |
+| Age of head (years) | mean 46.11; SD 14.57; range 16--114 |
+| Household size | mean 6.59; SD 3.97; range 1--51 |
+| **Binary (share = 1)** |  |
+| Female head | 14.04% |
+| Literate head | 38.19% |
+| Head holds a diploma | 17.67% |
+| Major disability | 5.39% |
+| Employed, last 7 days | 86.27% |
+| Employed, last 12 months | 89.59% |
+| Employed on both horizons | 86.27% |
+| Rural residence | 69.37% |
+| Survey round 2021 | 50.99% |
+| Survey wave 2 | 48.14% |
+| **Education of head (full code book)** |  |
+| None | 71.98% |
+| Pre-school | 0.01% |
+| Primary | 12.96% |
+| Lower secondary, general | 6.92% |
+| Lower secondary, technical | 0.10% |
+| Upper secondary, general | 3.38% |
+| Upper secondary, technical | 0.48% |
+| Post-secondary, non-university | 0.32% |
+| University | 3.85% |
+| *Total* | *100.00%* |
+| *Collapsed for estimation: none / primary / secondary or above* | *71.98% / 12.97% / 15.05%* |
+| **Marital status of head** |  |
+| Married, monogamous | 59.99% |
+| Married, polygamous | 24.63% |
+| Widowed | 7.88% |
+| Single | 3.88% |
+| Cohabiting | 2.02% |
+| Separated | 0.94% |
+| Divorced | 0.66% |
+| *Total* | *100.00%* |
+| **Religion of head** |  |
+| Muslim | 63.84% |
+| Christian | 28.59% |
+| Traditional/animist | 7.06% |
+| None | 0.43% |
+| Other | 0.08% |
+| *Total* | *100.00%* |
+| **Activity** |  |
+| Main branch: agriculture | 51.60% |
+| Head economically inactive | 9.77% |
+| **Design** |  |
+| Sampling weight (raw expansion factor) | mean 446.94; SD 420.08; sum 6,340,336 |
+| Enumeration areas / design strata | 1,185 / 52 |
+
+: **Table A1.** Summary statistics of covariates (weighted)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. Weighted by household sampling weights; the raw weight is reported unweighted in the final block. Education, marital-status and religion blocks list every code-book category and sum to 100%. Shares for the 13 regions, which enter the model as a random-effect smooth, are reported in the replication output file `A1_appendix_summary.csv`. Employment on both horizons equals employment over seven days because the two indicators are nested in these data (Section 3.5).
+:::
+
+::: {.tbl-wrap}
+
+| Check | Where reported | Outcome |
+| :----- | :----- | :----- |
+| Configuration profile reconciles with marginal and pairwise totals | Table 2 | all six checks reproduce exactly |
+| Independence benchmark cells sum to unity | Table 2 | 1.0000 |
+| Bivariate normal routine: four closed-form identities | `engine_selftests.txt`; Section 4.4 | exact to 1.7 × 10^−16^ |
+| Bivariate normal routine: two degenerate limits at θ = ±1 | `engine_selftests.txt`; Section 4.4 | exact to 2.3 × 10^−7^ |
+| Survey weights normalised before entering the likelihood | Section 4.6 | mean weight 1.000 |
+| Design effect on the key coefficient | Section 4.6; Table 3 | clustered/model SE ratio 1.85 / 1.88 / 1.83 |
+| **Joint cell non-empty for every reported association** | **Sections 4.5(i), 5.6** | **FAILS for (regular use, off-grid): 0 of 14,186** |
+| **Assembled association matrix admissible** | **Sections 4.5(ii), 5.6** | **FAILS at the previously reported θ~23~ = −0.891: eigenvalue −0.0113** |
+| Width of the admissibility interval for θ~23~ | Section 5.6 | 0.142 --- the check is demanding in this system |
+| Sign of θ~23~ determined by the bound | Section 5.6 | interval (−0.852, −0.710) lies entirely below zero |
+| Fitted versus observed joint cells (grid × off-grid) | Table 6 | three cells within 1.24 pp; overlap cell overstated 2.7× |
+| Fitted margins reproduce observed margins | Table 6 notes | 20.25 vs 20.22; 38.52 vs 38.47 |
+| Dependence stability across rounds and areas | Table 7 | θ ∈ \[−0.862, −0.740\] |
+| Region: random-effect smooth versus 13 fixed effects | Section 6.2 | rural coefficients move ≤ 0.004 |
+| Counterfactual support for every binary AME | Sections 4.7, 6.3 | fails for the two employment horizons; no conclusion affected |
+| Collinearity (VIF, generalised VIF) | Section 6.3 | max 7.2 (secondary education) |
+
+: **Table A2.** Diagnostic checks reported with the estimates
+
+:::
+
+::: {.tbl-notes}
+*Notes:* The replication package writes each of these checks to a named output file; see the Data availability statement. The two checks shown in bold fail, and are reported as failures in the text rather than suppressed. The remaining entries pass; where a passing check is not demanding, the text says so.
+
+:::
+
+## Corrections in the online version {#corrections}
+
+This version corrects the manuscript (29 December 2026): Table 5 and Section 5.6, admissible interval; Sections 5.8 and 7, significance of the association between dry-season water and off-grid use; Table A1, inactive heads (9.77%). The main findings are unchanged.

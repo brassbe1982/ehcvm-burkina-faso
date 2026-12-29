@@ -1,0 +1,841 @@
+---
+title: "Configurations de service électrique et composition conjointe des dépenses alimentaires et non alimentaires des ménages au Burkina Faso : résultats d'une modélisation semi-paramétrique par copule bivariée"
+lang: fr
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Saaba
+        country: Burkina Faso
+    corresponding: true
+  - name: Tibi Didier Zoungrana
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Saaba
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abou Dhabi
+        country: Émirats arabes unis
+abstract: |
+  Les évaluations de l'électrification comparent en général des ménages raccordés et non raccordés et modélisent une seule dépense à la fois. Là où les réseaux sont peu fiables et où les marchés hors réseau se développent, ces deux simplifications masquent le bien-être. Nous classons les ménages en configurations de service électrique mutuellement exclusives, définies par le raccordement au réseau, l'usage régulier du réseau et les sources hors réseau. À partir de 14 186 ménages de 1 185 zones de dénombrement des éditions 2018 et 2021 de l'Enquête harmonisée sur les conditions de vie des ménages (*EHCVM*) du Burkina Faso, nous estimons une copule gaussienne bivariée semi-paramétrique à marges log-normales, qui explique conjointement les dépenses réelles alimentaires et non alimentaires par équivalent-adulte et permet de tester directement la différence entre les deux écarts. Les écarts sont grands et asymétriques : par rapport aux ménages sans électricité, les ménages n'ayant que le hors-réseau dépensent 15,4 % de plus en alimentation et 30,4 % de plus en non-alimentaire, tandis que les ménages raccordés au réseau et l'utilisant régulièrement présentent des écarts de 45,5 % et 105,4 %. L'écart non alimentaire le plus grand (139,9 %) se trouve chez les ménages qui combinent un raccordement irrégulier au réseau et un secours hors réseau. Les dépenses alimentaires et non alimentaires présentent une dépendance positive importante (θ = 0,556 ; τ de Kendall = 0,375). Dans les configurations où le support commun est suffisant, les écarts non alimentaires dépassent significativement les écarts alimentaires, avec des rapports de 1,98, 2,32 et 3,06, conformément à la loi d'Engel. Les résultats résistent à l'appariement par score de propension, à l'équilibrage par entropie, à l'estimation doublement robuste et à des analyses de sensibilité à la sélection non observée. Nous ne trouvons aucune atténuation rurale statistiquement établie. Les résultats plaident pour distinguer l'accès nominal de la configuration de service, et pour des politiques qui associent l'extension des raccordements à la fiabilité de la fourniture et à un appui à la capacité des ménages à convertir l'électricité en usages productifs.
+keywords:
+  - "Accès à l'électricité"
+  - "configurations de service électrique"
+  - "consommation des ménages"
+  - "dépenses alimentaires et non alimentaires"
+  - "modèle à copule semi-paramétrique"
+  - "Burkina Faso"
+description: "Les évaluations de l'électrification comparent en général des ménages raccordés et non raccordés et modélisent une seule dépense à la fois. Là où les réseaux sont peu fiables et où les marchés hors réseau se développent, ces deux simplifications masquent le bien-être. Nous classons les ménages…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Document de travail"
+  issued: 2026
+  language: fr
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Sommaire
+body-classes: article-page
+language:
+  title-block-author-plural: Auteurs
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/2/">
+---
+::: {.essai-bandeau}
+**Essai 2. Document de travail, non évalué par les pairs.** Codes JEL : O13 ; Q41 ; D12 ; I31 ; C31. Version française traduite de l'original anglais, relue et approuvée. En cas d'écart, la [version anglaise](en.qmd) fait foi. [Tous les essais](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+L'accès universel à une énergie abordable, fiable et moderne, inscrit dans l'Objectif de développement durable 7 (ODD 7), est au cœur du bien-être des ménages et de la transformation structurelle des économies en développement (Bayale & Tchagnao, 2021 ; Strmota & Ivanda, 2022). L'électrification accroît la productivité agricole et non agricole, favorise la diversification économique et réduit la dépendance à l'égard de sources d'énergie traditionnelles inefficaces (Nguyen & Su, 2021 ; Trotter, 2016). À l'échelle du ménage, une électricité fiable soutient aussi le développement du capital humain, la santé, l'éducation, l'égalité entre les sexes et l'inclusion sociale (Acheampong et al., 2024 ; Winther et al., 2017 ; Zhao & Wu, 2024).
+
+Malgré ces avantages, l'accès à l'électricité reste profondément inégal dans le monde. Environ 750 millions de personnes étaient privées d'électricité en 2022, dont plus de 80 % en Afrique subsaharienne (Agence internationale de l'énergie \[IEA\], 2024). Alors que les taux d'électrification approchent 98 % dans la plupart des régions en développement, l'Afrique subsaharienne n'atteignait que 51 % de couverture en 2022 (World Bank, 2024). Entre 2010 et 2022, la population non électrifiée de la région est passée de 566,1 millions à 571,1 millions, ce qui a porté sa part du déficit mondial de 49,6 % à 83,3 % (IEA, IRENA, UNSD, World Bank, & WHO, 2024). Sans accélération, près de 660 millions de personnes pourraient rester sans électricité en 2030 (World Health Organization \[WHO\], 2023).
+
+Au-delà des taux de raccordement, une question importante concerne la façon dont l'électrification remodèle les dépenses des ménages. Si les premières études quasi expérimentales ont documenté des effets importants sur l'emploi, la productivité et la création de revenus (Dinkelman, 2011 ; Khandker et al., 2013), des expériences plus récentes en Afrique subsaharienne font état d'effets relativement modestes à court terme sur les dépenses (Lee et al., 2020 ; Lenz et al., 2017 ; Peters & Sievert, 2016). Cet écart apparent souligne l'importance de distinguer le raccordement nominal au réseau de la qualité effective des services électriques, notamment la capacité, la durée, la fiabilité et l'accès à des technologies hors réseau complémentaires (Bhatia & Angelou, 2015 ; Blimpo & Cosgrove-Davies, 2019).
+
+Les mécanismes reliant l'électricité aux dépenses alimentaires et non alimentaires des ménages peuvent se comprendre dans le cadre de production domestique de Becker (1965), où les ménages combinent des biens marchands et du temps domestique pour produire de l'utilité. L'électrification agit par deux canaux principaux. Premièrement, un *effet de substitution énergétique* apparaît lorsque l'électricité remplace des combustibles et des technologies d'éclairage traditionnels coûteux, ce qui libère des ressources pour la diversification alimentaire, les soins de santé, l'éducation et l'accumulation d'actifs. Deuxièmement, un *effet endogène de réallocation du temps* se produit lorsque l'éclairage et les appareils électriques accroissent la productivité domestique, ce qui libère du temps pour l'emploi rémunéré et d'autres activités génératrices de revenus et accroît ainsi le pouvoir d'achat du ménage.
+
+Les réactions de consommation peuvent aussi refléter la comparaison sociale et des préférences comportementales. Selon l'hypothèse du revenu relatif de Duesenberry (1949), les choix de consommation dépendent en partie des normes sociales en vigueur et du niveau de vie du groupe de référence. L'exposition à la télévision, aux médias numériques et à internet que permet l'électricité peut donc remodeler les aspirations et accroître la demande de biens de meilleure qualité ou non essentiels. De même, la théorie de la consommation ostentatoire de Veblen (1899) suggère que les ménages peuvent privilégier des biens durables modernes visibles pour signaler leur statut social.
+
+Identifier empiriquement ces réactions de dépense est difficile parce que les affectations alimentaires et non alimentaires sont soumises ensemble au budget du ménage, alors que les modèles à une seule variable négligent leur dépendance structurelle (Lenz et al., 2017 ; Van de Walle et al., 2020). L'inférence causale est encore compliquée par l'autosélection des ménages dans l'accès à l'électricité, par l'implantation potentiellement stratégique des infrastructures par les sociétés d'électricité et par des chocs macroéconomiques localisés (Ackom et al., 2020 ; Bridge et al., 2016).
+
+Le Burkina Faso est un terrain particulièrement pertinent pour étudier ces questions. L'électrification nationale y reste limitée, à un taux estimé de 21,44 %, avec d'importantes disparités spatiales : l'accès atteint 67,4 % en milieu urbain, contre environ 2 % en milieu rural (African Development Bank \[AfDB\], 2024 ; Ouaro, 2020). Ces inégalités reflètent des investissements d'infrastructure historiquement favorables aux villes, des contraintes budgétaires, l'insécurité régionale et une croissance démographique de 3,1 % (INSD, 2022). Les ménages consacrent en moyenne 54 % de leurs ressources à l'alimentation, tandis que les ménages électrifiés et urbains consacrent des parts relativement plus grandes à la consommation non alimentaire (INSD, 2021 ; Blimpo & Cosgrove-Davies, 2019 ; Lee et al., 2020). Les données localisées sur ces relations restent néanmoins limitées et méthodologiquement fragmentées (Barry et al., 2023).
+
+À partir de données nationales représentatives des éditions 2018 et 2021 de l'*Enquête harmonisée sur les conditions de vie des ménages* (EHCVM), qui couvrent 14 186 ménages de 1 185 zones de dénombrement, cette étude pose donc la question suivante : *comment des configurations distinctes de service électrique influent-elles sur la structure conjointe des dépenses alimentaires et non alimentaires des ménages au Burkina Faso, et comment ces effets varient-ils entre milieux urbain et rural ?*
+
+L'étude apporte cinq contributions. *Premièrement*, elle dépasse la distinction binaire entre raccordés et non raccordés en construisant six configurations de service électrique mutuellement exclusives à partir du raccordement au réseau, de l'usage régulier du réseau et de l'utilisation de technologies hors réseau. Ce cadre distingue les kits solaires et groupes électrogènes hors réseau d'un accès fiable au réseau et repère les ménages qui utilisent des technologies hors réseau pour compenser les coupures, en réponse aux appels à prêter davantage attention à la qualité et à la fiabilité du service (Bridge et al., 2016 ; Ackom et al., 2020). *Deuxièmement*, elle emploie des modèles à copule bivariée semi-paramétriques à marges log-normales pour estimer conjointement les dépenses alimentaires et non alimentaires et retrouver leur dépendance résiduelle latente sous une contrainte budgétaire commune (Marra & Radice, 2017 ; Deaton et Zaidi, 2002 ; Jalan et Ravallion, 1997 ; Niankara, 2023). *Troisièmement*, elle teste formellement la *prédiction de composition d'Engel* selon laquelle l'accès à l'électricité accroît proportionnellement plus les dépenses non alimentaires que les dépenses alimentaires. En établissant la covariance entre équations des écarts de dépense estimés, l'analyse évite l'hypothèse d'indépendance invalide qu'impliquent des comparaisons séparées à une équation. Les corrélations estimées entre les écarts vont de 0,33 à 0,72 sur les rééchantillonnages, ce qui implique qu'ignorer leur dépendance peut surestimer l'erreur-type de leur différence d'un facteur pouvant atteindre 1,9. *Quatrièmement*, l'étude traite l'affectation non aléatoire de l'électricité par un appariement par score de propension avec un caliper étroit, l'équilibrage par entropie, l'estimation doublement robuste, les bornes de stabilité des coefficients d'Oster (2019) et les bornes de Rosenbaum (2002), tout en présentant des diagnostics de support commun et de déséquilibre résiduel. *Enfin*, elle tient compte des chocs naturels localisés, dont les sécheresses et les inondations, qui affectent à la fois le pouvoir d'achat et l'autoproduction agricole dans les économies sahéliennes.
+
+Sous réserve du cadre de sélection, les estimations étant interprétées comme des bornes supérieures robustes lorsqu'une sélection positive subsiste, trois résultats principaux se dégagent. *Premièrement*, les écarts de dépense non alimentaire sont environ deux fois ceux de l'alimentation dans les configurations de service électrique exploitables, ce qui appuie la prédiction de composition d'Engel. *Deuxièmement*, l'accès régulier au réseau engendre des écarts de dépense nettement plus grands que le hors-réseau seul. *Troisièmement*, l'écart non alimentaire le plus grand se trouve chez les ménages qui combinent un accès irrégulier au réseau et un secours solaire ou par groupe électrogène, ce qui met en évidence le poids économique d'une fourniture peu fiable et d'un autoapprovisionnement coûteux (Chakravorty et al., 2014 ; Steinbuks & Foster, 2010). Enfin, des interactions structurelles estimées directement ne fournissent aucune preuve empirique que ces écarts de dépense soient systématiquement plus faibles en milieu rural.
+
+Le reste de l'article est organisé comme suit. La section 2 passe en revue la littérature sur l'électrification et le bien-être, la fiabilité et l'autoproduction, et la modélisation jointe des dépenses. La section 3 élabore le cadre de production domestique et ses prédictions testables, la section 4 présente les données et la construction des configurations, et la section 5 la stratégie empirique. La section 6 expose les résultats, la section 7 examine les mécanismes et les limites, et la section 8 conclut par les implications de politique publique.
+
+## 2. Revue de la littérature {#s-2}
+
+### 2.1 Du raccordement au service {#s-2-1}
+
+La première génération d'études sur l'électrification a établi que l'accès au réseau peut modifier des situations réelles. Dinkelman (2011) exploite la pente du terrain dans le déploiement sud-africain pour identifier de grands gains d'emploi féminin ; Khandker et al. (2013) trouvent des gains de bien-être au Viet Nam ; van de Walle et al. (2017) documentent des gains à long terme dans l'Inde rurale. La seconde génération, fondée sur des variations aléatoires et quasi aléatoires en Afrique subsaharienne, fait état d'effets bien plus faibles. Ainsi, Lee et al. (2020) ne trouvent aucun gain détectable de consommation ou d'actifs à moyen terme du fait de raccordements subventionnés dans le Kenya rural, tandis que Lenz et al. (2017) trouvent que les ménages rwandais gagnent principalement en éclairage et en emploi du temps. D'autres études sur le solaire hors réseau élémentaire trouvent des améliorations de l'éclairage et des économies modestes, avec des effets limités sur le revenu (Grimm et al., 2017 ; Aklin et al., 2017).
+
+La conciliation qui se dessine est que le raccordement est un mauvais indicateur du service. En effet, Peters et Sievert (2016) soutiennent que les réactions de consommation dépendent de l'usage productif de l'électricité, et que la contrainte déterminante est l'émergence d'une activité à domicile (couture, soudure, réfrigération pour la revente, recharge de téléphones, par exemple) plutôt que le raccordement lui-même. De même, Blimpo et Cosgrove-Davies (2019) développent systématiquement l'argument des facteurs complémentaires pour l'Afrique subsaharienne, tandis que Blimpo et al. (2020) quantifient le côté de la demande et montrent que le niveau et la régularité du revenu, la qualité du logement et les infrastructures communautaires expliquent plus des deux cinquièmes du déficit d'accès de la région. Le pendant du côté de la mesure est le cadre multiniveau (*Multi-Tier Framework*), qui remplace le binaire par un indice gradué portant sur la capacité, la durée, la fiabilité, la qualité, l'abordabilité, la légalité et la santé (Bhatia & Angelou, 2015). À cet égard, Chakravorty et al. (2014) fournissent la justification empirique directe d'une gradation dans l'Inde rurale, où les gains de l'électrification croissent avec les heures de fourniture et non avec le statut de raccordement.
+
+Cette littérature établit la valeur des attributs du service, mais elle tarde davantage à fournir des mesures au niveau du ménage qui les séparent, et plus encore en Afrique de l'Ouest, où les instruments d'enquête distinguent rarement un raccordement de son usage régulier ou d'un substitut hors réseau. C'est cette lacune de mesure que comble la taxonomie de cet article.
+
+### 2.2 Fiabilité, autoproduction et dépenses défensives {#s-2-2}
+
+Là où la fourniture est peu fiable, les agents qui en ont les moyens paient pour la contourner, et la dépense que cela engendre est un coût et non un avantage. Les données au niveau des entreprises sont bien développées ; par exemple, Steinbuks et Foster (2010) modélisent les cas où les entreprises africaines choisissent l'autoproduction, tandis qu'Alby et al. (2013) documentent la façon dont l'activité sous contrainte électrique façonne le comportement et l'entrée des entreprises. Les données au niveau des ménages sont plus minces mais vont dans le même sens et sont plus directement pertinentes ici. Ainsi, à partir de données éthiopiennes et d'un score de propension généralisé, Meles (2020) estime que les dépenses défensives des ménages urbains contre les coupures atteignent quelque 14,8 millions de dollars US par mois, avec 6,2 millions de dollars US supplémentaires de consentement à payer déclaré pour une meilleure fourniture, et conclut que le raccordement ne suffit pas sans la fiabilité. De même, Oseni (2017) trouve que les ménages nigérians disposant d'une autoproduction sont prêts à payer *plus* pour un service fiable que les ménages qui n'en ont pas, et que leurs évaluations suivent le coût du carburant de l'autoproduction.
+
+Deux implications en découlent pour le présent article. La première est que les ménages qui s'auto-assurent devraient présenter une signature de dépense distincte à la fois des ménages non raccordés et des ménages raccordés de façon fiable, concentrée dans la composante du budget qui contient l'énergie et l'équipement. La seconde est que cette signature est ambiguë en termes de bien-être : une dépense mesurée plus élevée chez ces ménages reflète une perte sèche due au manque de fiabilité au moins autant qu'un gain d'accès. Séparer les deux exige des données de dépense désagrégées en dessous de l'agrégat non alimentaire, que peu d'enquêtes auprès des ménages de la région fournissent.
+
+### 2.3 Ce que l'électricité fait à la marge alimentaire : trois prédictions concurrentes {#s-2-3}
+
+L'effet de l'électrification sur les dépenses *alimentaires* est théoriquement ambigu, parce qu'un pouvoir d'achat accru et une consommation alimentaire plus efficace peuvent agir en même temps. Selon la *prédiction de revenu*, l'électrification accroît les dépenses alimentaires par des économies sur les sources d'énergie traditionnelles, par de nouvelles possibilités de revenus et par une meilleure conservation des aliments. Des données du Sénégal rural appuient ce canal : les ménages raccordés au réseau présentent des dépenses alimentaires et non alimentaires plus élevées, bien que la réaction correspondante au solaire hors réseau soit concentrée sur la consommation non alimentaire (Magbondé et al., 2024). Plus largement, Candelise et al. (2021) distinguent les effets immédiats de l'accès à l'énergie sur la disponibilité et l'utilisation des aliments des effets passant par le revenu, et trouvent que les premiers expliquent la plus grande partie de la relation estimée entre l'accès à l'électricité et la sécurité alimentaire. Des données récentes sur l'électrification rurale au Togo (Akakpo, 2025), ainsi qu'en Zambie, au Malawi et en Ouganda (Most et al., 2025), relient de même l'électrification à une hausse des dépenses de consommation des ménages et à la sécurité alimentaire.
+
+Selon la *prédiction d'efficacité*, concurrente, l'électrification peut améliorer la consommation alimentaire sans accroître la dépense. Un meilleur stockage peut faciliter les achats en gros, réduire la fréquence des achats et améliorer l'utilisation des denrées périssables. Des données du Sri Lanka indiquent que les ménages à faible revenu raccordés à l'électricité peuvent dépenser moins en alimentation que des ménages comparables sans électricité, ce qui est compatible avec des économies d'échelle dans la consommation alimentaire (Jayasinghe, 2024). Des données au niveau des ménages au Ghana désignent aussi l'amélioration du stockage comme un moyen possible de réduire les dépenses et le gaspillage alimentaires, bien que l'abordabilité et le coût de fonctionnement de la réfrigération restent des contraintes importantes (Afriyie et al., 2023). Il est important de noter que la réfrigération ne garantit pas de gains d'efficacité : des données de la Chine rurale suggèrent que l'usage du réfrigérateur peut accroître le gaspillage alimentaire des ménages lorsqu'un stockage plus grand encourage une accumulation excessive (Zhao et al., 2025). La prédiction d'efficacité dépend donc de l'usage effectif des appareils, du comportement d'achat des ménages et des coûts de l'électricité et du stockage.
+
+Enfin, la *prédiction de transition contrainte* implique un ajustement limité des dépenses lorsque l'accès à l'énergie moderne ne se traduit pas par une substitution effective ou par un usage productif des appareils. Le modèle de l'échelle énergétique est contesté de longue date par des données montrant un cumul des combustibles plutôt qu'un basculement complet (Masera et al., 2000 ; van der Kroon et al., 2013). Des études ultérieures confirment la persistance de l'usage de plusieurs combustibles et les obstacles comportementaux à l'abandon des sources d'énergie traditionnelles (Shankar et al., 2020 ; Perros et al., 2022). La possession d'appareils et la capacité du service conditionnent en outre la réalisation des gains de revenu ou d'efficacité.
+
+Ces mécanismes impliquent des profils empiriques distincts selon les configurations de service électrique : un écart alimentaire positif qui croît avec l'intensité du service appuie la prédiction de revenu ; un écart alimentaire nul ou négatif accompagné d'une dépense non alimentaire accrue est compatible avec la prédiction d'efficacité ; et des variations négligeables sur les deux marges sont compatibles avec une transition contrainte. Départager ces explications exige une estimation jointe et une comparaison formelle des réactions des dépenses alimentaires et non alimentaires (voir la section 6.3), et non des évaluations séparées à une équation.
+
+### 2.4 Modélisation jointe des composantes du budget {#s-2-4}
+
+Les composantes de la consommation sont choisies simultanément sous une contrainte budgétaire commune ; leurs déterminants non observés sont donc liés et leurs distributions conditionnelles ne sont pas indépendantes (Deaton, 1997 ; Deaton & Zaidi, 2002). La régression par copule en tient compte en séparant la spécification de chaque distribution marginale de celle de la dépendance entre elles, selon le théorème de Sklar (Trivedi & Zimmer, 2007). Marra et Radice (2017) étendent l'approche aux modèles additifs à copule bivariée pour la position, l'échelle et la forme, ce qui permet des splines pénalisées dans chaque marge en même temps qu'un paramètre d'association explicite ; Niankara (2023) s'appuie sur ce dernier cadre pour étudier les dépenses de consommation alimentaire et non alimentaire des ménages comme des processus spatialement interdépendants au sein de l'Union économique et monétaire ouest-africaine, au moyen d'une modélisation par copule gaussienne bivariée de données recueillies auprès de 59 318 ménages dans huit pays. Cette recherche révèle une hétérogénéité spatiale significative des profils de consommation, sans signe de convergence en coupe transversale entre les membres de l'UEMOA. De même, Velásquez-Giraldo et al. (2018) démontrent les gains dans un cadre appliqué de demande, en montrant que modéliser la forme des distributions de parts budgétaires par une copule améliore l'ajustement par rapport à l'estimation classique de systèmes de demande.
+
+Pour la présente étude, la copule apporte trois choses qu'un système d'équations séparées n'apporte pas. Elle estime les écarts liés à l'électricité pour les deux composantes au sein d'une même vraisemblance. Elle retrouve la dépendance résiduelle entre elles, qui renseigne sur des déterminants communs non observés tels que le revenu permanent. L'article exploite cette propriété, car elle rend disponible la covariance entre équations des deux écarts, de sorte qu'une affirmation sur leur ampleur *relative* devient testable et non simplement énonçable. La forme semi-paramétrique compte pour une seconde raison : l'association entre l'accès à l'électricité et la dépense varie vraisemblablement avec la position du ménage dans le cycle de vie et avec la localisation, et les splines pénalisées tiennent compte de ces gradients sans imposer de forme fonctionnelle.
+
+### 2.5 Position de cet article {#s-2-5}
+
+Par rapport à la littérature existante, l'article opère trois déplacements. Face aux protocoles raccordement contre absence de raccordement de Dinkelman (2011), Khandker et al. (2013) et Lee et al. (2020), nous estimons sur une taxonomie de service à six états qui repère séparément les ménages qui s'auto-assurent, ce qui donne à l'argument de l'accès gradué de Bhatia et Angelou (2015) et de Chakravorty et al. (2014) un pendant empirique au niveau du ménage en Afrique de l'Ouest. Face à la littérature sur la fiabilité centrée sur les entreprises de Steinbuks et Foster (2010) et d'Alby et al. (2013), et aux côtés des études sur les ménages de Meles (2020) et d'Oseni (2017), nous identifions la signature de dépense de l'auto-assurance dans un échantillon national représentatif et montrons que sa *composition*, et pas seulement son niveau, diffère de celle des ménages raccordés de façon fiable. Et face aux protocoles d'Engel à une équation qui dominent la littérature sur le bien-être, nous estimons les deux marges conjointement et testons formellement la prédiction de composition, au moyen d'une covariance entre équations que l'estimation séparée ne peut pas fournir.
+
+## 3. Cadre conceptuel {#s-3}
+
+The framework is a household-production model in the sense of Becker (1965), augmented in two ways: an energy service of variable quality enters the production technology as a productivity shifter, and the household's capacity to obtain that service is itself the outcome of a capability-conversion process in the sense of Sen (1999). The first augmentation generates the composition prediction that the econometrics tests; the second determines the functional form of the empirical index. We set out the model in enough detail to make both links explicit, because the specification in Section 5 is not a free choice but a consequence of this structure.
+
+### 3.1 Production domestique avec un service énergétique {#s-3-1}
+
+Un ménage $h$ tire de l'utilité de la consommation marchande et de biens produits à domicile. Partageons la consommation marchande entre alimentaire et non alimentaire,
+
+$$C_{h} = \left( C_{h,\text{alim.}},\, C_{h,\text{non alim.}} \right)' \in \mathbb{R}_{+}^{2},\tag{1}$$
+
+et notons $F_{h} \in \mathbb{R}_{+}^{M}$ l'ensemble des fonctionnements que le ménage réalise, dont être nourri, être en bonne santé et pouvoir étudier après la tombée de la nuit. L'utilité est
+
+$$U_{h} = U\left( C_{h},F_{h} \right),\tag{2}$$
+
+supposée continue, deux fois continûment différentiable, strictement croissante en ses deux arguments et quasi concave, de sorte que les conditions du premier ordre ci-dessous caractérisent un maximum et que la correspondance de demande est univoque. Les fonctionnements réalisés par le ménage sont produits et non achetés :
+
+$$F_{h} = \phi\left( G_{h},T_{h},S_{h} \right),\tag{3}$$
+
+où $G_{h}$ est un vecteur d'intrants marchands, $T_{h}$ le temps consacré à la production domestique et $S_{h}$ un indice du service électrique dont dispose le ménage. La technologie associée $\phi$ est croissante et concave en $\left( G_{h},T_{h} \right)$ et croissante en $S_{h}$ :
+
+$$\frac{\partial\phi}{\partial G_{h}} > 0,\quad\frac{\partial\phi}{\partial T_{h}} > 0,\quad\frac{\partial\phi}{\partial S_{h}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{h}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{h}^{2}} < 0.\tag{4}$$
+
+Le contenu substantiel du cadre n'est pas la troisième inégalité de (4) mais une dérivée croisée :
+
+$$\frac{\partial^{2}\phi}{\partial T_{h}\,\partial S_{h}} > 0.\tag{5}$$
+
+L'électricité accroît la *productivité marginale du temps* dans la production domestique. Une heure de cuisine, d'étude ou de petite transformation rapporte davantage avec la lumière et l'énergie que sans. La condition (5) est ce qui distingue un service public d'un bien de consommation ordinaire dans ce modèle, et c'est l'hypothèse dont découle la prédiction de composition de l'article.
+
+### 3.2 Le problème d'optimisation et ses conditions du premier ordre {#s-3-2}
+
+Le temps est réparti entre travail marchand $T_{h}^{m}$, production domestique $T_{h}$ et loisir $T_{h}^{\mathcal{l}}$ à partir d'une dotation $\bar{T}$ :
+
+$$T_{h}^{m} + T_{h} + T_{h}^{\mathcal{l}} = \bar{T}.\tag{6}$$
+
+Avec un salaire $w_{h}$, un revenu non salarial $N_{h}$, des prix à la consommation $p$, des prix d'intrants $q$ et un coût monétaire d'accès au service $\pi\left( S_{h} \right)$ comprenant les frais de raccordement, les tarifs et l'équipement, le budget monétaire est $p'C_{h} + q'G_{h} + \pi\left( S_{h} \right) = w_{h}T_{h}^{m} + N_{h}$. En remplaçant $T_{h}^{m}$ d'après (6), on obtient la contrainte de revenu total :
+
+$$p'C_{h} + q'G_{h} + w_{h}T_{h} + w_{h}T_{h}^{\mathcal{l}} + \pi\left( S_{h} \right) = \underset{M_{h}}{\underbrace{w_{h}\bar{T} + N_{h}}}.\tag{7}$$
+
+L'équation (7) est ce qui convertit un gain de temps en un avantage monétaire : le temps de production domestique est évalué à son coût d'opportunité $w_{h}$, de sorte que toute technologie qui économise $T_{h}$ libère du revenu total. Étant donné la configuration $S_{h}$, le ménage résout
+
+$$\max_{C_{h},\, G_{h},\, T_{h},\, T_{h}^{\mathcal{l}}}\mspace{6mu} U\left( C_{h},\,\phi\left( G_{h},T_{h},S_{h} \right) \right)\quad\text{sous la contrainte }(7),\tag{8}$$
+
+avec un multiplicateur $\lambda_{h}$ sur la contrainte. Les conditions intérieures du premier ordre sont
+
+$$\frac{\partial U}{\partial C_{h}} = \lambda_{h}\, p,\quad\quad\frac{\partial U}{\partial F_{h}} \cdot \frac{\partial\phi}{\partial G_{h}} = \lambda_{h}\, q,\quad\quad\frac{\partial U}{\partial F_{h}} \cdot \frac{\partial\phi}{\partial T_{h}} = \lambda_{h}\, w_{h}.\tag{9}$$
+
+Diviser la deuxième condition par la troisième élimine à la fois l'utilité marginale des fonctionnements et le multiplicateur et donne le taux marginal de substitution technique de la production domestique, $\left( \partial\phi/\partial G_{h} \right)/\left( \partial\phi/\partial T_{h} \right) = q/w_{h}$. Diviser la première par la troisième donne l'arbitrage entre consommation achetée et fonctionnements produits :
+
+$$\frac{\partial U/\partial C_{h}}{\partial U/\partial F_{h}} = \frac{p}{w_{h}}\left( \frac{\partial\phi}{\partial T_{h}} \right)^{- 1}.\tag{10}$$
+
+L'équation (10) est le pivot de l'argument. À l'optimum, le ménage égalise l'utilité marginale d'un franc dépensé sur le marché et celle de l'équivalent d'un franc de temps investi dans la production domestique. D'après (5), une amélioration du service accroît $\partial\phi/\partial T_{h}$ et *abaisse* donc le membre de droite de (10) pour l'affectation antérieure. Le ménage réoptimise, et le sens de la réaffectation est ce que mesure la section 6.
+
+### 3.3 La valeur de l'accès et le résultat de l'enveloppe {#s-3-3}
+
+Soit $\left( C_{h}^{*}\left( S_{h} \right),\, G_{h}^{*}\left( S_{h} \right),\, T_{h}^{*}\left( S_{h} \right) \right)$ la solution de (8) ; définissons l'utilité indirecte conditionnelle
+
+$$\mathcal{V}_{h}\left( S_{h} \right) \equiv U\left( C_{h}^{*}\left( S_{h} \right),\,\phi\left( G_{h}^{*}\left( S_{h} \right),T_{h}^{*}\left( S_{h} \right),S_{h} \right) \right).\tag{11}$$
+
+D'après le théorème de l'enveloppe, les variations induites des choix optimisés n'apportent rien à la marge, de sorte que
+
+$$\frac{\partial\mathcal{V}_{h}}{\partial S_{h}} = \lambda_{h}\left\lbrack \underset{MB_{h}}{\underbrace{\frac{1}{\lambda_{h}}\frac{\partial U}{\partial F_{h}}\frac{\partial\phi}{\partial S_{h}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{h}}{\underbrace{\frac{\partial\pi}{\partial S_{h}}}} \right\rbrack.\tag{12}$$
+
+Le premier terme entre crochets est le consentement marginal du ménage à payer pour la qualité du service, monétisé en divisant par l'utilité marginale du revenu ; le second est le coût monétaire marginal. Comme $\lambda_{h} > 0$, le bien-être augmente avec l'accès dès que l'avantage marginal dépasse le coût marginal. Définissons implicitement le consentement à payer $B_{h}$ par $\mathcal{V}\left( \cdot \,,M_{h} - B_{h};\, S = 1 \right)\mathcal{= V}\left( \cdot \,,M_{h};\, S = 0 \right)$ ; il existe et il est unique parce que $\mathcal{V}$ est continue et strictement croissante en le revenu. Le ménage adopte la configuration si et seulement si $B_{h} \geq \pi_{h}$, de sorte que le bénéfice net latent $S_{h}^{*} \equiv B_{h} - \pi_{h}$ détermine la configuration observée (McFadden, 1973). Trois implications comptent pour l'économétrie.
+
+*La configuration est choisie et non assignée.* $S_{h}^{*}$ dépend des mêmes ressources que celles qui déterminent la consommation, de sorte que le régresseur d'intérêt est corrélé avec l'erreur de toute équation de consommation. C'est le fondement formel des sections 5.8 et 5.9 et la raison pour laquelle nous ne présentons pas nos estimations comme causales sans bornes.
+
+*L'accès est contraint par la faisabilité autant que par le prix.* Si le réseau n'atteint pas la localité, aucune valeur de $B_{h}$ ne procure un raccordement. Formellement, $S_{h} \in \mathcal{A}_{h}$, où $\mathcal{A}_{h}$ est l'ensemble disponible localement, et $\mathcal{A}_{h}$ varie avec la région d'une façon qui n'est pas un choix du ménage. C'est pourquoi la région entre dans la spécification empirique comme un effet non contraint et pourquoi un appariement exact sur la région est imposé à la section 5.8.
+
+*Le bien-être peut rétroagir sur les déterminants de l'accès.* Avec le temps, les ménages dont l'électrification a amélioré la situation acquièrent les ressources qui rendent abordable une meilleure configuration. En coupe transversale, cette boucle ne peut pas être rompue par les seules variables de contrôle ; c'est pourquoi l'analyse de sensibilité de la section 5.9 est présentée comme une partie du résultat et non comme une annexe de robustesse.
+
+### 3.4 Pourquoi l'électricité réaffecte le budget : les deux canaux {#s-3-4}
+
+La condition (5) engendre deux effets distincts, et les distinguer précise ce que les estimations peuvent et ne peuvent pas montrer.
+
+*L'effet de libération du temps* agit sur le niveau de la dépense. Comme l'électricité accroît la productivité du temps de production domestique, un vecteur donné de fonctionnements $F_{h}$ devient réalisable avec moins de $T_{h}$. D'après (7), le temps libéré peut être vendu à $w_{h}$, ce qui accroît le revenu total $M_{h}$ et donc la dépense sur les *deux* marges. Si les préférences sont telles que l'élasticité-revenu du non-alimentaire dépasse celle de l'alimentation (c'est la loi d'Engel), la réaction proportionnelle du non-alimentaire dépasse celle de l'alimentation, même si le canal est commun aux deux.
+
+*L'effet de complémentarité* agit sur la composition. L'électricité rend productifs certains biens marchands auparavant inutiles : la réfrigération rend possibles les achats alimentaires en gros, l'éclairage rend possible l'activité du soir, un téléphone chargé donne accès à l'information sur les marchés. Cela déplace la composition de $G_{h}$ vers des biens complémentaires de l'électricité, qui sont surtout non alimentaires. L'effet accroît directement la demande dérivée de ces biens, indépendamment de tout gain de revenu.
+
+Un troisième mécanisme est un coût et non un avantage. Là où la fourniture est peu fiable, un ménage qui en a les moyens ajoute une source de secours, ce qui accroît $\pi\left( S_{h} \right)$ dans (7) et apparaît comme une dépense d'énergie à l'intérieur de l'agrégat non alimentaire. Ce coût d'adaptation est une perte sèche par rapport à un service fiable, et pourtant il entre dans la dépense non alimentaire mesurée avec un signe positif --- un point sur lequel nous revenons à la section 7, parce que c'est la limite la plus importante de ce que des données de dépense peuvent établir ici.
+
+Deux mécanismes issus de la littérature sur la consommation portent sur la composition et engendrent une prédiction que les seuls canaux de Becker n'engendrent pas. Selon l'explication par le revenu relatif (Duesenberry, 1949), la consommation se fixe par rapport au niveau d'un groupe de référence, de sorte que des ménages nouvellement électrifiés peuvent imiter les profils de consommation de ménages déjà électrifiés. Ce canal agit en particulier sur des biens visibles, durables et non alimentaires, et implique un effet de cliquet. Selon l'explication par le cycle de vie (Modigliani & Brumberg, 1954), un raccordement est en partie un investissement qui ouvre des possibilités de gains futurs, ce qui déplace la dépense courante vers la marge durable et non alimentaire. Les deux impliquent que la réaction non alimentaire dépasse la réaction alimentaire pour des raisons autres que la loi d'Engel, et aucune n'est identifiée séparément dans nos données.
+
+### 3.5 Conversion des capabilités et forme de l'indice empirique {#s-3-5}
+
+Le consentement à payer $B_{h}$ est une fonction croissante des capabilités $K_{h}$ du ménage (les possibilités réelles dont il dispose) et une fonction décroissante des contraintes qui pèsent sur lui. Les capabilités sont elles-mêmes produites à partir de ressources observables $X_{h}$ (revenu, instruction, composition) et de facteurs de conversion $V_{h}$ (âge, handicap, normes de genre, infrastructure locale), comme chez Sen (1999). En spécifiant la technologie de conversion avec des élasticités constantes,
+
+$$K_{h} = A\prod_{k = 1}^{K}\left( X_{h,k} \right)^{\alpha_{k}}\prod_{m = 1}^{P}\left( V_{h,m} \right)^{\gamma_{m}}\quad \Rightarrow \quad\ln K_{h} = lnA + \sum_{k = 1}^{K}\alpha_{k}\ln X_{h,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{h,m}.\tag{13}$$
+
+L'équation (13) est la justification formelle de l'indice linéaire $\mathbf{x}_{i}'\mathbf{\beta}$ qui apparaît dans la spécification empirique : la log-capabilité est linéaire dans les logarithmes des ressources et des facteurs de conversion. Elle nous dit aussi précisément où cette forme échoue. Lorsqu'un facteur de conversion est *catégoriel et non ordonné* (région, religion, branche d'activité), la restriction d'élasticité constante n'est pas simplement contraignante mais dépourvue de sens, puisqu'il n'existe pas de logarithme d'une région. Le traitement approprié remplace le terme correspondant par une fonction non contrainte de la catégorie. C'est la justification théorique des termes lisses à effets aléatoires de la section 5.2, et une partie de la spécification que la théorie exige réellement.
+
+### 3.6 Prédictions testables {#s-3-6}
+
+Le cadre donne quatre prédictions, que la section 6 examine dans l'ordre. Premièrement, l'écart lié à l'électricité est plus grand pour les dépenses non alimentaires que pour les dépenses alimentaires (***P1***). D'après la section 3.4, cela découle de la loi d'Engel agissant par le canal de libération du temps, renforcée par les canaux de complémentarité et de coût d'adaptation. Formellement, en notant $\delta_{F,c}$ et $\delta_{NF,c}$ les écarts logarithmiques de la configuration $c$, P1 est l'inégalité $\delta_{NF,c} > \delta_{F,c}$, un énoncé sur une *différence de coefficients* dont le test exige leur covariance. Deuxièmement, les écarts augmentent avec la qualité du service : pas d'électricité \< hors-réseau seul \< usage régulier du réseau (***P2***). Troisièmement, les configurations combinant un raccordement irrégulier au réseau et un secours présentent les plus grands écarts *non alimentaires*, ce qui reflète à la fois le canal du coût d'adaptation et la sélection de ménages à revenu plus élevé dans l'auto-assurance (***P3***). Quatrièmement, comme les déterminants non observés des deux composantes du budget comprennent le revenu permanent, les résidus des deux marges présentent une dépendance positive : $\theta > 0$ (***P4***).
+
+## 4. Données et mesure {#s-4}
+
+### 4.1 Données {#s-4-1}
+
+Nous utilisons l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM) du Burkina Faso, réalisée par l'INSD en 2018/19 et 2021/22 selon un plan stratifié à deux degrés et avec deux passages par édition. L'échantillon d'analyse empilé contient 14 186 ménages tirés de 1 185 zones de dénombrement (585 pour la première édition, 600 pour la deuxième). Aucune zone de dénombrement n'apparaît dans les deux éditions, qui sont donc des coupes transversales répétées indépendantes, empilées avec des effets fixes d'édition et de vague. Le poids de sondage est en moyenne de 446,94 (écart-type 420,08) et sa somme est de 6,340 millions de ménages ; pour l'estimation, il est ramené à une moyenne de un.
+
+Les agrégats de dépense suivent la méthodologie harmonisée de l'EHCVM (Deaton & Zaidi, 2002). La dépense alimentaire (*dali*) comprend les achats, l'autoproduction et les dons évalués aux prix locaux ; la dépense non alimentaire (*dnal*) comprend l'énergie, l'éducation, la santé, la communication, les biens durables (valeur d'usage) et d'autres postes. L'alimentation représente en moyenne 49,4 % de la dépense totale (pondérée).
+
+L'agrégat de bien-être *pcexp* de l'EHCVM représente la consommation réelle par tête, déflatée dans l'espace et dans le temps par l'INSD. Nous retrouvons le déflateur implicite par $\left( dtot/\text{taille du ménage} \right)/pcexp$ et l'appliquons aux deux composantes, de sorte qu'elles sont toutes deux exprimées à prix constants de 2018, comparables entre éditions et entre régions, et exprimées *par équivalent-adulte.* L'échantillon d'étude contient la taille du ménage mais pas la composition par âge et par sexe de ses membres ; il ne permet donc pas de construire une échelle d'équivalence démographique (OCDE, UEMOA ou calorique). Nous utilisons par conséquent l'échelle paramétrique de Deaton et Zaidi (2002), $\text{EA}_{i} = n_{i}^{\theta_{s}}$, avec $\theta_{s} = 0{,}75$ comme spécification principale, la valeur classique pour l'Afrique subsaharienne, et présentons $\theta_{s} = 0{,}5$ et $\theta_{s} = 1$ (par tête) comme analyse de sensibilité à la section 6.6. La taille moyenne des ménages est de 6,47 et le nombre moyen d'équivalents-adultes de 3,93. Le choix de $\theta_{s}$ est sans importance pour les deux grandes configurations, dont les écarts en pourcentage varient d'au plus 0,8 point de pourcentage entre les trois valeurs ; pour la configuration de secours, qui compte 149 ménages, l'écart non alimentaire varie de 5,3 points (de 142,6 % pour $\theta_{s} = 0{,}5$ à 137,3 % pour $\theta_{s} = 1$), ce qui reste largement à l'intérieur de son intervalle de confiance.
+
+Une décomposition que les données ne permettent pas doit être signalée d'emblée. Comme la dépense non alimentaire comprend la dépense d'énergie propre du ménage, une partie de l'écart non alimentaire est mécaniquement le coût du service électrique lui-même et non un gain de bien-être. Séparer les deux exige la dépense non alimentaire nette de l'énergie ; or notre échantillon d'étude ne contient que l'agrégat non alimentaire et non ses composantes. Nous ne pouvons donc pas présenter l'écart net de l'énergie, et nous le signalons comme un prolongement important à reprendre dans une étude future disposant de données de dépense désagrégées.
+
+### 4.2 Configurations de service électrique {#s-4-2}
+
+Nous construisons un code à trois chiffres *(a, u, o)* à partir de trois indicateurs binaires : *a* = raccordé au réseau de la SONABEL (*elec_ac*), *u* = usage régulier de l'électricité du réseau (*elec_ur*) et *o* = usage d'une source hors réseau, solaire ou groupe électrogène (*elec_ua*). C'est le codage utilisé pour construire la variable de configuration de l'échantillon d'étude, et nous le vérifions cellule par cellule au regard des trois indicateurs sous-jacents.
+
+Six des huit configurations logiquement possibles se rencontrent, et la raison en est instructive : *aucun ménage de l'enquête ne déclare à la fois un usage régulier du réseau et une source hors réseau* (0 sur 14 186). L'usage régulier du réseau et l'usage du hors-réseau s'excluent mutuellement dans cet instrument, ce qui indique que le questionnaire enregistre le mode *principal* d'utilisation de l'électricité du ménage et non un ensemble de sources simultanées. Deux conséquences en découlent. Les configurations 0_1_1 et 1_1_1 sont vides par construction et non par comportement. Et le groupe qui détient à la fois un raccordement au réseau et une capacité hors réseau ne peut apparaître que parmi les ménages *non* classés comme utilisateurs réguliers du réseau, ce qui est exactement la cellule 1_0_1. Cela détermine l'interprétation de cette cellule à la section 6.1 et constitue une limite de l'instrument et non des estimations.
+
+::: {.tbl-wrap}
+
+| Code (a, u, o) | Interprétation | Ménages (N) | Part (%) non pondérée | Part (%) pondérée |
+| :----- | :----- | -----: | -----: | -----: |
+| 0_0_0 | Pas d'électricité (référence) | 5 272 | 37,16 | 41,24 |
+| 0_0_1 | Hors-réseau seul (kit solaire ou groupe électrogène) | 5 226 | 36,84 | 37,73 |
+| 0_1_0 | Usage du réseau sans raccordement enregistré | 136 | 0,96 | 0,81 |
+| 1_0_0 | Raccordé, usage non régulier, sans secours | 15 | 0,11 | 0,08 |
+| 1_0_1 | Raccordé, usage non régulier, avec secours hors réseau | 149 | 1,05 | 0,75 |
+| 1_1_0 | Raccordé avec usage régulier (service fiable du réseau) | 3 388 | 23,88 | 19,40 |
+| 0_1_1 ; 1_1_1 | Vide par construction : usage régulier du réseau et usage hors réseau ne coexistent jamais | 0 | 0 | 0 |
+
+: **Tableau 1.** Configurations de service électrique
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186. Les trois petites cellules (0_1_0, 1_0_0, 1_0_1) sont présentées partout avec leurs effectifs, et la cellule 1_0_0, de 15 ménages, ne doit être lue qu'à titre descriptif.
+:::
+
+La catégorie de référence 0_0_0 désigne une dépendance totale à l'éclairage traditionnel (lampes à pétrole, bougies, piles), qui représente une exclusion énergétique sévère. Le groupe 0_1_0 utilise l'électricité du réseau sans raccordement enregistré, en général par un arrangement informel, partagé ou temporaire, précaire et non conforme aux normes de sécurité, ce qui limite à la fois la fiabilité et la capacité qu'il peut supporter. Le groupe 1_0_1 est officiellement raccordé mais n'est pas un utilisateur régulier et détient une capacité hors réseau, un profil compatible avec des interruptions fréquentes, une faible puissance disponible ou un service discontinu. Le groupe 1_1_0 a un accès complet, stable et conforme, la seule configuration qui permette un usage soutenu à la fois pour la consommation domestique et pour l'activité productive.
+
+::: {.tbl-wrap}
+
+| Code | N | Alimentaire par EA | Non alimentaire par EA | Total par EA | Part alimentaire (%) | Rural (%) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_0 | 5 272 | 219 747 | 183 379 | 403 126 | 53,8 | 87,8 |
+| 0_0_1 | 5 226 | 267 683 | 269 563 | 537 246 | 49,9 | 79,6 |
+| 0_1_0 | 136 | 278 452 | 306 893 | 585 345 | 47,8 | 41,7 |
+| 1_0_0 | 15 | 250 195 | 310 485 | 560 680 | 42,4 | 31,5 |
+| 1_0_1 | 149 | 412 264 | 697 389 | 1 109 654 | 39,5 | 19,3 |
+| 1_1_0 | 3 388 | 416 114 | 700 349 | 1 116 463 | 39,6 | 13,5 |
+
+: **Tableau 2.** Consommation réelle par équivalent-adulte selon la configuration électrique (moyennes pondérées, FCFA)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Équivalents-adultes = taille du ménage^0,75^. Valeurs réelles aux prix de 2018. La part alimentaire est la moyenne pondérée des rapports au niveau du ménage ; le rapport des moyennes pondérées est respectivement de 54,5, 49,8, 47,6, 44,6, 37,2 et 37,3, et les deux définitions diffèrent d'au plus 2,2 points (dans la cellule de 15 ménages) et de 0,7 point ou moins ailleurs.
+:::
+
+Le tableau 2 présente la dépense réelle moyenne par équivalent-adulte selon la configuration, ainsi que la part rurale de chaque groupe. Le gradient de la consommation totale est prononcé (403 126 FCFA pour 0_0_0 contre 1 116 463 pour 1_1_0) et suit presque exactement la part rurale (87,8 % contre 13,5 %), ce qui annonce le problème de support commun documenté à la section 6.5.
+
+### 4.3 Variables de contrôle {#s-4-3}
+
+Les variables de contrôle sont les caractéristiques du chef de ménage (sexe, âge, situation matrimoniale, instruction en trois catégories, alphabétisation, possession d'un diplôme, handicap, emploi sur 7 jours et sur 12 mois, et branche d'activité), la taille du ménage, la résidence rurale, la région, la religion, l'édition et la vague de l'enquête, et l'indicateur de choc naturel. Les variables catégorielles entrent sous forme de facteurs avec des catégories de référence explicites, et le sexe du chef de ménage entre sous la forme d'un indicateur explicite de femme chef de ménage et non du code numérique de l'enquête, ce qui supprime toute ambiguïté de signe.
+
+La taille du ménage est conservée comme variable de contrôle bien que la variable dépendante soit déjà normalisée par la taille du ménage à la puissance 0,75, parce que la normalisation impose une élasticité d'échelle unique alors que le gradient de taille résiduel est instructif ; son coefficient (−0,023 pour l'alimentation et −0,025 pour le non-alimentaire par membre supplémentaire) doit se lire comme l'écart des données par rapport à l'échelle imposée et non comme un paramètre de comportement.
+
+Tous les pourcentages descriptifs de cette sous-section sont pondérés par le poids de sondage normalisé. Les chefs de ménage sont à 86,0 % des hommes, d'un âge moyen de 46,1 ans, 72,0 % n'ont aucune instruction formelle, 38,2 % sont alphabétisés et 69,4 % des ménages sont ruraux. Des chocs naturels sont déclarés par 49,0 % des ménages, avec une différence modeste entre éditions (45,3 % en 2018, 52,6 % en 2021), de sorte que l'indicateur de choc n'est pas colinéaire avec l'indicatrice d'édition. La base de pondération compte pour plusieurs de ces chiffres : sans pondération, la part rurale est de 54,2 % et non de 69,4 %, et la part sans instruction formelle de 67,5 % et non de 72,0 %, ce qui est la conséquence attendue d'un plan qui surreprésente les strates urbaines.
+
+## 5. Stratégie empirique {#s-5}
+
+### 5.1 Le système de dépenses {#s-5-1}
+
+La section 3 fournit une relation de dépense sous forme réduite. Étant donné la configuration, la solution de (8) donne la consommation marchande optimale en fonction des prix, du revenu total et du service, et la statique comparative de la section 3.4 indique que la configuration entre dans les deux composantes avec un signe positif, et plus fortement dans la composante non alimentaire. En prenant les deux composantes de (1) comme variables d'intérêt,
+
+$$E_{m,i} = f_{m}\left( \text{Élec}_{i},\, H_{i},\, C_{i},\, S_{i},\,\text{Choc}_{i} \right),\quad\quad m \in \{ F,NF\},\tag{14}$$
+
+où $\text{Élec}_{i}$ est la configuration de service électrique, $H_{i}$ rassemble les caractéristiques du chef de ménage, $C_{i}$ est la taille du ménage, $S_{i}$ les facteurs de contexte et $\text{Choc}_{i}$ l'indicateur de choc naturel. Deux traits de (14) dictent l'estimateur. Les deux équations partagent une contrainte budgétaire et un ensemble de déterminants non observés ; elles doivent donc être estimées conjointement. Et l'argument de conversion de la section 3.5 indique que certaines variables de conditionnement entrent par un indice linéaire et que d'autres, les facteurs de conversion catégoriels non ordonnés, n'entrent pas ainsi. Un modèle à copule bivariée semi-paramétrique satisfait les deux.
+
+### 5.2 Spécification marginale : marges log-normales et splines pénalisées {#s-5-2}
+
+Notons $Y_{1i}$ et $Y_{2i}$ les dépenses réelles alimentaires et non alimentaires par équivalent-adulte. Chaque marge est une régression semi-paramétrique du logarithme de la dépense :
+
+$$\ln Y_{mi} = \beta_{m,0} + \sum_{c}^{}\delta_{mc}\,\mathbf{1}\left\lbrack E_{i} = c \right\rbrack + \mathbf{x}_{i}'\mathbf{\beta}_{m} + s_{m1}\left( \text{âge}_{i} \right) + \sum_{k}^{}r_{mk}\left( g_{ki} \right) + \varepsilon_{mi},\tag{15}$$
+
+pour $m = 1,2$, avec $\varepsilon_{mi} \mid \mathbf{x}_{i}\mathcal{\sim N}\left( 0,\sigma_{m}^{2} \right)$, $E_{i}$ la configuration avec 0_0_0 comme référence, $s_{m1}$ une spline pénalisée de type plaque mince en l'âge du chef de ménage, et les $r_{mk}$ des termes lisses à effets aléatoires pour la région, la religion et la branche d'activité. En notant $\mu_{mi}$ le membre de droite de (15) hors erreur, la distribution marginale qui en résulte est log-normale :
+
+$$Y_{mi} \mid \mathbf{x}_{i} \sim \text{LogNormal}\left( \mu_{mi},\,\sigma_{m}^{2} \right),\quad\quad F_{m}\left( y \mid \mathbf{x}_{i} \right) = \Phi\left( \frac{\ln y - \mu_{mi}}{\sigma_{m}} \right).\tag{16}$$
+
+Trois raisons justifient l'usage des logarithmes, chacune ayant une contrepartie formelle. Premièrement, la transformation stabilise la variance : si $Var(Y)\mathbb{\propto E}\lbrack Y\rbrack^{2}$, comme c'est typique des agrégats de dépense, alors $Var\left( \ln Y \right)$ est approximativement constante, ce qui est l'homoscédasticité que suppose la marge gaussienne. Deuxièmement, les coefficients deviennent des semi-élasticités. Troisièmement, c'est ce qui rend exacte et non approximative la représentation par copule gaussienne : avec des marges log-normales et une copule gaussienne, le modèle joint *est* une loi normale bivariée sur les logarithmes, et la vraisemblance ci-dessous est disponible sous forme fermée.
+
+Chaque terme lisse est représenté dans une base finie et sa rugosité est pénalisée. Pour un terme générique $s(z) = \sum_{b = 1}^{B}\gamma_{b}\mathcal{B}_{b}(z)\mathcal{= B}(z)'\mathbf{\gamma}$, la dimension $B$ de la base est choisie large et la flexibilité est contrôlée par une pénalité quadratique $\lambda\,\mathbf{\gamma}'\mathbf{P\gamma}$ avec $\mathbf{P}$ connue et semi-définie positive. Deux cas se présentent, qui correspondent exactement aux deux types de facteurs de conversion de la section 3.5.
+
+Pour l'argument *continu* (l'âge du chef de ménage), $\mathcal{B}_{b}$ sont des fonctions de base spline et $\mathbf{P} = \mathbf{D}_{2}'\mathbf{D}_{2}$, avec $\mathbf{D}_{2}$ la matrice des différences secondes, de sorte que $\mathbf{\gamma}'\mathbf{P\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2}$ pénalise la courbure (Eilers & Marx, 1996). Lorsque $\lambda \rightarrow \infty$, l'ajustement tend vers une droite ; lorsque $\lambda \rightarrow 0$, vers la spline non pénalisée.
+
+Pour les arguments *catégoriels non ordonnés* (région, religion, branche d'activité), $\mathcal{B}(z)$ est le vecteur indicateur de la catégorie et $\mathbf{P} = \mathbf{I}_{B}$, de sorte que la pénalité est $\lambda\sum_{b}^{}\gamma_{b}^{2}$. Cela revient formellement à traiter les effets de catégorie comme $\gamma_{b}\mathcal{\sim N}\left( 0,\sigma_{\gamma}^{2} \right)$ i.i.d. avec $\lambda = 1/\sigma_{\gamma}^{2}$, ce qui est le sens dans lequel la régression pénalisée et l'estimation de modèles mixtes coïncident. La conséquence pratique est un rétrécissement : les effets des régions peu observées sont ramenés vers zéro, ce qui stabilise l'estimation sur les treize régions et les catégories de religion et de branche d'activité. Chaque terme lisse est soumis à une contrainte de centrage $\sum_{i}^{}s\left( z_{i} \right) = 0$ pour le séparer de la constante.
+
+Quant aux degrés de liberté effectifs (edf) et au choix de $\lambda$, nous notons que sous pénalisation le nombre de paramètres surestime la flexibilité. En notant $\mathbf{H}$ la hessienne de la log-vraisemblance non pénalisée et $\mathbf{S}_{\lambda} = \sum_{j}^{}\lambda_{j}\mathbf{P}_{j}$ la pénalité totale,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{17}$$
+
+et l'edf remplace le nombre de paramètres dans les critères d'information de la section 6.2. Un terme avec $edf \approx 1$ est pratiquement linéaire ; $edf \gg 1$ indique une véritable non-linéarité. Les paramètres de lissage ne sont pas fixés mais estimés. En traitant $\mathbf{\gamma}$ comme aléatoire, avec la loi a priori qu'implique la pénalité, et en l'éliminant par intégration sous une approximation de Laplace, on obtient la vraisemblance marginale restreinte
+
+$$\mathcal{l}_{REML}(\lambda) \approx \mathcal{l}_{p}\left( {\widehat{\mathbf{\delta}}}_{\lambda} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{18}$$
+
+où $| \cdot |_{+}$ est le produit des valeurs propres positives ; maximiser (18) par rapport à $\lambda$ donne l'estimation REML (Wood, 2011, 2017). Le premier terme récompense l'ajustement et les deux autres pénalisent la flexibilité.
+
+### 5.3 Dépendance : théorème de Sklar et copule gaussienne {#s-5-3}
+
+*Théorème (Sklar, 1959 ; Joe, 1997).* *Soit* $H$ *une fonction de répartition jointe bivariée de marges* $F_{1},F_{2}$*. Il existe une copule* $C:\lbrack 0,1\rbrack^{2} \rightarrow \lbrack 0,1\rbrack$ *telle que* $H\left( t_{1},t_{2} \right) = C\left( F_{1}\left( t_{1} \right),F_{2}\left( t_{2} \right) \right)$ *pour tout* $\left( t_{1},t_{2} \right)$*. Si* $F_{1}$ *et* $F_{2}$ *sont continues,* $C$ *est unique.*
+
+C'est la réciproque qui autorise la construction : les marges et la dépendance peuvent être choisies séparément. La dépense est continue ; la copule est donc unique et la densité jointe est exacte,
+
+$$f\left( y_{1},y_{2} \right) = c_{\theta}\left( F_{1}\left( y_{1} \right),F_{2}\left( y_{2} \right) \right)f_{1}\left( y_{1} \right)f_{2}\left( y_{2} \right),\tag{19}$$
+
+et non une probabilité de rectangle comme ce serait le cas avec des marges discrètes. C'est ce qui rend praticable le maximum de vraisemblance complet sans simulation, et c'est en cela que le problème d'estimation de cet article est plus simple que celui d'un probit multivarié standard.
+
+Nous prenons $C_{\theta}$ gaussienne. En notant $z_{m} = \Phi^{- 1}\left( u_{m} \right)$ pour $u_{m} = F_{m}\left( y_{m} \right)$, la densité de copule est la dérivée partielle croisée de $C_{\theta}(u) = \Phi_{2}\left( z_{1},z_{2};\theta \right)$. Comme $z_{m}$ ne dépend que de $u_{m}$, la règle de dérivation en chaîne donne $c_{\theta}(u) = \varphi_{2}(z;\theta)/\prod_{m}^{}\varphi\left( z_{m} \right)$ et, en y introduisant les densités normales, dans lesquelles les facteurs $(2\pi)^{- 1}$ s'annulent,
+
+$$c_{\theta}(u) = |\Theta|^{- 1/2}\exp\left( - \frac{1}{2}z'\left( \Theta^{- 1} - \mathbf{I}_{2} \right)z \right),\quad\quad\Theta = \begin{pmatrix}
+1 & \theta \\
+\theta & 1
+\end{pmatrix}.\tag{20}$$
+
+Avec $|\Theta| = 1 - \theta^{2}$ et $\Theta^{- 1} = \left( 1 - \theta^{2} \right)^{- 1}\begin{pmatrix}
+1 & - \theta \\
+ - \theta & 1
+\end{pmatrix}$, la forme quadratique se réduit à
+
+$z'\left( \Theta^{- 1} - \mathbf{I} \right)z = \left\lbrack \theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2} \right\rbrack/\left( 1 - \theta^{2} \right)$, ce qui donne la densité explicite
+
+$$c_{\theta}\left( u_{1},u_{2} \right) = \left( 1 - \theta^{2} \right)^{- 1/2}\exp\left\{ - \frac{\theta^{2}\left( z_{1}^{2} + z_{2}^{2} \right) - 2\theta z_{1}z_{2}}{2\left( 1 - \theta^{2} \right)} \right\}.\tag{21}$$
+
+Poser $\theta = 0$ donne $c = 1$, la copule d'indépendance, comme il se doit. Le paramètre $\theta$ est une corrélation de normales latentes et n'est pas comparable entre modèles aux marges différentes ; nous présentons donc à côté la corrélation de rang de Kendall qui, pour la copule gaussienne, est
+
+$$\tau = \frac{2}{\pi}\arcsin(\theta),\tag{22}$$
+
+invariante aux transformations strictement croissantes des marges et constitue donc le résumé approprié de la dépendance, distincte du paramétrage qui l'a engendrée (Genest & Favre, 2007).
+
+### 5.4 La vraisemblance et sa forme pénalisée et pondérée {#s-5-4}
+
+En introduisant (16) dans (19) et en prenant les logarithmes, la contribution du ménage $i$ est
+
+$$\mathcal{l}_{i} = lnc_{\theta}\left( u_{1i},u_{2i} \right) + \sum_{m = 1}^{2}\left\lbrack - ln\sigma_{m} - lny_{mi} - \frac{1}{2}\ln(2\pi) - \frac{\left( \ln y_{mi} - \mu_{mi} \right)^{2}}{2\sigma_{m}^{2}} \right\rbrack,\tag{23}$$
+
+avec $u_{mi} = \Phi\left( z_{mi} \right)$, $z_{mi} = \left( \ln y_{mi} - \mu_{mi} \right)/\sigma_{m}$, et $- lny_{mi}$ le jacobien de la transformation de $Y$ en $\ln Y$. Le terme de copule est (21) évaluée en ces $z$. La fonction objectif de l'échantillon est la log-vraisemblance pondérée et pénalisée
+
+$$\mathcal{l}_{p} = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\,\mathcal{l}_{i}\mspace{6mu} - \mspace{6mu}\frac{1}{2}\sum_{m,j}^{}\lambda_{mj}\,\mathbf{\gamma}_{mj}'\mathbf{P}_{mj}\mathbf{\gamma}_{mj},\tag{24}$$
+
+maximisée par rapport à $\left( \mathbf{\beta}_{1},\mathbf{\beta}_{2},\sigma_{1},\sigma_{2},\theta,\mathbf{\gamma} \right)$, avec $\theta = tanh(\vartheta)$ pour imposer $\theta \in ( - 1,1)$ et $\sigma_{m} = exp\left( \varsigma_{m} \right)$ pour imposer la positivité, les paramètres de lissage étant choisis par (18). Les log-vraisemblances sont maximisées et la pénalité est soustraite ; nous précisons la convention de signe parce que les deux apparaissent avec des signes incohérents dans une partie de la littérature.
+
+Les poids ${\widetilde{w}}_{i}$ sont les poids de sondage de l'EHCVM ramenés à une moyenne de un. Le poids d'extrapolation brut est en moyenne de 447. Transmis à une routine de vraisemblance comme poids de fréquence, il fait se comporter la fonction objectif comme si l'échantillon contenait 6,34 millions de ménages indépendants : les erreurs-types sont sous-estimées d'un facteur d'environ $\sqrt{447} \approx 21$ et les critères d'information gonflés du même ordre. C'est l'origine des valeurs d'AIC.
+
+### 5.5 Estimation par fonctions d'inférence pour les marges {#s-5-5}
+
+La maximisation jointe complète de (24) est bien définie mais exigeante sur le plan numérique. Nous utilisons à la place l'estimateur en deux étapes de Joe et Xu (1996) :
+
+*Étape 1.* Estimer chaque marge séparément,
+
+$${\widehat{\mathbf{\eta}}}_{m} = arg\max_{\mathbf{\eta}_{m}}\mspace{6mu}\sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln f_{m}\left( y_{mi};\mathbf{\eta}_{m},\mathbf{x}_{i} \right) - \frac{1}{2}\sum_{j}^{}\lambda_{mj}\mathbf{\gamma}_{mj}'\mathbf{P}_{mj}\mathbf{\gamma}_{mj},\quad\quad m = 1,2.\tag{25}$$
+
+*Étape 2.* En maintenant les marges fixes, estimer le paramètre de dépendance,
+
+$$\widehat{\theta} = arg\max_{\theta}\mspace{6mu}\sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln c_{\theta}\left( {\widehat{u}}_{1i},{\widehat{u}}_{2i} \right),\quad\quad{\widehat{u}}_{mi} = F_{m}\left( y_{mi};{\widehat{\mathbf{\eta}}}_{m},\mathbf{x}_{i} \right).\tag{26}$$
+
+L'estimateur est convergent et asymptotiquement normal, mais sa variance asymptotique doit tenir compte de l'erreur d'estimation de la première étape. En empilant les scores des deux étapes dans $\mathbf{\psi}_{i}\left( \mathbf{\eta},\theta \right)$,
+
+$$\sqrt{N}\left( \widehat{\theta} - \theta_{0} \right)\mspace{6mu}\overset{\mspace{6mu} d\mspace{6mu}}{\rightarrow}\mspace{6mu}\mathcal{N}\left( 0,\,\mathbf{G}^{- 1} \right),\quad\quad\mathbf{G} = \mathbf{D}'\mathbf{M}^{- 1}\mathbf{D},\tag{27}$$
+
+avec $\mathbf{D}\mathbb{= E}\left\lbrack - \partial\mathbf{\psi}_{i}/\partial\left( \mathbf{\eta}',\theta \right)' \right\rbrack$ et $\mathbf{M}\mathbb{= E}\left\lbrack \mathbf{\psi}_{i}\mathbf{\psi}_{i}' \right\rbrack$. Traiter $\widehat{\mathbf{\eta}}$ comme connu sous-estime l'erreur-type de $\widehat{\theta}$ ; c'est pourquoi l'intervalle que nous présentons pour $\theta$ provient du bootstrap fondé sur le plan de sondage de la section 5.6, qui réajuste les deux marges à chaque réplication et propage donc par construction l'erreur de la première étape.
+
+Il y a une raison particulière pour laquelle l'estimateur en deux étapes coûte peu ici, et elle mérite d'être énoncée parce qu'elle est propre à ce protocole et non générale à l'IFM. Les deux marges de (15) sont spécifiées sur une matrice de plan identique : les mêmes indicatrices de configuration, les mêmes variables de contrôle, les mêmes termes lisses. Pour un système de régressions apparemment indépendantes à régresseurs identiques, l'estimateur des moindres carrés généralisés coïncide avec les moindres carrés équation par équation (Zellner, 1962) ; dans la limite non pénalisée, les estimations marginales en deux étapes *sont* donc celles à information complète, et la perte d'efficacité habituellement associée à l'IFM est absente. Des paramètres de lissage propres à chaque équation rompent l'équivalence exacte, puisque les équations normales pénalisées ne se diagonalisent plus par blocs, mais ne changent pas la nature du résultat : ce qu'apporterait ici l'estimation jointe n'est pas de l'efficacité dans les marges mais la covariance entre équations de leurs coefficients. La section 5.6 retrouve directement cet objet, ce qui rend possible le test de P1 sans estimation à information complète.
+
+### 5.6 Inférence : covariance robuste au regroupement, bloc entre équations et bootstrap du plan de sondage {#s-5-6}
+
+Les erreurs-types sont robustes au regroupement par zone de dénombrement avec le facteur CR1 pour petits échantillons, sur les 1 185 zones. Étant donné les paramètres de lissage, chaque marge de (15) est un ajustement par moindres carrés pondérés pénalisés, ${\widehat{\mathbf{\delta}}}_{m} = \mathbf{A}_{m}\mathbf{X}'\mathbf{W}\mathbf{y}_{m}$ avec $\mathbf{A}_{m} = \left( \mathbf{X}'\mathbf{WX} + \mathbf{S}_{m} \right)^{- 1}$. En regroupant le score par zone $g$ et en notant $\mathbf{u}_{g}^{m} = \sum_{i \in g}^{}w_{i}\mathbf{x}_{i}e_{mi}$ la contribution de la zone au score,
+
+$$\widehat{Var}\left( {\widehat{\mathbf{\delta}}}_{m} \right) = \kappa_{m}\,\mathbf{A}_{m}\left( \sum_{g}^{}\mathbf{u}_{g}^{m}\mathbf{u}_{g}^{m'} \right)\mathbf{A}_{m},\quad\quad\widehat{Cov}\left( {\widehat{\mathbf{\delta}}}_{1},{\widehat{\mathbf{\delta}}}_{2} \right) = \sqrt{\kappa_{1}\kappa_{2}}\mspace{6mu}\mathbf{A}_{1}\left( \sum_{g}^{}\mathbf{u}_{g}^{1}\mathbf{u}_{g}^{2'} \right)\mathbf{A}_{2},\tag{28}$$
+
+où $\kappa_{m} = \left\lbrack G/(G - 1) \right\rbrack\left\lbrack (N - 1)/\left( N - {edf}_{m} \right) \right\rbrack$ est le facteur CR1. La première expression de (28) est la covariance usuelle robuste au regroupement de chaque marge. La seconde est le bloc entre équations, et c'est l'objet qui rend P1 testable : pour la configuration $c$,
+
+$$\widehat{Var}\left( {\widehat{\delta}}_{NF,c} - {\widehat{\delta}}_{F,c} \right) = \widehat{Var}\left( {\widehat{\delta}}_{NF,c} \right) + \widehat{Var}\left( {\widehat{\delta}}_{F,c} \right) - 2\,\widehat{Cov}\left( {\widehat{\delta}}_{F,c},{\widehat{\delta}}_{NF,c} \right).\tag{29}$$
+
+La covariance croisée est disponible parce que $\mathbf{X}$ est commune aux deux équations, le même trait qui donnait l'équivalence de Zellner à la section 5.5. Nous validons la construction avant de l'utiliser : les blocs diagonaux de (28) reproduisent les erreurs-types robustes au regroupement obtenues indépendamment pour chaque marge avec un écart relatif maximal de 5 × 10⁻⁴ (tableau A1 des résultats de réplication), de sorte que l'on peut se fier au bloc hors diagonale, calculé par la même formule sur les mêmes résidus. Les corrélations croisées estimées figurent au tableau 4 et sont importantes : les ignorer (c'est-à-dire comparer deux erreurs-types comme si les estimations étaient indépendantes) surestimerait l'erreur-type de la différence d'un facteur pouvant atteindre 1,9 et sous-estimerait d'autant la significativité de P1.
+
+Comme contrôle croisé fondé sur le plan de sondage de chaque écart présenté, nous utilisons un bootstrap par grappes sur les zones de dénombrement avec 199 réplications, qui réajuste les deux marges et réestime $\theta$ à chaque réplication avec les paramètres de lissage de la spécification principale. Comme les coefficients alimentaires et non alimentaires proviennent du même rééchantillon, le bootstrap fournit aussi une distribution non paramétrique de la différence (29) et du rapport des deux écarts en pourcentage, qui est une fonction non linéaire des deux et pour lequel un intervalle par la méthode delta serait peu fiable. Nous indiquons le nombre de réplications valides pour chaque grandeur bootstrapée, puisqu'un rééchantillon peut en principe perdre entièrement une cellule de 15 ménages.
+
+### 5.7 Interprétation des coefficients {#s-5-7}
+
+Pour un régresseur binaire de coefficient $\delta$ dans (15), l'espérance conditionnelle d'une variable log-normale est $\mathbb{E}\left\lbrack Y \mid \mathbf{x} \right\rbrack = exp\left( \mu + \sigma^{2}/2 \right)$, de sorte que
+
+$$\frac{\mathbb{E}\left\lbrack Y \mid D = 1,\mathbf{x} \right\rbrack}{\mathbb{E}\left\lbrack Y \mid D = 0,\mathbf{x} \right\rbrack} = exp(\delta)\quad \Rightarrow \quad\%\Delta Y = 100\left( e^{\delta} - 1 \right),\tag{30}$$
+
+les termes $\sigma^{2}/2$ s'annulent à condition que la variance ne dépende pas elle-même de $D$ (Halvorsen & Palmquist, 1980 ; Kennedy, 1981). Nous imposons l'homoscédasticité dans (15) et adoptons donc (30) ; si l'échelle résiduelle différait systématiquement selon la configuration, les effets en pourcentage exigeraient à la place une correction de $100\left\lbrack \exp\left( \delta + \left( \sigma_{1}^{2} - \sigma_{0}^{2} \right)/2 \right) - 1 \right\rbrack$. L'approximation linéaire $\%\Delta Y \approx 100\delta$ n'est adéquate que pour un $\delta$ petit et n'est utilisée nulle part dans cet article, puisque six de nos dix coefficients de configuration dépassent 0,3 en valeur absolue et que l'approximation sous-estimerait le plus grand d'entre eux de 52 points de pourcentage (87,5 % contre la valeur exacte de 139,9 %).
+
+### 5.8 Identification : appariement, équilibrage et estimation doublement robuste {#s-5-8}
+
+La section 3.3 a établi que la configuration est choisie. Nous formulons donc le problème d'identification en termes de résultats potentiels et l'abordons avec trois estimateurs qui échouent de façons différentes. Notons $D_{i} \in \{ 0,1\}$ l'indicatrice d'une configuration donnée par rapport à la référence sans électricité et $\left( Y_{i}(1),Y_{i}(0) \right)$ les dépenses potentielles. Seul $Y_{i} = D_{i}Y_{i}(1) + \left( 1 - D_{i} \right)Y_{i}(0)$ est observé, et la cible est
+
+$$ATT = \mathbb{E}\left\lbrack Y_{i}(1) - Y_{i}(0) \mid D_{i} = 1 \right\rbrack.\tag{31}$$
+
+Le contraste naïf $\mathbb{E}\lbrack Y \mid D = 1\rbrack\mathbb{- E}\lbrack Y \mid D = 0\rbrack$ diffère de (31) par le biais de sélection $\mathbb{E}\left\lbrack Y(0) \mid D = 1 \right\rbrack\mathbb{- E}\left\lbrack Y(0) \mid D = 0 \right\rbrack$, qui est non nul dès lors que les ménages électrifiés et non électrifiés auraient eu des dépenses différentes en l'absence d'électrification, ce qui est manifestement le cas, puisque l'électrification suit la richesse et la localisation urbaine. L'identification exige l'indépendance conditionnelle, $\left( Y_{i}(1),Y_{i}(0) \right)\bot D_{i} \mid X_{i}$ (CIA), et le recouvrement, $0 < e\left( X_{i} \right) \equiv Pr\left( D_{i} = 1 \mid X_{i} \right) < 1$ sur le support des traités (OV).
+
+**Théorème (propriété d'équilibrage ; Rosenbaum & Rubin, 1983).** $X_{i}\bot D_{i} \mid e\left( X_{i} \right)$*.*
+
+*Démonstration.* Il suffit que $\Pr\left( D = 1 \mid X,e(X) \right) = Pr\left( D = 1 \mid e(X) \right)$. Le membre de gauche est $\Pr(D = 1 \mid X) = e(X)$, puisque $e(X)$ est une fonction de $X$. Le membre de droite est, d'après la loi des espérances itérées, $\mathbb{E}\left\lbrack \Pr(D = 1 \mid X) \mid e(X) \right\rbrack\mathbb{= E}\left\lbrack e(X) \mid e(X) \right\rbrack = e(X)$. Les deux coïncident.
+
+Comme **corollaire**, si la CIA est vérifiée étant donné $X$, elle l'est étant donné le scalaire $e(X)$, de sorte que
+
+$$ATT = \mathbb{E}_{e(X) \mid D = 1}\left\lbrack \mathbb{E}\left( Y \mid D = 1,e(X) \right)\mathbb{- E}\left( Y \mid D = 0,e(X) \right) \right\rbrack.\tag{32}$$
+
+C'est le résultat qui rend l'appariement praticable : conditionner sur un indice unique remplace le conditionnement sur le vecteur complet des covariables.
+
+*Appariement par score de propension.* Nous estimons $e(X)$ par un modèle binaire en sexe et âge du chef de ménage, taille du ménage, alphabétisation, diplôme, handicap, emploi sur 7 jours et sur 12 mois, édition, vague et indicateur de choc, la spécification étant choisie pour atteindre l'équilibre des covariables et non pour maximiser l'ajustement prédictif, puisque le score sert d'outil d'équilibrage et non de prévision. L'appariement est un appariement glouton au plus proche voisin sur le logit du score, sans remise, à l'intérieur d'un caliper de 0,2 écart-type du logit, avec appariement exact sur la région et la résidence rurale, les deux variables de conditionnement que la section 3.3 a identifiées comme relevant de la faisabilité et non du choix. L'estimateur est
+
+$${\widehat{ATT}}_{PSM} = \frac{1}{N_{1}}\sum_{i:\, D_{i} = 1}^{}\left( Y_{i} - \sum_{j\mathcal{\in J}(i)}^{}\omega_{ij}Y_{j} \right),\quad\quad\mathcal{J}(i) = \left\{ j:D_{j} = 0,\mspace{6mu}\left| {\widehat{e}}_{i} - {\widehat{e}}_{j} \right| \leq c \right\},\tag{33}$$
+
+avec $\omega_{ij} \geq 0$, $\sum_{j}^{}\omega_{ij} = 1$, et $N_{1}$ le nombre d'unités traitées conservées sur le support commun, suivi d'un ajustement par régression sur l'échantillon apparié. Deux mises en garde s'appliquent à (33) et nous les respectons toutes deux. Les unités traitées sans contrôle à l'intérieur du caliper doivent être écartées et la grandeur estimée est redéfinie en conséquence comme l'ATT sur la sous-population appariée ; lorsque la part écartée est grande, elle peut différer sensiblement de l'ATT de la population, de sorte que le taux de conservation est présenté comme une partie du résultat et non en note. De plus, Abadie et Imbens (2006, 2008) montrent que le bootstrap standard est en général invalide pour les estimateurs par appariement à nombre fixe de voisins. Notre bootstrap rééchantillonne les *zones de dénombrement* et relance toute la procédure d'appariement à chaque réplication. Nous présentons donc l'erreur-type bootstrap de l'estimation appariée assortie de cette réserve et fondons l'inférence formelle sur les deux estimateurs lisses ci-dessous, pour lesquels le bootstrap par grappes est standard.
+
+*Équilibrage par entropie.* L'appariement écarte de l'information. L'équilibrage par entropie conserve tout le groupe de contrôle et choisit des poids qui satisfont exactement des conditions de moments tout en s'écartant le moins possible de l'uniformité (Hainmueller, 2012) :
+
+$$\min_{\{\omega_{j}\}}\mspace{6mu}\sum_{j:\, D_{j} = 0}^{}\omega_{j}\ln\left( \frac{\omega_{j}}{q_{j}} \right)\quad\text{s.c.}\quad\sum_{j}^{}\omega_{j}c_{r}\left( X_{j} \right) = m_{r},\mspace{6mu} r = 1,\ldots,R;\quad\sum_{j}^{}\omega_{j} = 1;\quad\omega_{j} \geq 0,\tag{34}$$
+
+où $c_{r}( \cdot )$ sont des fonctions de moments et $m_{r}$ leurs valeurs dans l'échantillon traité. En formant le lagrangien et en posant $\partial\mathcal{L/}\partial\omega_{j} = ln\left( \omega_{j}/q_{j} \right) + 1 - \sum_{r}^{}\nu_{r}c_{r}\left( X_{j} \right) - \varrho = 0$, on obtient la solution par inclinaison exponentielle
+
+$$\omega_{j} = \frac{q_{j}\exp\left( \sum_{r}^{}\nu_{r}c_{r}\left( X_{j} \right) \right)}{\sum_{\mathcal{l}}^{}q_{\mathcal{l}}\exp\left( \sum_{r}^{}\nu_{r}c_{r}\left( X_{\mathcal{l}} \right) \right)},\tag{35}$$
+
+avec des multiplicateurs issus d'un problème dual lisse et globalement convexe. Nous équilibrons les moyennes de l'ensemble complet des covariables ainsi que les carrés de l'âge et de la taille du ménage. L'équilibre sur ces moments est exact par construction, ce qui supprime la recherche itérative de spécification qu'exige l'appariement par score, et nous présentons le plus grand déséquilibre résiduel pour vérifier que l'optimiseur a convergé (Austin, 2011).
+
+*Estimation doublement robuste.* Combiner le score avec une régression du résultat $m_{0}(X)\mathbb{= E}\lbrack Y \mid D = 0,X\rbrack$ donne un estimateur convergent si *l'une ou l'autre* composante est correctement spécifiée (Robins et al., 1994 ; Wooldridge, 2010) :
+
+$${\widehat{ATT}}_{DR} = \frac{1}{\sum_{i}^{}D_{i}}\sum_{i = 1}^{N}\left\lbrack D_{i} - \left( 1 - D_{i} \right)\frac{\widehat{e}\left( X_{i} \right)}{1 - \widehat{e}\left( X_{i} \right)} \right\rbrack\left( Y_{i} - {\widehat{m}}_{0}\left( X_{i} \right) \right).\tag{36}$$
+
+L'accord entre (33), (35) et (36) est la preuve pratique qu'une estimation n'est pas l'artefact d'une spécification particulière ; un désaccord localise la fragilité. Nous présentons donc aussi l'estimation pondérée par l'inverse de la probabilité sans l'augmentation par régression du résultat, puisque l'écart entre les deux indique le travail qu'accomplit l'augmentation, et nous présentons les diagnostics de recouvrement qui expliquent cet écart : le support du score dans chaque groupe, la part des contrôles à l'intérieur du support des traités, la taille effective $\left( \sum_{j}^{}\omega_{j} \right)^{2}/\sum_{j}^{}\omega_{j}^{2}$ du groupe de contrôle repondéré, et le plus grand poids normalisé individuel.
+
+### 5.9 Sensibilité à la confusion non observée {#s-5-9}
+
+La CIA n'est pas testable. Deux exercices de bornage quantifient ce qu'il faudrait pour renverser un résultat, et ils bornent des choses différentes.
+
+**Le** $\mathbf{\delta}$ **d'Oster.** Soit $\mathring{\beta},{\mathring{R}}^{2}$ le coefficient et l'ajustement d'une régression sans variables de contrôle, $\widetilde{\beta},{\widetilde{R}}^{2}$ ceux de la régression avec contrôles, et $R_{\max}$ l'ajustement que l'on atteindrait si tous les facteurs de confusion étaient observés. Sous sélection proportionnelle, le coefficient corrigé du biais est approximativement $\beta^{*} \approx \widetilde{\beta} - \delta\left( \mathring{\beta} - \widetilde{\beta} \right)\left( R_{\max} - {\widetilde{R}}^{2} \right)/\left( {\widetilde{R}}^{2} - {\mathring{R}}^{2} \right)$. En posant $\beta^{*} = 0$ et en résolvant,
+
+$$\delta^{*} = \frac{\widetilde{\beta}\left( {\widetilde{R}}^{2} - {\mathring{R}}^{2} \right)}{\left( \mathring{\beta} - \widetilde{\beta} \right)\left( R_{\max} - {\widetilde{R}}^{2} \right)}\tag{37}$$
+
+est le degré de sélection sur les inobservables, par rapport aux observables, nécessaire pour annuler l'estimation. Des valeurs $\left| \delta^{*} \right| > 1$ signifient que les inobservables devraient compter *plus* que l'ensemble complet des contrôles observés, ce que l'on considère par convention comme robuste (Oster, 2019) ; des valeurs inférieures à 1 signifient le contraire, et un tel résultat doit être présenté comme une question ouverte et non comme un constat. Nous utilisons $R_{\max} = 1{,}3{\widetilde{R}}^{2}$. Une réserve : la borne est établie pour une seule variable de traitement, et l'appliquer indicatrice par indicatrice à un traitement à six catégories est une approximation, c'est pourquoi nous lisons le $\delta^{*}$ obtenu comme un ordre de grandeur et non comme un seuil.
+
+***Bornes de Rosenbaum*.** Pour des paires appariées, supposons que deux ménages aux $X$ observés identiques puissent néanmoins différer dans leur rapport de cotes de traitement d'un facteur d'au plus $\Gamma$ :
+
+$$\frac{1}{\Gamma}\mspace{6mu} \leq \mspace{6mu}\frac{\varpi_{i}\left( 1 - \varpi_{j} \right)}{\varpi_{j}\left( 1 - \varpi_{i} \right)}\mspace{6mu} \leq \mspace{6mu}\Gamma,\quad\quad\varpi_{i} = Pr\left( D_{i} = 1 \mid X_{i},\text{non observé} \right).\tag{38}$$
+
+Pour chaque $\Gamma$, la valeur $p$ unilatérale la plus défavorable de l'effet du traitement apparié est calculée à partir de la statistique des rangs signés de Wilcoxon sur les différences au sein des paires appariées, sous l'hypothèse nulle la moins favorable $\varpi = \Gamma/(1 + \Gamma)$ ; le $\Gamma$ critique est la valeur à laquelle elle franchit 5 % (Rosenbaum, 2002). Un $\Gamma$ critique proche de 1 signifie que le résultat ne résisterait même pas à un léger biais caché. La borne est un calcul fondé sur le protocole ; elle est donc calculée sur les différences non pondérées des paires appariées ; les poids de sondage entrent dans l'ATT apparié et non dans la statistique de sensibilité. Nous balayons $\Gamma$ jusqu'à 50, de sorte que les résultats robustes à un grand biais caché soient présentés par un nombre et non par une inégalité censurée.
+
+Notons que les deux exercices ne sont pas emboîtés et n'ont pas à concorder. Oster borne le biais de variable omise dans la *régression* ; Rosenbaum borne le biais caché dans la *comparaison appariée*. Un résultat peut être robuste sur l'un et fragile sur l'autre, et à la section 6.6 nous trouvons exactement ce profil.
+
+## 6. Résultats {#s-6}
+
+### 6.1 Estimations principales {#s-6-1}
+
+Le tableau 3 présente le modèle à copule estimé. Chaque configuration est associée à une dépense plus élevée que l'absence d'électricité, et l'écart non alimentaire dépasse l'écart alimentaire dans tous les cas ; **P1** est donc vérifiée partout, et la section 6.3 la teste formellement. Ainsi, les ménages n'ayant que le hors-réseau (0_0_1) dépensent 15,4 % de plus en alimentation et 30,4 % de plus en non-alimentaire. De même, les ménages raccordés de façon fiable (1_1_0) dépensent 45,5 % et 105,4 % de plus. En outre, les ménages raccordés qui ne sont pas des utilisateurs réguliers et disposent d'un secours hors réseau (1_0_1) présentent l'écart non alimentaire le plus grand, 139,9 %, avec un écart alimentaire de 45,7 % qui ne se distingue pas de celui des ménages raccordés de façon fiable. Le groupe à accès informel (0_1_0, n = 136) se situe entre le hors-réseau seul et les groupes raccordés (+18,3 % et +37,2 %), tandis que la cellule 1_0_0, de 15 ménages, donne +6,3 % et +38,1 % avec des intervalles bootstrap qui incluent zéro sur les deux marges ; nous ne la présentons que par souci d'exhaustivité.
+
+De même, **P2** est vérifiée, l'ordre hors-réseau seul \< usage informel \< réseau fiable étant monotone pour les deux composantes. De plus, **P3** n'est vérifiée que pour les dépenses non alimentaires, 1_0_1 dépassant 1_1_0 de 34 points de pourcentage, alors que les deux ne se distinguent pas statistiquement pour les dépenses alimentaires. Le canal du coût d'adaptation de la section 3.4 prédit ce profil : la duplication de la fourniture accroît le coût fixe et le coût d'énergie de la configuration, qui pèsent sur le budget non alimentaire, sans réaction alimentaire équivalente.
+
+::: {.tbl-wrap}
+
+|  | Alimentaire par EA : Coef. (ET) | %Δ | \[IC à 95 %\] | Non alimentaire par EA : Coef. (ET) | %Δ | \[IC à 95 %\] |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| *Configuration électrique (réf. 0_0_0)* |  |  |  |  |  |  |
+| 0_0_1 Hors-réseau seul | 0,1429 (0,0185)\*\*\* | 15,4 | \[12,1 ; 20,1\] | 0,2654 (0,0170)\*\*\* | 30,4 | \[25,5 ; 34,2\] |
+| 0_1_0 Usage informel/partagé (n = 136) | 0,1682 (0,0646)\*\*\* | 18,3 | \[2,9 ; 35,0\] | 0,3162 (0,0591)\*\*\* | 37,2 | \[23,1 ; 54,2\] |
+| 1_0_0 Raccordé, non régulier (n = 15) | 0,0613 (0,1328) | 6,3 | \[−16,1 ; 47,4\] | 0,3228 (0,1559)\*\* | 38,1 | \[−0,7 ; 90,1\] |
+| 1_0_1 Raccordé + secours (n = 149) | 0,3761 (0,0625)\*\*\* | 45,7 | \[29,5 ; 64,0\] | 0,8751 (0,0760)\*\*\* | 139,9 | \[105,3 ; 172,7\] |
+| 1_1_0 Raccordé, usage régulier | 0,3748 (0,0289)\*\*\* | 45,5 | \[37,6 ; 53,8\] | 0,7199 (0,0277)\*\*\* | 105,4 | \[94,5 ; 116,0\] |
+| *Variables de contrôle* |  |  |  |  |  |  |
+| Femme chef de ménage | −0,0722 (0,0287)\*\* | −7,0 |  | −0,1768 (0,0288)\*\*\* | −16,2 |  |
+| Enseignement primaire (réf. aucun) | 0,0310 (0,0220) | 3,2 |  | 0,0626 (0,0180)\*\*\* | 6,5 |  |
+| Enseignement secondaire ou plus | 0,1596 (0,0423)\*\*\* | 17,3 |  | 0,2467 (0,0432)\*\*\* | 28,0 |  |
+| Alphabétisé | 0,0538 (0,0205)\*\*\* | 5,5 |  | 0,1017 (0,0168)\*\*\* | 10,7 |  |
+| Possède un diplôme | −0,0110 (0,0371) | −1,1 |  | 0,0342 (0,0353) | 3,5 |  |
+| Handicap majeur | 0,0434 (0,0306) | 4,4 |  | 0,0248 (0,0283) | 2,5 |  |
+| Occupé, 7 derniers jours | 0,0889 (0,0311)\*\*\* | 9,3 |  | 0,0200 (0,0353) | 2,0 |  |
+| Occupé, 12 derniers mois | 0,0115 (0,0663) | 1,2 |  | −0,0360 (0,0745) | −3,5 |  |
+| Taille du ménage | −0,0232 (0,0024)\*\*\* | --- |  | −0,0246 (0,0024)\*\*\* | --- |  |
+| Édition 2021 | 0,2302 (0,0211)\*\*\* | 25,9 |  | 0,0626 (0,0187)\*\*\* | 6,5 |  |
+| Vague 2 | −0,2607 (0,0210)\*\*\* | −22,9 |  | −0,1485 (0,0188)\*\*\* | −13,8 |  |
+| Rural | 0,0150 (0,0276) | 1,5 |  | −0,0403 (0,0227)\* | −4,0 |  |
+| Choc naturel | 0,0043 (0,0178) | 0,4 |  | 0,0037 (0,0153) | 0,4 |  |
+| σ (échelle log-normale) | 0,5204 |  |  | 0,4999 |  |  |
+| θ de la copule (τ de Kendall) | 0,5561 (τ = 0,3754) |  | \[0,533 ; 0,577\] |  |  |  |
+| N ; zones de dénombrement ; edf total | 14 186 ; 1 185 ; 106,7 |  |  |  |  |  |
+
+: **Tableau 3.** Modèle à copule bivariée semi-paramétrique : logarithme des dépenses réelles alimentaires et non alimentaires par équivalent-adulte
+
+:::
+
+::: {.tbl-notes}
+*Notes :* %Δ = 100\[exp(δ) − 1\], exact et non approximatif ; voir la section 5.7. Les erreurs-types sont robustes au regroupement par zone de dénombrement (CR1) ; les intervalles de confiance de %Δ pour les coefficients de configuration proviennent du bootstrap par grappes fondé sur le plan de sondage (199 réplications, toutes les 199 valides pour chaque coefficient), qui réajuste les deux marges à chaque réplication. Les erreurs-types bootstrap et sandwich concordent à 6 % près pour chaque configuration de plus de 100 ménages ; pour la cellule 1_0_0, de 15 ménages, l'erreur-type bootstrap est supérieure de 13 % à la valeur sandwich, ce qui est le comportement attendu d'un estimateur sandwich dans une très petite cellule. La situation matrimoniale entre sous la forme de six indicatrices par rapport à la catégorie modale et est conjointement significative dans les deux équations ; la branche d'activité, la religion et la région entrent comme termes lisses à effets aléatoires. Le vecteur complet des coefficients et les résumés des termes lisses figurent dans les résultats de réplication. \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10.
+:::
+
+Parmi les variables de contrôle, les gradients sont ceux qu'implique le cadre, mais nettement modestes. Par exemple, les ménages dirigés par une femme dépensent par équivalent-adulte 7,0 % de moins en alimentation et 16,2 % de moins en non-alimentaire. L'enseignement secondaire ou plus est associé à +17,3 % en alimentation et +28,0 % en non-alimentaire, et l'alphabétisation à +5,5 % et +10,7 %, tandis que la possession d'un diplôme n'ajoute rien une fois l'instruction et l'alphabétisation incluses. L'emploi au cours des sept derniers jours accroît la dépense alimentaire de 9,3 % mais n'a pas d'association détectable avec le non-alimentaire. L'édition 2021 est associée à une dépense alimentaire réelle supérieure de 25,9 % et à une dépense non alimentaire supérieure de 6,5 %. Ce dernier écart reflète vraisemblablement des effets de prix résiduels que le déflateur ne capte pas, puisque dans une économie agraire exposée aux chocs le déflateur alimentaire est la composante mesurée avec le plus d'erreur.
+
+La résidence rurale, en revanche, ne se distingue pas de zéro une fois la dépense exprimée par équivalent-adulte et les termes lisses de région inclus (+1,5 % en alimentation, p = 0,59 ; −4,0 % en non-alimentaire, p = 0,08), contre des écarts présentés de −13,2 % et −25,2 % par tête ; et l'indicateur de choc naturel est pratiquement nul sur les deux marges (+0,4 % et +0,4 %, p \> 0,8). Le résultat sur les chocs mérite d'être énoncé clairement, parce que cette variable a été introduite comme une contribution clé de cette analyse : sur ces données, une fois prises en compte la composition du ménage, la région et l'édition, les chocs naturels covariants déclarés n'ont aucune association mesurable avec l'une ou l'autre composante de la consommation. Ce constat est un résultat nul et non une confirmation, et il pèse donc sur la discussion de politique publique de la section 8.
+
+### 6.2 Dépendance jointe et ajustement du modèle {#s-6-2}
+
+La dépendance résiduelle entre dépenses alimentaires et non alimentaires est positive et modérée : **θ =** 0,5561, **τ** de Kendall **=** 0,3754, avec un intervalle de bootstrap par grappes pour θ de \[0,533 ; 0,577\] et une statistique du rapport de vraisemblance contre l'indépendance de 5 249,2 pour un degré de liberté. Cela suggère que **P4** est vérifiée, car les ménages qui dépensent en alimentation plus que ne le prédisent les observables tendent aussi à dépenser davantage en non-alimentaire, ce qui est compatible avec un revenu permanent non observé comme déterminant commun.
+
+De plus, la *« modélisation jointe »* est nettement préférée aux *« marges indépendantes »* : avec les mêmes marges et un paramètre supplémentaire, la pseudo-log-vraisemblance passe de −21 104,5 à −18 479,9 et le pseudo-AIC baisse de 42 420,3 à 37 173,1. Les deux grandeurs sont des pseudo-vraisemblances pondérées et toutes deux excluent les deux paramètres d'échelle marginaux du décompte des degrés de liberté, de sorte que la comparaison est invariante à cette convention ; les inclure décale les deux valeurs de +4. Enfin, il est utile de noter que la pondération documentée à la section 5.4 n'a affecté que les erreurs-types et les critères d'information publiés, et non les estimations ponctuelles.
+
+### 6.3 La réaction non alimentaire est-elle plus grande ? Un test formel entre équations {#s-6-3}
+
+La dépendance positive qui vient d'être documentée a une conséquence directe pour l'inférence, que les travaux à une équation ne peuvent pas traiter (Niankara, 2023). En effet, P1 est une affirmation sur $\delta_{NF,c} - \delta_{F,c}$, et les deux estimations sont corrélées entre rééchantillonnages parce qu'elles sont ajustées sur les mêmes ménages et le même plan. Le tableau 4 présente le test construit à partir du bloc entre équations de (28), avec à côté la distribution bootstrap de la même différence.
+
+::: {.tbl-wrap}
+
+| Configuration | n | Différence ${\widehat{\delta}}_{NF} - {\widehat{\delta}}_{F}$ | ET (analytique) | p (analytique) | ET (bootstrap) | p (bootstrap) | Corrélation entre équations | Rapport des %Δ \[IC à 95 %\] |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 Hors-réseau seul | 5 226 | 0,123 | 0,0156 | 4,3 × 10⁻¹⁵ | 0,0150 | \< 0,01 | 0,62 | 1,98 \[1,63 ; 2,50\] |
+| 0_1_0 Usage informel | 136 | 0,148 | 0,0604 | 0,014 | 0,0612 | 0,010 | 0,53 | 2,03 \[1,14 ; 10,20\] |
+| 1_0_0 Raccordé, non régulier | 15 | 0,261 | 0,2049 | 0,202 | 0,2101 | 0,171 | 0,00 | 6,03 \[−39,6 ; 61,4\] |
+| 1_0_1 Raccordé + secours | 149 | 0,499 | 0,0809 | 6,9 × 10⁻¹⁰ | 0,0805 | \< 0,01 | 0,33 | 3,06 \[2,14 ; 4,40\] |
+| 1_1_0 Raccordé, usage régulier | 3 388 | 0,345 | 0,0211 | \< 2,2 × 10⁻¹⁶ | 0,0207 | \< 0,01 | 0,72 | 2,32 \[2,08 ; 2,61\] |
+
+: **Tableau 4.** Test de P1 : l'écart non alimentaire dépasse-t-il l'écart alimentaire ?
+
+:::
+
+::: {.tbl-notes}
+*Notes :* La différence est ${\widehat{\delta}}_{NF,c} - {\widehat{\delta}}_{F,c}$ en points logarithmiques ; les coefficients sous-jacents sont ceux du tableau 3. L'erreur-type analytique est la racine carrée de (29), avec la covariance entre équations robuste au regroupement ; les blocs diagonaux de cette covariance reproduisent les erreurs-types robustes au regroupement marge par marge du tableau 3 avec un écart relatif maximal de 5 × 10⁻⁴. La colonne bootstrap utilise les 199 rééchantillons de zones de dénombrement, dans lesquels les deux marges sont réajustées ensemble, et inverse l'intervalle des percentiles ; lorsqu'aucune réplication n'a produit une différence de signe opposé, la valeur p est majorée par 2/199 ≈ 0,01 mais n'est pas estimée, et elle est présentée comme \< 0,01 et non comme nulle. Le rapport est %Δ_NF / %Δ_F avec un intervalle bootstrap des percentiles, et n'est pas estimé de façon fiable dans la cellule de 15 ménages.
+:::
+
+Comme le montre le tableau, **P1** est formellement vérifiée dans les quatre configurations de plus de quinze ménages, et les erreurs-types analytiques et bootstrap concordent partout à 4 % près, ce qui est rassurant pour une construction utilisée ici pour la première fois sur ces données. Les ampleurs économiques sont importantes : l'écart non alimentaire dépasse l'écart alimentaire de 0,12 point logarithmique pour le hors-réseau seul, de 0,35 pour un service fiable du réseau et de 0,50 pour le groupe à secours. Seule la cellule de 15 ménages ne rejette pas, et la différence ponctuelle y est la plus grande de toutes (0,26) avec une erreur-type huit fois plus grande, ce qui suggère un manque de précision et non une absence d'effet.
+
+Deux traits du tableau 4 méritent d'être soulignés. Premièrement, les corrélations entre équations sont grandes : 0,62 pour le hors-réseau seul et 0,72 pour un service fiable du réseau. Si nous avions comparé les deux erreurs-types du tableau 3 comme si les estimations étaient indépendantes (la procédure implicite lorsque les marges d'Engel sont estimées séparément), l'erreur-type de la différence pour 1_1_0 aurait été $\sqrt{{0{,}0289}^{2} + {0{,}0277}^{2}} = 0{,}0400$ contre la valeur correcte de 0,0211, soit une surestimation de 90 % et une statistique z ramenée de 16,3 à 8,6. La conclusion tient dans ce cas parce que l'effet est grand, mais la procédure n'est pas sûre en général : sur les cinq configurations, le calcul d'indépendance surestime l'erreur-type de la différence de 22 % à 90 % partout où les deux estimations sont corrélées positivement, et ne coïncide que dans la cellule de 15 ménages, où la corrélation croisée estimée est nulle.
+
+Deuxièmement, le rapport des écarts en pourcentage est proche de 2 dans les deux plus grandes configurations et nettement supérieur pour le groupe à secours : 1,98 \[1,63 ; 2,50\] pour le hors-réseau seul, 2,32 \[2,08 ; 2,61\] pour un service fiable du réseau et 3,06 \[2,14 ; 4,40\] pour raccordé avec secours. Les intervalles des deux premiers se recouvrent ; l'intervalle de 1_0_1 exclut 2 à sa borne inférieure, de sorte que la composition de la réaction de ce groupe se distingue de celle des autres, ce qui appuie davantage la lecture par le coût d'adaptation de la section 7. Les deux très petites cellules donnent 2,03 (0_1_0, n = 136) et 6,03 (1_0_0, n = 15), sans estimation utile, l'intervalle de la dernière allant de −40 à +61.
+
+### 6.4 Hétérogénéité {#s-6-4}
+
+Pour évaluer les gradients ruraux, nous estimons directement les interactions configuration × rural et configuration × femme chef de ménage, ce qui utilise l'échantillon complet pour les paramètres communs et constitue la bonne procédure de test. Comme chaque modérateur engendre une famille de cinq coefficients d'interaction, nous présentons des tests de Wald joints et des valeurs p ajustées par la méthode de Holm à côté des estimations individuelles, puisque tirer des conclusions de la plus grande de cinq statistiques t non ajustées est précisément la pratique qui empêche les résultats d'hétérogénéité de se reproduire.
+
+Les interactions rurales ne sont pas significatives, ni individuellement ni conjointement. Le test de Wald joint robuste au regroupement donne χ²(5) = 4,13 (p = 0,531) pour l'alimentation et χ²(5) = 8,87 (p = 0,114) pour le non-alimentaire. Parmi les dix interactions rurales individuelles, une franchit 0,05 avant ajustement, celle du groupe à secours 1_0_1 sur le non-alimentaire, −0,346 (ET 0,159, p = 0,029), mais elle ne résiste pas à l'ajustement de Holm au sein de sa famille de cinq (p ajustée = 0,146). L'estimation ponctuelle est celle que prédirait l'explication par le coût d'adaptation, puisque ce sont les ménages urbains qui disposent au départ d'un raccordement au réseau, et nous la présentons comme suggestive et non établie, conformément à la mise en garde de l'article lui-même sur la largeur des erreurs-types d'interaction pour les petites cellules.
+
+Pour l'interaction de genre, le tableau est différent. Le test joint rejette pour le non-alimentaire, χ²(5) = 13,45 (p = 0,020), et un coefficient résiste à l'ajustement : les ménages dirigés par une femme dans la configuration raccordée de façon fiable dépensent en non-alimentaire 16,4 % de plus que ne l'impliquent les effets principaux (0,1518, ET 0,0485, p = 0,0018, p ajustée par Holm = 0,0089). Nous n'avons pas de mécanisme pour l'expliquer et le présentons comme un résultat à examiner avec les modules détaillés. Les interactions de genre du côté alimentaire ne sont pas conjointement significatives, χ²(5) = 5,72 (p = 0,335).
+
+Le tableau 5 présente les effets de configuration qui en résultent en milieux urbain et rural avec des intervalles de confiance à 95 %. Les contrastes urbain--rural vont dans le sens attendu pour le groupe à secours (+153,7 % en milieu urbain contre +79,4 % en milieu rural pour le non-alimentaire) mais sont faibles et statistiquement indiscernables pour les deux grandes configurations : le hors-réseau seul donne +25,2 % en milieu urbain contre +31,5 % en milieu rural pour le non-alimentaire, et le réseau fiable +104,3 % contre +96,9 %. L'affirmation selon laquelle la conversion de l'électricité en consommation serait nettement plus faible en milieu rural ne résiste donc pas à l'estimation directe sur ces données. La lecture économique est que des marchés ruraux plus étroits pour les appareils et les services, des revenus ruraux plus faibles et plus saisonniers et une moindre fiabilité de la fourniture en milieu rural, qui sont tous des mécanismes plausibles, soit se compensent, soit sont déjà absorbés par les termes lisses de région et la normalisation par équivalent-adulte.
+
+::: {.tbl-wrap}
+
+| Configuration | Alimentaire par EA, urbain : %Δ \[IC à 95 %\] | Alimentaire par EA, rural : %Δ \[IC à 95 %\] | Non alimentaire par EA, urbain : %Δ \[IC à 95 %\] | Non alimentaire par EA, rural : %Δ \[IC à 95 %\] |
+| :----- | -----: | -----: | -----: | -----: |
+| 0_0_1 Hors-réseau seul | 14,1 \[5,7 ; 23,1\] | 15,6 \[11,1 ; 20,3\] | 25,2 \[17,1 ; 33,9\] | 31,5 \[26,7 ; 36,4\] |
+| 0_1_0 Usage informel | 23,8 \[7,8 ; 42,1\] | 10,9 \[−11,4 ; 38,7\] | 35,4 \[18,7 ; 54,5\] | 37,5 \[11,1 ; 70,2\] |
+| 1_0_0 Raccordé, non régulier (n = 15) | −4,2 \[−21,8 ; 17,3\] | 33,2 \[−31,0 ; 157,0\] | 27,4 \[−13,8 ; 88,1\] | 60,8 \[13,2 ; 128,3\] |
+| 1_0_1 Raccordé + secours (n = 149) | 51,7 \[31,9 ; 74,4\] | 21,7 \[−4,7 ; 55,5\] | 153,7 \[118,9 ; 194,0\] | 79,4 \[36,0 ; 136,6\] |
+| 1_1_0 Raccordé, usage régulier | 45,4 \[35,6 ; 56,0\] | 44,1 \[29,5 ; 60,2\] | 104,3 \[89,9 ; 119,7\] | 96,9 \[79,5 ; 116,1\] |
+
+: **Tableau 5.** Écarts de configuration par milieu, d'après le modèle à interactions
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Calculés à partir d'un seul modèle par variable avec des interactions configuration × rural, de sorte que les colonnes urbaine et rurale partagent tous les autres paramètres. Les intervalles sont construits à partir de la covariance robuste au regroupement du modèle à interactions et tiennent compte de la covariance entre l'effet principal et l'interaction ; les coefficients et erreurs-types sous-jacents figurent dans les résultats de réplication. Pour fixer les ordres de grandeur, les coefficients urbain et rural d'un service fiable du réseau sont de 0,3747 (ET 0,0357) et 0,3651 (0,0542) pour l'alimentation et de 0,7142 (0,0371) et 0,6777 (0,0473) pour le non-alimentaire. Tests de Wald joints des cinq interactions : alimentation χ²(5) = 4,13 (p = 0,531) ; non-alimentaire χ²(5) = 8,87 (p = 0,114). Aucune interaction rurale individuelle ne résiste à l'ajustement de Holm au sein de sa famille de cinq.
+:::
+
+La figure 1 représente ces écarts avec leurs intervalles à 95 %.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Écarts estimés liés à l'électricité sur les dépenses réelles alimentaires et non alimentaires par équivalent-adulte, par milieu, d'après le modèle à interactions. Les barres d'erreur sont des intervalles à 95 % robustes au regroupement.](figure1-fr.svg){fig-alt="Deux graphiques en barres : écarts en % des dépenses alimentaires et non alimentaires par configuration électrique, en milieu urbain et rural, avec intervalles à 95 %. Les valeurs sont dans le tableau 5."}
+
+:::
+
+### 6.5 Estimations par appariement, équilibrage et double robustesse {#s-6-5}
+
+Le tableau 6 présente les estimations de l'ATT avec l'inférence que prescrit la section 5.8. Les trois estimateurs concordent étroitement entre eux et avec les écarts de régression, ce qui est le message principal, et les ensembles appariés ne dépendent pas de la graine aléatoire : relancer l'appariement avec une autre graine reproduit 1 265 paires appariées et un ATT ajusté de 0,375848 pour la comparaison alimentaire de 1_1_0 à six décimales près ; l'algorithme glouton ne départage donc pas les ex aequo au hasard.
+
+Pour le hors-réseau seul (0_0_1), l'ATT apparié est de +13,8 % en alimentation et +31,0 % en non-alimentaire, l'équilibrage par entropie donne +15,5 % et +36,3 %, et l'estimateur doublement robuste +15,3 % \[11,0 ; 18,5\] et +36,2 % \[30,9 ; 41,8\], contre des écarts de régression de +15,4 % et +30,4 %. Pour un service fiable du réseau (1_1_0), les trois donnent +45,6 % / +111,6 %, +55,6 % / +132,5 % et +54,5 % \[44,1 ; 66,2\] / +130,7 % \[112,2 ; 146,9\], contre +45,5 % / +105,4 %. Pour le groupe à secours (1_0_1), +43,3 % / +158,5 %, +49,9 % / +145,6 % et +44,5 % \[24,2 ; 68,1\] / +136,3 % \[88,6 ; 206,0\], contre +45,7 % / +139,9 %. Quatre des six intervalles doublement robustes contiennent l'écart de régression correspondant. Les deux qui ne le contiennent pas portent sur la marge non alimentaire et se situent tous deux *au-dessus* de lui : pour 0_0_1, l'écart de régression de 30,4 % se situe juste en dessous de l'intervalle \[30,9 ; 41,8\], et pour 1_1_0 l'écart de 105,4 % se situe bien en dessous de \[112,2 ; 146,9\]. Le sens est celui que prédit la différence entre grandeurs estimées. Le coefficient de régression est un écart conditionnel moyen sur l'ensemble de l'échantillon ; l'ATT est une moyenne sur les traités, qui sont de façon disproportionnée urbains et mieux dotés. Là où l'écart est plus grand dans cette sous-population (c'est-à-dire pour le non-alimentaire en milieu urbain, voir le tableau 5), l'ATT devrait dépasser le coefficient de régression, et c'est le cas.
+
+Le support commun est la véritable contrainte, et il diffère nettement selon les comparaisons. Pour 0_0_1 contre 0_0_0, 61,9 % des ménages traités sont appariés à l'intérieur du caliper et la plus grande différence de moyennes standardisée après appariement est de 0,060, confortablement inférieure au seuil de 0,10. Pour 1_0_1, 77,2 % sont appariés mais la plus grande différence standardisée est de 0,280. Pour 1_1_0, seuls 37,3 % des ménages traités trouvent un appariement et la plus grande différence standardisée reste de 0,352. La raison est visible au tableau 2 : les ménages raccordés de façon fiable sont ruraux à 13,5 % et les ménages sans électricité à 87,8 %, de sorte que l'appariement exact sur la région et la résidence rurale laisse très peu de contrôles comparables. Pour 1_1_0 et 1_0_1, l'estimation appariée ne doit donc pas se lire comme l'estimateur préféré ; l'équilibrage par entropie, qui atteint un équilibre exact des moyennes et des moments d'ordre deux en repondérant tout le groupe de contrôle (avec un déséquilibre résiduel maximal inférieur à 10⁻¹⁰ dans chaque comparaison), est le choix approprié, et il concorde avec l'estimateur doublement robuste à 2 points de pourcentage près pour les deux grandes configurations, bien que les deux diffèrent de 5 points pour l'alimentation et de 9 pour le non-alimentaire pour le groupe à secours, qui compte 149 ménages.
+
+Le tableau 7 explique ce dernier désaccord, et c'est la raison pour laquelle nous présentons des diagnostics de recouvrement au lieu d'affirmer le recouvrement. Pour 0_0_1, le groupe de contrôle repondéré a une taille effective de 2 054 ménages, soit 39 % des 5 272 disponibles, et aucun contrôle ne porte plus de 0,44 % du poids total. Pour 1_1_0 et 1_0_1, les échantillons de contrôle effectifs tombent à 189 et 169 ménages (soit 3,6 % et 3,2 % du groupe de contrôle) avec des parts de poids maximales de 2,7 % et 3,0 %. Pour 1_0_1, seuls 74,9 % des ménages de contrôle se situent à l'intérieur du support des scores de propension des traités, contre 99,9 % pour 0_0_1. Les estimations doublement robustes et pondérées par l'inverse de la probabilité diffèrent de 0,10 point logarithmique pour l'alimentation et de 0,13 pour le non-alimentaire pour 1_0_1, et d'au plus 0,014 ailleurs ; l'augmentation par régression du résultat accomplit donc un véritable travail exactement là où les poids sont minces. C'est une limite des données et non de l'estimateur, mais cela signifie que l'ATT du groupe à secours doit se lire avec son intervalle et non comme une estimation ponctuelle.
+
+Les bornes de Rosenbaum complètent le tableau. Le Γ critique est de 1,43 pour l'écart alimentaire de 0_0_1 et de 2,19 pour son écart non alimentaire ; de 2,94 pour l'écart alimentaire de 1_1_0 et de 9,89 pour son écart non alimentaire ; et de 2,41 et 5,68 pour 1_0_1. Les résultats non alimentaires sont donc bien plus robustes au biais caché que les résultats alimentaires, et l'écart alimentaire du hors-réseau seul, qui perd sa significativité dès que la confusion non observée modifie le rapport de cotes du traitement d'un facteur de 1,43, est l'estimation la moins robuste de l'article. Nous les présentons comme des valeurs et non comme les inégalités censurées que produirait une grille de recherche plus grossière.
+
+::: {.tbl-wrap}
+
+| Configuration | Résultat | Sur le support (%) | %Δ apparié | Équilibrage par entropie : ATT (ET) | %Δ | Doublement robuste : ATT (ET) | %Δ \[IC à 95 %\] | SMD la plus grande | Γ critique |
+| :----- | :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 | Alimentaire par EA | 61,9 | 13,8 | 0,144 (0,018) | 15,5 | 0,142 (0,018) | 15,3 \[11,0 ; 18,5\] | 0,060 | 1,43 |
+| 0_0_1 | Non alimentaire | 61,9 | 31,0 | 0,309 (0,022) | 36,3 | 0,309 (0,022) | 36,2 \[30,9 ; 41,8\] | 0,060 | 2,19 |
+| 1_1_0 | Alimentaire par EA | 37,3 | 45,6 | 0,442 (0,037) | 55,6 | 0,435 (0,036) | 54,5 \[44,1 ; 66,2\] | 0,352 | 2,94 |
+| 1_1_0 | Non alimentaire | 37,3 | 111,6 | 0,844 (0,050) | 132,5 | 0,836 (0,041) | 130,7 \[112,2 ; 146,9\] | 0,352 | 9,89 |
+| 1_0_1 | Alimentaire par EA | 77,2 | 43,3 | 0,405 (0,097) | 49,9 | 0,368 (0,086) | 44,5 \[24,2 ; 68,1\] | 0,280 | 2,41 |
+| 1_0_1 | Non alimentaire | 77,2 | 158,5 | 0,899 (0,151) | 145,6 | 0,860 (0,124) | 136,3 \[88,6 ; 206,0\] | 0,280 | 5,68 |
+
+: **Tableau 6.** Estimations de l'ATT par rapport au groupe sans électricité, par estimateur
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Les effectifs traités et appariés sont de 5 226 et 3 236 pour 0_0_1, 3 388 et 1 265 pour 1_1_0, et 149 et 115 pour 1_0_1, contre 5 272 ménages de contrôle partout. Apparié = plus proche voisin glouton sur le logit du score de propension, caliper de 0,2 écart-type, exact sur région × rural, sans remise, avec ajustement par régression sur l'échantillon apparié ; indépendant de la graine (voir le texte). L'ATT et son erreur-type sont en points logarithmiques ; %Δ = 100\[exp(ATT) − 1\]. Les erreurs-types et intervalles proviennent d'un bootstrap par grappes de zones de dénombrement de 99 réplications sur l'ensemble de la procédure, les 99 réplications étant toutes valides. Suivant Abadie et Imbens (2008), nous ne présentons pas d'erreur-type bootstrap de l'estimateur par appariement comme si elle était valide ; la colonne appariée est donnée comme une estimation ponctuelle, et l'inférence formelle repose sur les deux estimateurs par repondération. L'équilibrage par entropie reproduit exactement les moyennes des traités pour l'ensemble des covariables et les carrés de l'âge et de la taille du ménage, avec un déséquilibre résiduel maximal inférieur à 10⁻¹⁰ partout. SMD = différence de moyennes standardisée sur un dénominateur commun. Γ critique = le paramètre de sensibilité de Rosenbaum auquel le résultat apparié perd sa significativité à 5 %, d'après un balayage jusqu'à Γ = 50.
+:::
+
+::: {.tbl-wrap}
+
+| Comparaison | Étendue du score, traités | Étendue du score, contrôles | Contrôles dans le support des traités (%) | Taille effective du groupe de contrôle | En % des contrôles | Plus grand poids d'un contrôle (% du total) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_1 contre 0_0_0 | \[0,085 ; 0,892\] | \[0,079 ; 0,863\] | 99,9 | 2 054 | 39,0 | 0,44 |
+| 1_1_0 contre 0_0_0 | \[0,010 ; 0,990\] | \[0,006 ; 0,976\] | 99,7 | 189 | 3,6 | 2,68 |
+| 1_0_1 contre 0_0_0 | \[0,0006 ; 0,759\] | \[0,000004 ; 0,689\] | 74,9 | 169 | 3,2 | 3,03 |
+
+: **Tableau 7.** Recouvrement des scores de propension et diagnostics de repondération
+
+:::
+
+::: {.tbl-notes}
+*Notes :* La taille effective de l'échantillon est $\left( \sum_{j}^{}\omega_{j} \right)^{2}/\sum_{j}^{}\omega_{j}^{2}$ pour les poids d'ATT $\omega_{j} = w_{j}{\widehat{e}}_{j}/\left( 1 - {\widehat{e}}_{j} \right)$ sur les 5 272 ménages de contrôle. Les diagnostics sont identiques pour les deux variables d'une comparaison donnée, puisqu'ils ne dépendent que du modèle de traitement.
+:::
+
+### 6.6 Sensibilité et diagnostics {#s-6-6}
+
+*Sélection sur les inobservables.* Le δ\* d'Oster (2019), qui représente la force de la sélection sur les inobservables par rapport à la sélection sur les observables qui annulerait un écart, dépasse 1 pour chaque coefficient de configuration sur les deux marges. Pour la dépense alimentaire, δ\* va de 2,35 (1_0_1) à 7,00 (1_0_0), avec 2,90 pour un service fiable du réseau et 4,04 pour le hors-réseau seul ; le $R^{2}$ avec contrôles est de 0,333 contre 0,134 sans contrôles, avec $R_{\max} = 0{,}433$. Pour la dépense non alimentaire, δ\* va de 1,47 (1_0_0) à 2,64 (0_0_1), avec 1,57 pour un service fiable du réseau et 2,30 pour le groupe à secours ; $R^{2}$ passe de 0,370 à 0,563, avec $R_{\max} = 0{,}731$. Au regard du repère conventionnel δ\* = 1, aucun des écarts ne s'explique par une sélection proportionnelle ; les coefficients corrigés du biais pour δ = 1 restent positifs et économiquement significatifs (par exemple +0,245 point logarithmique pour un service fiable du réseau en alimentation et +0,260 en non-alimentaire). Les écarts non alimentaires ont des δ\* systématiquement plus faibles que les écarts alimentaires, soit l'inverse du classement de Rosenbaum de la section 6.5, ce qui rappelle que les deux exercices bornent des choses différentes, comme l'annonçait la section 5.9.
+
+*L'échelle d'équivalence.* Les écarts de configuration sont presque invariants à l'élasticité d'échelle. Faire passer $\theta_{s}$ de 0,5 à 1,0 modifie l'écart alimentaire du hors-réseau seul de 15,5 % à 15,2 % et celui d'un service fiable du réseau de 45,2 % à 45,7 %, et l'écart non alimentaire du groupe à secours de 142,6 % à 137,3 %. Sur les trois valeurs, l'étendue totale reste largement à l'intérieur de l'intervalle de confiance correspondant ; elle est par exemple d'au plus 0,4 point de pourcentage pour le hors-réseau seul, 0,8 pour un service fiable du réseau et 5,3 pour le groupe à secours, qui compte 149 ménages. Dans le cas de la consommation par tête, avec $\theta_{s} = 1$, nos estimations donnent pour 1_0_1 respectivement 44,0 % et 137,3 %.
+
+*Consommation totale.* À titre de résumé à une équation, la consommation réelle totale par équivalent-adulte est supérieure de 22,0 % pour les ménages n'ayant que le hors-réseau (0,199, ET 0,016), de 27,6 % pour les utilisateurs informels (0,243, ET 0,056), de 24,1 % pour la cellule de 15 ménages (0,216, ET 0,108), de 89,7 % pour le groupe à secours (0,640, ET 0,061) et de 75,4 % pour les ménages raccordés de façon fiable (0,562, ET 0,027), tous significatifs à 5 % ou mieux.
+
+En ce qui concerne la *colinéarité*, nous trouvons des facteurs d'inflation de la variance de 7,24 pour l'enseignement secondaire et de 6,30 pour la possession d'un diplôme, contre 2,15 pour l'alphabétisation et 4,17--4,27 pour les deux horizons d'emploi. Une colinéarité de ce degré peut fausser le signe et la significativité de coefficients individuels sans nuire à l'ajustement de l'équation dans son ensemble. Retirer l'indicateur de diplôme fait passer le coefficient alimentaire de l'enseignement primaire de 0,0310 à 0,0290 et celui du secondaire de 0,1596 à 0,1492, tandis que du côté non alimentaire les deux *augmentent*, de 0,0626 à 0,0690 et de 0,2467 à 0,2791, l'erreur-type du coefficient du secondaire baissant de 0,0432 à 0,0321. Le gradient d'instruction n'est donc pas un artefact de la variable de diplôme --- il est même plus fort sans elle --- mais le coefficient du diplôme lui-même ne doit pas être interprété, et la bonne lecture du bloc de capital humain est le profil d'ensemble : un enseignement secondaire achevé et l'alphabétisation comptent, les titres n'ajoutent rien.
+
+Enfin, tous les résultats numériques présentés dans cet article sont reproductibles avec le script R de réplication qui l'accompagne. Celui-ci couvre aussi, dans l'archive de réplication, la vérification de 135 grandeurs portant sur les tableaux 1--7, les sections descriptives et les statistiques de sensibilité.
+
+## 7. Discussion {#s-7}
+
+L'examen des prédictions montre que P1 est vérifiée dans chaque configuration et désormais établie formellement et non par simple lecture : l'écart non alimentaire dépasse l'écart alimentaire de 0,12 à 0,50 point logarithmique, avec p \< 0,015 dans les quatre configurations de plus de quinze ménages (tableau 4). P4 est vérifiée (θ = 0,556). Le rapport des deux écarts en pourcentage est proche de deux dans les deux plus grandes configurations, 1,98 et 2,32, et de 3,06 dans le groupe à secours, dont l'intervalle exclut 2. Les deux très petites cellules donnent 2,03 et 6,03 et ne sont pas estimées de façon fiable. P2 est appuyée par l'ordre monotone des configurations sur les deux composantes. P3 n'est appuyée que pour la dépense non alimentaire : le groupe à secours a l'écart non alimentaire le plus grand, mais un écart alimentaire qui ne se distingue pas de celui des ménages raccordés de façon fiable.
+
+En outre, la loi d'Engel prédit qu'une hausse commune des ressources accroît davantage la dépense non alimentaire que la dépense alimentaire, et le rapport d'environ 2 pour 1 que nous observons dans les deux grandes configurations bien étayées est compatible avec elle. Deux autres canaux poussent dans le même sens, et les données ne peuvent pas les séparer. L'électricité ajoute directement des postes non alimentaires (tarifs ou mensualités solaires, appareils, recharge de téléphones, communication), de sorte qu'une partie de l'écart non alimentaire est le coût du service et non un gain de bien-être ; et un canal de revenu relatif ou de statut (Duesenberry, 1949 ; Veblen, 1899) concentrerait la réaction sur des biens durables visibles, qui sont non alimentaires. Le test décisif est l'écart non alimentaire net de la dépense d'énergie propre : s'il reste grand, les canaux du revenu et des appareils dominent ; s'il s'effondre, l'écart est essentiellement le prix du service. Nous ne pouvons pas réaliser ce test, parce que nos données d'étude contiennent l'agrégat non alimentaire sans ses composantes ; nous le signalons donc comme l'objet d'une future étude primaire sur le sujet.
+
+Le test entre équations précise ce que l'on peut dire en attendant. Le rapport de 3,06 du groupe à secours, avec un intervalle qui exclut 2, n'est pas ce que produirait un pur mécanisme d'Engel agissant sur le revenu libéré ; un déplacement commun des ressources ferait évoluer les deux marges dans la proportion que dictent les préférences, et cette proportion est estimée à environ 2 dans les configurations où les coûts d'adaptation sont absents. La concentration excédentaire de la réaction du groupe à secours sur le non-alimentaire est donc un indice, mais non une preuve, que quelque chose de propre à la duplication de la fourniture agit sur cette marge, et le principal candidat est le coût de la duplication elle-même.
+
+Deux lectures permettent d'expliquer la dépense la plus élevée du groupe à secours, et elles ne s'excluent pas. Selon une lecture par la sélection, les ménages qui restent raccordés malgré une fourniture irrégulière et investissent dans un secours solaire ou par groupe électrogène sont, presque par construction, des ménages qui ont les ressources pour s'auto-assurer contre les coupures, de sorte que leur écart combine un revenu permanent plus élevé et les coûts directs d'une fourniture dupliquée. Selon une lecture par l'adaptation, des ménages confrontés à une fourniture régulière mais de mauvaise qualité doivent dépenser davantage pour obtenir le même service énergétique, et cette dépense supplémentaire est une perte sèche et non une consommation (une forme de trappe de pauvreté énergétique où le ménage paie deux fois un même service). Nos estimations plaident pour un mélange des deux lectures. L'écart est concentré sur la dépense non alimentaire et en milieu urbain (tableau 5), et sa composition se distingue statistiquement de celle des ménages raccordés de façon fiable (tableau 4), ce qui correspond à des coûts d'adaptation. Mais le δ\* d'Oster de cette cellule est de 2,30 pour le non-alimentaire, de sorte qu'une sélection de l'ampleur requise ne peut pas être écartée sur la seule base de l'ampleur, et les diagnostics de recouvrement du tableau 7 montrent que seuls les trois quarts des ménages de contrôle sont comparables à ce groupe. Les deux lectures appuient la même conclusion de politique publique : un service *peu fiable* du réseau impose des coûts qui pèsent sur ceux qui ont les moyens de s'adapter, tandis que les ménages raccordés moins aisés s'en passent tout simplement. Améliorer la fiabilité est donc une question d'équité autant que d'efficacité (Chakravorty et al., 2014 ; Steinbuks & Foster, 2010).
+
+Le contraste entre hors-réseau et réseau montre que les ménages n'ayant que le hors-réseau dépensent nettement plus que les ménages sans électricité, mais beaucoup moins que les ménages raccordés de façon fiable : 15 % contre 46 % pour l'alimentation, 30 % contre 105 % pour le non-alimentaire. Le solaire hors réseau comble environ un tiers de l'écart alimentaire et trois dixièmes de l'écart non alimentaire. Comme une partie de l'écart reflète la sélection, ces données sont compatibles avec les résultats expérimentaux faisant état de gains de bien-être modestes mais réels d'un accès solaire élémentaire (Grimm et al., 2017), et avec l'idée que le solaire à l'échelle du ménage n'est pas un substitut à un service de la qualité du réseau.
+
+D'autre part, deux résultats nuls méritent autant d'être mis en avant que les résultats positifs ci-dessus. Le premier est qu'il n'y a pas d'atténuation rurale significative des écarts de configuration lorsque les interactions sont estimées directement, et que les tests de Wald joints ne rejettent sur aucune des deux marges. Cela signifie que l'argument en faveur de programmes d'usages productifs propres au milieu rural ne peut pas se fonder sur l'hétérogénéité de ces écarts ; il doit reposer sur le niveau de l'accès rural et sur les mécanismes établis dans la littérature plus large. Le second résultat nul est que les chocs naturels covariants déclarés n'ont aucune association mesurable avec l'une ou l'autre composante de la consommation dans la spécification complète. Cela signifie que le canal des chocs, introduit comme une contribution possible de cette analyse, n'est pas l'endroit où il se passe quelque chose dans ces données ; une explication plausible est que l'indicateur binaire autodéclaré de choc est trop grossier, et que l'exposition aux précipitations ou aux conflits au niveau communal serait une mesure plus fine.
+
+Enfin, l'étude présente aussi des limites qui méritent d'être signalées, parmi lesquelles la nature de coupes transversales répétées des données. En outre, les configurations ne sont pas assignées au hasard, de sorte que nos écarts estimés captent à la fois les effets de l'électricité et la sélection de ménages plus aisés dans un meilleur service ; les bornes de la section 6.6 quantifient la force que devrait avoir cette sélection. De plus, le support commun de la comparaison avec le réseau fiable est limité (37,3 % des ménages traités appariés, et un échantillon de contrôle effectif de 189 ménages après repondération), ce qui explique que nous préférions là les estimateurs par repondération et présentions leurs intervalles et non leurs seules estimations ponctuelles. Par ailleurs, la dépense est une mesure de flux qui peut sous-estimer la valeur pour le bien-être de l'éclairage et des gains de temps. La dépense non alimentaire ne peut pas non plus être séparée de la dépense d'énergie propre, ce qui est la limite déterminante de l'interprétation de l'effet le plus grand de l'article. Enfin, trois configurations ont des effectifs très faibles et ne sont donc présentées que par souci d'exhaustivité.
+
+## 8. Conclusion et implications de politique publique {#s-8}
+
+Mesurer l'accès à l'électricité par des configurations de service et non par un raccordement binaire révèle des différences grandes et systématiques dans la façon dont les ménages burkinabè dépensent. Les écarts de dépense non alimentaire sont environ deux fois plus grands que les écarts alimentaires dans chaque configuration : nous établissons cette différence par un test formel entre équations et non en comparant deux erreurs-types ; nous trouvons aussi qu'un service fiable du réseau est associé à des écarts bien plus grands que l'accès hors réseau, et que les ménages qui doivent s'auto-assurer contre les coupures enregistrent la dépense non alimentaire la plus élevée de tous. Les estimations ponctuelles sont robustes à l'appariement, à l'équilibrage par entropie et à l'estimation doublement robuste, et il faudrait une sélection sur les inobservables de 1,5 à 7 fois plus forte que la sélection sur les observables pour les faire disparaître. Dans l'ensemble, trois implications découlent de nos résultats.
+
+Premièrement, les cibles et le suivi de l'électrification devraient adopter des indicateurs par niveaux (fiabilité, durée, capacité) et non des décomptes de raccordements. Nos résultats en donnent une forme empirique nette : les 149 ménages qui disposent d'un raccordement sans usage régulier mais avec un secours hors réseau sont, pour la dépense non alimentaire, le groupe le plus singulier de l'échantillon, et une statistique de décompte des raccordements les classe de façon identique aux 3 388 ménages dont la fourniture est stable. Le fait que l'enquête ne puisse pas enregistrer un usage simultané du réseau et du hors-réseau chez les utilisateurs réguliers du réseau est en soi un argument en faveur d'instruments de type cadre multiniveau.
+
+Deuxièmement, les programmes ruraux hors réseau devraient être associés à des mesures qui accroissent l'usage productif de l'électricité, telles que le financement d'appareils, l'accès aux marchés et une capacité supérieure à celle de l'éclairage. Nous notons explicitement que nos propres résultats d'hétérogénéité n'appuient pas cette recommandation, parce que nous ne trouvons aucune atténuation rurale significative des écarts de consommation, ni individuellement ni conjointement. L'argument repose plutôt sur le niveau de l'accès rural (79,6 % des ménages n'ayant que le hors-réseau sont ruraux, contre 13,5 % des ménages raccordés de façon fiable) et sur les données plus larges montrant que les réactions de consommation dépendent de l'émergence d'une activité productive à domicile. Les lecteurs doivent considérer que c'est la recommandation la moins appuyée par les présentes estimations.
+
+Troisièmement, l'investissement dans la fiabilité du réseau a des avantages distributifs, parce qu'il allège le coût de l'autoproduction qui pèse aujourd'hui sur les ménages capables de la payer et laisse sans service les ménages raccordés moins aisés. C'est l'implication que nos estimations appuient le plus directement.
+
+Nous nous attendions à ajouter une quatrième implication, à savoir « que la résilience des ménages aux chocs naturels devrait être renforcée afin de préserver les gains de consommation de l'électrification » ; nous indiquons cependant que nous ne pouvons pas l'appuyer sur ces données, puisque l'indicateur de choc n'a aucune association mesurable avec l'une ou l'autre composante. Établir s'il s'agit d'un véritable effet nul ou d'un défaut de mesure exige des données d'exposition au niveau communal, ce qui est la deuxième priorité de nos futurs travaux sur le sujet.
+
+Enfin, nous notons que l'électrification au Burkina Faso contribue directement à l'ODD 7, et que la composition de la réaction (un doublement de la part non alimentaire de l'écart) indique des retombées sur l'ODD 1 et l'ODD 8 par la diversification du panier de consommation et l'acquisition de biens durables productifs. Sur le plan théorique, la modélisation jointe des deux composantes du budget enrichit l'explication par la production domestique d'une façon qui dépasse la présentation : elle montre que l'électricité n'est pas un bien parmi d'autres mais un intrant de toute la décision de consommation, et elle fournit la covariance sans laquelle l'affirmation centrale de composition de cette explication ne peut pas être testée du tout.
+
+## Déclarations {#declarations}
+
+*Financement :* Aucun
+
+*Conflits d'intérêts :* Aucun.
+
+*Disponibilité des données :* Les microdonnées de l'EHCVM sont disponibles auprès de l'INSD et de la Microdata Library de la Banque mondiale. Le fichier d'analyse et le code de réplication complet, y compris les routines de copule, de covariance entre équations, d'équilibrage par entropie et de sensibilité, sont fournis dans le matériel supplémentaire.
+
+*CRediT* : M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). T. D. Zoungrana : supervision, rédaction (relecture et révision). I. Niankara : méthodologie, supervision, rédaction (relecture et révision).
+
+*Déclaration d'utilisation de l'IA générative* : L'article a bénéficié de l'utilisation de « Claude » pour améliorer la structure des phrases, les références et la rédaction générale en anglais.
+
+## Références {#references}
+
+::: {.refs}
+
+Abadie, A., and G. W. Imbens. 2006. "Large Sample Properties of Matching Estimators for Average Treatment Effects." *Econometrica* 74 (1): 235--267.
+
+Abadie, A., and G. W. Imbens. 2008. "On the Failure of the Bootstrap for Matching Estimators." *Econometrica* 76 (6): 1537--1557.
+
+Acheampong, A. O., E. E. O. Opoku, A. Amankwaa, and J. Dzator. 2024. "Energy Poverty and Gender Equality in Education: Unpacking the Transmission Channels." *Technological Forecasting and Social Change* 202: 123274. <https://doi.org/10.1016/j.techfore.2024.123274>
+
+African Development Bank. 2025. "Burkina Faso Energy Fact Sheet." Mission 300 Africa Energy Summit. Abidjan: African Development Bank Group.
+
+Afriyie, E., Zurek, M., Asem, F. E., Okpattah, B., Ahiakpa, J. K., & Zhu, Y. G. (2023). Consumer food storage practices and methods at the household-level: a community study in Ghana. *Frontiers in Sustainable Food Systems*, *7*, 1194321.
+
+Akakpo, A., Xinjie, S., & Huangfu, B. (2025). Influence of the rural electrification program on food security in Togo: A. Akakpo et al. *Food Security*, *17*(2), 363-386.
+
+Aklin, M., P. Bayer, S. P. Harish, and J. Urpelainen. 2017. "Does Basic Energy Access Generate Socioeconomic Benefits? A Field Experiment with Off-Grid Solar Power in India." *Science Advances* 3 (5): e1602153. <https://doi.org/10.1126/sciadv.1602153>
+
+Alby, P., J.-J. Dethier, and S. Straub. 2013. "Firms Operating under Electricity Constraints in Developing Countries." *World Bank Economic Review* 27 (1): 109--132.
+
+Austin, P. C. 2011. "An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies." *Multivariate Behavioral Research* 46 (3): 399--424.
+
+Becker, G. S. 1965. "A Theory of the Allocation of Time." *Economic Journal* 75 (299): 493--517.
+
+Bhatia, M., and N. Angelou. 2015. *Beyond Connections: Energy Access Redefined*. ESMAP Technical Report 008/15. Washington, DC: World Bank.
+
+Blimpo, M. P., and M. Cosgrove-Davies. 2019. *Electricity Access in Sub-Saharan Africa: Uptake, Reliability, and Complementary Factors for Economic Impact*. Africa Development Forum. Washington, DC: World Bank. <https://doi.org/10.1596/978-1-4648-1361-0>
+
+Blimpo, M. P., A. Postepska, and Y. Xu. 2020. "Why Is Household Electricity Uptake Low in Sub-Saharan Africa?" *World Development* 133: 105002. <https://doi.org/10.1016/j.worlddev.2020.105002>
+
+Bridge, B. A., D. Adhikari, and M. Fontenla. 2016. "Household-Level Effects of Electricity on Income." *Energy Economics* 58: 222--228. <https://doi.org/10.1016/j.eneco.2016.06.008>
+
+Candelise, C., Saccone, D., & Vallino, E. (2021). An empirical assessment of the effects of electricity access on food security. *World Development*, *141*, 105390.
+
+Chakravorty, U., M. Pelli, and B. Ural Marchand. 2014. "Does the Quality of Electricity Matter? Evidence from Rural India." *Journal of Economic Behavior & Organization* 107: 228--247. <https://doi.org/10.1016/j.jebo.2014.04.011>
+
+Deaton, A. 1997. *The Analysis of Household Surveys: A Microeconometric Approach to Development Policy*. Baltimore, MD: Johns Hopkins University Press for the World Bank.
+
+Deaton, A., and S. Zaidi. 2002. *Guidelines for Constructing Consumption Aggregates for Welfare Analysis*. LSMS Working Paper 135. Washington, DC: World Bank.
+
+Dinkelman, T. 2011. "The Effects of Rural Electrification on Employment: New Evidence from South Africa." *American Economic Review* 101 (7): 3078--3108.
+
+Duesenberry, J. S. 1949. *Income, Saving and the Theory of Consumer Behavior*. Cambridge, MA: Harvard University Press.
+
+Eilers, P. H. C., and B. D. Marx. 1996. "Flexible Smoothing with B-Splines and Penalties." *Statistical Science* 11 (2): 89--121.
+
+Genest, C., and A.-C. Favre. 2007. "Everything You Always Wanted to Know about Copula Modeling but Were Afraid to Ask." *Journal of Hydrologic Engineering* 12 (4): 347--368.
+
+Grimm, M., A. Munyehirwe, J. Peters, and M. Sievert. 2017. "A First Step up the Energy Ladder? Low Cost Solar Kits and Household's Welfare in Rural Rwanda." *World Bank Economic Review* 31 (3): 631--649.
+
+Hainmueller, J. 2012. "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies." *Political Analysis* 20 (1): 25--46.
+
+Halvorsen, R., and R. Palmquist. 1980. "The Interpretation of Dummy Variables in Semilogarithmic Equations." *American Economic Review* 70 (3): 474--475.
+
+Institut National de la Statistique et de la Démographie (INSD). 2024a. *Rapport sur les agrégats de consommation et de revenu : Enquête harmonisée sur les conditions de vie des ménages (EHCVM) 2021*. Ouagadougou: INSD, Ministère de l'Économie, des Finances et de la Prospective.
+
+Institut National de la Statistique et de la Démographie (INSD). 2024b. *Rapport général de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM) 2021*. Ouagadougou: INSD, Ministère de l'Économie, des Finances et de la Prospective.
+
+International Energy Agency (IEA), International Renewable Energy Agency (IRENA), United Nations Statistics Division (UNSD), World Bank, and World Health Organization (WHO). 2024. *Tracking SDG 7: The Energy Progress Report 2024*. Washington, DC: World Bank.
+
+Jayasinghe, M. (2024). Household electrification, food consumption and welfare nexus in Sri Lanka: an intertemporal analysis. *Journal of the Asia Pacific Economy*, *29*(2), 566-587.
+
+Joe, H. 1997. *Multivariate Models and Dependence Concepts*. London: Chapman & Hall.
+
+Joe, H., and J. J. Xu. 1996. *The Estimation Method of Inference Functions for Margins for Multivariate Models*. Technical Report 166. Vancouver: Department of Statistics, University of British Columbia.
+
+Kennedy, P. E. 1981. "Estimation with Correctly Interpreted Dummy Variables in Semilogarithmic Equations." *American Economic Review* 71 (4): 801.
+
+Khandker, S. R., D. F. Barnes, and H. A. Samad. 2013. "Welfare Impacts of Rural Electrification: A Panel Data Analysis from Vietnam." *Economic Development and Cultural Change* 61 (3): 659--692.
+
+Lee, K., E. Miguel, and C. Wolfram. 2020. "Experimental Evidence on the Economics of Rural Electrification." *Journal of Political Economy* 128 (4): 1523--1565.
+
+Lenz, L., A. Munyehirwe, J. Peters, and M. Sievert. 2017. "Does Large-Scale Infrastructure Investment Alleviate Poverty? Impacts of Rwanda's Electricity Access Roll-Out Program." *World Development* 89: 88--110. <https://doi.org/10.1016/j.worlddev.2016.08.003>
+
+Magbondé, K. G., Reilly, B., & Kauma, B. (2024). The distributional effects of rural electrification on household welfare: Evidence from Senegal. *Utilities Policy*, *91*, 101846.
+
+Marra, G., and R. Radice. 2017. "Bivariate Copula Additive Models for Location, Scale and Shape." *Computational Statistics & Data Analysis* 112: 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masera, O. R., B. D. Saatkamp, and D. M. Kammen. 2000. "From Linear Fuel Switching to Multiple Cooking Strategies: A Critique and Alternative to the Energy Ladder Model." *World Development* 28 (12): 2083--2103.
+
+McFadden, D. 1973. "Conditional Logit Analysis of Qualitative Choice Behavior." In *Frontiers in Econometrics*, edited by P. Zarembka, 105--142. New York: Academic Press.
+
+Meles, T. H. 2020. "Impact of Power Outages on Households in Developing Countries: Evidence from Ethiopia." *Energy Economics* 91: 104882. <https://doi.org/10.1016/j.eneco.2020.104882>
+
+Modigliani, F., and R. Brumberg. 1954. "Utility Analysis and the Consumption Function: An Interpretation of Cross-Section Data." In *Post-Keynesian Economics*, edited by K. K. Kurihara, 388--436. New Brunswick, NJ: Rutgers University Press.
+
+Most, H., Moner-Girona, M., Casati, P., Llorca, M., Haselip, J., & Fumagalli, E. (2025). Investigating the interplay between electricity access and food security: Insights from refugee settlements in Zambia, Malawi, and Uganda. *Energy for Sustainable Development*, *85*, 101658.
+
+Nguyen, C. P., and T. D. Su. 2021. "The 'Vicious Cycle' of Energy Poverty and Productivity: Insights from 45 Developing Countries." *Environmental Science and Pollution Research* 28 (40): 56345--56362.
+
+Niankara, I. (2023). Socioeconomic and geospatial determinants of households' food and non-food consumption dynamics within the West African Economic and Monetary Union. *Scientific African*, *20*, e01724. <https://doi.org/10.1016/j.sciaf.2023.e01724>
+
+Oseni, M. O. 2017. "Self-Generation and Households' Willingness to Pay for Reliable Electricity Service in Nigeria." *The Energy Journal* 38 (4): 165--194.
+
+Oster, E. 2019. "Unobservable Selection and Coefficient Stability: Theory and Evidence." *Journal of Business & Economic Statistics* 37 (2): 187--204.
+
+Perros, T., Allison, A. L., Tomei, J., & Parikh, P. (2022). Behavioural factors that drive stacking with traditional cooking fuels using the COM-B model. *Nature Energy*, *7*(9), 886-898.
+
+Peters, J., and M. Sievert. 2016. "Impacts of Rural Electrification Revisited: The African Context." *Journal of Development Effectiveness* 8 (3): 327--345.
+
+Robins, J. M., A. Rotnitzky, and L. P. Zhao. 1994. "Estimation of Regression Coefficients When Some Regressors Are Not Always Observed." *Journal of the American Statistical Association* 89 (427): 846--866.
+
+Rosenbaum, P. R. 2002. *Observational Studies*. 2nd ed. New York: Springer.
+
+Rosenbaum, P. R., and D. B. Rubin. 1983. "The Central Role of the Propensity Score in Observational Studies for Causal Effects." *Biometrika* 70 (1): 41--55.
+
+Sen, A. 1999. *Development as Freedom*. Oxford: Oxford University Press.
+
+Shankar, A. V., Quinn, A. K., Dickinson, K. L., Williams, K. N., Masera, O., Charron, D., \... & Rosenthal, J. P. (2020). Everybody stacks: Lessons from household energy case studies to inform design principles for clean energy transitions. *Energy Policy*, *141*, 111468.
+
+Sklar, M. 1959. "Fonctions de répartition à n dimensions et leurs marges." *Publications de l'Institut de Statistique de l'Université de Paris* 8: 229--231.
+
+Steinbuks, J., and V. Foster. 2010. "When Do Firms Generate? Evidence on In-House Electricity Supply in Africa." *Energy Economics* 32 (3): 505--514.
+
+Strmota, M., and K. Ivanda. 2022. "Electricity Access in Non-OECD Countries: Do Household Size and Composition Matter?" *Zagreb International Review of Economics and Business* 25 (1): 61--78.
+
+Tete, K. H. S., Y. M. Soro, S. F. A. Coulibaly, R. V. Jones, and S. d. S. Sidibé. 2024a. "Determinants of Urban Residential Electricity Consumption in Burkina Faso: A Study of Dwelling, Household, Socio-Economic and Appliance-Related Factors." *Buildings* 14 (3): 683. <https://doi.org/10.3390/buildings14030683>
+
+Tete, K. H. S., Y. M. Soro, D. A. Nadjingar, and R. V. Jones. 2024b. "Ownership, Patterns of Use and Electricity Consumption of Domestic Appliances in Urban Households of the West African Monetary and Economic Union: A Case Study of Ouagadougou in Burkina Faso." *Energies* 17 (15): 3656. <https://doi.org/10.3390/en17153656>
+
+Trivedi, P. K., and D. M. Zimmer. 2007. "Copula Modeling: An Introduction for Practitioners." *Foundations and Trends in Econometrics* 1 (1): 1--111. <https://doi.org/10.1561/0800000005>
+
+Trotter, P. A. 2016. "Rural Electrification, Electrification Inequality and Democratic Institutions in Sub-Saharan Africa." *Energy for Sustainable Development* 34: 111--129. <https://doi.org/10.1016/j.esd.2016.07.008>
+
+United Nations. 2015. *Transforming Our World: The 2030 Agenda for Sustainable Development*. Resolution A/RES/70/1. New York: United Nations General Assembly.
+
+van de Walle, D., M. Ravallion, V. Mendiratta, and G. Koolwal. 2017. "Long-Term Gains from Electrification in Rural India." *World Bank Economic Review* 31 (2): 385--411.
+
+van der Kroon, B., R. Brouwer, and P. J. H. van Beukering. 2013. "The Energy Ladder: Theoretical Myth or Empirical Truth? Results from a Meta-Analysis." *Renewable and Sustainable Energy Reviews* 20: 504--513. <https://doi.org/10.1016/j.rser.2012.11.045>
+
+Veblen, T. 1899. *The Theory of the Leisure Class*. New York: Macmillan.
+
+Velásquez-Giraldo, M., G. Canavire-Bacarreza, K. P. Huynh, and D. T. Jacho-Chavez. 2018. "Flexible Estimation of Demand Systems: A Copula Approach." *Journal of Applied Econometrics* 33 (7): 1109--1116.
+
+Winther, T., M. N. Matinga, K. Ulsrud, and K. Standal. 2017. "Women's Empowerment through Electricity Access: Scoping Study and Proposal for a Framework of Analysis." *Journal of Development Effectiveness* 9 (3): 389--417.
+
+Wood, S. N. 2011. "Fast Stable Restricted Maximum Likelihood and Marginal Likelihood Estimation of Semiparametric Generalized Linear Models." *Journal of the Royal Statistical Society: Series B* 73 (1): 3--36.
+
+Wood, S. N. 2017. *Generalized Additive Models: An Introduction with R*. 2nd ed. Boca Raton, FL: Chapman & Hall/CRC.
+
+Wooldridge, J. M. 2010. *Econometric Analysis of Cross Section and Panel Data*. 2nd ed. Cambridge, MA: MIT Press.
+
+World Bank. 2025. "Access to Electricity (% of Population); Access to Electricity, Urban (% of Urban Population)." World Development Indicators, SDG 7.1.1 Electrification Dataset. Washington, DC: World Bank.
+
+Zellner, A. 1962. "An Efficient Method of Estimating Seemingly Unrelated Regressions and Tests for Aggregation Bias." *Journal of the American Statistical Association* 57 (298): 348--368.
+
+Zhao, C., and Q. Wu. 2024. "The Wall between Urban and Rural: How Does the Urban--Rural Electricity Gap Inhibit the Human Development Index." *Structural Change and Economic Dynamics* 71: 289--301. <https://doi.org/10.1016/j.strueco.2024.08.002>
+
+Zhao, L., Min, S., Wang, X., & Yu, X. (2025). Unintended effect of refrigerator usage on household food waste: Evidence from rural China. *Resources, Conservation and Recycling*, *219*, 108274.
+
+
+:::

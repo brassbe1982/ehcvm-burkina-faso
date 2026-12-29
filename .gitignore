@@ -1,0 +1,16 @@
+/.quarto/
+/_site/
+*_files/
+.Rhistory
+.Rproj.user/
+*.Rproj
+**/*.quarto_ipynb
+
+# Reste sur votre ordinateur, pas sur GitHub
+A_VALIDER.md
+*.zip
+
+# Jamais de fichiers de ménages ou d'individus (positions GPS)
+*.dta
+pov.csv
+people.csv

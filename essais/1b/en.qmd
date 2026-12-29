@@ -1,0 +1,919 @@
+---
+title: "Three Services, Not One Ladder: Determinants of Household Excreta, Wastewater and Refuse Disposal in Burkina Faso"
+lang: en
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: Doctoral School, Thomas Sankara University
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abu Dhabi
+        country: United Arab Emirates
+abstract: |
+  "Sanitation" is monitored as a single ladder, and that ladder is about excreta. Households, however, face three distinct disposal problems --- excreta, wastewater and household refuse --- which differ in technology, in cost, and above all in who provides the service: a latrine is a household investment, refuse collection is a municipal one, and wastewater drainage sits between them. Whether these are three indicators of one underlying condition, or three conditions, is an empirical question with direct consequences for measurement and targeting, and it has not been tested. We test it on 14,186 households from 1,185 enumeration areas in Burkina Faso's Harmonized Survey on Household Living Conditions (EHCVM, 2018 and 2021 rounds), estimating a trivariate Gaussian-copula probit with penalized splines and enumeration-area-clustered, design-based inference. Coverage is low and very uneven: 3.4% of households dispose of wastewater safely, 16.2% of excreta and 21.9% of refuse, and only 0.9% are covered on all three. Three results follow. First, the covariate gradients differ sharply across sub-services and do so in a patterned way: the rural penalty ranges from 1.9 percentage points for wastewater to 21.3 for refuse, an elevenfold spread in absolute terms that narrows to 1.7-fold when each is scaled by its own prevalence; and the survey round and wave move excreta coverage *up* while moving wastewater and refuse coverage *down*, a sign reversal consistent with household latrine investment continuing while municipal services contracted. Second, residual dependence among the three is positive but weak ($\theta = 0.130$ to $0.258$, Kendall's $\tau = 0.083$ to $0.166$), far from the near-unity that would license treating them as noisy measures of one latent construct, though the assembled association matrix is positive definite and so describes a coherent system rather than noise. Third, and reconciling the two, unconditional co-occurrence is strong --- complete coverage is 8.1 times more common than independent margins predict --- but decomposing the pairwise excess shows that between 42% and 68% of it is accounted for by shared observable determinants, principally location, and that what remains is weak in rank terms. Sub-services look considerably more like one thing before one conditions on where households live than afterwards. Composite sanitation indices are therefore defensible as descriptive summaries of how deprivations coincide, and misleading as measures of a latent household capability; targeting rules built on them will mis-rank households, and will do so by importing geography into a household-level score.
+keywords:
+  - "sanitation"
+  - "excreta disposal"
+  - "wastewater"
+  - "solid waste"
+  - "composite indices"
+  - "trivariate probit"
+  - "copula"
+  - "SDG 6.2"
+  - "Burkina Faso"
+description: "\"Sanitation\" is monitored as a single ladder, and that ladder is about excreta. Households, however, face three distinct disposal problems --- excreta, wastewater and household refuse --- which differ in technology, in cost, and above all in who provides the service: a latrine is a household…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Working paper"
+  issued: 2026
+  language: en
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/en.html
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Contents
+body-classes: article-page
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1b/">
+---
+::: {.essai-bandeau}
+**Essay 1b. Working paper, not peer reviewed.** JEL codes: O13; O18; Q53; I31; H41; C35. [French version](index.qmd) · [All essays](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+Sustainable Development Goal 6.2 commits countries to adequate and equitable sanitation for all, and progress towards it is monitored on a service ladder running from open defecation through unimproved and limited facilities to basic and safely managed ones (WHO & UNICEF, 2023). The ladder is a considerable achievement of measurement standardisation. It is also, by construction, a ladder about *excreta*: its rungs are defined by the facility a household uses for defecation and by what happens to the faecal waste afterwards.
+
+Households face at least two other disposal problems. Domestic wastewater --- from washing, cooking and bathing --- must leave the compound, and where it does not it pools, breeds vectors and contaminates shallow groundwater. Solid refuse must be removed, and where it is not it accumulates in streets and drainage channels, with consequences for flooding as well as for health. Both are commonly described as part of "sanitation", both appear in the environmental-health literature, and neither is measured by the SDG 6.2 ladder.
+
+This paper asks whether that matters empirically. The question is not rhetorical, and it has a specific form. If excreta, wastewater and refuse disposal are three manifestations of one underlying household condition --- call it sanitary capability --- then measuring one of them well is an adequate proxy for the others, composite indices that average them are summarising a single construct, and a targeting rule based on any one of them will identify roughly the right households. If instead they are three distinct conditions with distinct determinants, then each of those three inferences fails, and the failure is consequential: a programme targeted on latrine coverage will systematically miss households deprived on the other two margins.
+
+Distinguishing the two cases requires more than estimating three separate equations. It requires knowing, first, whether the covariate gradients differ across the three, and second, whether what remains unexplained is shared. The second question is about the dependence structure of a trivariate system of binary outcomes, and it cannot be recovered from three single-equation models however carefully each is specified. We therefore estimate the three margins jointly, as a trivariate Gaussian-copula probit with semiparametric covariate effects, on nationally representative data for Burkina Faso.
+
+Burkina Faso is a demanding setting for this question precisely because coverage is low on all three margins, which leaves little room for the three to diverge by construction. In our data 3.4% of households dispose of wastewater safely, 16.2% of excreta and 21.9% of refuse; 67.7% are covered on none of the three and 0.9% on all three. Low coverage of this kind is characteristic of the Sahel and of much of low-income sub-Saharan Africa, and the health stakes are substantial: inadequate water, sanitation and hygiene remain responsible for on the order of 829,000 diarrhoeal deaths a year in low- and middle-income countries (Prüss-Üstün et al., 2019), with sanitation the component for which the benefit--cost ratio of investment is highest (Hutton, 2013; Bartram & Cairncross, 2010).
+
+We find that the three sub-services behave as three services.
+
+Our first result is that the gradients differ, and differ in a patterned way rather than randomly. Rural residence lowers safe refuse disposal by 21.3 percentage points, safe excreta disposal by 11.7 and safe wastewater disposal by 1.9 --- an elevenfold range. Part of that range is a base-rate artefact, and we say so: scaled by each indicator's own prevalence the spread narrows to 1.7-fold. But the ordering is stable under either scaling, and a second contrast is not a base-rate artefact at all. The 2021 round and the second survey wave are associated with *higher* excreta coverage and *lower* wastewater and refuse coverage, with the sign reversing between them and both sides significant. We read this as a provision-mode effect: a latrine is built once by a household, whereas refuse collection is a recurrent municipal operation, and the period covered by these data was one in which fiscal and security pressure fell on recurrent operations. Covariates that index municipal capacity should therefore move the municipally-provided margins and leave the household-provided one alone, or move it the other way. They do.
+
+Our second result is that residual dependence is weak. After conditioning on observables, the three pairwise associations are $\theta_{12} = 0.258$ (wastewater, excreta), $\theta_{13} = 0.257$ (wastewater, refuse) and $\theta_{23} = 0.130$ (excreta, refuse), corresponding to Kendall's $\tau$ of 0.166, 0.165 and 0.083. All three reject independence decisively, so the sub-services are not unrelated; but a rank correlation of 0.08 to 0.17 is a long way from what one would need to treat them as interchangeable indicators of a common latent. Because the three associations are estimated pairwise and are not jointly constrained, we verify that the assembled matrix is a valid correlation matrix --- it is, with eigenvalues 1.435, 0.870 and 0.696 --- so the weakness is a finding about the system rather than an artefact of estimating it piecewise.
+
+Our third result reconciles the first two with an apparent counter-fact. Unconditionally, the three deprivations co-occur strongly: households covered on all three are 8.1 times more numerous than independent margins would predict. That ratio is the kind of statistic sometimes offered in support of composite indices. It does not mean what it appears to mean, and we decompose it rather than asserting so. Comparing the observed pairwise excess with the excess that the estimated residual association alone would generate at the same marginal rates, shared observable determinants --- above all location, which the region smooths and the rural indicator absorb --- account for 45% of the excess for the wastewater--excreta pair, 42% for wastewater--refuse and 68% for excreta--refuse. The residual half to third that remains is real, which is why the independence tests reject; but as a rank correlation it is 0.08 to 0.17, which is not the signature of three indicators of one condition. The honest summary is that the sub-services look considerably more like one construct before one conditions on where households live than afterwards, and that even afterwards what binds them is weak. This is the paper's central methodological point and it cuts both ways: composite sanitation indices are defensible as *descriptive* summaries of how deprivations coincide, and misleading when read as measures of a latent household capability, because a large part of what makes the deprivations coincide is not a household attribute at all.
+
+We make four contributions. *Substantively*, we provide the first nationally representative joint analysis of the three sanitation sub-services in a Sahelian country, with a complete eight-cell configuration profile. *Conceptually*, we propose and test mode of provision --- household, intermediate, municipal --- as the organising principle that explains the gradient pattern, in place of the implicit single-ladder ordering. *Methodologically*, we show how a trivariate copula probit estimated by pairwise composite likelihood delivers the dependence structure, and we insist on an admissibility check that the piecewise estimator makes necessary and that applied work routinely omits. *Negatively*, we show that several gradients reported as highly significant in single-equation work on these data are not distinguishable from zero under design-based inference, and that one widely-quoted effect in the wastewater equation is an artefact of evaluating a probit outside the support of its own regressors.
+
+Our estimates are conditional associations, not causal effects. We interpret them as a description of who is deprived, on which margin, and how far the margins coincide.
+
+Section 2 reviews the literature and develops the framework. Section 3 describes the data and the configuration profile. Section 4 presents the econometric framework. Section 5 reports the results, Section 6 robustness and limitations, and Section 7 concludes.
+
+## 2. Literature and conceptual framework {#s-2}
+
+### 2.1 The sanitation ladder and what it measures {#s-2-1}
+
+The JMP service ladder classifies households by the facility they use for excreta disposal and by whether the resulting waste is safely managed (WHO & UNICEF, 2023). It is the basis for SDG 6.2 reporting and for most comparative work on sanitation in developing countries. Its virtues are real: it is harmonised, it is collected in most national surveys, and its rungs correspond to interventions.
+
+Its scope, however, is excreta. Wastewater drainage and solid-waste management appear in the ladder only to the extent that they are correlated with the facility type, and neither is a rung. This is not an oversight --- the ladder was designed for a specific disease pathway --- but it means that "sanitation coverage" as conventionally reported is silent on two of the three disposal problems a household faces.
+
+The empirical literature on sanitation determinants has largely followed the ladder. Household wealth and the education of the head are the most consistent correlates of improved sanitation across sub-Saharan Africa (Agbadi, Darkwah & Kenney, 2019; Mulenga, Bwalya & Kaliba-Chishimba, 2017; Boateng et al., 2025), with urban residence a strong predictor. For Burkina Faso specifically, earlier work links household wealth to water and sanitation services consumption (Niankara, Zoungrana & Traoret, 2023). Where studies address more than one sanitation margin they typically aggregate them into an index rather than modelling them separately, which forecloses the question this paper asks.
+
+### 2.2 Three services, three modes of provision {#s-2-2}
+
+The three disposal problems differ along a dimension that the ladder's single ordering cannot express: who supplies the service.
+
+**Excreta disposal is household-provided.** A latrine is built on the household's own plot, largely with its own resources, and once built it persists. The binding constraints are the household's ability to finance a lumpy investment and its tenure security. Sanitation marketing and subsidy programmes target exactly this margin, and their logic presumes household agency.
+
+**Refuse collection is municipally-provided.** No household can collect its own refuse; it requires a vehicle, a route, a transfer station and a recurrent budget. The binding constraint is whether the household's location is inside a functioning collection round. Household resources matter only in so far as they determine where the household lives, or whether it can pay a collection fee where a service exists.
+
+**Wastewater drainage is intermediate.** Within the compound it is a household investment --- a soakaway, a drainage channel --- but its effectiveness depends on whether there is anywhere for the water to go, which is a plot-level and neighbourhood-level matter.
+
+This ordering --- household, intermediate, municipal --- is not the ladder's ordering, and it generates different predictions. It implies that covariates indexing *location and public capacity* should matter most for refuse and least for excreta, and that covariates indexing *household resources* should operate on all three but need not do so differentially. It implies, more sharply, that a shock to municipal capacity should move refuse and leave excreta alone or move it the other way, whereas a shock to household incomes should move all three together. These are testable, and Section 5.4 tests them.
+
+Two complications in the rural refuse gradient should be stated at the outset, because they qualify how it is read. Rural households can dispose of waste in open space at no private cost, so "unsafe disposal" in rural areas partly measures the absence of a municipal service rather than a household failure, and partly measures a disposal practice whose health externality is lower at low population density than the same practice in a town. At the same time the urban advantage is not uniform: unplanned and informal urban settlements are typically outside municipal collection rounds, so an urban/rural contrast understates the deprivation of urban households living in poverty. Our region smooths absorb between-region variation but not within-city sorting.
+
+### 2.3 Composite indices and what they assume {#s-2-3}
+
+Composite sanitation indices --- counts of dimensions satisfied, weighted averages, principal components of several indicators --- are common in multidimensional poverty measurement and in WASH monitoring. Whatever their construction, they rest on a common premise: that the component indicators are manifestations of a single underlying condition, so that averaging them reduces measurement error rather than averaging across distinct things.
+
+That premise is testable in two parts. The first part concerns the *observable* structure: do the components respond similarly to covariates? If they do not, the index's weights are implicitly aggregating heterogeneous gradients, and the index will rank households differently from any of its components. The second part concerns the *unobservable* structure: conditional on covariates, is what remains shared? A strong residual association is what one would expect if a single latent condition were driving all three; a weak one implies that, once observables are accounted for, the components carry largely independent information.
+
+Both parts require a joint model. The first could in principle be assessed by comparing three separately estimated equations, though without a joint model one cannot test the differences properly. The second cannot: a residual association is a parameter of the joint distribution and has no counterpart in any single-equation specification.
+
+A cautionary note on the first part is in order, and it bears on how we present our own results. Comparing marginal effects across outcomes with very different base rates is not straightforward, because a probit marginal effect is mechanically compressed towards zero as the outcome becomes rare. Our wastewater margin has 3.4% coverage against 21.9% for refuse, so some gradient divergence is guaranteed by the base rates alone. We therefore report every cross-sub-service comparison both in percentage points and scaled by the outcome's own prevalence, and we draw conclusions only where the two agree in ordering or where the contrast is a sign reversal, which no base-rate effect can produce.
+
+### 2.4 Why joint modelling, and the dependence structure as the object {#s-2-4}
+
+Single-equation probits for the three margins assume that the unobservable determinants of each are independent of the others. That is implausible on its face. Unobserved plot characteristics, tenure, neighbourhood infrastructure, the household's unmeasured wealth and its preferences over cleanliness plausibly affect several margins at once. Ignoring the dependence produces inefficient estimates and discards the information that the sign and size of residual correlation carry about whether capabilities are latent complements (Cappellari & Jenkins, 2003).
+
+Copula models generalise the multivariate probit by separating marginal specifications from the dependence structure (Sklar, 1959; Joe, 1997; Nelsen, 2006; Trivedi & Zimmer, 2007), and their semiparametric versions allow flexible covariate effects through penalized splines (Radice, Marra & Wojtyś, 2016; Marra & Radice, 2017; Wood, 2017).
+
+### 2.5 Conceptual framework and hypotheses {#s-2-5}
+
+Section 4 estimates a system of threshold-crossing equations in latent indices. We derive that structure here rather than asserting it, because three features of the empirical model --- the linearity of the index, the presence of semiparametric terms in exactly the places they appear, and the status of the copula parameters as objects of interest rather than nuisance parameters --- are consequences of the derivation and not conveniences of estimation.
+
+The framework integrates three traditions: the capability approach (Sen, 1999), which supplies the welfare concept; the theory of household production (Becker, 1965), which supplies the mechanism by which a service becomes valuable; and the random utility model (McFadden, 1974), which converts the resulting comparison into an estimable choice probability.
+
+#### 2.5.1 Utility, household production, and why safe disposal has value {#s-2-5-1}
+
+Household $i$ derives utility from market consumption $C_{i}$ and from a vector of *functionings* $F_{i}$ --- the valued states it achieves, such as being in good health or having children in school:
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+with $U$ twice continuously differentiable and quasi-concave, so that the first-order conditions below characterise a maximum rather than a saddle point.
+
+Functionings are not purchased. They are produced within the household from market goods $G_{i}$, time $T_{i}$, and the services to which the household has access, $S_{i}$:
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+The third inequality is the substantive content of the framework: **a public service is a productivity shifter in the household's technology, not merely an argument of its utility.** Safe excreta and wastewater disposal raise $\phi$ by lowering the disease burden that depletes effective labour time; refuse removal does so by removing a vector habitat and by clearing the drainage channels whose blockage causes flooding. This is what makes access an economic object rather than a consumption amenity, and the remainder of the derivation monetises it.
+
+The household faces a time budget and a money budget. Writing $T$ for the total time endowment, allocated between market work $T_{i}^{m}$, household production $T_{i}$, and leisure $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+With $w_{i}$ the wage, $N_{i}$ non-labour income, $p$ and $q$ the price vectors of consumption goods and production inputs, and $\pi\left( S_{i} \right)$ the monetary cost of obtaining access --- connection fee, tariff, installation --- the money budget is $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. Substituting $T_{i}^{m}$ from (3) gives the full-income constraint in Becker's sense:
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+Equation (4) is the formal device that matters here. Time spent in household production is now priced at its opportunity cost $w_{i}$, so the *time-saving* benefit of a service --- the days not lost to illness, the time not spent carrying waste away --- becomes a monetary benefit on the same footing as a reduction in the tariff.
+
+Conditional on an access configuration $S_{i}$, the household solves $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ subject to (4), with Lagrange multiplier $\lambda_{i}$. The first-order conditions are
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+Dividing the third condition into the second eliminates both the marginal utility of functionings and the multiplier, leaving the marginal rate of technical substitution between purchased inputs and time in household production, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.5.2 The value of access: an envelope result {#s-2-5-2}
+
+Let the solution be $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ and define the conditional indirect utility function
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+By the envelope theorem, differentiating with respect to $S_{i}$ at the optimum ignores the induced changes in the choice variables, since those satisfy (5). Hence
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+The first term is the household's marginal willingness to pay for access, expressed in money by division by the marginal utility of income; the second is the marginal monetary cost. Since $\lambda_{i} > 0$, welfare rises with access whenever marginal benefit exceeds marginal cost. Equation (7) is the point at which the productivity channel of (2) becomes a magnitude a household can weigh against a price.
+
+#### 2.5.3 Capabilities, conversion factors, and the warrant for the index {#s-2-5-3}
+
+What determines $MB_{i}$ is not income alone. In Sen's (1999) terms the household commands a *capability set* --- the functioning vectors attainable given its resources and the factors that mediate their conversion into opportunities. Summarising that set by a scalar $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+where $X_{i}$ collects socio-economic determinants (income stability, human capital, household composition) and $V_{i}$ collects conversion factors (gender, disability, religion, region, urban or rural location). Two households with identical resources need not have identical capabilities: a female-headed household facing restrictive norms, or a household in a region no municipal collection round reaches, converts the same resources into fewer opportunities.
+
+To connect (8) to an estimable index, specify the conversion mapping as a constant-elasticity technology, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. Taking logarithms,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+Equation (9) is the formal justification for the linear index $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ used throughout Section 4: log-capability is linear in the logarithms of resources and conversion factors. It also tells us precisely where that justification *fails*. Where a conversion factor is categorical and unordered --- region, religion, branch of activity --- a constant elasticity is not merely restrictive but meaningless, since there is no scale on which to differentiate. The restriction must then be dropped and the term replaced by an unrestricted function estimated from the data. **This is the theoretical warrant for the semiparametric terms of Section 4.2, and it explains why they appear on exactly those covariates and not on others.**
+
+#### 2.5.4 From willingness to pay to the latent access index {#s-2-5-4}
+
+For a binary service the household compares two conditional indirect utilities. Define its willingness to pay $B_{i}$ implicitly by
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+so that $B_{i}$ is the sum which, deducted from full income, leaves the household exactly indifferent between having access and not having it. $B_{i}$ exists and is unique because $V$ is continuous and strictly increasing in income; by (7) it is the monetised value of the productivity gain the service delivers, and it is therefore increasing in capabilities $K_{i}$ and decreasing in the constraints the household faces. Since $V$ is strictly increasing in income, the household takes the service if and only if $B_{i} \geq \pi_{i}$. Defining the latent index as the **net benefit of access**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+and decomposing $S_{i}^{*}$ into a part explained by observables --- linear in the parametric block by (9), unrestricted in the categorical block --- and a residual $\varepsilon_{i}$ collecting preferences, information, and unmeasured infrastructure quality, gives the threshold-crossing form estimated in Section 4. Assuming $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Two consequences are carried forward. First, (12) depends on $\mathbf{\beta}$ and $\sigma$ only through the ratio $\mathbf{\beta}/\sigma$, so the two are not separately identified and the normalisation $\sigma = 1$ is imposed throughout. Probit coefficients are therefore not probabilities and are not comparable across equations with different error scales, which is why every substantive effect in this paper is reported as a marginal effect. Second, the residual $\varepsilon_{i}$ is not a nuisance: it is the part of the net benefit the analyst cannot see, and when several access margins are modelled together it is the vehicle through which they are related.
+
+#### 2.5.5 The dependence parameters and their capability interpretation {#s-2-5-5}
+
+That last point is what the copula does, and it is central to this paper. The unexplained components of the three disposal net benefits are linked by three pairwise parameters that measure, net of observables, whether the underlying capabilities are mutually reinforcing ($\theta > 0$) or in tension ($\theta < 0$). Their magnitude is what the composite-index premise turns on: if the three sub-services were manifestations of one latent sanitary condition, the residual associations would be strong, since conditioning on observables would leave the common factor intact. If they are three conditions, the residual associations are weak and averaging the components mixes distinct things. The dependence structure is therefore not a correction to be applied but the quantity that answers the paper's question.
+
+Figure 1 summarises the framework.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Conceptual framework for sanitation sub-service coverage. Observable conversion factors (top) enter the systematic part of three latent disposal utilities, each carrying an unobserved component; the utilities generate the three observed indicators through the threshold rule of eq. (14). The three pairwise copula parameters linking the unobserved components are the object of H3 and H4, and the mode-of-provision classification of Section 2.2 is shown against each indicator. The panel at the foot reports the eight-cell configuration profile the system implies.](figure1-en.png){fig-alt="Diagram: observable factors act on the latent utility of three services, wastewater, excreta and refuse, whose random components are weakly correlated."}
+
+:::
+
+Four hypotheses follow.
+
+**H1 (gradient heterogeneity).** The three sub-services have materially different covariate gradients. Rejection of H1 would support the single-construct view.
+
+**H2 (provision mode).** The heterogeneity is organised by mode of provision rather than arbitrarily. Specifically, covariates indexing location and public capacity carry the steepest gradients on refuse and the shallowest on excreta; and indicators of the state of municipal service delivery over the survey period move the household-provided margin in the opposite direction to the municipally-provided ones.
+
+**H3 (weak residual dependence).** Conditional on observables, the pairwise associations are positive but far from unity, so the sub-services are complements rather than interchangeable indicators.
+
+**H4 (coherence).** The assembled association matrix is nonetheless positive definite: the three margins form a coherent trivariate system, so H3 reflects genuinely weak dependence rather than an inconsistent set of piecewise estimates.
+
+H3 and H4 are deliberately paired. A finding of weak association is only interpretable if the estimates it rests on are mutually consistent, and because the pairwise estimator does not impose consistency, the check is not automatic.
+
+## 3. Data {#s-3}
+
+### 3.1 The EHCVM survey {#s-3-1}
+
+We use the Harmonised Survey on Household Living Conditions (*Enquête Harmonisée sur les Conditions de Vie des Ménages*, EHCVM), implemented by Burkina Faso's National Institute of Statistics and Demography (INSD) under the WAEMU harmonisation programme with World Bank support. The survey uses a stratified two-stage area sample and is representative at the national, urban/rural and regional levels, and is fielded in two visits (waves) per round.
+
+Our analytical sample pools the first round, fielded in 2018/19, and the second, fielded in 2021/22, and contains 14,186 households with complete information: 7,010 households (49.0% weighted) from the 2018 round and 7,176 (51.0%) from the 2021 round, drawn from 1,185 enumeration areas (585 and 600 respectively). No enumeration area appears in both rounds, so the rounds are independent repeated cross-sections rather than a panel, and are pooled with round and wave fixed effects. Descriptive statistics are weighted by the household sampling weight, which has mean 446.94 and standard deviation 420.08 and sums to 6.34 million households. For estimation the weights are rescaled to average one and standard errors are clustered on enumeration areas (Section 4.6).
+
+### 3.2 Three sub-service outcomes {#s-3-2}
+
+We construct three binary indicators of safe disposal: wastewater (`eva_eau`), excreta (`eva_toi`) and household refuse (`ordure`). Table 1 reports weighted prevalence.
+
+Coverage is low on all three and spans almost an order of magnitude: 3.44% for wastewater, 16.18% for excreta and 21.92% for refuse. The ordering is itself informative. Refuse, the margin a household cannot provide for itself, has the highest coverage, because where a municipal service exists it reaches whole neighbourhoods at once. Wastewater, which requires both a household investment and somewhere for the water to go, has the lowest.
+
+One measurement caveat applies throughout. The sub-service variables are self-reported assessments of safe disposal, and we cannot validate them against technical inspection. They record what the household says it does, not whether the resulting waste is in fact safely contained or treated. This is the sanitation analogue of the distinction between "improved" and "safely managed" in the water ladder, and it means our outcomes are closer to practice indicators than to outcome indicators.
+
+::: {.tbl-wrap}
+
+| Sub-service | Mode of provision | Households covered (N) | Covered (=1) | Not covered (=0) |
+| :----- | :----- | -----: | -----: | -----: |
+| Safe wastewater disposal (`eva_eau`) | Intermediate (plot / neighbourhood) | 423 | 3.44 | 96.56 |
+| Safe excreta disposal (`eva_toi`) | Household | 2,478 | 16.18 | 83.82 |
+| Safe refuse disposal (`ordure`) | Municipal | 2,978 | 21.92 | 78.08 |
+
+: **Table 1.** Weighted prevalence of sanitation sub-service coverage (%)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. Proportions weighted by household sampling weights. The mode-of-provision column states the classification of Section 2.2, which is a conceptual assignment rather than a survey variable.
+:::
+
+### 3.3 The configuration profile {#s-3-3}
+
+Because the three indicators are binary, every household occupies one of eight configurations. Table 2 reports the complete profile, together with the distribution of the number of dimensions satisfied.
+
+Three features matter. First, **the modal household is covered on nothing**: 67.70% of households are in the $(0,0,0)$ cell. Second, **complete coverage is rare**: 126 households, 0.89% unweighted and 1.10% weighted, satisfy all three. Third, **the single-dimension cells are dominated by the two municipally- and household-provided margins**: refuse alone (13.37%) and excreta alone (9.97%) together account for 23.3% of households, while wastewater alone accounts for 0.70%. Wastewater is almost never the first rung a household climbs, which is what the mode-of-provision account predicts: it requires conditions the household cannot supply unilaterally.
+
+The eight cells of Table 2 are recovered exactly from the three marginal counts, the three pairwise joint counts and the triple joint count by inclusion--exclusion, and every marginal and pairwise total reproduces by construction, which serves as an arithmetic check on the tabulation.
+
+::: {.tbl-wrap}
+
+| Configuration (wastewater, excreta, refuse) | Observed N | Observed % | Expected N under independence | Expected % | Observed / expected |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| (0, 0, 0) --- none | 9,604 | 67.70 | 8,974 | 63.26 | 1.07 |
+| (0, 0, 1) --- refuse only | 1,897 | 13.37 | 2,385 | 16.81 | 0.80 |
+| (0, 1, 0) --- excreta only | 1,414 | 9.97 | 1,899 | 13.39 | 0.74 |
+| (0, 1, 1) --- excreta + refuse | 848 | 5.98 | 505 | 3.56 | 1.68 |
+| (1, 0, 0) --- wastewater only | 100 | 0.70 | 276 | 1.94 | 0.36 |
+| (1, 0, 1) --- wastewater + refuse | 107 | 0.75 | 73 | 0.52 | 1.46 |
+| (1, 1, 0) --- wastewater + excreta | 90 | 0.63 | 58 | 0.41 | 1.54 |
+| (1, 1, 1) --- all three | 126 | 0.89 | 16 | 0.11 | **8.12** |
+| *Total* | *14,186* | *100.00* | *14,186* | *100.00* |  |
+| **Number of dimensions satisfied** |  |  |  |  |  |
+| 0 | 9,604 | 67.70 |  |  |  |
+| 1 | 3,411 | 24.04 |  |  |  |
+| 2 | 1,045 | 7.37 |  |  |  |
+| 3 | 126 | 0.89 |  |  |  |
+
+: **Table 2.** Sanitation configuration profile: all eight cells, observed and under independence
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Unweighted counts and shares; the weighted share of the (1,1,1) cell is 1.10% and of the (1,1,0) cell 0.42%. Cells are recovered from the marginal, pairwise and triple joint counts by inclusion--exclusion; all three marginal totals and all three pairwise totals reproduce exactly. "Independence" multiplies the three unweighted marginal rates, and the resulting eight cells sum to unity by construction. The observed/expected column is an *unconditional* comparison and does not control for covariates; Section 5.6 contrasts it with the conditional (residual) dependence of Table 5, which is the quantity relevant to whether the sub-services share a latent determinant.
+:::
+
+### 3.4 Unconditional co-occurrence, and why it is not the answer {#s-3-4}
+
+The final column of Table 2 shows strong unconditional clustering at the extremes. Complete coverage is 8.1 times more common than independent margins predict, two-dimension cells run 1.5 to 1.7 times their independence benchmark, and single-dimension cells are correspondingly depleted. On a naive reading this is evidence that the three deprivations are manifestations of one condition, and it is the kind of statistic that motivates composite indices.
+
+It is not, however, evidence of that, because the comparison conditions on nothing. Households in Ouagadougou are more likely to have all three services than households in a rural commune of the Sahel region, and that single fact --- location --- will generate large co-occurrence ratios without any household-level latent condition whatever. The question the composite-index premise actually poses is whether co-occurrence survives conditioning on what we can observe, and answering it requires the model of Section 4. We return to the contrast in Section 5.6, and note here only that the absolute magnitude of the excess is small: the 8.1-fold ratio in the $(1,1,1)$ cell is a difference of 0.78 percentage points.
+
+### 3.5 Covariates {#s-3-5}
+
+The covariates follow the conceptual framework. *Resources and human capital:* the head's level of education (none, primary, secondary or above), whether the head holds any diploma, literacy, branch of activity, and employment in the last 7 days and the last 12 months. *Conversion factors:* household size, and the head's gender, age, marital status, religion and major disability. *Opportunity set:* rural residence, region (13 regions), survey round and survey wave.
+
+Categorical variables that enter parametrically do so as factors with explicit reference categories: no formal education for schooling, monogamous marriage for marital status, and --- in the fixed-effects specification of Section 6.3 --- Boucle du Mouhoun for region. In the main specification region, religion and branch of activity enter as random-effect smooths, which have no reference category by construction (Section 4.2). The head's sex enters as an explicit indicator for a female head and residence as an explicit indicator for rural, which removes the ambiguity created in earlier work on these data by entering the EHCVM numeric codes (1 = male, 2 = female; 1 = urban, 2 = rural) directly as continuous regressors.
+
+Two covariates deserve specific comment in this application. The **survey round and wave** are, for this paper, more than nuisance controls. Both index the state of service delivery over the fielding period, and the mode-of-provision hypothesis H2 makes a directional prediction about them. We therefore report and interpret them rather than absorbing them silently, while stressing that the round indicator absorbs price deflation, questionnaire implementation and the security crisis simultaneously and is not an estimate of a time effect. The **two employment horizons** are nested in these data --- seven-day employment is a subset of twelve-month employment, and no household reports the former without the latter --- which has consequences for the wastewater equation that Sections 4.7 and 5.2 address directly.
+
+On average, heads are 46.1 years old (SD 14.6), 14.0% of households are female-headed, 72.0% of heads have no formal education, 38.2% are literate, 17.7% hold a diploma, 51.6% work mainly in agriculture, and 69.4% of households are rural. Mean household size is 6.6 (SD 4.0). Summary statistics for all covariates appear in Appendix Table A1.
+
+## 4. Econometric framework {#s-4}
+
+The model is a trivariate system of latent disposal utilities with semiparametric covariate effects, linked by a Gaussian copula and estimated under the survey design. We set it out in the order it is built: the random utility foundation (4.1); the semiparametric components (4.2); the copula and the eight configuration probabilities it generates (4.3); estimation by pairwise composite likelihood, and why not by simulation (4.4); the admissibility check that the pairwise estimator makes necessary (4.5); inference (4.6); marginal effects (4.7); diagnostics (4.8); and identification (4.9).
+
+### 4.1 Random utility foundation {#s-4-1}
+
+**The domain and its margins.** Write $d = S$ for the service domain --- $S$ for sanitation --- and index households by $i = 1,\ldots,N$. The domain comprises $m_{d} = 3$ access margins, ordered wastewater ($j = 1$), excreta ($j = 2$) and refuse ($j = 3$). For margin $j$, household $i$ attaches a latent net benefit
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,3,\tag{13}$$
+
+and reaches the margin when that benefit is positive:
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Equations (13)--(14) are the empirical counterpart of the derivation of Section 2.5: $U_{ji}^{*}$ is the net benefit $B_{i} - \pi_{i}$ of eq. (11), $V_{ji}$ is the part of it explained by observables, and $\varepsilon_{ji}$ collects preferences, information, and unmeasured local infrastructure quality. The threshold at zero is a normalisation, since only the sign of $U_{ji}^{*}$ is observed. The mode-of-provision argument of Section 2.2 enters through the composition of $U_{ji}^{*}$ rather than through its form: for excreta the net benefit is dominated by the household's own investment calculus, while for refuse it is dominated by whether a collection service reaches the household's location at all. Both are representable in the same latent index, and H2 is a statement about which covariates carry the weight in each.
+
+**The deterministic part.** Following the conversion-technology argument of Section 2.5.3, $V_{ji}$ is linear in the resources and ordered conversion factors and unrestricted in the categorical ones:
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+where $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ is the vector of parametric covariates of Section 3.5 --- economic, socio-demographic and temporal --- and the survey design enters through the weights of Section 4.6 rather than through the index. The four remaining terms are the semiparametric components: $g_{j}( \cdot )$, $u_{j}( \cdot )$ and $b_{j}( \cdot )$ are random-effect smooths over the 13 regions, the religion categories and the branches of activity, and $s_{j}( \cdot )$ is a thin-plate regression spline in the age of the head. Their presence is not a flexibility device adopted for its own sake. Region, religion and branch are unordered categorical conversion factors, for which the constant-elasticity restriction behind (9) has no content; age is ordered, but there is no reason to expect the life-cycle profile of a lumpy durable investment to be log-linear. Section 4.2 gives their bases and penalties and reports the effective dimension each consumes.
+
+Throughout the rest of the paper we write
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+for the right-hand side of (15) in compact form, with the intercept absorbed into $\mathbf{x}_{i}$ and the four smooths collected in the sum. The coefficient vectors $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{3}$ are estimated separately, so the margins are free to have genuinely different determinants; H1 is a test on the differences between them.
+
+**Margins.** With $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ after the scale normalisation of Section 2.5.4, each margin is a probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+and the probability-integral transform of the latent error,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+holds by construction for any continuous error distribution. It is on $\mathbf{u}_{i} = \left( u_{1i},u_{2i},u_{3i} \right)^{\top}$ that the copula of Section 4.3 operates.
+
+### 4.2 Semiparametric components {#s-4-2}
+
+Each smooth is represented in a finite basis and its roughness penalised. For a generic term with basis functions $\{ B_{1}(z),\ldots,B_{B}(z)\}$,
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk},\tag{19}$$
+
+with the basis dimension set generously and flexibility controlled by a quadratic penalty
+
+$$\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\quad\quad\lambda_{jk} \geq 0.\tag{20}$$
+
+For the head's age we use a thin-plate regression spline, whose penalty is the integrated squared second derivative; the discrete analogue of the P-spline tradition (Eilers & Marx, 1996) penalises second differences,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{21}$$
+
+so $\lambda \rightarrow \infty$ drives the fit to a straight line and $\lambda \rightarrow 0$ to the unpenalised spline. For region, religion and branch of activity, $\mathbf{B}(z)$ is the category indicator vector and $\mathbf{P} = \mathbf{I}_{B}$, so the penalty is $\lambda\sum_{b}^{}\gamma_{b}^{2}$, formally identical to treating the category effects as
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2}.\tag{22}$$
+
+The consequence is shrinkage, which stabilises estimation across 13 regions; and because the penalty is symmetric in the categories, a random-effect smooth has no reference level. For this paper the region smooth does particularly heavy work, since on the mode-of-provision account location is the principal determinant of the municipally-provided margin, and Section 5.3 reports that it has the largest $\chi^{2}$ of any term in the refuse equation. Each smooth is subject to a centring constraint $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$.
+
+Under penalisation the nominal parameter count overstates the flexibility used. With $\mathbf{H}$ the Hessian of the unpenalised log-likelihood and $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{23}$$
+
+which replaces the parameter count in the information criteria of Section 4.8. The smoothing parameters are themselves estimated: treating $\mathbf{\gamma}$ as random with the prior implied by (20) and integrating it out under a Laplace approximation gives the restricted marginal likelihood
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{24}$$
+
+maximised over $\mathbf{\lambda}$ (Wood, 2011, 2017). Equation (24) is where the weighting problem of Section 4.6 does its damage: $\ell_{p}$ scales with the effective sample size while the penalty terms do not, so inflating the former shifts the optimum towards smaller $\lambda$ and spuriously wiggly smooths.
+
+### 4.3 The trivariate copula and the eight configuration probabilities {#s-4-3}
+
+**Sklar's theorem** (Sklar, 1959; Joe, 1997) licenses choosing marginals and dependence separately. Applied to the latent errors of (13),
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i},\varepsilon_{3i} \right) = C_{\Theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right),\Phi\left( \varepsilon_{3i} \right) \right\},\tag{25}$$
+
+with the Gaussian copula
+
+$$C_{\Theta}\left( \mathbf{u} \right) = \Phi_{3}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right),\Phi^{- 1}\left( u_{3} \right);\,\Theta \right\},\quad\quad\Theta = \begin{pmatrix}
+1 & \theta_{12} & \theta_{13} \\
+\theta_{12} & 1 & \theta_{23} \\
+\theta_{13} & \theta_{23} & 1
+\end{pmatrix},\tag{26}$$
+
+where $\theta_{12}$ links wastewater and excreta, $\theta_{13}$ wastewater and refuse, and $\theta_{23}$ excreta and refuse. These three parameters are the object of H3 and H4.
+
+**From copula to configuration probabilities.** The margins are discrete, so the probability of an observed configuration is a rectangle probability. By (14), $y_{ji} = 1$ if and only if $u_{ji} > \Phi\left( - \eta_{ji} \right)$, and the probability of the resulting rectangle is given by inclusion--exclusion over its eight corners,
+
+$$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \sum_{\mathbf{v} \in \{ 0,1\}^{3}}^{}( - 1)^{\, 3 - \sum_{m}^{}v_{m}}\, C_{\Theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}},w_{3}^{v_{3}} \right),\tag{27}$$
+
+with $w_{j}^{1}$ and $w_{j}^{0}$ the upper and lower endpoints. The sign convention is the parity of the number of upper endpoints, which for odd dimension differs by a global factor of $- 1$ from the convention sometimes stated; it is fixed here by requiring that (27) reduce to $F(b) - F(a)$ in one dimension and that the eight cells sum to one (Genest & MacKay, 1986; Joe, 1997).
+
+For the Gaussian copula, (27) collapses to a single trivariate normal evaluation.
+
+> **Proposition 1.** Let $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$ and $Q_{i} = diag\left( q_{1i},q_{2i},q_{3i} \right)$. Then under (13)--(17) and (26),
+>
+> $$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \Phi_{3}\left( q_{1i}\eta_{1i},\, q_{2i}\eta_{2i},\, q_{3i}\eta_{3i};\mspace{6mu} Q_{i}\Theta Q_{i} \right).\quad\quad\text{(28)}$$
+
+*Proof.* Define $\widetilde{\mathbf{\varepsilon}} = - Q_{i}\mathbf{\varepsilon}$. If $y_{ji} = 1$ then $q_{ji} = 1$, ${\widetilde{\varepsilon}}_{ji} = - \varepsilon_{ji}$, and the event $\varepsilon_{ji} > - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} < q_{ji}\eta_{ji}$. If $y_{ji} = 0$ then $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, and the event $\varepsilon_{ji} \leq - \eta_{ji}$ is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. In both cases the event is ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Since $\mathbf{\varepsilon} \sim \mathcal{N}_{3}\left( \mathbf{0},\Theta \right)$ and the transformation is linear, $\widetilde{\mathbf{\varepsilon}} \sim \mathcal{N}_{3}\left( \mathbf{0},Q_{i}\Theta Q_{i} \right)$, whose $(j,l)$ element is $q_{ji}q_{li}\theta_{jl}$ and whose diagonal is unity. $▫$
+
+Proposition 1 requires one trivariate normal evaluation per observation rather than eight copula evaluations, and shows that a sub-service recorded as uncovered flips the sign of that margin's index and of the two correlations it enters.
+
+The cell of substantive interest --- complete coverage --- can also be written by inclusion--exclusion on the complements, which exhibits the quantity the composite-index debate is about. Writing $\pi_{ji} = \Phi\left( - \eta_{ji} \right)$ for the marginal probability of failing margin $j$, and $C_{2}^{jl}$, $C_{3}$ for the bivariate and trivariate copulas,
+
+$$\Pr\left( \mathbf{y}_{i} = (1,1,1) \right) = 1 - \sum_{j = 1}^{3}\pi_{ji} + \sum_{1 \leq j < l \leq 3}^{}C_{2}^{jl}\left( \pi_{ji},\pi_{li} \right) - C_{3}\left( \pi_{1i},\pi_{2i},\pi_{3i} \right).\tag{29}$$
+
+Under independence the copula terms factor and (29) reduces to $\prod_{j}^{}\left( 1 - \pi_{ji} \right)$, which is the benchmark used in the final column of Table 2. The difference between (29) and that product is the extent to which safe disposal is concentrated in the same households --- the trivariate analogue of an excess joint probability --- and the point of Section 5.6 is that this difference is large before conditioning on $\mathbf{x}_{i}$ and small after.
+
+**Scale-free measures.** Each $\theta_{jl}$ is a latent correlation and is not comparable across models with different margins, so we report alongside it, for each pair, the rank correlations invariant to increasing transformations of the margins (Genest & Favre, 2007),
+
+$$\tau_{jl} = \frac{2}{\pi}\arcsin\theta_{jl},\quad\quad\rho_{S,jl} = \frac{6}{\pi}\arcsin\frac{\theta_{jl}}{2}.\tag{30}$$
+
+### 4.4 Estimation: weighted penalised likelihood and pairwise composite likelihood {#s-4-4}
+
+**The objective.** Survey weights must enter if the parameters are to describe the population, giving the weighted pseudo log-likelihood
+
+$$\ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( \mathbf{y}_{i} \mid \mathbf{x}_{i},\Theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l}^{}w_{l}},\tag{31}$$
+
+and, adding the penalties of (20), the objective maximised,
+
+$$\ell_{p}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{32}$$
+
+with $\mathbf{\lambda}$ selected by REML as in (24). Normalising the weights to mean one leaves the point estimates exactly unchanged while restoring the correct effective sample size; Section 4.6 quantifies what happens otherwise.
+
+**Two-stage estimation.** We estimate (32) in two stages, the inference-functions-for-margins (IFM) estimator of Joe and Xu (1996); see Joe (1997, ch. 10). In the first stage each margin is fitted by penalised likelihood with `mgcv` (Wood, 2017), with REML selection of the smoothing parameters and weights rescaled as in (31). In the second stage the association parameters are estimated holding the marginal indices fixed. IFM is consistent and asymptotically normal, and the two-stage route is what makes the penalised smooths tractable: it allows the first stage to use the established REML machinery, which has no counterpart inside a joint copula likelihood carrying four smooths per margin across three margins.
+
+**Pairwise composite likelihood.** For the second stage we maximise the pairwise composite likelihood --- the sum of the three bivariate log-likelihoods --- rather than the full trivariate likelihood,
+
+$$\ell_{CL}(\Theta) = \sum_{1 \leq j < l \leq 3}^{}\ \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{ji},y_{li} \mid \mathbf{x}_{i},\theta_{jl} \right).\tag{33}$$
+
+Composite likelihood is consistent and asymptotically normal for the pairwise parameters under standard conditions and is a standard device for multivariate probit systems (Varin, Reid & Firth, 2011). It has two advantages here. It requires only bivariate normal probabilities, which are available to machine precision by the Genz (2004) sine-substitution quadrature; our implementation reproduces four exact closed-form identities for $\Phi_{2}$ to within $1.7 \times 10^{- 16}$ and the two degenerate limits at $\theta = \pm 1$ to within $2.3 \times 10^{- 7}$, with the self-test output in the replication file `engine_selftests.txt`. And it leaves each $\theta_{jl}$ estimated from the data that bear on it, which matters for a system whose three pairs have very different cell counts --- 216, 233 and 974 households in the respective joint-coverage cells.
+
+Its cost is that it does not enforce positive definiteness of the assembled $\Theta$, which is why Section 4.5 checks it.
+
+**Why not simulation.** The multivariate probit literature more commonly estimates these systems by maximum simulated likelihood, approximating the rectangle probability with the Geweke--Hajivassiliou--Keane simulator (Geweke, 1991; Keane, 1994; Hajivassiliou & McFadden, 1998; Cappellari & Jenkins, 2003; Masarotto & Varin, 2012; Nikoloulopoulos, 2013). GHK is unbiased for the probability $P_{i}$ but not for $\ln P_{i}$, and by Jensen's inequality the simulated log-likelihood is biased downwards by
+
+$$\mathbb{E}\left\lbrack \ln{\widehat{P}}_{i} \right\rbrack - \ln P_{i} \approx - \frac{1}{2R}\,\frac{Var\left( {\widehat{P}}_{i}^{r} \right)}{P_{i}^{2}} = O\left( R^{- 1} \right),\tag{34}$$
+
+so consistency requires $R \rightarrow \infty$ with $N/R \rightarrow 0$ (Train, 2009). The bias in (34) is inversely proportional to $P_{i}^{2}$ and is therefore worst exactly where this application lives: in cells with very small probabilities. With a wastewater margin covering 3.4% of households and a complete-coverage cell containing 126 of 14,186, a simulated likelihood would need a large $R$ to be trustworthy in precisely the cells that carry the paper's content. Estimating pairwise with exact bivariate probabilities sidesteps (34) entirely rather than controlling it, and we regard that as the decisive argument for (33) in a low-prevalence application.
+
+### 4.5 Admissibility of the assembled association matrix {#s-4-5}
+
+Because (33) estimates the three pairs separately, nothing in the estimation constrains them jointly, and the assembled $\widehat{\Theta}$ need not be a valid correlation matrix. Positive definiteness must therefore be verified rather than assumed. This is H4, and it is not a formality: an inadmissible $\widehat{\Theta}$ would mean that no trivariate distribution has the three estimated pairwise associations, so that the weak-dependence finding of H3 could not be interpreted as a statement about a coherent system.
+
+We check it in two equivalent ways. Directly, $\widehat{\Theta} \succ 0$ if and only if all three eigenvalues are positive, equivalently if all leading principal minors are positive:
+
+$$1 > 0,\quad\quad 1 - {\widehat{\theta}}_{12}^{2} > 0,\quad\quad\left| \widehat{\Theta} \right| = 1 - {\widehat{\theta}}_{12}^{2} - {\widehat{\theta}}_{13}^{2} - {\widehat{\theta}}_{23}^{2} + 2{\widehat{\theta}}_{12}{\widehat{\theta}}_{13}{\widehat{\theta}}_{23} > 0.\tag{35}$$
+
+Equivalently, given any two of the parameters, the third is confined to an interval: $|\Theta| > 0$ requires
+
+$$\theta_{23} \in \left( \theta_{12}\theta_{13} - \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)},\ \ \theta_{12}\theta_{13} + \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)} \right).\tag{36}$$
+
+Condition (36) is the more useful diagnostic in practice, because it says how much room a third estimate has and therefore how informative the check is. We report both in Section 5.5.
+
+### 4.6 Inference {#s-4-6}
+
+**Asymptotic distribution.** Collecting the parameters of a margin in $\mathbf{\delta}$, under standard regularity conditions
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{37}$$
+
+with $A$ the expected negative Hessian and $B$ the variance of the score. Under the EHCVM design $A \neq B$, and $B$ is estimated by the cluster-robust outer product over enumeration areas,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{38}$$
+
+over the $G = 1,185$ enumeration areas, with $\mathbf{s}_{i}$ the score, $p$ the effective parameter count from (23) and the leading factor the conventional CR1 correction (Cameron & Miller, 2015). Clustering matters here for a reason specific to the subject: refuse collection is delivered to whole neighbourhoods, so for that margin the enumeration area is close to the unit of treatment. Taking the rural coefficient as the benchmark, the ratio of clustered to model-based standard errors is 1.45 for wastewater, 1.65 for excreta and 1.63 for refuse.
+
+**Expansion weights are not frequency weights.** The EHCVM household weight is an expansion factor averaging 447. Passed to a likelihood through a `weights=` argument it is treated as a frequency weight, so the log-likelihood behaves as though the sample contained 6.34 million independent households rather than 14,186. Coefficients remain consistent, but standard errors are understated by roughly $\sqrt{447} \approx 21$ before any design effect and information criteria are inflated by about 447. A single access equation on these data fitted with raw weights returns an AIC of 5,761,507 against 12,523 with normalised weights, and a rural standard error of 0.0021 against 0.0447 --- a ratio of 0.05, as the $1/\sqrt{447} = 0.047$ benchmark predicts. Through (24) the same arithmetic leaves the penalised smooths effectively unpenalised, so that smoothing-parameter selection returns near-saturated terms; reported age-spline effective degrees of freedom near 9 on these data are an artefact of that inflation, and with normalised weights the age spline consumes 2.61, 1.01 and 1.69 effective degrees of freedom in our three equations.
+
+**Confidence intervals for the association parameters** come from a design-based cluster bootstrap that resamples enumeration areas with replacement within design strata (region $\times$ area $\times$ round) and re-fits both the margins and the associations in every replicate, with the smoothing parameters held at their full-sample values; 199 replicates are used. A bootstrap is preferred to an analytic sandwich because the second-stage variance must account for first-stage estimation error and because the composite likelihood (33) has a non-standard information identity, so the usual Godambe correction would be required for an analytic interval.
+
+### 4.7 Marginal effects and counterfactual support {#s-4-7}
+
+Probit coefficients are not marginal effects. For a binary covariate $x_{k}$ the average marginal effect on margin $j$ is
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{39}$$
+
+with the modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ for a continuous covariate. Standard errors are obtained by posterior simulation from the cluster-robust covariance (1,000 draws), which propagates the non-linearity of (39) exactly and avoids the delta method's cumbersome gradients.
+
+Two cautions apply with force in this application.
+
+**Comparability across sub-services.** As Section 2.3 noted, a probit marginal effect is mechanically compressed as the outcome becomes rare, and our three margins span 3.4% to 21.9%. Every cross-sub-service comparison in Section 5.4 is therefore reported twice: in percentage points, and scaled by the outcome's own weighted prevalence. The scaled measure is simply ${AME}_{jk}$ divided by the national coverage rate of margin $j$; it is a transparent normalisation and not a relative risk, since it does not decompose the sample into exposed and unexposed subgroups.
+
+**Counterfactual support.** An AME of the form (39) is interpretable only where both counterfactual states occur among households otherwise like those averaged over. This fails for the two employment horizons, which are nested in these data: no household reports seven-day employment without twelve-month employment, so forcing the latter to zero while leaving the former at its observed value evaluates $\Phi( \cdot )$ in a region the data never visit. The consequence is visible and large in the wastewater equation, and Section 5.2 treats it explicitly. We report the share of the sample observed in each counterfactual state alongside every AME, flag the contrasts that fail, and report in addition the contrast that does not --- employed on both horizons versus neither.
+
+### 4.8 Specification tests and diagnostics {#s-4-8}
+
+Independence between a pair, $H_{0}:\theta_{jl} = 0$, is tested by the likelihood-ratio statistic on the corresponding bivariate likelihood, asymptotically $\chi_{1}^{2}$. Competing specifications are compared by
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{40}$$
+
+with $edf$ from (23) in place of a raw parameter count. Multicollinearity is monitored by variance inflation factors on the weighted design matrix, with the Fox--Monette (1992) generalised VIF for multi-column factor terms. Four further checks are reported rather than asserted: the self-tests of the bivariate normal routine (Section 4.4); the admissibility of the assembled association matrix (Section 4.5); the stability of the association parameters across rounds and across urban and rural sub-samples (Section 6.2); and the sensitivity of the coefficients to entering region as 13 fixed effects rather than a random-effect smooth (Section 6.3).
+
+### 4.9 Identification and interpretation {#s-4-9}
+
+The paper is descriptive-structural rather than causal. Education and employment are themselves outcomes of long-run household decisions, and region and rural residence absorb supply-side differences in infrastructure. We interpret the coefficients as conditional associations characterising who is deprived on which margin, and the association parameters as measures of residual co-deprivation.
+
+One consequence is central to the argument and should be stated plainly rather than buried. Because the EHCVM carries no supply-side variables --- whether a collection round reaches the household, whether the plot drains --- the region smooths and the rural indicator are doing duty for municipal capacity. This is what makes the conditional/unconditional contrast of Section 5.6 interpretable: when we say that co-occurrence is largely explained by observables, the observables doing the explaining are overwhelmingly locational. The residual associations $\theta_{jl}$ are therefore best read as the extent to which sanitation deprivations coincide *within* a place, after the place itself is accounted for. That is the right quantity for the composite-index question, because an index that ranks households is implicitly claiming to measure something about the household and not merely about where it lives. It is not the right quantity for a geographic targeting rule, for which the unconditional co-occurrence of Table 2 is the relevant statistic. We are explicit about which question each answers.
+
+## 5. Results {#s-5}
+
+Table 3 reports the trivariate system. We take the three margins in turn, then compare them (Section 5.4), then turn to the dependence structure (5.5) and the conditional/unconditional contrast (5.6).
+
+### 5.1 Excreta disposal: the household-provided margin {#s-5-1}
+
+Safe excreta disposal behaves as the mode-of-provision account predicts a household investment should: it responds to household resources, and it responds to location less steeply than refuse does.
+
+Rural residence lowers coverage by 11.7 percentage points (SE 1.6), against a national rate of 16.2%. Education carries the strongest human-capital gradient in the system: secondary schooling or above raises coverage by 8.3 points (SE 3.1) and primary schooling by 4.3 points (SE 1.5), both significant at 1%, and literacy adds a further 2.1 points (SE 1.1). This is the one margin on which the ordinal education gradient is both monotone and well determined, which is consistent with a lumpy private investment whose returns the educated are better placed to perceive and finance.
+
+Holding a diploma is not distinguishable from zero ($- 2.3$ points, SE 1.9), nor is the gender of the head ($+ 1.3$, SE 1.6), household size, disability or either employment horizon. The age profile is effectively linear (1.01 effective degrees of freedom).
+
+The round and wave coefficients are the ones H2 turns on, and both are positive: the 2021 round is associated with 2.2 points *higher* excreta coverage (SE 1.2, significant at 10%) and the second wave with 2.7 points higher (SE 1.2, significant at 5%). We return to them in Section 5.4.
+
+### 5.2 Wastewater disposal: the low-prevalence, intermediate margin {#s-5-2}
+
+Safe wastewater disposal has 3.44% coverage, and the equation must be read with that in mind: every marginal effect is compressed by the base rate, and the cell counts behind the pairwise associations are correspondingly thin.
+
+Rural residence lowers coverage by 1.9 points (SE 0.7). In percentage points this is the smallest rural effect in the system by a factor of eleven; scaled by the margin's own prevalence it is 0.56, against 0.72 for excreta and 0.97 for refuse --- still the smallest, but by a factor of 1.7 rather than 11. Both readings are reported in Table 4, and the ordering is the same under either.
+
+Literacy raises coverage by 2.3 points (SE 0.8), which on a 3.4% base is the largest proportional human-capital effect anywhere in the system. Primary schooling is associated with *lower* coverage ($- 1.3$ points, SE 0.7, significant at 10%), which we read as a composition effect in a very rare margin rather than as a substantive gradient. Major disability of the head is strongly negative ($- 2.4$ points, SE 0.7, significant at 1%) --- on a 3.4% base, a near-elimination of coverage --- and is the only margin in the system on which disability registers at all.
+
+**The two employment coefficients in this equation should not be interpreted, and the reason is instructive.** Seven-day employment carries $+ 1.268$ (SE 0.272) and twelve-month employment $- 1.351$ (SE 0.287), with average marginal effects of $+ 5.1$ and $- 17.2$ points. An effect of $- 17.2$ points on an outcome whose national coverage is 3.44% is arithmetically possible only as an extrapolation, and that is exactly what it is. As Sections 3.5 and 4.7 set out, the two horizons are nested: no household in the sample reports seven-day employment without twelve-month employment. Forcing twelve-month employment to zero while leaving seven-day employment at its observed value therefore asks the model to evaluate a state --- employed this week but not this year --- that the data never contain, and the fitted probit obliges by extrapolating far outside its support. This is not a collinearity problem, which would inflate standard errors while leaving the estimates interpretable; it is an absence of support, which makes the quantity itself meaningless.
+
+The interpretable contrast is the one the two variables jointly identify --- employed on both horizons versus neither --- and we report it alongside. We flag this at length because a $- 17$ point effect on a 3.4% outcome is the kind of number that enters a literature and is then cited; it has been read on these data as evidence of a "stable income" effect on sanitation, and it is not evidence of anything.
+
+### 5.3 Refuse disposal: the municipally-provided margin {#s-5-3}
+
+Safe refuse disposal has the highest coverage of the three (21.92%) and by far the steepest locational gradient. Rural residence lowers coverage by 21.3 percentage points (SE 1.7) --- 0.97 of the national coverage rate, the largest proportional effect in the system and the largest absolute effect among all the covariates in all three equations.
+
+The region smooth is correspondingly dominant: with 11.61 effective degrees of freedom and a $\chi^{2}$ of 634.8 it is the largest single term in any of the three equations, roughly two and a half times the corresponding statistic in the excreta equation (251.0) and three times that in the wastewater equation (190.3). Branch of activity also carries its largest $\chi^{2}$ here (227.9). This is what a municipally-provided service looks like in a household-level regression: most of the explained variation sits in where the household is, not in what it is.
+
+Human capital still matters --- secondary schooling raises coverage by 7.7 points (SE 3.2) and literacy by 3.2 points (SE 1.3) --- which is consistent with a service that is municipally supplied but often requires a household fee or an active connection to the collection round. Household size, the gender of the head, disability, diploma holding and both employment horizons are not distinguishable from zero.
+
+As with excreta, the round and wave coefficients carry the H2 test, and here both are negative: the 2021 round lowers coverage by 3.0 points (SE 1.3) and the second wave by 4.9 points (SE 1.3), both significant.
+
+Two qualifications on the rural refuse gradient, flagged in Section 2.2, bear repeating at the point of interpretation. Rural households can dispose of refuse in open space at no private cost, so part of what the indicator measures in rural areas is the absence of a service rather than a household failure, and the health externality of the same practice is lower at low population density. And unplanned urban settlements are typically outside collection rounds, so the urban/rural contrast understates the deprivation of urban households living in poverty. The 21.3-point gradient is therefore a reliable description of who reports safe refuse disposal and an unreliable guide to who is harmed by not having it.
+
+::: {.tbl-wrap}
+
+|  | Wastewater Coef. (SE) | AME, pp (SE) | Excreta Coef. (SE) | AME, pp (SE) | Refuse Coef. (SE) | AME, pp (SE) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Intercept | −1.736\*\*\* (0.157) |  | −1.097\*\*\* (0.126) |  | −0.149 (0.163) |  |
+| Female head | −0.083 (0.134) | −0.48 (0.77) | 0.064 (0.072) | 1.32 (1.59) | 0.119 (0.079) | 2.48 (1.72) |
+| Primary education (ref. none) | −0.265\* (0.136) | −1.26\* (0.67) | 0.205\*\*\* (0.065) | 4.28\*\*\* (1.47) | −0.014 (0.069) | −0.30 (1.50) |
+| Secondary or above | 0.232 (0.224) | 1.61 (1.89) | 0.371\*\*\* (0.126) | 8.30\*\*\* (3.13) | 0.342\*\*\* (0.127) | 7.72\*\* (3.16) |
+| Literate | 0.377\*\*\* (0.130) | 2.27\*\*\* (0.78) | 0.102\*\* (0.052) | 2.11\*\* (1.06) | 0.152\*\* (0.060) | 3.19\*\* (1.27) |
+| Holds a diploma | −0.073 (0.192) | −0.43 (1.20) | −0.116 (0.103) | −2.26 (1.91) | −0.080 (0.104) | −1.59 (1.94) |
+| Major disability | −0.583\*\*\* (0.208) | −2.43\*\*\* (0.69) | 0.005 (0.078) | 0.11 (1.56) | 0.004 (0.080) | 0.07 (1.63) |
+| Employed, last 7 days ^†^ | 1.268\*\*\* (0.272) | 5.06\*\*\* (1.01) | −0.043 (0.118) | −0.88 (2.39) | −0.052 (0.174) | −1.08 (3.54) |
+| Employed, last 12 months ^†^ | −1.351\*\*\* (0.287) | −17.23\*\*\* (6.20) | 0.058 (0.153) | 1.15 (3.08) | −0.175 (0.237) | −3.70 (5.33) |
+| Household size | −0.003 (0.010) | −0.02 (0.06) | −0.001 (0.006) | −0.02 (0.12) | 0.002 (0.005) | 0.05 (0.10) |
+| Round 2021 | −0.202\*\* (0.092) | −1.22\*\* (0.55) | 0.109\* (0.060) | 2.21\* (1.19) | −0.148\*\* (0.067) | −3.03\*\* (1.34) |
+| Wave 2 | −0.304\*\*\* (0.092) | −1.80\*\*\* (0.59) | 0.133\*\* (0.060) | 2.69\*\* (1.22) | −0.241\*\*\* (0.065) | −4.91\*\*\* (1.33) |
+| Rural | −0.317\*\*\* (0.108) | −1.92\*\*\* (0.66) | −0.516\*\*\* (0.067) | −11.69\*\*\* (1.59) | −0.835\*\*\* (0.064) | −21.32\*\*\* (1.74) |
+| s(Age): edf (χ²) | 2.61\*\*\* (44.2) |  | 1.01\*\*\* (8.7) |  | 1.69\*\*\* (14.7) |  |
+| s(Religion): edf (χ²) | 0.16 (0.2) |  | 2.59\*\*\* (36.2) |  | 2.27\*\*\* (91.2) |  |
+| s(Branch): edf (χ²) | 6.54\*\*\* (26.2) |  | 9.06\*\*\* (125.1) |  | 9.26\*\*\* (227.9) |  |
+| s(Region): edf (χ²) | 10.92\*\*\* (190.3) |  | 11.22\*\*\* (251.0) |  | 11.61\*\*\* (634.8) |  |
+| Clustered / model SE ratio (rural) | 1.45 |  | 1.65 |  | 1.63 |  |
+| Weighted coverage rate | 3.44% |  | 16.18% |  | 21.92% |  |
+| N; enumeration areas | 14,186; 1,185 |  |  |  |  |  |
+
+: **Table 3.** Copula trivariate probit: sanitation sub-service coverage
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Probit coefficients with enumeration-area cluster-robust (CR1) standard errors in parentheses. AME = average marginal effect in percentage points, with standard errors simulated from the clustered covariance (1,000 draws). Survey weights rescaled to average one. \*\*\* p \< 0.01, \*\* p \< 0.05, \* p \< 0.10. Stars on a coefficient and on its AME can differ because they test different functions of the same estimate. Marital-status categories are included but not shown. Region, religion and branch of activity enter as random-effect smooths and have no reference category. ^†^ The two employment horizons are nested in these data, so their separate AMEs are evaluated off support and should not be read individually; see Section 5.2.
+:::
+
+### 5.4 The gradient contrast: testing H1 and H2 {#s-5-4}
+
+Table 4 assembles the cross-sub-service comparison, reporting each effect in percentage points and scaled by the margin's own coverage rate, as Section 4.7 requires.
+
+**H1 is supported.** The gradients differ substantially, and not only through base-rate compression. The rural effect spans 1.9 to 21.3 percentage points, an elevenfold range; scaled by prevalence it spans 0.56 to 0.97, a 1.7-fold range. Either way, rural residence does something very different to refuse coverage than to wastewater coverage. Education differs qualitatively rather than only in degree: the ordinal gradient is positive, monotone and significant for excreta; positive and significant only at the top for refuse; and for wastewater the primary coefficient is *negative*. Disability is a $- 2.4$ point effect for wastewater and indistinguishable from zero for the other two.
+
+**H2 is supported, and most convincingly by the sign reversals.** The round and wave indicators move the household-provided margin in the opposite direction to the two others:
+
+-   Round 2021: excreta $+ 2.21$, wastewater $- 1.22$, refuse $- 3.03$.
+-   Wave 2: excreta $+ 2.69$, wastewater $- 1.80$, refuse $- 4.91$.
+
+All six coefficients are significant at 10% or better and four at 5% or better. A sign reversal of this kind cannot be produced by base-rate compression, which can only shrink effects towards zero, so it is the cleanest evidence in the paper that the sub-services are not manifestations of a single condition. The reading we propose is that over the fielding period household latrine investment continued while municipally-operated wastewater and refuse services contracted --- the pattern one would expect where fiscal and security pressure falls on recurrent operations rather than on household-level capital formation. We stress that the round indicator absorbs price deflation, questionnaire implementation and the security crisis simultaneously and is not an estimate of a time effect; but whatever it absorbs, it is absorbing something that moves the two provision modes in opposite directions.
+
+The locational prediction of H2 is also borne out, though less sharply. The rural gradient and the region smooth are both largest for refuse --- the municipally-provided margin --- and the region smooth's $\chi^{2}$ in the refuse equation (634.8) is two and a half times that in the excreta equation (251.0). What H2 does *not* predict correctly is the human-capital pattern: we expected household resources to matter differentially more for the household-provided margin, and in fact literacy and secondary education operate at comparable magnitudes on excreta and refuse. We report this as a partial failure of the hypothesis. The most likely reason is that refuse collection in Burkinabè towns frequently requires a household fee and an active subscription, so that it is not purely municipally provided at the point of use; the clean conceptual separation of Section 2.2 is an idealisation.
+
+::: {.tbl-wrap}
+
+| Covariate | Wastewater AME, pp | Excreta AME, pp | Refuse AME, pp | Wastewater, scaled | Excreta, scaled | Refuse, scaled |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Rural residence | −1.92\*\*\* | −11.69\*\*\* | −21.32\*\*\* | −0.56 | −0.72 | −0.97 |
+| Secondary education or above | 1.61 | 8.30\*\*\* | 7.72\*\* | 0.47 | 0.51 | 0.35 |
+| Primary education | −1.26\* | 4.28\*\*\* | −0.30 | −0.37 | 0.26 | −0.01 |
+| Literate | 2.27\*\*\* | 2.11\*\* | 3.19\*\* | 0.66 | 0.13 | 0.15 |
+| Holds a diploma | −0.43 | −2.26 | −1.59 | −0.13 | −0.14 | −0.07 |
+| Major disability | −2.43\*\*\* | 0.11 | 0.07 | −0.71 | 0.01 | 0.00 |
+| Female head | −0.48 | 1.32 | 2.48 | −0.14 | 0.08 | 0.11 |
+| Household size (+1) | −0.02 | −0.02 | 0.05 | −0.01 | 0.00 | 0.00 |
+| **Round 2021** | **−1.22\*\*** | **+2.21\*** | **−3.03\*\*** | **−0.35** | **+0.14** | **−0.14** |
+| **Wave 2** | **−1.80\*\*\*** | **+2.69\*\*** | **−4.91\*\*\*** | **−0.52** | **+0.17** | **−0.22** |
+| *Weighted coverage rate* | *3.44%* | *16.18%* | *21.92%* |  |  |  |
+
+: **Table 4.** Cross-sub-service gradient comparison
+
+:::
+
+::: {.tbl-notes}
+*Notes:* "Scaled" divides the average marginal effect by the margin's own weighted coverage rate; it is a transparent normalisation for comparing effects across outcomes with very different base rates, not a relative risk. Significance stars as in Table 3. The two employment horizons are omitted from this table because their separate contrasts are evaluated off support (Section 5.2). Bold rows mark the two covariates whose sign reverses between the household-provided margin (excreta) and the two others, which is the test of H2 that base-rate compression cannot generate.
+:::
+
+### 5.5 Residual dependence and the admissibility of the system {#s-5-5}
+
+Table 5 reports the three pairwise associations with their cluster-bootstrap intervals.
+
+All three are positive and all three reject independence decisively: $\theta_{12} = 0.258$ (wastewater, excreta; LR = 68.8), $\theta_{13} = 0.257$ (wastewater, refuse; LR = 50.8) and $\theta_{23} = 0.130$ (excreta, refuse; LR = 37.7), each on one degree of freedom with $p < 0.001$. **The sub-services are latent complements**, which is worth stating positively: a household with unobserved characteristics favouring one form of safe disposal tends to have characteristics favouring the others.
+
+But the magnitudes are small, which is H3. In rank terms Kendall's $\tau$ runs 0.083 to 0.166 and Spearman's $\rho_{S}$ 0.125 to 0.247. For comparison, the residual association between the two seasonal margins of drinking-water access on the same data and the same specification is $\theta = 0.97$ ($\tau = 0.85$), and between grid connection and regular grid use it is $\theta = 0.99$. Those are what two measurements of substantially the same underlying condition look like. A $\tau$ of 0.08 between excreta and refuse disposal is not that; it says that knowing a household disposes of excreta safely tells one very little, conditional on observables, about whether it disposes of refuse safely.
+
+The weakest pair is the one between the two most common margins, excreta and refuse ($\tau = 0.083$) --- which is also the pair that a composite index would be most influenced by, since they contribute the most variation. The strongest pairs both involve wastewater, the rarest margin, where the associations rest on 216 and 233 jointly-covered households and the bootstrap intervals are correspondingly wide ($\lbrack 0.170,0.351\rbrack$ and $\lbrack 0.156,0.365\rbrack$).
+
+**H4 is satisfied.** Because the three parameters were estimated pairwise and not jointly constrained, we verify that the assembled matrix is a valid correlation matrix. Its leading principal minors are $1$, $0.9336$ and $0.8680$, and its eigenvalues are $1.435$, $0.870$ and $0.696$: all positive, so ${\widehat{\Theta}}_{S} \succ 0$ and the three estimates describe a coherent trivariate dependence structure.
+
+We note, for honesty about what this check establishes, that it is not demanding in this system. Applying the interval form (36), the two stronger parameters confine the third to $\theta_{23} \in ( - 0.868,1.000)$ --- an interval of width 1.87, within which the estimate of 0.130 sits comfortably in the middle. The check is a genuine constraint only when the estimated associations are strong, and here they are not. We report it nonetheless because it is cheap, because its failure would invalidate the H3 interpretation, and because on the same data the analogous check does bind elsewhere: in the electricity system estimated on this survey, two strong pairwise associations confine the third to an interval of width 0.14, and a value reported in earlier work falls outside it.
+
+::: {.tbl-wrap}
+
+| Pair | n jointly covered | θ | Kendall's τ | Spearman's ρ~S~ | LR vs independence | 95% bootstrap interval for θ | Bootstrap SE |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Wastewater & excreta | 216 | 0.258 | 0.166 | 0.247 | 68.8\*\*\* | \[0.170, 0.351\] | 0.049 |
+| Wastewater & refuse | 233 | 0.257 | 0.165 | 0.246 | 50.8\*\*\* | \[0.156, 0.365\] | 0.056 |
+| Excreta & refuse | 974 | 0.130 | 0.083 | 0.125 | 37.7\*\*\* | \[0.061, 0.195\] | 0.037 |
+| **Admissibility of the assembled Θ~S~** |  |  |  |  |  |  |  |
+| Leading principal minors |  | 1.000, 0.9336, 0.8680 |  |  |  |  |  |
+| Eigenvalues |  | 1.435, 0.870, 0.696 |  |  |  |  |  |
+| Positive definite |  | Yes |  |  |  |  |  |
+
+: **Table 5.** Residual dependence among sanitation sub-services
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Associations estimated by pairwise composite likelihood (eq. 19) on the fitted margins. \*\*\* p \< 0.001 against $H_{0}:\theta = 0$, on one degree of freedom. Bootstrap intervals from 199 design-based replicates resampling enumeration areas within strata and re-fitting both the margins and the associations. Kendall's τ and Spearman's ρ~S~ are computed from θ by eq. (30). The admissibility block implements eq. (35).
+:::
+
+### 5.6 Unconditional co-occurrence versus conditional dependence {#s-5-6}
+
+Section 3.4 left a tension: unconditionally the three deprivations coincide strongly, with complete coverage 8.1 times more common than independent margins predict, while conditionally the associations are weak. Table 6 resolves it by decomposing the pairwise excess.
+
+For each pair we compare three quantities: the observed joint-coverage rate; the rate under full independence of the margins; and the rate that the *estimated residual association alone* would generate, evaluated at the same population marginal rates. The third quantity isolates what the copula parameter contributes when covariate heterogeneity is switched off; the gap between it and the observed rate is what shared observable determinants contribute.
+
+Shared observables account for 45% of the excess for wastewater--excreta, 42% for wastewater--refuse and 68% for excreta--refuse. Residual dependence accounts for the remainder. Two conclusions follow, and we want to be careful to draw both rather than only the convenient one.
+
+First, the residual component is not negligible --- it is roughly half the excess for the wastewater pairs and a third for excreta--refuse --- so it would be wrong to say that sanitation co-occurrence is "just geography". There is genuine household-level clustering of sanitation deprivation beyond what our covariates capture.
+
+Second, and nonetheless decisive for the composite-index question, the residual component is weak *in the metric that matters for aggregation*. A composite index treats its components as exchangeable measurements of one quantity; the rank correlation among them, conditional on what one can observe, is the natural test of that premise, and 0.08 to 0.17 fails it by a wide margin. The reason the two statements coexist is a property of rare events: when margins are as thin as 3.4% and 16.2%, even a modest latent correlation produces a large *ratio* in the joint cell while leaving the *absolute* overlap tiny. The 8.1-fold excess in the complete-coverage cell is a difference of 0.78 percentage points.
+
+The practical upshot is that the right reading of a composite sanitation index depends on what it is for. As a descriptive summary of how deprivations coincide across a population --- for estimating how many households are multiply deprived, or for allocating budget across regions --- it is informative, and the unconditional co-occurrence it reflects is real. As a household-level score intended to rank households by an underlying sanitary capability, it is importing geography into what purports to be a household attribute, and it will mis-rank households whose location and own circumstances diverge. For comparison, the companion welfare analysis on these data finds real consumption per adult equivalent rising by 18.6%, 43.5% and 58.3% with one, two and three safe dimensions, a gradient that retains roughly two-thirds of its magnitude under enumeration-area fixed effects --- consistent with a substantial but not exclusive locational component in what the dimension count is measuring.
+
+::: {.tbl-wrap}
+
+| Pair | Observed joint coverage (%) | Under independence (%) | Residual association alone (%) | Observed / independence | Share of excess from observables |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Wastewater & excreta | 1.52 | 0.52 | 1.07 | 2.92 | 45% |
+| Wastewater & refuse | 1.64 | 0.63 | 1.22 | 2.62 | 42% |
+| Excreta & refuse | 6.87 | 3.67 | 4.68 | 1.87 | 68% |
+
+: **Table 6.** Decomposing pairwise co-occurrence: observables versus residual dependence
+
+:::
+
+::: {.tbl-notes}
+*Notes:* Unweighted rates. "Under independence" multiplies the two unweighted marginal rates. "Residual association alone" evaluates the bivariate normal joint probability at the same marginal rates with correlation set to the estimated ${\widehat{\theta}}_{jl}$ of Table 5, which isolates the copula's contribution with covariate heterogeneity switched off. The final column is $1 - \left( \text{residual} - \text{independence} \right)/\left( \text{observed} - \text{independence} \right)$, the share of the observed excess not attributable to residual dependence. This is an accounting decomposition at population marginal rates, not a variance decomposition.
+:::
+
+## 6. Robustness and limitations {#s-6}
+
+### 6.1 Sub-samples {#s-6-1}
+
+We re-estimate the excreta--refuse association --- the pair with the largest cell count and therefore the most precisely estimated --- separately by round and by area. It is weak everywhere: 0.135 in 2018 and 0.121 in 2021, 0.156 in urban areas and 0.098 in rural. The urban--rural contrast is in the direction the mode-of-provision account implies, since it is in towns that both services are actually available and can therefore co-vary at the household level, but the difference is small relative to the bootstrap standard error of the full-sample estimate (0.037) and we do not interpret it. The round indicator is constant within each round split and rural residence within each area split, so those terms are dropped from the corresponding specifications rather than retained as collinear regressors.
+
+::: {.tbl-wrap}
+
+| Sub-sample | N | θ (excreta, refuse) |
+| :----- | -----: | -----: |
+| All households | 14,186 | 0.130 |
+| 2018 round | 7,010 | 0.135 |
+| 2021 round | 7,176 | 0.121 |
+| Urban | 6,494 | 0.156 |
+| Rural | 7,692 | 0.098 |
+
+: **Table 7.** Excreta--refuse association by sub-sample
+
+:::
+
+### 6.2 The treatment of region {#s-6-2}
+
+Because the region smooth carries so much of the explanatory weight in the refuse equation, we re-estimate all three margins with region entered as 13 fixed effects instead of a random-effect smooth. The rural coefficients move by at most 0.003: $- 0.317$ against $- 0.320$ for wastewater, $- 0.516$ against $- 0.514$ for excreta, and $- 0.835$ against $- 0.832$ for refuse, with cluster-robust standard errors of 0.109, 0.067 and 0.065. None of our conclusions depends on the random-effect treatment of region. That specification is also the only one in which a reference region is meaningful; in the main specification the region term is a shrunken random effect with no baseline category.
+
+### 6.3 Collinearity and counterfactual support {#s-6-3}
+
+Education, diploma holding and literacy are strongly collinear --- variance inflation factors of 7.2 for secondary education and 6.4 for diploma holding, against 2.0 for literacy --- as are the two employment horizons, at 3.9 for the twelve-month and 3.8 for the seven-day indicator. Collinearity of this degree can distort individual coefficients without harming the fit of the equation, which is the right way to read the negative primary-education coefficient in the wastewater equation. Variance inflation factors are computed on the weighted design matrix actually used in estimation; the unweighted values differ by at most 0.4 and are reported alongside them in the replication output, and the Fox--Monette generalised VIF for the three-category education term as a whole is 8.4. We retain all three human-capital measures because each has a distinct policy interpretation and report the group pattern rather than interpreting individual coefficients in isolation.
+
+The employment horizons raise a different and more serious problem, which is absence of support rather than collinearity, and which we treat at length in Section 5.2 because the resulting $- 17.2$ point effect has been read substantively in earlier work on these data.
+
+### 6.4 Limitations {#s-6-4}
+
+First, the data are repeated cross-sections and the covariates are not exogenous, so the results are conditional associations.
+
+Second, the sub-service indicators are self-reported assessments of safe disposal and cannot be validated against technical inspection. They record practice rather than outcome, and the gradients we estimate are gradients in reported practice.
+
+Third, the EHCVM carries no supply-side variables. Whether a collection round reaches the household, whether its plot drains, whether a latrine-emptying service exists --- none is observed, and all are absorbed into the region smooth and the rural indicator. This is why the decomposition of Section 5.6 attributes so much to "observables" that are in fact locational, and it limits what the residual associations can be taken to mean.
+
+Fourth, the wastewater margin has 3.44% coverage and the complete-coverage cell contains 126 households. Estimates involving that margin, and all three-way statistics, rest on thin cells; the bootstrap intervals in Table 5 reflect this for the pairwise associations, but any further disaggregation of the configuration profile would not be supportable.
+
+Fifth, we estimate pairwise associations by composite likelihood rather than a full trivariate copula with a free correlation matrix, so positive definiteness is checked rather than imposed (Sections 4.5 and 5.5). A full trivariate estimator would impose it, at the cost of requiring trivariate normal probabilities in cells as thin as those above.
+
+Sixth, mode of provision is a conceptual classification we impose, not a survey variable. It is supported by the sign reversals of Section 5.4 but is not directly measured, and its human-capital prediction fails.
+
+## 7. Conclusion and policy implications {#s-7}
+
+Sanitation is monitored as one service and experienced as three. This paper has asked whether that distinction is empirically consequential in a low-coverage Sahelian setting, and the answer is that it is.
+
+The three sub-services have materially different determinants. The rural penalty runs from 1.9 percentage points for wastewater to 21.3 for refuse, and the ordering survives scaling by base rates. The survey round and wave move household-provided excreta coverage up while moving municipally-provided refuse coverage down --- a sign reversal that no measurement artefact can produce and that points to an organising principle the service ladder does not express: who supplies the service. Conditional on observables, what the three share is weak: Kendall's $\tau$ between 0.083 and 0.166, against 0.85 between two seasonal measurements of drinking-water access on the very same households and specification. And while the three deprivations do co-occur strongly in the raw data, between 42% and 68% of that co-occurrence is attributable to shared observable determinants, principally where the household lives.
+
+Four implications follow.
+
+**First, report sub-services separately.** The eight-cell configuration profile of Table 2 is recoverable from any survey that asks the three questions, costs nothing to produce, and conveys what a single ladder position cannot --- that 24% of households are covered on exactly one margin and that which margin it is varies systematically.
+
+**Second, use composite indices for what they measure.** They summarise how deprivations coincide across a population, and for geographic allocation that is the relevant quantity. They do not measure a household-level sanitary capability, because a large part of what makes their components coincide is locational. A targeting rule that ranks households by a composite score is ranking them partly by their region, which is legitimate only if that is intended.
+
+**Third, match the instrument to the mode of provision.** Sanitation marketing, subsidy and credit instruments address a household investment decision and are appropriate for excreta. They are close to irrelevant for refuse, which requires a municipal service to exist and to be financed as a recurrent operation. The period these data cover appears to be one in which the first continued and the second contracted; if so, a programme portfolio weighted towards household-level instruments would have been compounding rather than offsetting the shift.
+
+**Fourth, treat wastewater as a distinct and neglected margin.** It has the lowest coverage of the three (3.4%), it is almost never the first service a household obtains (0.70% of households have it alone), it is the only margin on which disability of the head registers, and it is absent from the SDG 6.2 ladder entirely. A margin that scarce and that invisible to monitoring is unlikely to receive policy attention proportionate to its health consequences.
+
+A methodological point generalises. Where a composite index is proposed, the premise that its components measure one thing is testable, and the test has two parts that require a joint model: whether the components' observable gradients differ, and whether their residual dependence is strong. Both parts matter, and they can disagree --- as they nearly do here, where the components co-occur strongly in the raw data and share little once one conditions. Reporting the unconditional co-occurrence alone, as is common, answers the easier question and the wrong one.
+
+Future work should pursue three extensions: survey instruments that record the existence of a municipal collection service at the enumeration-area level, which would let the locational component be measured rather than absorbed; linkage to municipal budget and conflict-exposure data, which would turn the round and wave indicators from controls into estimates and test the provision-mode account directly; and validation of the self-reported disposal indicators against technical inspection in a sub-sample, which would establish how far reported practice tracks containment.
+
+## Declarations {#declarations}
+
+**Funding:** Brass Digital Lab. **Conflicts of interest:** None. **Data availability:** The EHCVM microdata are available from INSD and the World Bank Microdata Library under their standard access conditions. The analysis file and the complete replication code, including the copula estimation routines, the bivariate-normal self-tests, the association-matrix admissibility checks and the counterfactual-support diagnostics, are provided in the online supplementary material. **CRediT:** M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). D. T. Zoungrana: supervision, writing (review and editing). I. O. Niankara: methodology, supervision, writing (review and editing).
+
+## References {#references}
+
+::: {.refs}
+
+Agbadi, P., Darkwah, E., & Kenney, P. L. (2019). A multilevel analysis of regressors of access to improved drinking water and sanitation facilities in Ghana. *Journal of Environmental and Public Health*, 2019, 3983869. <https://doi.org/10.1155/2019/3983869>
+
+Bartram, J., & Cairncross, S. (2010). Hygiene, sanitation, and water: Forgotten foundations of health. *PLoS Medicine*, 7(11), e1000367. <https://doi.org/10.1371/journal.pmed.1000367>
+
+Boateng, E. N. K., Adjakloe, Y. A., Adu-Gyamfi, A. B., Apraku, A., Mariwah, S., & Gyasi, R. M. (2025). Socio-economic determinants and spatial analysis of access to sanitation among older adults in Ghana. *Discover Social Science and Health*, 5(1), 12. <https://doi.org/10.1007/s44155-025-00160-1>
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Hutton, G. (2013). Global costs and benefits of reaching universal coverage of sanitation and drinking-water supply. *Journal of Water and Health*, 11(1), 1--12. <https://doi.org/10.2166/wh.2012.105>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masarotto, G., & Varin, C. (2012). Gaussian copula marginal regression. *Electronic Journal of Statistics*, 6, 1517--1549. <https://doi.org/10.1214/12-EJS721>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Mulenga, J. N., Bwalya, B. B., & Kaliba-Chishimba, K. (2017). Determinants and inequalities in access to improved water sources and sanitation among the Zambian households. *International Journal of Development and Sustainability*, 6(8), 746--762.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Nikoloulopoulos, A. K. (2013). On the estimation of normal copula discrete regression models using the continuous extension and simulated likelihood. *Journal of Statistical Planning and Inference*, 143(11), 1923--1937. <https://doi.org/10.1016/j.jspi.2013.06.015>
+
+Prüss-Üstün, A., Wolf, J., Bartram, J., Clasen, T., Cumming, O., Freeman, M. C., Gordon, B., Hunter, P. R., Medlicott, K., & Johnston, R. (2019). Burden of disease from inadequate water, sanitation and hygiene for selected adverse health outcomes: An updated analysis with a focus on low- and middle-income countries. *International Journal of Hygiene and Environmental Health*, 222(5), 765--777. <https://doi.org/10.1016/j.ijheh.2019.05.004>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+Varin, C., Reid, N., & Firth, D. (2011). An overview of composite likelihood methods. *Statistica Sinica*, 21(1), 5--42.
+
+WHO & UNICEF. (2023). *Progress on household drinking water, sanitation and hygiene 2000--2022: Special focus on gender*. WHO/UNICEF Joint Monitoring Programme.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+:::
+
+## Appendix {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistic |
+| :----- | -----: |
+| **Continuous** |  |
+| Age of head (years) | mean 46.11; SD 14.57; range 16--114 |
+| Household size | mean 6.59; SD 3.97; range 1--51 |
+| **Binary (share = 1)** |  |
+| Female head | 14.04% |
+| Literate head | 38.19% |
+| Head holds a diploma | 17.67% |
+| Major disability | 5.39% |
+| Employed, last 7 days | 86.27% |
+| Employed, last 12 months | 89.59% |
+| Employed on both horizons | 86.27% |
+| Rural residence | 69.37% |
+| Survey round 2021 | 50.99% |
+| Survey wave 2 | 48.14% |
+| **Education of head (full code book)** |  |
+| None | 71.98% |
+| Pre-school | 0.01% |
+| Primary | 12.96% |
+| Lower secondary, general | 6.92% |
+| Lower secondary, technical | 0.10% |
+| Upper secondary, general | 3.38% |
+| Upper secondary, technical | 0.48% |
+| Post-secondary, non-university | 0.32% |
+| University | 3.85% |
+| *Total* | *100.00%* |
+| *Collapsed for estimation: none / primary / secondary or above* | *71.98% / 12.97% / 15.05%* |
+| **Marital status of head** |  |
+| Married, monogamous | 59.99% |
+| Married, polygamous | 24.63% |
+| Widowed | 7.88% |
+| Single | 3.88% |
+| Cohabiting | 2.02% |
+| Separated | 0.94% |
+| Divorced | 0.66% |
+| *Total* | *100.00%* |
+| **Religion of head** |  |
+| Muslim | 63.84% |
+| Christian | 28.59% |
+| Traditional/animist | 7.06% |
+| None | 0.43% |
+| Other | 0.08% |
+| *Total* | *100.00%* |
+| **Activity** |  |
+| Main branch: agriculture | 51.60% |
+| Head economically inactive | 9.77% |
+| **Design** |  |
+| Sampling weight (raw expansion factor) | mean 446.94; SD 420.08; sum 6,340,336 |
+| Enumeration areas / design strata | 1,185 / 52 |
+
+: **Table A1.** Summary statistics of covariates (weighted)
+
+:::
+
+::: {.tbl-notes}
+*Notes:* N = 14,186 households in 1,185 enumeration areas, EHCVM 2018 and 2021 rounds. Weighted by household sampling weights; the raw weight is reported unweighted in the final block. Education, marital-status and religion blocks list every code-book category and sum to 100%. Shares for the 13 regions, which enter the model as a random-effect smooth, are reported in the replication output file `A1_appendix_summary.csv`. Employment on both horizons equals employment over seven days because the two indicators are nested in these data (Section 3.5).
+:::
+
+::: {.tbl-wrap}
+
+| Check | Where reported | Outcome |
+| :----- | :----- | :----- |
+| Configuration profile reconciles with marginal and pairwise totals | Table 2 | all six checks reproduce exactly |
+| Independence benchmark cells sum to unity | Table 2 | 1.0000 |
+| Bivariate normal routine: four closed-form identities | `engine_selftests.txt`; Section 4.4 | exact to 1.7 × 10^−16^ |
+| Bivariate normal routine: two degenerate limits at θ = ±1 | `engine_selftests.txt`; Section 4.4 | exact to 2.3 × 10^−7^ |
+| Survey weights normalised before entering the likelihood | Section 4.6 | mean weight 1.000 |
+| Design effect on the key coefficient | Section 4.6; Table 3 | clustered/model SE ratio 1.45 / 1.65 / 1.63 |
+| Assembled association matrix positive definite | Section 5.5; Table 5 | eigenvalues 1.435 / 0.870 / 0.696 --- admissible |
+| Slack in the admissibility constraint | Section 5.5 | θ~23~ confined to an interval of width 1.87; check is not demanding here |
+| Independence rejected for each pair | Table 5 | LR = 68.8 / 50.8 / 37.7, all p \< 0.001 |
+| Dependence stability across rounds and areas | Table 7 | θ ∈ \[0.098, 0.156\] |
+| Region: random-effect smooth versus 13 fixed effects | Section 6.2 | rural coefficients move ≤ 0.003 |
+| Counterfactual support for every binary AME | Sections 4.7, 5.2, 6.3 | fails for the two employment horizons |
+| Cross-outcome comparability of marginal effects | Section 4.7; Table 4 | every comparison reported in pp and scaled by base rate |
+| Collinearity (VIF, generalised VIF) | Section 6.3 | max 7.2 (secondary education) |
+
+: **Table A2.** Diagnostic checks reported with the estimates
+
+:::
+
+::: {.tbl-notes}
+*Notes:* The replication package writes each of these checks to a named output file; see the Data availability statement. Checks that fail, and checks that pass without being demanding, are reported as such in the text rather than presented as unqualified support.
+
+:::
+
+## Corrections in the online version {#corrections}
+
+This version corrects the manuscript (29 December 2026): Table A1, inactive heads (9.77%). The main findings are unchanged.

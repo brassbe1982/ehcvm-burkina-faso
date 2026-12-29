@@ -1,0 +1,37 @@
+---
+title: "Plateforme"
+description: "Plateforme interactive d'analyse de l'EHCVM au Burkina Faso : indicateurs, cartes, modèles, rapports. Interactive platform to analyse the EHCVM survey: indicators, maps, models, reports."
+body-classes: fullcontent
+---
+
+```{=html}
+<header class="eh-head"><div class="eh-container">
+<h1 data-title-fr="Plateforme" data-title-en="Platform"><span class="fr">Plateforme</span><span class="en" lang="en">Platform</span></h1>
+<p><span class="fr">Une application interactive pour analyser l'EHCVM : indicateurs, cartes, modèles et rapports.</span><span class="en" lang="en">An interactive application to analyse the EHCVM: indicators, maps, models and reports.</span></p>
+</div></header>
+<section class="eh-section"><div class="eh-container">
+<div class="eh-platform" id="plateforme"><div class="eh-platform-bar"><strong><span class="fr">Plateforme EHCVM</span><span class="en" lang="en">EHCVM platform</span> <span id="p-ver"></span></strong><a id="p-open" class="eh-btn eh-btn-line" target="_blank" rel="noopener" hidden><span class="fr">Ouvrir dans un nouvel onglet</span><span class="en" lang="en">Open in a new tab</span></a></div>
+<p class="eh-small" style="margin:0;padding:.6rem 1rem;background:#fff"><span class="fr">La plateforme demande un nom d'utilisateur et un mot de passe.</span><span class="en" lang="en">The platform asks for a user name and a password.</span></p><div id="p-wait" class="eh-platform-wait"><h3><span class="fr">Bientôt en ligne</span><span class="en" lang="en">Coming soon</span></h3><p><span class="fr">La plateforme est en construction. Elle s'affichera ici, dans cette page, dès sa mise en ligne.</span><span class="en" lang="en">The platform is under construction. It will appear here, on this page, as soon as it is online.</span></p><p><span class="fr">En attendant, tous les tableaux publiés sont dans l'explorateur de données.</span><span class="en" lang="en">In the meantime, all published tables are in the data explorer.</span></p><p><a class="eh-btn eh-btn-ink" href="../donnees/index.qmd"><span class="fr">Explorer les données</span><span class="en" lang="en">Explore the data</span></a></p></div></div>
+</div></section>
+<section class="eh-section eh-sand"><div class="eh-container">
+<h2><span class="fr">Ce que fait la plateforme</span><span class="en" lang="en">What the platform does</span></h2><div class="eh-grid eh-grid-4" style="margin-top:1rem">
+<div class="eh-card"><h3><span class="fr">Indicateurs</span><span class="en" lang="en">Indicators</span></h3><p><span class="fr">Elle calcule les indicateurs de pauvreté, d'éducation, de santé, d'emploi et de logement à partir des ménages enquêtés, avec leur marge d'erreur.</span><span class="en" lang="en">It computes poverty, education, health, employment and housing indicators from the surveyed households, with their margin of error.</span></p></div>
+<div class="eh-card"><h3><span class="fr">Cartes et comparaisons</span><span class="en" lang="en">Maps and comparisons</span></h3><p><span class="fr">Elle compare les régions, les milieux de résidence et les éditions de l'enquête.</span><span class="en" lang="en">It compares regions, urban and rural areas, and survey editions.</span></p></div>
+<div class="eh-card"><h3><span class="fr">Modèles des cinq essais</span><span class="en" lang="en">Models of the five essays</span></h3><p><span class="fr">Elle reproduit les tableaux des essais publiés sur ce site et permet de relancer leurs calculs.</span><span class="en" lang="en">It reproduces the tables of the essays on this site and lets users run their calculations again.</span></p></div>
+<div class="eh-card"><h3><span class="fr">Rapports</span><span class="en" lang="en">Reports</span></h3><p><span class="fr">Elle produit des rapports en français et en anglais.</span><span class="en" lang="en">It produces reports in French and English.</span></p></div></div>
+</div></section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var p = window.EHCVM_PLATEFORME || {}, box = document.getElementById('plateforme');
+  if (!/^https:\/\//.test(p.url || '')) return;   // adresse vide : le message « bientôt » reste
+  document.getElementById('p-ver').textContent = p.version ? '(' + p.version + ')' : '';
+  document.getElementById('p-wait').remove();
+  var a = document.getElementById('p-open'); a.href = p.url; a.hidden = false;
+  var f = document.createElement('iframe'); f.src = p.url; f.title = 'Plateforme EHCVM / EHCVM platform'; f.loading = 'lazy';
+  f.setAttribute('allow', 'fullscreen; clipboard-write'); f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-modals');
+  box.appendChild(f);
+});
+</script>
+<script src="../data/plateforme.js"></script>
+```

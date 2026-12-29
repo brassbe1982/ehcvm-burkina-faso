@@ -1,0 +1,759 @@
+---
+title: "Fiabilité saisonnière de l'eau de boisson, assainissement multidimensionnel et bien-être des ménages au Burkina Faso"
+lang: fr
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Saaba
+        country: Burkina Faso
+    corresponding: true
+  - name: Tibi Didier Zoungrana
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Saaba
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abou Dhabi
+        country: Émirats arabes unis
+abstract: |
+  L'accès à l'eau de boisson est habituellement enregistré à un seul moment, et l'assainissement comme la présence d'une seule installation. Au Sahel, ces deux conventions écartent les attributs qui portent vraisemblablement le contenu de bien-être de ces services : la continuité de la fourniture pendant la saison sèche, et la gestion sûre de chacun des trois flux que sont les excreta, les eaux usées et les ordures. À partir de 14 186 ménages de 1 185 zones de dénombrement des éditions 2018 et 2021 de l'enquête harmonisée sur les conditions de vie des ménages (EHCVM) du Burkina Faso, nous classons l'accès à l'eau selon sa continuité saisonnière et l'assainissement selon un profil à huit catégories couvrant trois dimensions, et relions les deux au logarithme de la consommation réelle par équivalent-adulte dans une régression semi-paramétrique de position et d'échelle, avec une inférence regroupée par zone de dénombrement. L'accès à une eau améliorée toute l'année est associé à une consommation supérieure de 7,2 % à celle de l'absence de source améliorée (intervalle bootstrap à 95 % de 3,0 à 10,8) ; l'accès pendant une seule saison, pluvieuse ou sèche, ne se distingue pas de l'absence d'accès. Le gradient de l'assainissement est monotone et bien plus fort : 18,6 % pour une dimension satisfaite, 43,5 % pour deux et 58,3 % pour les trois, et il subsiste avec 1 185 effets fixes de zone de dénombrement à environ les deux tiers de son ampleur. L'appariement par score de propension, l'équilibrage par entropie et un estimateur doublement robuste concordent sur le résultat de l'assainissement, qui résiste à un biais caché au-delà d'un Γ de Rosenbaum de 3 et à une sélection sur les inobservables jusqu'à un δ d'Oster de 1,34. Le résultat de l'eau, en revanche, n'est pas concluant : son δ d'Oster est de 0,82, inférieur au seuil conventionnel de un ; son Γ critique est de 1,3 ; les trois estimateurs d'effet du traitement le situent entre 3,3 et 8,4 %, en baisse à mesure que l'estimateur s'appuie davantage sur la repondération ; et il tombe à 3,5 % et perd sa significativité conventionnelle au sein des zones de dénombrement. L'action publique devrait donner la priorité à l'ensemble de la chaîne de services d'assainissement, pour laquelle les preuves sont solides, et considérer le rendement en bien-être de la continuité de l'eau comme une question ouverte exigeant une identification plus poussée.
+keywords:
+  - "eau de boisson"
+  - "continuité de l'eau"
+  - "saisonnalité"
+  - "assainissement"
+  - "bien-être des ménages"
+  - "dépenses de consommation"
+  - "équilibrage par entropie"
+  - "Burkina Faso"
+description: "L'accès à l'eau de boisson est habituellement enregistré à un seul moment, et l'assainissement comme la présence d'une seule installation. Au Sahel, ces deux conventions écartent les attributs qui portent vraisemblablement le contenu de bien-être de ces services : la continuité de la fourniture…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Document de travail"
+  issued: 2026
+  language: fr
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Sommaire
+body-classes: article-page
+language:
+  title-block-author-plural: Auteurs
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/3/">
+---
+::: {.essai-bandeau}
+**Essai 3. Document de travail, non évalué par les pairs.** Codes JEL : O12 ; O13 ; Q25 ; I31 ; I15. Version française traduite de l'original anglais, relue et approuvée. En cas d'écart, la [version anglaise](en.qmd) fait foi. [Tous les essais](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+Comment mesurer le niveau de vie, et quels services l'élèvent de la façon la plus sûre, restent des questions non tranchées des politiques de développement. Dans la tradition des capabilités, le bien-être ne se réduit pas à la maîtrise de ressources monétaires : il consiste dans les possibilités réelles qu'ont les personnes de mener des vies qu'elles ont des raisons de valoriser, ce qui fait entrer la santé, la sécurité, la qualité de l'environnement et l'accès aux services essentiels dans le concept (Sen 1999), et la mesure multidimensionnelle a depuis été formalisée de façon que des privations dans des domaines distincts puissent être agrégées sans se réduire à une seule mesure monétaire (Alkire et Foster 2011). Une tradition parallèle considère qu'à des fins opérationnelles, dans les contextes à faible revenu, la dépense réelle de consommation est un indicateur du niveau de vie matériel plus défendable que le revenu courant, parce que les revenus sont irréguliers, l'autoproduction importante et les gains informels mal mesurés (Ravallion 1991 ; Deaton et Zaidi 2002 ; Deaton 2019). Cet article adopte la seconde position sur le plan empirique tout en conservant la première sur le plan conceptuel : le bien-être est mesuré par la consommation réelle par équivalent-adulte, entendue comme la dimension économique d'un concept plus large et non comme son équivalent.
+
+À cette question de mesure s'ajoute une question de fourniture de services. Le suivi régional montre que la couverture en eau de boisson au moins élémentaire est proche des deux tiers de la population de l'Afrique subsaharienne, mais que la couverture en eau de boisson gérée en toute sécurité --- la norme qui comprend l'accessibilité sur place, la disponibilité en cas de besoin et l'absence de contamination --- n'est que d'environ un tiers (WHO 2025). L'écart entre ces deux chiffres est le point essentiel : un ménage peut être enregistré comme ayant un accès élémentaire tout en faisant face à une fourniture intermittente, éloignée ou contaminée, avec des conséquences documentées sur les maladies diarrhéiques des enfants dans des quartiers burkinabè (Dos Santos, Ouédraogo et Soura 2015). L'assainissement est encore plus en retard. La défécation à l'air libre reste répandue, se concentre chez les ménages moins aisés et varie selon l'instruction, l'exposition aux médias, l'accès à l'eau et le milieu de résidence (Belay et al. 2022) ; sur un quart de siècle de données régionales, l'accès à l'eau s'est nettement amélioré alors que l'assainissement n'a pas suivi (Armah et al. 2018) ; et lorsque le confinement est défaillant, la contamination fécale de l'environnement partagé s'ensuit, le confinement, et non la simple présence de toilettes, étant ce qui est associé à une moindre contamination de l'environnement (Berendes et al. 2018).
+
+L'argument économique en faveur de la résorption de ces déficits est bien documenté. Une évaluation mondiale des coûts et avantages de la couverture universelle fait état de rapports de 5,5 pour l'assainissement, 2,0 pour l'approvisionnement en eau et 4,3 pour les deux réunis, les avantages provenant des maladies évitées et du temps libéré par un accès plus proche (Hutton 2013) ; on estime que l'insuffisance de l'eau, de l'assainissement et de l'hygiène est responsable de quelque 829 000 décès par diarrhée chaque année dans les pays à revenu faible ou intermédiaire (Prüss-Üstün et al. 2019) ; et les revues d'interventions font état de gains de santé réels mais hétérogènes et sensibles à la conception (Wolf et al. 2014 ; Sharma Waddington et al. 2023). Les travaux de synthèse soulignent toutefois que les rendements agrégés masquent une grande variation des niveaux de service et qu'un suivi qui distingue la qualité du service de sa présence est une condition préalable à des estimations crédibles des avantages (Hutton et Chase 2016).
+
+Le Burkina Faso présente ces déficits sous une forme exigeante, et sur fond de dégradation du bien-être. Dans les données d'enquête utilisées ici, l'incidence de la pauvreté pondérée par la population est passée de 41,4 % en 2018 à 43,2 % en 2021, la pauvreté reste très majoritairement rurale (51,9 % en milieu rural contre 15,0 % en milieu urbain, 90,8 % des personnes en situation de pauvreté résidant en milieu rural), et le pays est fortement saisonnier, la sécurité hydrique des ménages de ses régions du centre-est étant façonnée par des risques climatiques qui pèsent de façon inégale sur les femmes (Dickin, Segnestam et Sou Dakouré 2021). Dans le Koudougou rural, le choix d'une source potable est déterminé par le temps d'approvisionnement, la qualité perçue et l'expérience antérieure de maladies liées à l'eau --- ce qui indique que la fiabilité, et pas seulement la disponibilité, guide le comportement des ménages (Zoungrana 2021). Dans les quartiers moins aisés de Ouagadougou, le consentement à payer pour un branchement privé est lié aux dispositifs d'assainissement du ménage, de sorte que les décisions relatives au service d'eau et à l'assainissement ne sont pas séparables (Briand et Loyal 2017).
+
+Trois limites reviennent dans la littérature existante et définissent la contribution de cet article. Premièrement, l'eau et l'assainissement sont généralement analysés séparément, alors même que les incitations des fournisseurs peuvent favoriser l'approvisionnement en eau en laissant l'assainissement de côté (Pusok 2016) et que les choix de service d'eau des ménages réagissent à leurs dispositifs d'assainissement (Briand et Loyal 2017). Deuxièmement, l'accès est presque toujours mesuré de façon binaire ou comme un type d'installation, ce qui supprime précisément les attributs du service qui conditionnent les rendements en bien-être ; des travaux sur l'accès multidimensionnel à l'eau montrent que la source, le volume, le temps de collecte et l'abordabilité évoluent en partie indépendamment et que des normes concurrentes classent différemment le même ménage (Adams 2018), et la littérature sur la pauvreté énergétique fait la même observation en distinguant l'accès à un service de la quantité effectivement consommée (Pachauri et al. 2004). Troisièmement, lorsque la saisonnalité est reconnue, elle est rarement intégrée à la spécification du bien-être, malgré des preuves directes que les sources utilisées, la qualité de l'eau, le temps de collecte et la dépense changent tous d'une saison à l'autre (Kelly et al. 2018 ; Cassivi et al. 2021).
+
+La question de recherche est donc la suivante : comment la continuité saisonnière de l'accès à l'eau de boisson et la complétude multidimensionnelle de l'assainissement sont-elles liées au bien-être économique des ménages au Burkina Faso ? Nos contributions sont au nombre de quatre. Premièrement, à partir d'une enquête nationale représentative comportant des questions sur l'eau propres à chaque saison, nous construisons une typologie de la continuité de l'eau --- pas de source améliorée, saison des pluies seulement, saison sèche seulement, toute l'année --- et un profil d'assainissement à huit catégories à partir de trois dimensions binaires, de sorte que l'accès est caractérisé par le moment où l'eau est disponible et par les dimensions d'assainissement satisfaites, et non par un indicateur unique. Deuxièmement, nous estimons conjointement les gradients de bien-être des deux dans une régression semi-paramétrique de position et d'échelle, avec des contrôles flexibles du cycle de vie, de la région et de l'activité. Troisièmement, nous les soumettons à quatre stratégies d'identification qui échouent de façons différentes --- effets fixes de zone de dénombrement, appariement avec caliper, équilibrage par entropie et estimateur doublement robuste --- ainsi qu'aux bornes de sensibilité d'Oster et de Rosenbaum, et nous présentons la dispersion obtenue comme des bornes et non comme un chiffre unique. Quatrièmement, nous documentons et corrigeons un ensemble de problèmes de mesure et de spécification dans l'analyse publiée de ces données, dont chacun modifie sensiblement ce que l'on peut affirmer.
+
+Notre résultat central est asymétrique, et nous l'énonçons comme tel au lieu de le lisser. Le gradient de l'assainissement est fort, monotone, robuste aux effets fixes de voisinage et robuste à une sélection plausible. Le gradient de la continuité de l'eau est faible : seule la catégorie « toute l'année » se distingue de l'absence d'accès, les deux catégories à une seule saison ne s'en distinguent pas, et l'estimation pour toute l'année n'atteint pas le repère conventionnel d'Oster, est fragile face au biais caché, diminue à mesure que l'estimateur s'appuie davantage sur la repondération, et perd sa significativité lorsque seule la variation au sein des zones de dénombrement est utilisée. Comme aucune des deux mesures d'accès n'est assignée au hasard, nous interprétons toutes les estimations comme des associations conditionnelles bornées par une analyse de sensibilité.
+
+Le reste de l'article est organisé comme suit. La section 2 passe en revue la littérature théorique et empirique. La section 3 expose un cadre conceptuel et les hypothèses qu'il implique. La section 4 décrit les données et la mesure, la section 5 la stratégie empirique. La section 6 présente les résultats et l'analyse de robustesse, la section 7 les discute, et la section 8 conclut.
+
+## 2. Revue de la littérature {#s-2}
+
+### 2.1 Pourquoi l'eau et l'assainissement entrent dans une fonction de bien-être {#s-2-1}
+
+Cinq positions théoriques éclairent la place de ces services dans une analyse du bien-être, et elles diffèrent moins par la conclusion que par le mécanisme et la justification de l'action publique. Dans la tradition de l'équilibre général, l'efficacité agrégée repose sur l'affectation des ressources à leurs usages les plus productifs, de sorte que la fourniture de services habilitants est une condition de la productivité et non un transfert (Debreu 1959). Le raisonnement fondé sur la justice inverse l'ordre : lorsque la distribution des biens premiers est injuste, l'équité prime et les inégalités ne sont défendables que dans la mesure où elles améliorent la position des moins avantagés, ce qui fournit un argument direct pour cibler les non desservis (Rawls 1971). L'approche par les capabilités redéfinit l'objectif comme l'expansion des libertés réelles, dans laquelle la privation d'eau et d'assainissement est une contrainte sur l'ensemble des vies qu'un ménage peut choisir et non une insuffisance de consommation (Sen 1999). La tradition pigouvienne met l'accent sur les externalités positives --- la plus claire étant la réduction de la transmission des maladies d'origine hydrique ---, de sorte que les décisions privées fournissent trop peu en l'absence d'intervention (Pigou 1920), et la théorie des biens publics parvient à une conclusion convergente à partir des propriétés des biens eux-mêmes (Samuelson 1954). La théorie du capital humain situe le mécanisme dans l'accumulation : l'investissement dans la santé et dans les conditions qui la protègent accroît la capacité productive, et la formulation en capital santé explicite la façon dont l'investissement de santé du ménage est choisi conjointement avec la scolarité et les gains (Becker 1964 ; Grossman 2000). La littérature sur les déterminants sociaux en fournit le pendant épidémiologique, en montrant que les conditions de vie structurent les gradients de santé indépendamment des comportements individuels (Marmot 2005) et que l'eau, l'assainissement et l'hygiène sont des déterminants fondamentaux et non accessoires de la santé des populations (Bartram et Cairncross 2010).
+
+Pour le modèle empirique, le cadre opératoire est le modèle de production domestique, dans lequel le ménage combine des biens achetés avec son propre temps pour produire les biens qui entrent dans l'utilité (Becker 1965). L'eau et l'assainissement y entrent comme intrants par deux canaux : ils réduisent le prix en temps de la production domestique, parce qu'une source plus proche et plus fiable abaisse le coût d'opportunité de la collecte ; et ils réduisent le coût de santé attendu de la production, parce que le confinement et le traitement abaissent la probabilité d'épisodes de maladie qui privent à la fois de travail et de revenu. La théorie classique du développement avait anticipé cette complémentarité, en soutenant que les infrastructures engendrent des économies externes que l'investissement privé seul ne prend pas en compte (Rosenstein-Rodan 1943 ; Hirschman 1958).
+
+Ces positions ne vont pas sans difficultés, et celles-ci limitent la portée que l'on peut donner à nos estimations. Les capabilités résistent à la mesure avec les instruments disponibles dans les enquêtes auprès des ménages, ce qui est une raison de la persistance des indicateurs fondés sur la consommation. Les arguments en faveur de la fourniture publique supposent une capacité administrative et budgétaire, et l'économie politique du secteur montre combien ce présupposé peut être fragile : la corruption est associée à un moindre accès à l'eau améliorée et à un assainissement adéquat (Anbarci, Escaleras et Register 2009), des contraintes institutionnelles peuvent bloquer l'extension du réseau même là où la demande existe (Adeoti et Fati 2020), et les partenariats public-privé peuvent orienter les incitations privées vers l'eau en laissant l'assainissement insuffisamment fourni (Pusok 2016). Le consensus théorique sur l'importance de ces services dit donc peu de choses sur l'ampleur des rendements dans un contexte donné, qui est une question empirique.
+
+### 2.2 La dépense de consommation comme mesure du bien-être {#s-2-2}
+
+Comme la variable dépendante est ici la dépense de consommation, la littérature sur sa mesure mérite un traitement explicite. Nous adoptons la construction standard des agrégats de consommation réelle, en déflatant la dépense nominale dans l'espace et dans le temps pour neutraliser la variation des prix (Ravallion 1991 ; Deaton et Zaidi 2002 ; Deaton 2019). Les travaux appliqués établissent les covariables que doit comporter une telle spécification : le revenu, l'instruction, la taille du ménage, la région et le sexe du chef de ménage apparaissent régulièrement comme des déterminants de la dépense totale, alimentaire et non alimentaire dans des contextes africains et asiatiques (Mignouna et al. 2015 ; Hone et Marisennayya 2019 ; Acharya 2021). Les travaux méthodologiques avertissent que les données de dépense ne permettent une inférence sur le bien-être que si l'agrégat est standardisé (Russell et al. 2018).
+
+Une réserve conceptuelle s'ensuit et pèse sur toute l'interprétation. Le bien-être monétaire et la privation de services sont distincts et peuvent évoluer en sens opposés : dans le domaine de l'énergie, on a montré que la pauvreté de service dépasse la pauvreté de revenu, en particulier en milieu rural, de sorte qu'un ménage peut se trouver au-dessus d'un seuil monétaire tout en restant privé du service (Khandker, Barnes et Samad 2012). La dépense est donc une mesure partielle de ce qu'apportent l'eau et l'assainissement améliorés, et les estimations de sa réaction ne doivent pas se lire comme l'effet total sur le bien-être. Nous y revenons à la section 7.4.
+
+### 2.3 De l'accès à la qualité du service : pourquoi les mesures binaires sous-estiment le problème {#s-2-3}
+
+L'argument empirique le plus fort en faveur de la stratégie de mesure adoptée ici est que l'accès nominal et le service rendu divergent systématiquement. Dans les quartiers informels de Lilongwe, le statut socio-économique influe sur la source, le volume par tête, le temps de collecte et l'abordabilité comme sur des variables en partie distinctes, et les normes nationales et internationales d'accès classent différemment les mêmes ménages selon l'attribut privilégié (Adams 2018). Les données d'enquêtes nationales le confirment : au Nigeria, le choix de la source varie selon le milieu, la région, l'instruction, la richesse et le temps de collecte, l'eau courante sur place se concentrant chez les ménages plus riches (Abubakar 2019), et une édition ultérieure montre que la résidence rurale, une instruction plus faible et une richesse plus faible prédisent un accès plus faible et une moindre propension à traiter l'eau non améliorée (Azeez et al. 2023). Lorsque le même instrument est appliqué à plusieurs reprises, une classification jointe révèle à quel point l'accès combiné est en retard sur chaque composante : au Viet Nam, l'eau améliorée est passée de 68,5 % à 90,4 % et l'assainissement amélioré de 41,8 % à 77,5 % entre 2000 et 2011, et pourtant l'accès combiné n'atteignait que 73,8 % au total et 35,4 % chez les moins aisés (Tuyet-Hanh et al. 2016). La série des recensements chinois de 2000 à 2020 montre des gains agrégés tout aussi rapides à côté de disparités socio-économiques et spatiales persistantes (Li et al. 2024).
+
+La littérature sur l'énergie domestique offre un parallèle méthodologique instructif : elle a rencontré le même problème plus tôt et l'a résolu en mesurant conjointement l'accès et l'intensité (Pachauri et al. 2004). Les travaux expérimentaux de ce domaine fournissent la mise en garde la plus nette contre le fait de déduire le bien-être du statut de raccordement : l'extension aléatoire du réseau dans le Kenya rural a trouvé une demande très sensible au prix, une faible consommation chez les ménages raccordés et aucun effet économique significatif à moyen terme (Lee, Miguel et Wolfram 2020) ; une fourniture hors réseau aléatoire en Inde a accru l'électrification de 29 à 36 points de pourcentage sans produire de changements systématiques de l'épargne, de la création d'entreprises ou de l'emploi du temps (Aklin et al. 2017) ; et une analyse distributive en Inde a trouvé des avantages favorisant les ménages plus riches et atténués par les coupures (Khandker et al. 2014). La leçon transférable porte sur l'inférence et non sur le fond : l'accès n'est pas l'usage, et un service peu fiable n'est pas un service. Appliquée à l'eau, une mesure qui enregistre si un ménage dispose d'une source, sans enregistrer si cette source fonctionne en saison sèche, sous-estimera la dispersion du service rendu et mesurera donc mal l'association avec le bien-être.
+
+La saisonnalité est la forme particulière que prend ce problème au Sahel. Une étude de cohorte saisonnière au Malawi a documenté que les pratiques par lesquelles les ménages se procurent l'eau de boisson et la contamination après collecte varient toutes deux selon les saisons (Cassivi et al. 2021). Des données qualitatives du Ghana, du Kenya et de la Zambie ont montré que la saisonnalité modifie les sources utilisées, la quantité d'eau disponible, et le temps et la dépense consacrés à la collecte (Kelly et al. 2018). Pour le Burkina Faso en particulier, le risque climatique pour la sécurité hydrique des ménages du Centre-Est passe par la pénurie de saison sèche et pèse de façon disproportionnée sur les femmes (Dickin, Segnestam et Sou Dakouré 2021). Ces résultats justifient ensemble de traiter la saison sèche non comme une dimension gênante à éliminer en faisant la moyenne, mais comme la contrainte déterminante dont le relâchement constitue l'amélioration de service qui nous intéresse.
+
+### 2.4 L'assainissement comme système multidimensionnel {#s-2-4}
+
+Un argument comparable s'applique à l'assainissement, où l'objet pertinent pour l'action publique est une chaîne --- captage, confinement, transport, traitement et élimination --- et non une installation. Les données environnementales sont explicites : dans des quartiers à faible revenu d'Accra, un assainissement domestique confiné, installations partagées comprises, était associé à une moindre contamination fécale de certaines parties de l'environnement public, alors que la seule présence de toilettes n'était pas une condition suffisante (Berendes et al. 2018). L'analyse régionale confirme que l'assainissement est resté durablement en retard sur l'eau et que la richesse et l'urbanité interagissent au lieu de s'additionner (Armah et al. 2018). Une analyse multiniveau groupée de 33 pays subsahariens situe la prévalence de la défécation à l'air libre à 22,6 %, concentrée chez les ménages moins aisés (Belay et al. 2022). Dans l'Abidjan périurbain, 25 % des ménages n'avaient pas d'eau salubre et 57 % pas d'assainissement amélioré, une asymétrie entre les deux services qui revient dans les études ouest-africaines (Angoua et al. 2018). La fourniture conjointe d'eau et d'assainissement peut engendrer des complémentarités supérieures à la somme des effets séparés (Duflo et al. 2015), et l'échelle du JMP formalise l'assainissement comme une chaîne de services allant du confinement au traitement et à l'élimination (WHO 2025) --- ce qui est la base conceptuelle pour traiter les trois dimensions séparément et non comme un indicateur d'installation unique.
+
+Les études de déterminants précisent quels attributs du ménage doivent entrer dans la spécification : l'instruction, la richesse, le type de localité, la taille du ménage et le sexe du chef de ménage prédisent l'accès au Ghana, au Cameroun, au Nigeria et au Bénin, le contexte communautaire comptant de façon indépendante et l'accès à l'assainissement étant systématiquement inférieur à l'accès à l'eau (Agbadi, Darkwah et Kenney 2019 ; Dhin Etia, Mvogo et Honoré 2022 ; Morakinyo, Adebowale et Oloruntoba 2015 ; Gaffan et al. 2022). Des données de dépense de bidonvilles urbains du sud-est du Nigeria quantifient directement la charge : les ménages consacraient environ 11,3 % de leur dépense totale aux services d'eau, d'assainissement et d'hygiène, dont l'assainissement n'absorbait que 5,6 % (Ezenwaka et al. 2025) --- la plus petite part de la dépense d'EAH des ménages se trouvant précisément là où la fourniture est la plus mauvaise.
+
+### 2.5 Canaux de transmission : santé, temps et dépense {#s-2-5}
+
+Trois mécanismes relient ces services à la consommation mesurée, et les preuves relatives à chacun sont assez fortes pour le spécifier mais pas assez uniformes pour le supposer. Sur la santé, une méta-régression établit des effets des interventions d'eau et d'assainissement sur les maladies diarrhéiques tout en documentant une hétérogénéité importante selon les protocoles (Wolf et al. 2014), une revue systématique met l'accent sur les voies diarrhéiques et respiratoires de la mortalité infantile (Sharma Waddington et al. 2023), et l'estimation de la charge de morbidité attribue quelque 829 000 décès par diarrhée par an à l'insuffisance de l'EAH (Prüss-Üstün et al. 2019). Le canal vers la dépense passe par les coûts de traitement évités et par le temps de travail qui n'est pas perdu du fait de la maladie et des soins aux malades.
+
+Sur le temps, la collecte de l'eau est une charge importante et très inégalement répartie selon le genre : les femmes et les enfants assument l'écrasante majorité du travail de collecte dans 24 pays d'Afrique subsaharienne (Graham, Hirai et Kim 2016), et la distance détermine à la fois le choix de la source et le temps libéré lorsque la fourniture s'améliore (Boone, Glick et Sahn 2011). La conversion du temps libéré en revenu mesuré est toutefois au mieux partielle, et une intervention d'assainissement aléatoire en RDP lao a identifié un autre canal, invisible pour une comptabilité fondée sur les installations : l'adoption de latrines a réduit l'ébullition de l'eau par les ménages, les gains de temps bénéficiant surtout aux femmes et aux filles (Cameron et al. 2025). La section 7.3 revient sur ce que cela implique pour les ampleurs que nous estimons.
+
+Sur la dépense, les précédents les plus directs relient l'EAH au bien-être économique. Une analyse multiniveau et spatiale du Pendjab trouve qu'un assainissement et une hygiène améliorés sont significativement associés au bien-être économique, une hausse d'un pour cent des installations d'EAH étant associée à une hausse d'environ 0,52 pour cent du bien-être (Hussain, Iqbal et Abbas 2025). Un modèle d'effet du traitement par fonction de contrôle pour le Pakistan trouve que l'accès à l'eau courante est associé à une dépense alimentaire hebdomadaire par équivalent-adulte supérieure d'environ 3,54 %, attribuée à la baisse de la maladie, aux gains de temps et à des changements dans la préparation des aliments (Shabbar et Faraz 2026). Deux autres contributions portent sur la validité externe : une évaluation comparative entre pays africains soutient que les ampleurs d'effet estimées en Asie et en Amérique latine ne doivent pas être transférées mécaniquement aux contextes africains (Peters et Sievert 2016), et une analyse sectorielle documente la façon dont les contraintes réglementaires, une faible demande effective et des prévisions trop optimistes compromettent la fourniture dans la pratique (Peters, Sievert et Toman 2019).
+
+### 2.6 Burkina Faso : les données locales et la lacune {#s-2-6}
+
+Les données propres au pays établissent trois faits qui façonnent le protocole adopté ici. Premièrement, les conditions liées à l'eau sont associées à la santé des enfants dans des quartiers burkinabè, de sorte que le canal de la santé est à l'œuvre localement (Dos Santos, Ouédraogo et Soura 2015). Deuxièmement, le choix de la source par les ménages réagit au temps d'approvisionnement, à la qualité perçue et à l'expérience antérieure de la maladie, ce qui signifie que la fiabilité est déjà prise en compte dans le comportement des ménages même lorsqu'elle est absente de l'instrument de mesure (Zoungrana 2021). Troisièmement, la demande de service d'eau est imbriquée avec les dispositifs d'assainissement et avec la conception des subventions, de sorte que les deux services ne peuvent pas être traités comme des régresseurs indépendants sans justification (Briand et Loyal 2017). Sur le plan méthodologique, la modélisation semi-paramétrique du bien-être des ménages burkinabè a des précédents : un modèle bivarié à sélection d'échantillon reliant l'alphabétisation au bien-être économique du ménage fait état d'une dépense de consommation par tête plus faible dans les ménages dirigés par une femme tout en modélisant conjointement la sélection (Niankara 2019), et une analyse de la richesse et de la consommation de services d'énergie, d'eau et d'assainissement identifie des canaux de conscience sanitaire et environnementale dans la même population (Niankara, Zoungrana et Traoret 2023).
+
+Ce qui reste non traité, c'est la conjonction. Les études burkinabè traitent l'eau et l'assainissement séparément ; les études qui les traitent conjointement le font avec des mesures d'accès binaires ; et les études qui reconnaissent la saisonnalité ne l'intègrent pas à une spécification du bien-être. Le protocole qui suit traite les trois en même temps, tout en restant explicite sur ce qu'une coupe transversale répétée peut et ne peut pas identifier.
+
+## 3. Cadre conceptuel {#s-3}
+
+Considérons un ménage qui a besoin d'une quantité $\bar{W}$ d'eau salubre à chaque saison s ∈ {pluies, sèche}. Si la source améliorée est disponible à la saison s ($a_{s} = 1$), l'eau coûte un prix unitaire $\ p_{0}$ plus un temps de collecte $\tau_{0}$. Sinon, le ménage doit s'adapter en achetant à des vendeurs à un prix plus élevé ($p_{v} > p_{0})$, ou en marchant jusqu'à une source éloignée à un coût en temps plus élevé ($\tau_{v} > \tau_{0})$, ou en acceptant une eau de moindre qualité et une perte de santé attendue $h$. Le revenu total étant fixé à $Y = w\left( T - \sum_{s}^{}\tau_{s} \right) + y_{0}$, et la dépense de consommation étant donnée par $C = Y - \sum_{s}^{}\left( \text{dépenses d'eau}_{s} + \text{coûts de santé}_{s} \right)$, le coût en bien-être de la discontinuité à la saison s est donné par :
+
+$$\Delta_{s} = \left( p_{v} - p_{0} \right)\bar{W} + w\left( \tau_{v} - \tau_{0} \right) + h,$$
+
+C'est le minimum sur les trois marges d'adaptation, et il est le plus grand en saison sèche, lorsque les prix des vendeurs et les distances augmentent. Le cadre donne trois propositions :
+
+-   P1 : l'accès toute l'année domine l'accès pendant une seule saison, parce que le ménage évite le coût d'adaptation aux deux saisons.
+
+-   P2, de façon plus incertaine : l'accès en saison sèche seulement peut être associé à une consommation mesurée hors eau plus faible que l'absence d'accès amélioré, parce que s'assurer une source pendant la saison creuse signifie en général acheter à des vendeurs, ce qui absorbe des liquidités. Nous signalons P2 comme la prédiction la plus faible : elle dépend de la marge d'adaptation qui domine, et l'analyse publiée de ces données présente le coefficient pertinent avec des signes opposés dans deux tableaux différents, de sorte que l'on ne peut pas dire que la prédiction repose sur des preuves antérieures.
+
+-   P3 : l'assainissement entre de façon analogue, chaque dimension manquante --- confinement des excreta, évacuation des eaux usées, enlèvement des ordures --- imposant des pertes de santé et d'agrément, les complémentarités entre dimensions impliquant que la consommation augmente avec le nombre de dimensions satisfaites (Duflo et al. 2015).
+
+Ce cadre s'inscrit dans l'ensemble plus large d'explications passées en revue à la section 2.1, et il est utile de dire sur quelles parties notre protocole peut et ne peut pas se prononcer. Selon l'explication par les capabilités (Sen 1999), nos estimations mesurent l'ombre monétaire d'une perte de capabilité et non la perte elle-même. Selon l'explication par le capital humain (Becker 1964 ; Grossman 2000), une régression de la consommation en coupe transversale ne capte l'investissement passé que dans la mesure où il se reflète déjà dans les gains courants. Selon l'explication par les biens publics et les externalités (Pigou 1920 ; Samuelson 1954), les avantages de l'assainissement pour la santé ne se limitent pas au ménage qui investit, de sorte que le gradient de bien-être privé que nous estimons est une borne inférieure du rendement social. Et selon l'explication par l'équité (Rawls 1971), la distribution de l'accès compte indépendamment de son effet moyen ; nous ne traitons ce point que par l'équation de dispersion de notre modèle de position et d'échelle.
+
+Comme les services améliorés sont aussi plus probables dans les quartiers plus riches, les écarts observés combinent ces canaux de bien-être avec un tri des ménages. La section 5.2 expose la stratégie d'identification, et la section 6.4 fournit le test le plus exigeant que permettent des données en coupe transversale.
+
+## 4. Données et mesure {#s-4}
+
+### 4.1 Données et variable d'intérêt {#s-4-1}
+
+Nous utilisons les éditions 2018/19 et 2021/22 de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM), représentative au niveau national et collectée en deux passages par édition. L'échantillon empilé contient 14 186 ménages tirés de 1 185 zones de dénombrement (585 et 600 selon l'édition, sans recouvrement, de sorte que les éditions sont des coupes transversales répétées indépendantes et non un panel). Le poids de sondage est en moyenne de 446,94 (écart-type 420,08) ; pour l'estimation, il est ramené à une moyenne de un, et les erreurs-types sont regroupées par zone de dénombrement. Cette normalisation n'est pas cosmétique : ajuster des splines pénalisées avec des poids de fréquence bruts produit un profil d'âge faussement non linéaire avec environ neuf degrés de liberté effectifs, là où l'ajustement à poids normalisés donne 1,60 (tableau A1).
+
+Welfare is measured by real consumption expenditure, constructed by INSD following Deaton and Zaidi (2002). The published per-capita aggregate is deflated: the ratio of nominal household expenditure per head to the published aggregate is exactly constant within year × region × stratum cells (52 cells, maximum within-cell spread 2.2 × 10⁻⁷) and ranges from 0.90 to 1.28 across them, which identifies it as a spatial--temporal price index. We therefore build the adult-equivalent aggregate from the deflated series rather than from nominal expenditure, so that the price adjustment is preserved and only the equivalence scale changes. This matters substantively, because the deflator is correlated with treatment: it averages 0.98 for households satisfying no sanitation dimension and 1.12 for those with the complete profile, so an adult-equivalent series built on nominal expenditure biases the sanitation gradient upward.
+
+L'agrégat par tête a une moyenne pondérée de 412 917 FCFA et une médiane pondérée de 290 184 FCFA. Compté sur les personnes et non sur les ménages --- c'est-à-dire en pondérant par le poids de sondage multiplié par la taille du ménage, la convention des taux nationaux publiés ---, l'incidence par rapport aux seuils nationaux de pauvreté (194 629 FCFA en 2018 et 247 862 en 2021) est de 42,3 %, passant de 41,4 % en 2018 à 43,2 % en 2021. Comptées sur les ménages, les mêmes données donnent 33,3 %. La distinction n'est pas un détail technique : les ménages vivant en situation de pauvreté sont plus grands, de sorte que le chiffre pondéré par les ménages sous-estime l'incidence de neuf points de pourcentage et ne correspond à aucune série publiée. La décomposition complète figure au tableau A2 ; la pauvreté rurale s'établit à 51,9 % contre 15,0 % en milieu urbain, et 90,8 % des personnes vivant en situation de pauvreté résident en milieu rural.
+
+Notre variable d'intérêt est le logarithme de la consommation réelle par équivalent-adulte. Deux choix demandent une justification.
+
+*Des logarithmes et non des niveaux.* L'analyse publiée de ces données estime le modèle en niveaux de dépense par tête. Le tableau 1 compare les deux spécifications avec les mêmes covariables. La spécification en niveaux a un AIC de 409 024 contre 385 784 pour une spécification en logarithmes de la même dépense par tête, ramenée à la même échelle en FCFA, et ses résidus ont une asymétrie standardisée de 17,87 contre 0,19 --- autrement dit, le modèle en niveaux est très mal spécifié pour un agrégat de dépense étalé vers la droite. La conséquence de fond est décisive : le modèle en niveaux donne pour l'assainissement complet un coefficient de 399 553 FCFA, soit 97 % de la consommation annuelle moyenne par tête. Un coefficient de cette taille par rapport à la moyenne ne peut pas être un effet de traitement ; c'est ce que fait un modèle linéaire lorsqu'on lui demande d'ajuster une relation multiplicative dans la queue supérieure. En logarithmes, la même comparaison donne +60,7 %.
+
+*Par équivalent-adulte et non par tête.* Le fichier d'analyse fourni contient la taille du ménage mais pas la composition par âge et par sexe de ses membres ; il ne permet donc pas de construire une échelle d'équivalence démographique. Nous utilisons l'échelle paramétrique de Deaton et Zaidi (2002), dans laquelle les équivalents-adultes sont la taille du ménage élevée à la puissance θ, avec θ = 0,75 comme spécification principale et 0,50 et 1,00 comme analyse de sensibilité ; c'est l'approche par l'élasticité à la taille du ménage de la tradition LSMS (voir aussi Lanjouw et Ravallion 1995 sur la sensibilité des comparaisons de pauvreté à l'échelle). Le nombre moyen d'équivalents-adultes est de 3,99 pour une taille moyenne des ménages de 6,59, et la consommation réelle moyenne par équivalent-adulte est de 598 972 FCFA. Le gradient de l'eau toute l'année est insensible à θ (7,3 % pour 0,50, 7,2 pour 1,00), de même que le gradient de l'assainissement à une dimension ; le gradient de l'assainissement complet passe de 57,5 à 64,0 % sur cet intervalle, largement à l'intérieur de son intervalle de confiance.
+
+::: {.tbl-wrap}
+
+| **Spécification** | **AIC** | **Déviance expliquée** | **Asymétrie standardisée des résidus** | **Coefficient de l'assainissement complet** |
+| :----- | -----: | -----: | -----: | :----- |
+| Niveaux (dépense par tête, FCFA) | 409 024 | 0,403 | 17,87 | 399 553 FCFA (97 % de la moyenne) |
+| Logarithmes (consommation réelle par équivalent-adulte) | 385 784 ^a^ | 0,476 | 0,19 | +60,7 % |
+
+: **Tableau 1.** Niveaux et logarithmes : comparaison des spécifications
+
+:::
+
+::: {.tbl-notes}
+*Note :* ^a^ AIC du modèle en logarithmes de la même dépense par tête que la première ligne, changement de variable pris en compte, pour que les deux valeurs soient comparables. Les autres colonnes de la seconde ligne portent sur la consommation réelle par équivalent-adulte.
+:::
+
+::: {.tbl-notes}
+*Notes : Mêmes covariables dans les deux spécifications. Dépense moyenne pondérée par tête = 412 917 FCFA. La spécification en logarithmes est celle utilisée dans tout l'article.*
+:::
+
+### 4.2 Continuité de l'eau {#s-4-2}
+
+À partir de la principale source d'eau de boisson déclarée pour la saison des pluies et pour la saison sèche, nous classons les ménages en quatre catégories mutuellement exclusives : source améliorée à aucune saison (référence), saison des pluies seulement, saison sèche seulement, et les deux saisons. La typologie est une mesure de continuité et non d'accès : elle sépare les ménages dont la fourniture améliorée tient toute l'année hydrologique de ceux dont la fourniture dépend de la saison.
+
+Le tableau 2 présente la distribution. Les trois quarts des ménages (75,4 %, pondéré) ont une source améliorée toute l'année, et 18,8 % n'en ont à aucune saison. L'accès saisonnier est peu fréquent : 4,8 % (605 ménages) déclarent une source améliorée en saison sèche seulement, et 0,95 % (113 ménages) en saison des pluies seulement. Au total, 81,1 % des ménages ont une source améliorée pendant au moins une saison, mais environ sept pour cent d'entre eux ne l'ont pas aux deux --- et cette discontinuité touche surtout la saison des pluies et non la saison sèche. Comme les deux indicateurs propres à chaque saison appliquent la même définition de source améliorée aux mêmes ménages, la typologie est une seule définition appliquée deux fois et non deux définitions de rigueur différente. Par conséquent, la fragilité saisonnière enregistrée ici est une propriété de la fourniture déclarée elle-même et non l'artefact d'un seuil qui changerait d'une saison à l'autre.
+
+Deux traits de cette distribution limitent les questions causales auxquelles les données peuvent répondre. Premièrement, la catégorie de la saison des pluies seulement contient 113 ménages, moins d'un pour cent de l'échantillon, dispersés dans de nombreuses zones de dénombrement ; elle est conservée pour que le groupe de référence reste celui des ménages sans aucune source améliorée, mais elle ne supporte pas de lecture causale et s'interprète de façon descriptive. Deuxièmement, le seul groupe saisonnièrement fragile de taille utilisable est la catégorie de la saison sèche seulement (605 ménages, 4,8 %). L'analyse s'organise donc autour du contraste entre l'accès toute l'année et l'absence d'accès amélioré aux deux saisons, avec un contraste secondaire et interprétable entre l'accès toute l'année et l'accès en saison sèche seulement --- qui demande si la continuité a un contenu de bien-être une fois acquise une fourniture améliorée pendant une partie de l'année. Une explication générale de l'asymétrie saisonnière, qui exigerait d'estimer les deux groupes à une seule saison avec une précision comparable, dépasse ce que permet cet échantillon.
+
+::: {.tbl-wrap}
+
+| **Catégorie** | **Signification** | **Ménages (N)** | **Part (%) non pondérée** | **Part (%) pondérée** |
+| :----- | :----- | -----: | -----: | -----: |
+| Sans | Aucune source améliorée aux deux saisons (référence) | 2 252 | 15,87 | 18,85 |
+| SpUniq | Source améliorée en saison des pluies seulement | 113 | 0,80 | 0,95 |
+| SsUniq | Source améliorée en saison sèche seulement | 605 | 4,26 | 4,81 |
+| Toutemps | Source améliorée toute l'année | 11 216 | 79,06 | 75,39 |
+|  | Total | 14 186 | 100,00 | 100,00 |
+
+: **Tableau 2.** Typologie de la continuité de l'eau
+
+:::
+
+::: {.tbl-notes}
+*Notes : La somme des parts pondérées est de 100,00.*
+:::
+
+### 4.3 Profil d'assainissement {#s-4-3}
+
+L'assainissement est résumé par trois dimensions binaires : évacuation sûre des eaux usées, évacuation sûre des excreta et élimination sûre des ordures ménagères. Leur combinaison donne un profil à huit catégories, allant de 0_0_0, où aucune dimension n'est satisfaite (la catégorie de référence), à 1_1_1, l'assainissement complet. Le profil est par construction multidimensionnel et non ordinal : il enregistre quelles dimensions un ménage satisfait et pas seulement combien. Nous avons vérifié sur les données que la variable à huit catégories est exactement la concaténation des trois indicateurs de dimension, dans cet ordre, pour les 14 186 ménages.
+
+Le tableau 3 présente la distribution avec la consommation moyenne et l'incidence de la pauvreté par cellule. La privation d'assainissement est la situation modale : 68,7 % des ménages (pondéré) ne satisfont aucune dimension, et seuls 1,10 %, soit 126 ménages, satisfont les trois. Entre ces pôles, la distribution est nettement inégale selon les dimensions. L'élimination des ordures seule (13,3 %) et l'évacuation des excreta seule (8,3 %) représentent presque tous les ménages à une dimension, tandis que l'évacuation sûre des eaux usées est rare dans toute combinaison : les trois cellules qui la contiennent totalisent moins de 2,5 % des ménages. Les eaux usées sont donc la dimension contraignante, et l'assainissement complet est moins une étape que les ménages atteignent par accumulation qu'une configuration atteinte par une minorité réduite et singulière.
+
+Deux implications s'ensuivent pour les estimations présentées plus bas. Premièrement, le gradient en coupe transversale de la consommation moyenne est prononcé et non monotone dans le nombre de dimensions. Elle passe de 459 616 FCFA par équivalent-adulte en 0_0_0 à une valeur comprise entre 652 669 et 811 471 dans les cellules à une dimension, mais la moyenne la plus élevée du tableau appartient à une cellule à deux dimensions (1_0_1, eaux usées et ordures, 2 008 939 FCFA), au-dessus de l'assainissement complet lui-même (1 444 040 FCFA). L'incidence de la pauvreté a la même forme, passant de 50,3 % en 0_0_0 à 4,0--4,5 % dans les deux cellules à deux dimensions les plus riches. Ce sont des différences inconditionnelles sans contenu causal, mais elles indiquent que l'ordre des profils selon le bien-être n'est pas l'ordre selon le nombre de dimensions, et que toute spécification monotone impose un gradient au lieu de le retrouver.
+
+Deuxièmement, la taille des cellules limite la précision de façon inégale. Tout énoncé sur l'assainissement complet repose sur 126 ménages, et les cellules eaux usées seules (100) et eaux usées plus excreta (90) sont encore plus petites ; l'effectif de la cellule est présenté avec chaque estimation qui en est tirée. Nous estimons donc deux spécifications en parallèle : le profil complet à huit catégories, qui préserve la configuration des dimensions satisfaites et permet de tester et non de supposer la non-monotonie ci-dessus, et le simple nombre de dimensions satisfaites (0--3), qui regroupe les cellules de même nombre et fournit le gradient monotone qu'implique P3 avec une précision suffisante dans chaque cellule. Les deux spécifications répondent à des questions différentes, et nous présentons les deux au lieu d'en choisir une.
+
+::: {.tbl-wrap}
+
+| **Code** | **Dimensions** | **Ménages (N)** | **Part (%) non pond.** | **Part (%) pond.** | **Consommation réelle moyenne par EA (FCFA)** | **Incidence de la pauvreté (%)** |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| 0_0_0 aucune (réf.) | 0 | 9 604 | 67,70 | 68,65 | 459 616 | 50,3 |
+| 0_0_1 ordures seules | 1 | 1 897 | 13,37 | 13,25 | 811 471 | 23,4 |
+| 0_1_0 excreta seuls | 1 | 1 414 | 9,97 | 8,31 | 652 669 | 34,2 |
+| 1_0_0 eaux usées seules | 1 | 100 | 0,70 | 0,70 | 660 834 | 43,1 |
+| 0_1_1 excreta + ordures | 2 | 848 | 5,98 | 6,35 | 1 147 293 | 4,5 |
+| 1_0_1 eaux usées + ordures | 2 | 107 | 0,75 | 1,22 | 2 008 939 | 4,0 |
+| 1_1_0 eaux usées + excreta | 2 | 90 | 0,63 | 0,42 | 903 064 | 15,8 |
+| 1_1_1 complet | 3 | 126 | 0,89 | 1,10 | 1 444 040 | 9,7 |
+| Total |  | 14 186 | 100,00 | 100,00 |  |  |
+
+: **Tableau 3.** Profil d'assainissement : distribution et bien-être
+
+:::
+
+::: {.tbl-notes}
+*Notes : Code = (eaux usées, excreta, ordures). La somme des parts pondérées est de 100,00. Les moyennes sont pondérées. L'incidence est pondérée par la population (poids de sondage × taille du ménage) par rapport au seuil national de pauvreté de l'année d'enquête ; les chiffres correspondants pondérés par les ménages sont 41,5, 17,0, 24,4, 30,4, 2,9, 2,4, 9,8 et 4,8 pour cent.*
+:::
+
+### 4.4 Variables de contrôle {#s-4-4}
+
+Nous tenons compte du sexe du chef de ménage (un indicateur explicite de femme chef de ménage et non le code numérique de l'enquête), de l'âge (terme lisse), de la situation matrimoniale, de l'instruction en trois catégories, de l'alphabétisation, de la possession d'un diplôme et du handicap ; de l'emploi sur 7 jours et sur 12 mois ; de la taille du ménage ; de la résidence rurale ; de la région, de la religion et de la branche d'activité (termes lisses à effets aléatoires) ; de l'édition et du passage de l'enquête ; et d'un indicateur de choc naturel covariant (sécheresse, inondation ou autre choc naturel déclaré). Le sens du codage du sexe du chef de ménage a été vérifié sur la variable brute : l'indicateur féminin correspond au second code de la variable de sexe du chef de ménage de l'enquête et repère 14,0 % des ménages (pondéré), ce qui est la part des ménages dirigés par une femme dans ces éditions. Cela compte parce qu'une analyse antérieure de ces données introduisait directement le code numérique, ce qui inversait l'interprétation du coefficient.
+
+Deux variables de contrôle ont des signes que le cadre prédit et que nous interprétons donc au lieu de simplement les présenter. La taille du ménage entre négativement (−2,2 % par membre supplémentaire) bien que la variable soit déjà normalisée par la taille à la puissance 0,75 : pour un revenu donné, des membres supplémentaires accroissent la pression sur les ressources et les installations disponibles, de sorte que le gradient de taille résiduel indique que l'élasticité d'échelle imposée est plutôt trop généreuse. Les chocs naturels devraient réduire le bien-être, parce qu'ils perturbent la disponibilité et la qualité de l'eau, endommagent les infrastructures d'assainissement et réduisent les revenus des ménages qui dépendent de l'agriculture ; dans nos estimations, le coefficient de choc est de −0,6 % et ne se distingue pas statistiquement de zéro, ce que nous présentons comme un résultat nul et examinons à la section 7.6.
+
+## 5. Stratégie empirique {#s-5}
+
+### 5.1 Régression semi-paramétrique de position et d'échelle {#s-5-1}
+
+Nous estimons un modèle dans lequel le logarithme de la consommation réelle par équivalent-adulte dépend linéairement des indicateurs de continuité de l'eau et de profil d'assainissement et des contrôles paramétriques, d'une spline pénalisée de type plaque mince en l'âge du chef de ménage, et de termes lisses à effets aléatoires pour la région, la religion et la branche d'activité.
+
+$$\ln W_{i} = \alpha + \sum_{w}^{}\gamma_{w}\,\mathbf{1}\left\lbrack \text{Eau}_{i} = w \right\rbrack + \sum_{s}^{}\lambda_{s}\,\mathbf{1}\left\lbrack \text{Assain.}_{i} = s \right\rbrack + \mathbf{x}_{i}^{\top}\mathbf{\beta} + f\left( \text{âge}_{i} \right) + \sum_{k}^{}r_{k}\left( g_{ki} \right) + \varepsilon_{i},$$
+
+où $W_{i}$ est la consommation réelle par équivalent-adulte, $f( \cdot )$ une spline pénalisée de type plaque mince et les $r_{k}( \cdot )$ des termes lisses à effets aléatoires pour la région, la religion et la branche d'activité. Le modèle est estimé comme un modèle additif généralisé pour la position, l'échelle et la forme (Rigby et Stasinopoulos 2005 ; Wood 2017), dans lequel la dispersion du logarithme du bien-être est elle-même une fonction de la résidence rurale, de l'édition de l'enquête et de la région, de sorte que l'hétéroscédasticité selon ces dimensions est modélisée et non écartée par hypothèse. Les poids de sondage sont ramenés à une moyenne de un ; les erreurs-types sont robustes au regroupement par zone de dénombrement sur 1 185 zones, avec un bootstrap par grappes fondé sur le plan de sondage (199 réplications, rééchantillonnant les zones de dénombrement) présenté pour chaque coefficient de traitement.
+
+### 5.2 Identification {#s-5-2}
+
+Aucun des deux traitements n'est assigné au hasard, et la menace est précise : l'eau améliorée et l'assainissement complet se concentrent dans des quartiers plus riches et mieux desservis, de sorte qu'un gradient en coupe transversale mesure en partie où vit un ménage et non ce dont il dispose. Nous l'abordons de quatre côtés, dont chacun échoue différemment.
+
+*Effets fixes de zone de dénombrement.* Nous réestimons le modèle avec 1 185 effets fixes de zone de dénombrement, de sorte que l'identification ne provient que de la variation entre ménages d'une même grappe d'une douzaine de logements environ. Cela absorbe l'infrastructure du quartier, les prix locaux et la composante commune de la richesse du quartier. C'est le test le plus exigeant disponible dans ces données, et c'est celui que les travaux antérieurs sur cette question n'ont pas appliqué. Les erreurs-types comportent à la fois la correction de grappe et la correction des degrés de liberté pour les effets absorbés.
+
+*Appariement avec caliper.* Appariement glouton au plus proche voisin sur le logit du score de propension, sans remise, avec un caliper de 0,2 écart-type, un appariement exact sur la région et la résidence rurale et un ajustement par régression sur l'échantillon apparié (Rosenbaum et Rubin 1983). La région et la résidence rurale entrent comme strates exactes et non comme régresseurs du score, ce qui évite la prédiction presque parfaite que produit un score contenant treize indicatrices régionales face à de petits groupes traités. Nous présentons la part des ménages traités appariés à l'intérieur du caliper au lieu de supposer le support commun, et nous présentons la part des ménages pour lesquels le score ajusté est numériquement dégénéré.
+
+*Équilibrage par entropie.* Repondération à entropie relative minimale du groupe de contrôle pour reproduire exactement les moyennes et les moments d'ordre deux du groupe traité (Hainmueller 2012). Comme il repondère au lieu d'écarter, c'est l'estimateur approprié lorsque le support commun est mince.
+
+*Estimation doublement robuste.* Un ATT augmenté pondéré par l'inverse de la probabilité, convergent si le score de propension ou la régression du résultat chez les contrôles est correctement spécifié (Robins, Rotnitzky et Zhao 1994).
+
+Nous bornons ensuite la sélection restante. Le δ d'Oster (2019) indique la force que devrait avoir la sélection sur les inobservables, par rapport à la sélection sur les observables, pour ramener chaque coefficient à zéro, le R² maximal atteignable étant fixé à 1,3 fois le R² avec contrôles ; δ ≥ 1 est le repère conventionnel de robustesse. Les bornes de Rosenbaum (2002) indiquent le Γ critique auquel le résultat apparié perd sa significativité au seuil de 5 %.
+
+## 6. Résultats {#s-6}
+
+### 6.1 Estimations principales {#s-6-1}
+
+Le tableau 4 présente le modèle principal. Les deux typologies se comportent très différemment, et cette différence est le résultat central de l'article.
+
+*Continuité de l'eau.* L'eau améliorée toute l'année est associée à une consommation réelle par équivalent-adulte supérieure de 7,2 % à celle de l'absence de source améliorée (p \< 0,001 ; intervalle bootstrap de 3,0 % à 10,8 %). L'accès en saison des pluies seulement donne +6,0 % et en saison sèche seulement −4,3 %, et aucun ne se distingue de zéro (p = 0,28 et p = 0,20). L'ordre toute l'année \> pluies seulement \> aucun \> sèche seulement est donc celui que prédisent P1 et P2, mais seul le premier contraste est statistiquement étayé, et les deux cellules à une seule saison sont petites (113 et 605 ménages). Le contraste direct entre l'accès toute l'année et l'accès en saison sèche seulement est significatif (+12,0 %, p \< 0,001 ; tableau 6), de sorte que l'ordre interne de la typologie de l'eau est étayé même là où les contrastes individuels par rapport à l'absence d'accès ne le sont pas.
+
+Cela tranche, en un sens précis, le conflit de signe de l'analyse publiée de ces données, où le coefficient de la saison sèche seulement apparaît comme +12 766 FCFA dans un tableau et −12 766 dans un autre. Dans nos estimations, le coefficient est négatif dans chaque spécification essayée : −26 650 FCFA en niveaux (ET 12 590, p = 0,034), −4,3 % en logarithmes par équivalent-adulte (p = 0,20) et −4,6 % en logarithmes par tête (p = 0,18). Il n'est donc significativement négatif que dans la spécification en niveaux dont la section 4.1 montre qu'elle est très mal spécifiée, et non significatif dans chaque spécification en logarithmes. Plus révélateur encore, il devient positif avec les trois estimateurs d'effet du traitement du tableau 7. La solution n'est pas que l'un des signes publiés était juste, mais que le coefficient n'a pas de signe fiable dans ces données et que P2 ne peut pas être testée sur cet échantillon.
+
+*Assainissement.* Le gradient est fort et monotone dans le nombre de dimensions satisfaites. Sur le profil complet : une dimension donne +23,2 % (ordures seules), +13,4 % (excreta seuls) ou +16,8 % (eaux usées seules) ; deux dimensions de +34,2 % à +95,4 % ; et l'assainissement complet +60,7 % (intervalle bootstrap de 38,5 % à 87,0 %, n = 126). Dans la spécification regroupée par nombre, qui a une précision suffisante dans chaque cellule, le gradient est de +18,6 %, +43,5 % et +58,3 % pour une, deux et trois dimensions, tous significatifs à p \< 0,001 (tableau 5). P3 est vérifiée.
+
+Un trait du profil complet mérite un commentaire, et nous le testons désormais au lieu de l'affirmer. La cellule 1_0_1 --- eaux usées et ordures gérées de façon sûre, excreta non ; 107 ménages --- a le coefficient le plus grand de tous, +95,4 %, supérieur à celui de l'assainissement complet, et le tableau 6 montre que la différence est statistiquement significative (−17,8 %, p = 0,029). Nous n'y voyons pas la preuve qu'omettre le confinement des excreta serait bénéfique. Avec 107 ménages et une consommation moyenne par équivalent-adulte de 2,0 millions de FCFA --- la plus élevée de toutes les cellules du tableau 3 ---, ce groupe se lit mieux comme une strate réduite, aisée et probablement située en zone urbaine lotie. C'est l'illustration la plus claire de la raison pour laquelle la spécification regroupée par nombre, et les estimations à effets fixes de la section 6.4, ont ici plus de poids que les coefficients individuels du profil.
+
+*Indices d'intensité continus.* Les données sources contiennent des indices d'intensité standardisés pour l'assainissement et pour l'inclusion électrique, que l'analyse publiée a construits mais jamais estimés. Nous les présentons : une hausse d'un écart-type de l'indice d'intensité d'assainissement est associée à +8,6 % de consommation par équivalent-adulte, et de l'indice d'intensité électrique à +20,0 % (tous deux p \< 0,001). Que le gradient de l'électricité soit plus de deux fois celui de l'assainissement concorde avec l'article associé sur les configurations électriques et suggère que, des trois services, l'inclusion électrique est le plus fortement associé à la mesure monétaire du bien-être.
+
+*Variables de contrôle.* Les ménages dirigés par une femme ont une consommation par équivalent-adulte inférieure de 12,6 %. Ce signe mérite que l'on s'y arrête, parce qu'une analyse antérieure de ces données présentait le contraire sans pouvoir le concilier avec la littérature locale. Le sens du codage ayant été vérifié sur la variable brute de sexe du chef de ménage (section 4.4), l'association est négative et concorde avec le précédent local le plus proche, qui fait état d'une dépense de consommation par tête plus faible chez les ménages burkinabè dirigés par une femme une fois la sélection par l'alphabétisation modélisée conjointement (Niankara 2019). Le gradient d'instruction est fort (primaire +6,6 %, secondaire ou plus +28,5 %) et l'alphabétisation ajoute 10,1 % ; la possession d'un diplôme n'ajoute rien une fois celles-ci incluses. La taille du ménage entre à −2,2 % par membre et la résidence rurale à −6,5 %. L'édition 2021 est associée à une consommation réelle supérieure de 17,7 % et le second passage à une consommation inférieure de 18,1 %, des valeurs assez grandes pour justifier un commentaire : les indicateurs d'édition et de passage absorbent la variation résiduelle des prix, le calendrier saisonnier des deux passages et la mise en œuvre du questionnaire, et doivent se lire comme des contrôles et non comme des estimations d'une tendance temporelle. En particulier, l'article associé sur l'accès aux services trouve l'édition 2021 associée à une moindre couverture des services en réseau. Les deux ne se contredisent pas --- les agrégats de consommation mesurés peuvent augmenter alors que la couverture des services recule --- mais aucun ne doit se lire comme un résumé de ce qui s'est passé entre les deux éditions.
+
+*Dispersion.* L'équation d'échelle montre une dispersion plus faible du logarithme du bien-être en milieu rural : le coefficient rural de −0,072 sur le logarithme de l'écart-type implique un écart-type résiduel inférieur d'environ 7 % à la référence urbaine. Les deux éditions de l'enquête ne se distinguent pratiquement pas par leur dispersion (multiplicateur 1,02), tandis que les multiplicateurs régionaux vont de 0,94 à 1,22 (tableau A1). C'est le profil attendu : les distributions rurales de la consommation sont comprimées à de faibles niveaux tandis que les distributions urbaines ont de longues queues supérieures. Le modéliser explicitement est ce qu'ajoute la spécification de position et d'échelle à une régression homoscédastique. Nous ne présentons l'équation d'échelle que par des estimations ponctuelles : une covariance sandwich robuste au regroupement n'est pas disponible sous forme fermée pour la famille à deux paramètres, de sorte que nous n'attachons aucune inférence à ces coefficients.
+
+::: {.tbl-wrap}
+
+| **Variable** | **Coefficient** | **ET regroupée** | **Différence en %** | **Intervalle bootstrap à 95 % (%)** |
+| :----- | -----: | -----: | -----: | -----: |
+| ***Continuité de l'eau (réf. pas de source améliorée)*** |  |  |  |  |
+| Saison des pluies seulement (n = 113) | 0,0579 | 0,0537 | 6,0 | \[−3,7 ; 17,1\] |
+| Saison sèche seulement (n = 605) | −0,0436 | 0,0343 | −4,3 | \[−9,7 ; 2,1\] |
+| Toute l'année (n = 11 216) | 0,0699\*\*\* | 0,0190 | 7,2 | \[3,0 ; 10,8\] |
+| ***Profil d'assainissement (réf. 0_0_0)*** |  |  |  |  |
+| 0_0_1 ordures seules | 0,2083\*\*\* | 0,0250 | 23,2 | \[17,2 ; 27,9\] |
+| 0_1_0 excreta seuls | 0,1260\*\*\* | 0,0250 | 13,4 | \[8,5 ; 18,0\] |
+| 1_0_0 eaux usées seules (n = 100) | 0,1554\*\* | 0,0703 | 16,8 | \[2,6 ; 37,5\] |
+| 0_1_1 excreta + ordures | 0,3210\*\*\* | 0,0372 | 37,9 | \[27,5 ; 48,5\] |
+| 1_0_1 eaux usées + ordures (n = 107) | 0,6700\*\*\* | 0,0598 | 95,4 | \[77,1 ; 117,6\] |
+| 1_1_0 eaux usées + excreta (n = 90) | 0,2943\*\*\* | 0,0740 | 34,2 | \[16,3 ; 55,1\] |
+| 1_1_1 complet (n = 126) | 0,4745\*\*\* | 0,0767 | 60,7 | \[38,5 ; 87,0\] |
+| ***Variables de contrôle*** |  |  |  |  |
+| Femme chef de ménage | −0,1350\*\*\* | 0,0263 | −12,6 |  |
+| Enseignement primaire (réf. aucun) | 0,0643\*\*\* | 0,0184 | 6,6 |  |
+| Enseignement secondaire ou plus | 0,2508\*\*\* | 0,0387 | 28,5 |  |
+| Alphabétisé | 0,0966\*\*\* | 0,0172 | 10,1 |  |
+| Possède un diplôme | 0,0438 | 0,0332 | 4,5 |  |
+| Handicap majeur | 0,0140 | 0,0275 | 1,4 |  |
+| Occupé, 7 derniers jours | 0,0621\*\* | 0,0268 | 6,4 |  |
+| Occupé, 12 derniers mois | −0,0008 | 0,0581 | −0,1 |  |
+| Taille du ménage | −0,0220\*\*\* | 0,0022 | −2,2 |  |
+| Édition 2021 | 0,1630\*\*\* | 0,0178 | 17,7 |  |
+| Second passage | −0,1992\*\*\* | 0,0185 | −18,1 |  |
+| Rural | −0,0674\*\*\* | 0,0236 | −6,5 |  |
+| Choc naturel | −0,0059 | 0,0153 | −0,6 |  |
+| N ; zones de dénombrement | 14 186 ; 1 185 |  |  |  |
+
+: **Tableau 4.** Régression de position et d'échelle du logarithme de la consommation réelle par équivalent-adulte
+
+:::
+
+::: {.tbl-notes}
+*Notes : Erreurs-types robustes au regroupement par zone de dénombrement. Différence en pourcentage = 100\[exp(β) − 1\]. Intervalles bootstrap issus de 199 réplications fondées sur le plan de sondage, rééchantillonnant les zones de dénombrement. \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10. Les catégories de situation matrimoniale, les termes lisses et l'équation de dispersion figurent au tableau A1.*
+:::
+
+La figure 1 représente les deux gradients avec des intervalles de confiance à 95 %.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Gradients de bien-être : continuité de l'eau et profil d'assainissement. Les points sont des différences en pourcentage de la consommation réelle par équivalent-adulte par rapport à la catégorie de référence ; les barres sont des intervalles de confiance à 95 % issus d'erreurs-types robustes au regroupement par zone de dénombrement. Noter les échelles horizontales différentes : le gradient de l'assainissement est d'un ordre de grandeur supérieur à celui de l'eau.](figure1-fr.svg){fig-alt="Deux graphiques en points : écarts en % de consommation selon la continuité de l'eau et selon le profil d'assainissement, avec intervalles à 95 %. Les valeurs sont dans le tableau 4."}
+
+:::
+
+::: {.tbl-wrap}
+
+| **Dimensions satisfaites (réf. aucune)** | **Coefficient** | **ET regroupée** | **Différence en %** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| Une | 0,1710 | 0,0192 | 18,6 | \< 0,001 |
+| Deux | 0,3611 | 0,0331 | 43,5 | \< 0,001 |
+| Trois (complet) | 0,4592 | 0,0777 | 58,3 | \< 0,001 |
+
+: **Tableau 5.** Gradient de l'assainissement : nombre regroupé de dimensions satisfaites
+
+:::
+
+::: {.tbl-notes}
+*Notes : Même spécification que le tableau 4, le profil à huit catégories étant remplacé par le nombre de dimensions satisfaites. Les coefficients de continuité de l'eau sont inchangés à la troisième décimale (+5,1 %, −4,3 % et +7,2 %).*
+:::
+
+::: {.tbl-wrap}
+
+| **Contraste** | **Différence en logarithmes** | **ET regroupée** | **Différence en %** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| Complet (1_1_1) contre eaux usées + ordures (1_0_1) | −0,1955 | 0,0898 | −17,8 | 0,029 |
+| Complet (1_1_1) contre excreta + ordures (0_1_1) | 0,1534 | 0,0781 | 16,6 | 0,050 |
+| Eaux usées seules (1_0_0) contre ordures seules (0_0_1) | −0,0528 | 0,0755 | −5,1 | 0,484 |
+| Eau toute l'année contre eau en saison sèche seulement | 0,1134 | 0,0323 | 12,0 | \< 0,001 |
+
+: **Tableau 6.** Contrastes au sein des typologies de l'eau et de l'assainissement
+
+:::
+
+::: {.tbl-notes}
+*Notes : Tests de Wald sur le vecteur de coefficients du tableau 4 avec la matrice de covariance robuste au regroupement par zone de dénombrement. Ces contrastes testent la non-monotonie du profil d'assainissement et l'ordre interne de la typologie de l'eau.*
+:::
+
+### 6.2 Estimations par appariement, équilibrage et double robustesse {#s-6-2}
+
+Le tableau 7 présente les estimations de l'ATT pour cinq contrastes et deux variantes tronquées. Les trois estimateurs concordent étroitement pour l'assainissement et se dispersent pour l'eau, ce qui est en soi instructif. Une mise en garde générale s'applique à tout le tableau et nous l'énonçons avant les résultats individuels : dans chaque contraste, la plus grande différence de moyennes standardisée après appariement dépasse le seuil conventionnel de 0,10, allant de 0,135 à 0,493. L'appariement ne fournit pas de groupes de comparaison équilibrés dans ces données. C'est pourquoi les estimateurs par repondération, qui atteignent un équilibre exact des moyennes et des moments d'ordre deux, ont plus de poids que la colonne appariée, et pourquoi nous présentons la dispersion entre estimateurs comme des bornes au lieu d'en choisir un.
+
+Pour l'assainissement complet contre aucune dimension satisfaite, les 126 ménages traités sont tous appariés à l'intérieur du caliper et les trois estimateurs donnent +83,3 %, +80,3 % et +82,5 %. Ces valeurs sont nettement supérieures au coefficient de régression de +60,7 %, ce à quoi on s'attend lorsque l'appariement restreint la comparaison aux cellules région--rural où l'assainissement complet existe réellement. Le chiffre de 100 pour cent de support commun doit néanmoins se lire avec prudence : le score de propension est numériquement dégénéré pour 3,3 % des ménages de ce contraste, ce qui est la signature d'un groupe traité si petit et si concentré que le score le sépare presque parfaitement. L'équilibrage par entropie, qui atteint ici un déséquilibre résiduel maximal inférieur à 10⁻⁶, est notre estimateur préféré pour ce contraste ; il concorde avec l'estimation doublement robuste à trois points de pourcentage près.
+
+Pour une dimension (ordures) contre aucune, les estimateurs donnent +27,7 %, +30,3 % et +29,6 %, avec 91 % des ménages traités sur le support et une plus grande différence standardisée de 0,152. C'est le contraste d'assainissement le mieux identifié de l'article, il est exempt de séparation du score, et il encadre par le haut l'estimation de régression de +23,2 %.
+
+Pour l'eau toute l'année contre l'absence de source améliorée, le tableau est plus faible et, surtout, il l'est dans un sens particulier. Seuls 19,4 % des ménages traités sont appariés à l'intérieur du caliper --- parce que l'accès toute l'année est presque universel, le groupe sans accès est petit et rural, et l'appariement exact sur la région et le type de localité laisse peu de paires comparables. L'ATT apparié est de +8,4 %, l'équilibrage par entropie donne +6,8 % et l'estimateur doublement robuste +3,3 %. Les trois estimateurs encadrent donc l'estimation de régression de +7,2 % par le bas, et l'estimation baisse de façon monotone à mesure que l'estimateur s'appuie davantage sur la repondération de tout le groupe de contrôle et non sur le petit sous-échantillon apparié. Ce profil est l'inverse de ce à quoi on s'attendrait si l'estimation appariée était simplement imprécise, et il est compatible avec un gradient qui est en grande partie un phénomène entre quartiers.
+
+Pour les deux contrastes à une seule saison, les estimateurs sont positifs mais faibles et imprécis, et ils sont en désaccord avec la régression. L'accès en saison sèche seulement donne +3,5 %, +0,4 % et +0,6 % contre un coefficient de régression de −4,3 % ; la saison des pluies seulement donne +5,4 %, +13,4 % et +9,2 % sur 102 ménages appariés, avec une plus grande différence standardisée après appariement de 0,493 --- la plus mauvaise du tableau, et de loin. Aucune conclusion sur l'accès à une seule saison ne peut être tirée de ces données.
+
+::: {.tbl-wrap}
+
+| **Contraste** | **Traités (N)** | **Appariés (N)** | **Sur le support (%)** | **Apparié** | **Équilibrage par entropie** | **Doublement robuste** | **SMD la plus grande après** | **Γ critique** |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Eau toute l'année contre aucune | 11 216 | 2 180 | 19,4 | 8,4 | 6,8 | 3,3 | 0,135 | 1,3 |
+| Saison sèche seulement contre aucune | 605 | 514 | 85,0 | 3,5 | 0,4 | 0,6 | 0,197 | 1,0 |
+| Saison des pluies seulement contre aucune | 113 | 102 | 90,3 | 5,4 | 13,4 | 9,2 | 0,493 | 1,0 |
+| Une dimension (ordures) contre aucune | 1 897 | 1 729 | 91,1 | 27,7 | 30,3 | 29,6 | 0,152 | 1,9 |
+| Assainissement complet contre aucune | 126 | 126 | 100,0 | 83,3 | 80,3 | 82,5 | 0,305 | \> 3 |
+| Eau toute l'année, 1 % supérieur retiré | 11 104 | 2 174 | 19,6 | 9,3 | 7,8 | 4,8 | 0,157 | 1,4 |
+| Assainissement complet, 1 % supérieur retiré | 117 | 117 | 100,0 | 77,5 | 65,1 | 65,7 | 0,352 | \> 3 |
+
+: **Tableau 7.** Estimations de l'ATT sur le logarithme de la consommation réelle par équivalent-adulte (différence en %)
+
+:::
+
+::: {.tbl-notes}
+*Notes : Caliper de 0,2, appariement exact sur la région et le type de localité, ajustement par régression sur l'échantillon apparié. SMD = différence de moyennes standardisée ; chaque contraste dépasse le seuil conventionnel de 0,10. Γ critique = paramètre de sensibilité de Rosenbaum auquel le résultat apparié perd sa significativité à 5 pour cent ; « \> 3 » signifie qu'aucun franchissement n'a lieu dans l'intervalle examiné. Le score de propension est numériquement dégénéré pour 3,3 pour cent des ménages dans les deux contrastes d'assainissement complet et pour aucun des autres.*
+:::
+
+### 6.3 Sensibilité au biais caché et à la sélection sur les inobservables {#s-6-3}
+
+Les deux exercices de sensibilité vont dans le même sens, et ils séparent nettement le résultat de l'assainissement de celui de l'eau.
+
+*Bornes de Rosenbaum.* Pour l'assainissement complet, la borne supérieure de la valeur p reste inférieure à 0,05 dans tout l'intervalle examiné, atteignant 2,7 × 10⁻³ pour Γ = 3 sur 126 paires appariées. Un facteur de confusion caché devrait modifier le rapport de cotes de l'assainissement complet d'un facteur supérieur à trois pour rendre non significative la différence appariée. Pour l'eau toute l'année, le Γ critique est de 1,3 sur 2 180 paires, et pour les deux contrastes à une seule saison il est de 1,0 --- c'est-à-dire pratiquement aucune robustesse au biais caché.
+
+*Bornes d'Oster.* Le R² avec contrôles est de 0,476 contre 0,244 pour la régression courte, la valeur maximale atteignable étant fixée à 0,619. Chaque coefficient d'assainissement a un δ compris entre 1,06 et 1,94, de sorte que la sélection sur les inobservables devrait être au moins aussi forte que la sélection sur les observables pour faire disparaître l'un d'entre eux ; pour l'assainissement complet, δ = 1,34. Le coefficient de l'eau toute l'année est le seul du modèle dont \|δ\| est inférieur à un : δ = 0,82, de sorte qu'une sélection sur les inobservables égale aux quatre cinquièmes seulement de la sélection sur les covariables observées suffirait à le ramener à zéro, et le coefficient corrigé du biais pour δ = 1 est de −0,015, donc légèrement négatif. Le coefficient de la saison sèche a δ = −1,70, ce qui, compte tenu de sa non-significativité, n'est pas interprétable.
+
+::: {.tbl-wrap}
+
+| **Coefficient** | **β sans contrôles** | **β avec contrôles** | **δ pour β = 0** | **β pour δ = 1** |
+| :----- | -----: | -----: | -----: | -----: |
+| Saison des pluies seulement | 0,1304 | 0,0564 | 1,24 | 0,011 |
+| Saison sèche seulement | −0,0019 | −0,0449 | −1,70 | −0,072 |
+| Eau toute l'année | 0,2042 | 0,0684 | 0,82 | −0,015 |
+| 0_0_1 ordures seules | 0,4759 | 0,2073 | 1,26 | 0,042 |
+| 0_1_0 excreta seuls | 0,3069 | 0,1250 | 1,12 | 0,013 |
+| 1_0_0 eaux usées seules | 0,3330 | 0,1559 | 1,43 | 0,047 |
+| 0_1_1 excreta + ordures | 0,8074 | 0,3194 | 1,06 | 0,019 |
+| 1_0_1 eaux usées + ordures | 1,2282 | 0,6670 | 1,93 | 0,322 |
+| 1_1_0 eaux usées + excreta | 0,5389 | 0,2932 | 1,94 | 0,142 |
+| 1_1_1 assainissement complet | 1,0423 | 0,4706 | 1,34 | 0,119 |
+
+: **Tableau 8.** Bornes d'Oster (2019)
+
+:::
+
+::: {.tbl-notes}
+*Notes : R² de 0,244 sans contrôles et de 0,476 avec contrôles, la valeur maximale atteignable étant fixée à 1,3 × 0,476 = 0,619. δ ≥ 1 est le repère conventionnel de robustesse. L'eau toute l'année est le seul coefficient du modèle qui ne l'atteint pas.*
+:::
+
+Nous tirons donc une conclusion asymétrique. Le gradient de l'assainissement est robuste selon les deux critères et avec les trois estimateurs. Le gradient de la continuité de l'eau n'est robuste selon aucun des deux critères, et le sens de l'échec est le même pour les deux.
+
+### 6.4 Effets fixes de zone de dénombrement {#s-6-4}
+
+Le tableau 9 présente les estimations au sein des zones de dénombrement. C'est le test le plus exigeant de l'article : avec 1 185 effets fixes, l'identification ne provient que des différences entre ménages d'une même petite grappe, de sorte que l'infrastructure du quartier, les prix locaux et la composante commune de la richesse du quartier sont absorbés. La résidence rurale et l'édition de l'enquête sont entièrement absorbées, comme elles doivent l'être, puisque chaque zone de dénombrement relève d'une seule édition et d'un seul type de localité.
+
+Le gradient de l'assainissement conserve environ les deux tiers de son ampleur et reste très significatif pour les catégories dont la variation au sein des grappes est suffisante : une dimension de +8,2 % à +13,7 %, excreta et ordures +22,4 %, eaux usées et ordures +74,4 % et assainissement complet +41,9 % (contre +60,7 % dans le modèle principal), tous avec p \< 0,001 ; les deux plus petites cellules (eaux usées seules, n = 100, et eaux usées et excreta, n = 90) perdent leur significativité, ce qui est attendu compte tenu de leur variation au sein des grappes. Qu'un tiers du gradient soit absorbé par les effets fixes de grappe est l'ampleur attendue du tri entre quartiers, et que les deux tiers subsistent est la preuve la plus forte de l'article que l'association de l'assainissement n'est pas un pur artefact de localisation.
+
+Le gradient de l'eau ne subsiste pas. L'accès toute l'année passe de +7,2 % à +3,5 % avec une valeur p de 0,098, et les deux catégories à une seule saison restent non significatives, le coefficient de la saison sèche passant de −4,3 % à +1,5 %. Combiné au δ d'Oster de 0,82, au Γ critique de 1,3 et à la baisse d'un estimateur de l'ATT à l'autre, c'est le quatrième indice indépendant que le résultat de la continuité de l'eau est en grande partie un phénomène entre quartiers.
+
+::: {.tbl-wrap}
+
+| **Variable** | **Coefficient** | **ET regroupée** | **Différence en %** | **p** | **% dans le modèle principal** |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Saison des pluies seulement | 0,0495 | 0,0554 | 5,1 | 0,371 | 6,0 |
+| Saison sèche seulement | 0,0149 | 0,0327 | 1,5 | 0,649 | −4,3 |
+| Eau toute l'année | 0,0343 | 0,0207 | 3,5 | 0,098 | 7,2 |
+| 0_0_1 ordures seules | 0,1287 | 0,0282 | 13,7 | \< 0,001 | 23,2 |
+| 0_1_0 excreta seuls | 0,0785 | 0,0223 | 8,2 | \< 0,001 | 13,4 |
+| 1_0_0 eaux usées seules | 0,0881 | 0,0706 | 9,2 | 0,212 | 16,8 |
+| 0_1_1 excreta + ordures | 0,2019 | 0,0353 | 22,4 | \< 0,001 | 37,9 |
+| 1_0_1 eaux usées + ordures | 0,5561 | 0,0710 | 74,4 | \< 0,001 | 95,4 |
+| 1_1_0 eaux usées + excreta | 0,1237 | 0,0852 | 13,2 | 0,147 | 34,2 |
+| 1_1_1 assainissement complet | 0,3500 | 0,0896 | 41,9 | \< 0,001 | 60,7 |
+
+: **Tableau 9.** Effets fixes de zone de dénombrement (1 185 zones)
+
+:::
+
+::: {.tbl-notes}
+*Notes : Estimateur intra pondéré sur 14 186 ménages dans 1 185 zones de dénombrement, avec 29 régresseurs. Les erreurs-types sont robustes au regroupement par zone de dénombrement et comportent la correction des degrés de liberté pour les effets fixes absorbés (facteur 1,094). Toutes les variables de contrôle du tableau 4 sont incluses ; la résidence rurale et l'édition de l'enquête sont absorbées.*
+:::
+
+### 6.5 Autres contrôles de robustesse {#s-6-5}
+
+*L'échelle d'équivalence.* Faire passer l'élasticité d'échelle de 0,50 à 1,00 modifie le gradient de l'eau toute l'année de 7,3 % à 7,2 % et le gradient de l'assainissement complet de 57,5 % à 64,0 %. Aucune des conclusions ne dépend de l'échelle.
+
+*Valeurs extrêmes.* Retirer le 1 pour cent supérieur de la distribution pondérée du bien-être laisse les estimations de l'eau pratiquement inchangées et réduit inégalement celles de l'assainissement complet : l'ATT apparié passe de 83,3 % à 77,5 %, mais l'estimation équilibrée par entropie passe de 80,3 à 65,1 et l'estimation doublement robuste de 82,5 à 65,7 (tableau 7). Les estimateurs par repondération sont donc plus sensibles à la queue que l'estimateur apparié, ce qui est attendu puisqu'ils attribuent un poids positif à chaque ménage de contrôle. L'ordre du gradient n'est pas affecté ; les ampleurs à l'extrémité supérieure ne sont pas robustes et doivent être citées comme un intervalle.
+
+*Colinéarité.* Des diagnostics antérieurs sur ces données faisaient état d'une colinéarité modérée dans le modèle de l'eau (facteurs d'inflation de la variance proches de 4,7 pour l'instruction et de 4,6 pour le diplôme) mais sévère dans le modèle de l'assainissement (13,4 et 14,1). Cela concorde avec ce que nous trouvons : les coefficients individuels du profil d'assainissement sont instables selon les spécifications alors que le gradient par nombre regroupé est stable, et le coefficient du diplôme n'est jamais significatif une fois l'instruction et l'alphabétisation incluses. C'est une raison de plus de préférer, pour l'interprétation, la spécification par nombre du tableau 5 au profil complet du tableau 4.
+
+*Termes lisses.* Le profil d'âge du chef de ménage est presque linéaire (1,60 degré de liberté effectif), et ce sont les termes lisses à effets aléatoires de la région et de la branche d'activité qui accomplissent un travail important (11,8 et 10,5 degrés de liberté effectifs ; tableau A1). Nous le signalons parce qu'une analyse antérieure de ces données présentait un profil d'âge fortement non linéaire avec environ neuf degrés de liberté effectifs ; c'était un artefact de l'ajustement de la spline avec des poids de fréquence bruts et non avec des poids ramenés à une moyenne de un.
+
+## 7. Discussion {#s-7}
+
+### 7.1 La complétude de l'assainissement est le résultat robuste {#s-7-1}
+
+Le gradient monotone selon le nombre de dimensions satisfaites est compatible avec des complémentarités le long de la chaîne d'assainissement (Duflo et al. 2015), il subsiste aux deux tiers de son ampleur avec des effets fixes de zone de dénombrement, il est reproduit par trois estimateurs aux modes d'échec différents, et il résiste à un biais caché au-delà de Γ = 3 et à une sélection sur les inobservables jusqu'à δ = 1,34. Les ampleurs comprennent néanmoins une composante de richesse du quartier que l'estimation à effets fixes chiffre à environ un tiers, et l'ordre est plus fiable que le niveau : nous considérons le gradient +18,6 %, +43,5 %, +58,3 % comme le résultat à retenir de l'article, et les coefficients individuels du profil --- en particulier les +95,4 % de la cellule 1_0_1, de 107 ménages --- comme descriptifs.
+
+Lire le gradient dimension par dimension est instructif même là où les cellules individuelles sont petites. Une amélioration isolée sur une seule dimension quelconque est associée à une consommation plus élevée (+13,4 % pour les excreta seuls, +16,8 % pour les eaux usées seules et +23,2 % pour les ordures seules), et la différence entre les deux plus petites ne se distingue pas statistiquement (tableau 6), ce qui indique que même un progrès partiel le long de la chaîne est associé à de meilleures conditions de vie, sans exiger l'ensemble complet. Les combinaisons à deux dimensions sont associées à environ deux fois le gradient d'une dimension, ce qui est compatible avec la complémentarité que prédit le cadre et avec le résultat environnemental selon lequel c'est le confinement sur toute la chaîne, et non la présence de toilettes, qui est associé à une moindre contamination fécale de l'environnement partagé (Berendes et al. 2018). Et le fait que le coefficient de l'assainissement complet ne soit pas le plus grand du profil --- il est significativement plus petit que celui de la combinaison eaux usées et ordures, de 17,8 % --- met en garde contre l'idée de prendre le sommet de l'échelle pour cible. La marge pertinente pour l'action publique est le passage de zéro dimension à une ou deux, là où se trouve l'essentiel de la population (68,7 % n'en satisfont aucune) et où le gradient par ménage est le plus fort par rapport au coût.
+
+### 7.2 La continuité de l'eau reste une question ouverte {#s-7-2}
+
+Quatre diagnostics indépendants concordent avec cette caractérisation. Le δ d'Oster de 0,82 est le seul de tout le modèle à être inférieur au seuil conventionnel. Le Γ critique de 1,3 n'indique presque aucune robustesse au biais caché. Les trois estimateurs de l'ATT passent de +8,4 % à +3,3 % à mesure qu'ils vont du sous-échantillon apparié vers la repondération de tout le groupe de contrôle. Et l'estimation à effets fixes de zone de dénombrement tombe à +3,5 % et perd sa significativité conventionnelle. Le support commun est mince --- seuls 19 % des ménages ayant accès toute l'année ont un équivalent apparié dans la même région et le même type de localité --- parce que l'accès toute l'année couvre les trois quarts des ménages alors que le groupe sans accès est petit, rural et concentré dans certaines régions.
+
+Deux des contributions que visait l'article ne peuvent donc pas être apportées sur cet échantillon. La thèse de l'asymétrie saisonnière repose sur des groupes soit trop petits (113 ménages ayant accès en saison des pluies seulement), soit trop faiblement identifiés (605 ayant accès en saison sèche seulement, dont l'estimation est négative dans la régression et positive avec les trois estimateurs d'effet du traitement) pour l'étayer. Et P2 --- la prédiction selon laquelle l'accès en saison sèche seulement absorbe des liquidités et est donc associé à une consommation plus faible --- n'est pas testable ici : le coefficient est négatif dans chaque spécification de régression mais jamais significativement, et son signe s'inverse avec l'appariement.
+
+Ce qui subsiste de l'argument de la continuité est l'ordre interne. L'accès toute l'année est associé à une consommation supérieure de 12,0 % à celle de l'accès en saison sèche seulement, et ce contraste est estimé avec précision (p \< 0,001 ; tableau 6). Une mesure binaire de l'accès regrouperait ces deux états avec l'accès en saison des pluies seulement et, comme les trois catégories autres que toute l'année représentent environ un quart des ménages en poids, l'estimation regroupée serait la moyenne d'un écart positif, d'un écart presque nul et d'un écart négatif. L'argument de mesure de l'article --- que des états de service hétérogènes se cachent sous une même étiquette d'accès --- est donc étayé par les données même là où l'ampleur de bien-être attachée à un état particulier ne l'est pas.
+
+### 7.3 Situer les ampleurs par rapport à des données comparables {#s-7-3}
+
+Trois comparaisons aident à situer ce que signifient les estimations. Premièrement, l'écart de 7,2 % pour l'eau toute l'année est du même ordre que le précédent disponible le plus proche : une estimation par fonction de contrôle pour le Pakistan trouve l'accès à l'eau courante associé à une dépense alimentaire par équivalent-adulte supérieure d'environ 3,54 % (Shabbar et Faraz 2026), et il est globalement compatible avec l'élasticité présentée pour le Pendjab, où une hausse d'un pour cent des installations d'EAH est associée à une hausse d'environ 0,52 pour cent du bien-être économique (Hussain, Iqbal et Abbas 2025). Que notre estimation de l'eau se situe dans le même intervalle que des études utilisant d'autres données, d'autres définitions de la variable et d'autres stratégies d'identification est une corroboration modeste mais réelle, et cela dissuade de juger un coefficient à un chiffre invraisemblablement petit. Bien entendu, cela ne le sauve pas de l'analyse de sensibilité.
+
+Deuxièmement, les ampleurs relatives des deux gradients concordent avec l'économie des deux services. L'évaluation mondiale des coûts et avantages fait état d'un rapport de 5,5 pour l'assainissement contre 2,0 pour l'approvisionnement en eau (Hutton 2013), ce qui reflète à la fois la plus grande externalité de santé du confinement des excreta et le coût unitaire plus faible de l'assainissement domestique par rapport à l'eau en réseau. Notre constat d'un gradient de l'assainissement d'un ordre de grandeur plus fort que celui de l'eau va dans le sens de cette asymétrie. Il est renforcé par des données de dépense de bidonvilles urbains nigérians montrant que l'assainissement n'absorbe que 5,6 % de la dépense d'EAH des ménages alors que c'est la dimension la moins bien fournie (Ezenwaka et al. 2025) : là où les ménages dépensent le moins et où la fourniture est la plus mauvaise, le rendement marginal d'une amélioration devrait être le plus grand.
+
+Troisièmement, la taille modeste du coefficient de l'eau est ce que prédit la littérature sur les mécanismes, et il est utile de le dire explicitement parce qu'un petit coefficient est souvent pris à tort pour un mécanisme faible. Alléger une charge de collecte importante et très inégalement répartie selon le genre devrait accroître le bien-être, mais la conversion du temps libéré en revenu mesuré est au mieux partielle : de nouveaux forages dans la Zambie rurale ont réduit la diarrhée des adultes et les corvées d'eau des femmes, et pourtant le temps libéré est allé en grande partie au loisir et non à un travail générateur de revenu (Shimamura et al. 2025). La dépense de consommation ne capte donc qu'une fraction du gain réel --- ce qui pèse sur l'ampleur, et non sur les défauts de robustesse documentés à la section 6.3.
+
+### 7.4 Ce que la dépense de consommation ne capte pas {#s-7-4}
+
+Trois ensembles de données indiquent que les estimations présentées ici sont des bornes inférieures du contenu de bien-être de ces services, et ce point pèse sur l'usage des résultats dans l'évaluation de projets. Le bien-être monétaire et la privation de services sont conceptuellement distincts et peuvent diverger : dans le domaine de l'énergie, la pauvreté de service dépasse la pauvreté de revenu, de sorte que des ménages au-dessus d'un seuil monétaire restent privés du service (Khandker, Barnes et Samad 2012). Les effets non monétaires sont importants et tout simplement absents d'une mesure de dépense : des données nationales représentatives de l'Afrique du Sud rurale montrent que l'absence d'eau salubre et d'assainissement adéquat est significativement associée à un risque plus élevé de dépression, l'accès à l'eau atténuant en partie l'effet d'un assainissement inadéquat sur la santé mentale (Mngadi et al. 2023). Et la charge de morbidité évitée est grande en termes de mortalité et d'invalidité même là où son empreinte sur la dépense est faible, puisque des ménages confrontés à une EAH insuffisante peuvent renoncer aux soins au lieu de les acheter (Prüss-Üstün et al. 2019 ; Sharma Waddington et al. 2023).
+
+Il y a aussi une raison de mesure pour laquelle la consommation peut être une mauvaise variable pour la question de l'eau en particulier. Un ménage contraint d'acheter à des vendeurs enregistre une dépense mesurée plus élevée, tandis qu'un ménage qui marche plus loin n'enregistre une consommation plus faible que dans la mesure où le coût en temps se répercute sur les gains. Les deux marges d'adaptation poussent la consommation mesurée en sens opposés, ce qui atténuerait vers zéro tout véritable gradient de bien-être. Une variable d'emploi du temps ou de santé, ou une mesure directe de la dépense d'eau, serait un test plus précis. Cela pèse davantage sur l'eau que sur l'assainissement, où les canaux de l'agrément et de la santé n'ont pas de composante de dépense compensatrice.
+
+### 7.5 Implications pour la mesure et le suivi {#s-7-5}
+
+L'implication la plus immédiate concerne la façon d'enregistrer l'accès. Comme l'EHCVM pose la question de l'eau de boisson séparément par saison, la classification de la continuité saisonnière peut être reproduite dans les enquêtes harmonisées de l'UEMOA sans coût de collecte supplémentaire, ce qui permettrait un suivi comparable de la continuité dans toute la région. À l'inverse, lorsque les instruments écrasent la dimension saisonnière, les statistiques de couverture obtenues regroupent des états de service hétérogènes sous une même étiquette. Le même argument s'applique à l'assainissement : présenter le profil des dimensions et non le type d'installation préserve une information qu'un indice additif détruit, et la non-monotonie testée du tableau 6 montre que cette information compte sur le fond. Les cadres de suivi qui distinguent déjà le service élémentaire du service géré en toute sécurité sont allés dans ce sens (Hutton et Chase 2016 ; WHO 2025) ; la contribution est ici de montrer que la distinction a un contenu de bien-être mesurable dans une enquête nationale auprès des ménages --- de façon décisive pour l'assainissement, et comme un ordre et non une ampleur pour l'eau.
+
+Une deuxième implication concerne l'agrégat de bien-être lui-même. Deux des corrections documentées dans cet article --- estimer en logarithmes et non en niveaux, et compter la pauvreté sur les personnes et non sur les ménages --- ne sont pas propres à l'EAH. La spécification en niveaux gonflait le coefficient de l'assainissement complet à 97 % de la consommation moyenne par tête, et la pauvreté pondérée par les ménages sous-estimait l'incidence nationale de neuf points de pourcentage par rapport à la série publiée. Ce sont deux choix courants qui ont sensiblement modifié les conclusions de fond ici, et tous deux méritent d'être vérifiés dans tout travail appliqué sur ces enquêtes harmonisées.
+
+### 7.6 Le résultat nul sur les chocs naturels {#s-7-6}
+
+L'indicateur de choc est pratiquement nul (−0,6 pour cent, p = 0,70), alors que l'on s'attend clairement à ce que des chocs naturels covariants réduisent le bien-être dans une économie agraire. Nous le présentons comme un résultat nul au lieu de l'omettre. L'explication la plus probable est la mesure : une déclaration binaire indiquant si le ménage a subi un choc naturel quelconque regroupe une récolte perdue et une inondation localisée, et la déclaration elle-même peut être corrélée avec la variable d'intérêt. L'exposition aux précipitations ou aux conflits au niveau communal serait une mesure plus fine, et c'est le prolongement que nous privilégierions. En son absence, nous ne recommandons pas de mesures de résilience aux chocs sur la base de ces résultats, bien que les données sahéliennes montrant que le risque climatique pour la sécurité hydrique des ménages est déjà contraignant et pèse de façon disproportionnée sur les femmes (Dickin, Segnestam et Sou Dakouré 2021) restent une raison indépendante suffisante de concevoir les infrastructures pour plus que les conditions moyennes.
+
+### 7.7 Limites {#s-7-7}
+
+Cinq limites bornent les affirmations faites ici, énoncées par ordre de gravité pour l'interprétation. Premièrement, l'identification : l'analyse utilise des coupes transversales répétées sans variation exogène de l'accès, de sorte que les estimations sont des associations conditionnelles bornées par une analyse de sensibilité et non des effets causaux, et l'avertissement selon lequel la sélection géographique peut gonfler les estimations d'effet des infrastructures s'applique directement (Van de Walle et al. 2013). Deuxièmement, l'équilibre : l'appariement ne respecte le seuil conventionnel de 0,10 de différence standardisée dans aucun contraste, de sorte que la colonne appariée du tableau 7 est une borne et non une estimation équilibrée, et le score de propension est dégénéré pour une petite part des ménages dans le contraste d'assainissement complet. Troisièmement, le champ de la variable d'intérêt : la consommation est une mesure incomplète du bien-être qui omet les gains de temps, la santé, la dignité et la santé mentale, et pour l'eau elle est soumise au problème de marges d'adaptation compensatrices exposé plus haut. Quatrièmement, la mesure : ni la qualité de l'eau au point d'utilisation ni le temps de collecte ne sont observés, de sorte que notre indicateur de source améliorée capte le type de service et non la norme de gestion en toute sécurité ; les dimensions d'assainissement sont des évaluations autodéclarées de l'élimination sûre et non des inspections techniques ; et l'assainissement complet couvre 126 ménages, trois autres cellules du profil en comptant moins de 110, de sorte que le profil complet ne doit pas se lire coefficient par coefficient. Cinquièmement, l'interprétation des estimations intra : les effets fixes de zone de dénombrement absorbent le tri entre quartiers mais aussi la plus grande partie de la variation des services fournis à l'échelle du quartier, de sorte que les estimations intra sont une borne inférieure de l'association totale et non une estimation plus propre du même paramètre. La validité externe est en outre limitée : la mise en garde contre le transfert d'ampleurs d'effet des infrastructures d'une région à l'autre s'applique à ces estimations autant qu'à toute autre (Peters et Sievert 2016).
+
+## 8. Conclusion et implications de politique publique {#s-8}
+
+La complétude du service d'assainissement est fortement et solidement associée au bien-être des ménages au Burkina Faso : la consommation par équivalent-adulte augmente de façon monotone avec le nombre de dimensions satisfaites, de 18,6 %, 43,5 % et 58,3 %, et environ les deux tiers subsistent après l'inclusion de 1 185 effets fixes de zone de dénombrement. La continuité saisonnière de la fourniture d'eau n'est associée à un bien-être plus élevé que pour la catégorie « toute l'année », de 7,2 %, et cette association ne résiste pas aux contrôles de robustesse : son δ d'Oster est de 0,82, son Γ critique de 1,3, les trois estimateurs d'effet du traitement la situent entre 3,3 % et 8,4 %, et elle tombe à 3,5 % et perd sa significativité au sein des zones de dénombrement. Ce qui subsiste pour l'eau est l'ordre : l'accès toute l'année est associé à une consommation supérieure de 12,0 % à celle de l'accès en saison sèche seulement, ce qui est le point de mesure que l'article entendait établir.
+
+Trois implications en découlent, et nous les pondérons par la force des preuves qui les appuient.
+
+Premièrement, et c'est la mieux étayée : les programmes d'assainissement devraient dépasser la construction de latrines pour couvrir toute la chaîne de services (évacuation des eaux usées et enlèvement des ordures autant que confinement des excreta), et devraient donner la priorité au passage de zéro dimension à une ou deux et non à l'achèvement de l'échelle. Les deux tiers des ménages burkinabè ne satisfont aucune dimension d'assainissement, le gradient de zéro à une dimension est de 18,6 %, et l'assainissement complet n'est aujourd'hui atteint que par 1,1 % des ménages, de sorte que le rendement, à l'échelle de la population, d'un progrès partiel large dépasse celui d'un progrès approfondi pour quelques-uns. C'est aussi là que les preuves à effets fixes sont les plus fortes, et que les données environnementales désignent le confinement sur toute la chaîne comme le mécanisme à l'œuvre (Berendes et al. 2018). Des programmes qui subventionnent la construction d'installations sans transport ni traitement produiront précisément les profils déséquilibrés que les données associent aux plus petits écarts de bien-être.
+
+Deuxièmement, et de façon plus incertaine : l'investissement dans la fiabilité des sources en saison sèche --- forages plus profonds, pompage solaire, stockage et entretien --- reste une priorité défendable pour les raisons de santé et d'emploi du temps établies dans la littérature plus large, mais il ne peut pas être justifié par les gradients de consommation estimés ici, qui ne résistent pas à nos contrôles de robustesse. Suivre l'accès toute l'année et non à un moment donné est utile en soi, parce qu'un indicateur ponctuel classe mal les 718 ménages de notre échantillon dont l'accès est limité à une saison ; mais le rendement en bien-être de la conversion d'un accès d'une seule saison en un accès toute l'année n'est, au vu de ces données, pas chiffré.
+
+Troisièmement : intégrer la planification de l'eau et de l'assainissement pour exploiter les complémentarités reste judicieux, et nos estimations sont compatibles avec une complémentarité le long de la chaîne d'assainissement. L'abordabilité et le réalisme de la mise en œuvre conditionnent l'ensemble, puisque la demande d'eau courante est inélastique au prix (Totouom 2020), que les décisions de branchement réagissent à la conception des subventions et aux dispositifs d'assainissement existants (Briand et Loyal 2017), et que les données sectorielles montrent comment les contraintes réglementaires et des prévisions de demande trop optimistes compromettent la fourniture (Peters, Sievert et Toman 2019).
+
+Pour le programme de recherche, trois prolongements amélioreraient sensiblement ce que nous pouvons établir ici. Une variation exogène de la fourniture de services --- un déploiement échelonné, un instrument fondé sur le coût de construction ou une discontinuité géographique --- ferait passer le résultat de l'assainissement d'une association robuste à un effet. Des variables autres que la consommation, en particulier l'emploi du temps et la morbidité, traiteraient le problème des marges d'adaptation compensatrices qui atténue les estimations de l'eau. Et des données d'exposition aux précipitations et aux conflits au niveau communal permettraient de poser la question de la saisonnalité à l'environnement de fourniture et non à la source déclarée par le ménage, là où le problème sahélien de continuité trouve réellement son origine. Comme les enquêtes harmonisées de l'UEMOA enregistrent déjà la source d'eau de boisson séparément par saison, la classification de la continuité pourrait être construite dans toute la région sans coût de collecte supplémentaire, ce qui permettrait des comparaisons sur la portée plus large du profil documenté ici pour le Burkina Faso.
+
+## Déclarations {#declarations}
+
+*Financement :* Aucun.
+
+*Conflits d'intérêts :* Aucun.
+
+*Disponibilité des données :* Les microdonnées de l'EHCVM sont disponibles auprès de l'Institut national de la statistique et de la démographie du Burkina Faso et de la Microdata Library de la Banque mondiale. Le fichier d'analyse et le code de réplication complet, y compris les routines de position et d'échelle, d'équilibrage par entropie et de sensibilité, sont fournis dans le matériel supplémentaire.
+
+*CRediT* : M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). T. D. Zoungrana : supervision, rédaction (relecture et révision). I. Niankara : méthodologie, supervision, rédaction (relecture et révision).
+
+*Déclaration d'utilisation de l'IA générative* : L'article a bénéficié de l'utilisation de « Claude » pour améliorer la structure des phrases et la rédaction générale en anglais.
+
+## Références {#references}
+
+::: {.refs}
+
+Abubakar, I. R. 2019. "Factors Influencing Household Access to Drinking Water in Nigeria." Utilities Policy 58: 40--51.
+
+Acharya, K. P. 2021. "Factors Affecting Household Expenditure Using OLS Method: A Case Study of Ward Number 6 of Sidhalek Rural Municipality, Dhading, Nepal." Nepalese Journal of Statistics 5: 39--50.
+
+Adams, E. A. 2018. "Intra-Urban Inequalities in Water Access among Households in Malawi's Informal Settlements: Toward Pro-Poor Urban Water Policies in Africa." Environmental Development 26: 34--42.
+
+Adeoti, O., and B. O. Fati. 2020. "Barriers to Extending Piped Water Distribution Networks: The Case of Ekiti State, Nigeria." Utilities Policy 63: 100983.
+
+Agbadi, P., E. Darkwah, and P. L. Kenney. 2019. "A Multilevel Analysis of Regressors of Access to Improved Drinking Water and Sanitation Facilities in Ghana." Journal of Environmental and Public Health 2019: 3983869.
+
+Aklin, M., P. Bayer, S. P. Harish, and J. Urpelainen. 2017. "Does Basic Energy Access Generate Socioeconomic Benefits? A Field Experiment with Off-Grid Solar Power in India." Science Advances 3 (5): e1602153.
+
+Alkire, S., and J. Foster. 2011. "Counting and Multidimensional Poverty Measurement." Journal of Public Economics 95 (7--8): 476--487.
+
+Anbarci, N., M. Escaleras, and C. A. Register. 2009. "The Ill Effects of Public Sector Corruption in the Water and Sanitation Sector." Land Economics 85 (2): 363--377.
+
+Angoua, E. L. E., K. Dongo, M. R. Templeton, J. Zinsstag, and B. Bonfoh. 2018. "Barriers to Access Improved Water and Sanitation in Poor Peri-Urban Settlements of Abidjan, Côte d'Ivoire." PLoS ONE 13 (8): e0202928.
+
+Armah, F. A., B. Ekumah, D. O. Yawson, J. O. Odoi, A.-R. Afitiri, and F. E. Nyieku. 2018. "Access to Improved Water and Sanitation in Sub-Saharan Africa in a Quarter Century." Heliyon 4 (11): e00931.
+
+Azeez, O., R. J. Henderson-Mitchell, M. C. LaFevor, and A. Gregg. 2023. "Socioeconomic Predictors of Access to Improved Water Sources, Sanitation Facilities, and Household Water Treatment in Nigeria." Journal of Water, Sanitation and Hygiene for Development 13 (11): 875--884.
+
+Bartram, J., and S. Cairncross. 2010. "Hygiene, Sanitation, and Water: Forgotten Foundations of Health." PLoS Medicine 7 (11): e1000367.
+
+Becker, G. S. 1964. Human Capital: A Theoretical and Empirical Analysis, with Special Reference to Education. New York: Columbia University Press.
+
+Becker, G. S. 1965. "A Theory of the Allocation of Time." The Economic Journal 75 (299): 493--517.
+
+Belay, D. G., M. H. Asratie, F. M. Aragaw, N. T. Tsega, M. Endalew, and M. Gashaw. 2022. "Open Defecation Practice and Its Determinants among Households in Sub-Saharan Africa: Pooled Prevalence and Multilevel Analysis of 33 Sub-Saharan Africa Countries Demographic and Health Survey." Tropical Medicine and Health 50 (1): 28.
+
+Berendes, D. M., A. E. Kirby, J. A. Clennon, C. Agbemabiese, J. A. Ampofo, G. E. Armah, K. M. Baker, et al. 2018. "Urban Sanitation Coverage and Environmental Fecal Contamination: Links between the Household and Public Environments of Accra, Ghana." PLoS ONE 13 (7): e0199304.
+
+Boone, C., P. Glick, and D. E. Sahn. 2011. "Household Water Supply Choice and Time Allocated to Water Collection: Evidence from Madagascar." The Journal of Development Studies 47 (12): 1826--1850.
+
+Briand, A., and A. Loyal. 2017. "La demande pour des services urbains d'eau potable: une analyse du consentement à payer des ménages bamakois et de quartiers précaires de Ouagadougou." Revue d'économie régionale et urbaine 2017 (1): 33--66.
+
+Cameron, L., A. Huang, P. Santos, and M. Thomas. 2025. "Behavioral Adaptation to Improved Environmental Quality: Evidence from a Sanitation Intervention." Health Economics 34 (11): 2037--2058.
+
+Cassivi, A., E. Tilley, E. O. D. Waygood, and C. Dorea. 2021. "Household Practices in Accessing Drinking Water and Post Collection Contamination: A Seasonal Cohort Study in Malawi." Water Research 189: 116607.
+
+Deaton, A. 2019. The Analysis of Household Surveys: A Microeconometric Approach to Development Policy. Reissue ed. Washington, DC: World Bank Publications.
+
+Deaton, A., and S. Zaidi. 2002. Guidelines for Constructing Consumption Aggregates for Welfare Analysis. LSMS Working Paper 135. Washington, DC: World Bank.
+
+Debreu, G. 1959. Theory of Value: An Axiomatic Analysis of Economic Equilibrium. New Haven, CT: Yale University Press.
+
+Dhin Etia, F. C., G. Mvogo, and B. Honoré. 2022. "Les déterminants d'accès à l'eau potable au Cameroun." African Development Review 34 (1): 154--170.
+
+Dickin, S., L. Segnestam, and M. Sou Dakouré. 2021. "Women's Vulnerability to Climate-Related Risks to Household Water Security in Centre-East, Burkina Faso." Climate and Development 13 (5): 443--453.
+
+Dos Santos, S., F. D. C. Ouédraogo, and A. B. Soura. 2015. "Water-Related Factors and Childhood Diarrhoea in African Informal Settlements: A Cross-Sectional Study in Ouagadougou (Burkina Faso)." Journal of Water and Health 13 (2): 562--574.
+
+Duflo, E., M. Greenstone, R. Guiteras, and T. Clasen. 2015. Toilets Can Work: Short and Medium Run Health Impacts of Addressing Complementarities and Externalities in Water and Sanitation. NBER Working Paper 21521. Cambridge, MA: National Bureau of Economic Research.
+
+Ezenwaka, U., O. Onwujekwe, C. Nwokolo, and N. T. de Siqueira Filha. 2025. "Examining Households' Expenditure Patterns on Water, Sanitation, and Hygiene Services in Urban Slums in Southeast Nigeria." Frontiers in Water 7: 1632720.
+
+Gaffan, N., A. Kpozèhouen, C. Dégbey, Y. Glèlè Ahanhanzo, R. Glèlè Kakaï, and R. Salamon. 2022. "Household Access to Basic Drinking Water, Sanitation and Hygiene Facilities: Secondary Analysis of Data from the Demographic and Health Survey V, 2017--2018." BMC Public Health 22: 1345.
+
+Graham, J. P., M. Hirai, and S.-S. Kim. 2016. "An Analysis of Water Collection Labor among Women and Children in 24 Sub-Saharan African Countries." PLoS ONE 11 (6): e0155981.
+
+Grossman, M. 2000. "The Human Capital Model." In Handbook of Health Economics, Vol. 1, edited by A. J. Culyer and J. P. Newhouse, 347--408. Amsterdam: Elsevier.
+
+Hainmueller, J. 2012. "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies." Political Analysis 20 (1): 25--46.
+
+Hirschman, A. O. 1958. The Strategy of Economic Development. New Haven, CT: Yale University Press.
+
+Hone, Z., and S. Marisennayya. 2019. "Determinants of Household Consumption Expenditure in Debremarkos Town, Amhara Region, Ethiopia." American Academic Scientific Research Journal for Engineering, Technology, and Sciences 62 (1): 124--144.
+
+Hussain, M. M., A. Iqbal, and S. J. Abbas. 2025. "Water, Sanitation, Hygiene Facilities and Economic Well-Being: A Multilevel and Spatial Analysis in Punjab, Pakistan." Journal of International Development 37 (2): 405--419.
+
+Hutton, G. 2013. "Global Costs and Benefits of Reaching Universal Coverage of Sanitation and Drinking-Water Supply." Journal of Water and Health 11 (1): 1--12.
+
+Hutton, G., and C. Chase. 2016. "The Knowledge Base for Achieving the Sustainable Development Goal Targets on Water Supply, Sanitation and Hygiene." International Journal of Environmental Research and Public Health 13 (6): 536.
+
+Kelly, E., K. F. Shields, R. Cronk, K. Lee, N. Behnke, T. Klug, and J. Bartram. 2018. "Seasonality, Water Use and Community Management of Water Systems in Rural Settings: Qualitative Evidence from Ghana, Kenya, and Zambia." Science of the Total Environment 628--629: 715--721.
+
+Khandker, S. R., D. F. Barnes, and H. A. Samad. 2012. "Are the Energy Poor Also Income Poor? Evidence from India." Energy Policy 47: 1--12.
+
+Khandker, S. R., H. A. Samad, R. Ali, and D. F. Barnes. 2014. "Who Benefits Most from Rural Electrification? Evidence in India." The Energy Journal 35 (2): 75--96.
+
+Lanjouw, P., and M. Ravallion. 1995. "Poverty and Household Size." The Economic Journal 105 (433): 1415--1434.
+
+Lee, K., E. Miguel, and C. Wolfram. 2020. "Experimental Evidence on the Economics of Rural Electrification." Journal of Political Economy 128 (4): 1523--1565.
+
+Li, S., A. Gong, Y. Yin, and Q. Su. 2024. "Spatiotemporal Characteristics and Socioeconomic Inequalities in Water, Sanitation, and Hygiene Access in China from 2000 to 2020: Analysis of Data from Three National Censuses." BMC Public Health 24 (1): 3250.
+
+Marmot, M. 2005. "Social Determinants of Health Inequalities." The Lancet 365 (9464): 1099--1104.
+
+Mignouna, D. B., T. Abdoulaye, A. Alene, V. M. Manyong, P. N. Dontsop, J. H. Ainembabazi, and R. Asiedu. 2015. "A Microeconometric Analysis of Household Consumption Expenditure Determinants in Yam-Growing Areas of Nigeria and Ghana." Tropicultura 33 (3): 226--237.
+
+Mngadi, L. C., D. F. Cuadros, F. Tanser, J. K. Burns, R. Slotow, and A. Tomita. 2023. "Water, Sanitation and Depression in Rural Communities: Evidence from Nationally Representative Study Data in South Africa." Psychology, Health and Medicine 28 (9): 2441--2449.
+
+Morakinyo, O. M., S. A. Adebowale, and E. O. Oloruntoba. 2015. "Wealth Status and Sex Differential of Household Head: Implication for Source of Drinking Water in Nigeria." Archives of Public Health 73 (1): 58.
+
+Niankara, I. 2019. "Gender Inequality in Literacy Status and Its Effects on Households' Economic Well-Being in Burkina Faso: A Semi-Parametric Bivariate Sample Selection Modelling Approach." International Journal of Economics and Business Research 17 (2): 218--242.
+
+Niankara, I., T. D. Zoungrana, and R. I. Traoret. 2023. "Health and Environmental Consciousness Effects of Wealth in Low Income Countries: Evidence from Households' Energy, Water, and Sanitation Services Consumption in Burkina Faso." International Journal of Economic Policy in Emerging Economies 17 (3): 307--332.
+
+Oster, E. 2019. "Unobservable Selection and Coefficient Stability: Theory and Evidence." Journal of Business and Economic Statistics 37 (2): 187--204.
+
+Pachauri, S., A. Mueller, A. Kemmler, and D. Spreng. 2004. "On Measuring Energy Poverty in Indian Households." World Development 32 (12): 2083--2104.
+
+Peters, J., and M. Sievert. 2016. "Impacts of Rural Electrification Revisited: The African Context." Journal of Development Effectiveness 8 (3): 327--345.
+
+Peters, J., M. Sievert, and M. A. Toman. 2019. "Rural Electrification through Mini-Grids: Challenges Ahead." Energy Policy 132: 27--31.
+
+Pigou, A. C. 1920. The Economics of Welfare. London: Macmillan.
+
+Prüss-Üstün, A., J. Wolf, J. Bartram, T. Clasen, O. Cumming, M. C. Freeman, B. Gordon, P. R. Hunter, K. Medlicott, and R. Johnston. 2019. "Burden of Disease from Inadequate Water, Sanitation and Hygiene for Selected Adverse Health Outcomes: An Updated Analysis with a Focus on Low- and Middle-Income Countries." International Journal of Hygiene and Environmental Health 222 (5): 765--777.
+
+Pusok, K. 2016. "Public-Private Partnerships and Corruption in the Water and Sanitation Sectors in Developing Countries." Political Research Quarterly 69 (4): 678--691.
+
+Ravallion, M. 1991. Poverty Comparisons: A Guide to Concepts and Methods. LSMS Working Paper 88. Washington, DC: World Bank.
+
+Rawls, J. 1971. A Theory of Justice. Cambridge, MA: Harvard University Press.
+
+Rigby, R. A., and D. M. Stasinopoulos. 2005. "Generalized Additive Models for Location, Scale and Shape." Journal of the Royal Statistical Society: Series C 54 (3): 507--554.
+
+Robins, J. M., A. Rotnitzky, and L. P. Zhao. 1994. "Estimation of Regression Coefficients When Some Regressors Are Not Always Observed." Journal of the American Statistical Association 89 (427): 846--866.
+
+Rosenbaum, P. R. 2002. Observational Studies. 2nd ed. New York: Springer.
+
+Rosenbaum, P. R., and D. B. Rubin. 1983. "The Central Role of the Propensity Score in Observational Studies for Causal Effects." Biometrika 70 (1): 41--55.
+
+Rosenstein-Rodan, P. N. 1943. "Problems of Industrialisation of Eastern and South-Eastern Europe." The Economic Journal 53 (210--211): 202--211.
+
+Russell, J., A. Lechner, Q. Hanich, A. Delisle, B. Campbell, and K. Charlton. 2018. "Assessing Food Security Using Household Consumption Expenditure Surveys (HCES): A Scoping Literature Review." Public Health Nutrition 21 (12): 2200--2210.
+
+Samuelson, P. A. 1954. "The Pure Theory of Public Expenditure." The Review of Economics and Statistics 36 (4): 387--389.
+
+Sen, A. 1999. Development as Freedom. Oxford: Oxford University Press.
+
+Shabbar, S., and N. Faraz. 2026. "From Buckets to Better Meals: Piped Water Access and Household Food Consumption in Pakistan." Asian Development Review 43 (1): 207--235.
+
+Sharma Waddington, H., E. Masset, S. Bick, and S. Cairncross. 2023. "Impact on Childhood Mortality of Interventions to Improve Drinking Water, Sanitation, and Hygiene (WASH) to Households: Systematic Review and Meta-Analysis." PLoS Medicine 20 (4): e1004215.
+
+Shimamura, Y., S. Shimizutani, S. Taguchi, and H. Yamada. 2025. "Improved Access to Safe Water: Effects on Adult Health and Time Allocation in Rural Zambia." Journal of Development Effectiveness 17 (3): 362--381.
+
+Totouom, A. 2020. "Determinants of Pipe-Borne Water Consumption by Urban Households in Cameroon." Mondes en Développement 190 (2): 151--170.
+
+Tuyet-Hanh, T. T., J. K. Lee, J. Oh, H. Van Minh, C. O. Lee, L. T. Hoan, V. M. Nam, and T. K. Long. 2016. "Household Trends in Access to Improved Water Sources and Sanitation Facilities in Vietnam and Associated Factors: Findings from the Multiple Indicator Cluster Surveys, 2000--2011." Global Health Action 9 (1): 29434.
+
+Van de Walle, D., M. Ravallion, V. Mendiratta, and G. Koolwal. 2013. Long-Term Impacts of Household Electrification in Rural India. World Bank Policy Research Working Paper 6527. Washington, DC: World Bank.
+
+WHO (World Health Organization). 2025. Progress on Household Drinking Water, Sanitation and Hygiene 2000--2024: Special Focus on Inequalities. Geneva: World Health Organization and UNICEF.
+
+Wolf, J., A. Prüss-Üstün, O. Cumming, J. Bartram, S. Bonjour, S. Cairncross, T. Clasen, et al. 2014. "Assessing the Impact of Drinking Water and Sanitation on Diarrhoeal Disease in Low- and Middle-Income Settings: Systematic Review and Meta-Regression." Tropical Medicine and International Health 19 (8): 928--942.
+
+Wood, S. N. 2017. Generalized Additive Models: An Introduction with R. 2nd ed. Boca Raton, FL: Chapman and Hall/CRC.
+
+World Bank. 2024. Poverty, Shared Prosperity, and Equity Update: Burkina Faso. Washington, DC: World Bank.
+
+Zoungrana, T. D. 2021. "Les déterminants du choix d'approvisionnement en eau potable des ménages ruraux de la commune de Koudougou au Burkina Faso." Économie rurale 377 (3): 65--81.
+
+:::
+
+## Annexe {#appendix}
+
+::: {.tbl-wrap}
+
+| **Terme** | **edf** | **ddl de réf.** | **F** | **p** |
+| :----- | -----: | -----: | -----: | -----: |
+| ***Termes lisses, équation de la moyenne*** |  |  |  |  |
+| s(Âge du chef de ménage) | 1,60 | 2,01 | 8,43 | \< 0,001 |
+| s(Religion), effet aléatoire | 2,81 | 4,00 | 16,35 | 0,009 |
+| s(Branche d'activité), effet aléatoire | 10,48 | 11,00 | 98,74 | \< 0,001 |
+| s(Région), effet aléatoire | 11,76 | 12,00 | 73,61 | \< 0,001 |
+| ***Équation de dispersion (coefficient ; multiplicateur implicite de l'écart-type)*** |  |  |  |  |
+| Constante | −0,830 | 0,436 |  |  |
+| Rural | −0,072 | 0,931 |  |  |
+| Édition 2021 | 0,016 | 1,017 |  |  |
+| Contrastes régionaux (12) | −0,062 à 0,201 | 0,940 à 1,222 |  |  |
+
+: **Tableau A1.** Termes lisses et équation de dispersion
+
+:::
+
+::: {.tbl-notes}
+*Notes : edf = degrés de liberté effectifs. Le profil d'âge presque linéaire (edf 1,60) remplace l'edf ≈ 9 présenté dans une analyse antérieure de ces données, qui était un artefact de l'ajustement de la spline avec des poids de sondage bruts et non normalisés. Pour l'équation de dispersion, les deuxième et troisième colonnes présentent le coefficient sur le logarithme de l'écart-type et son exponentielle ; aucune inférence n'y est attachée, parce qu'une covariance sandwich robuste au regroupement n'est pas disponible sous forme fermée pour la famille à deux paramètres.*
+:::
+
+::: {.tbl-wrap}
+
+| **Groupe** | **Strate** | **Ménages (N)** | **Incidence pondérée par la population (%)** | **Incidence pondérée par les ménages (%)** | **Consommation réelle moyenne par tête (FCFA)** |
+| :----- | :----- | -----: | -----: | -----: | -----: |
+| National | Ensemble | 14 186 | 42,3 | 33,3 | 327 720 |
+| Édition | 2018 | 7 010 | 41,4 | 31,5 | 299 570 |
+| Édition | 2021 | 7 176 | 43,2 | 35,0 | 354 215 |
+| Milieu | Urbain | 6 494 | 15,0 | 10,5 | 524 286 |
+| Milieu | Rural | 7 692 | 51,9 | 43,3 | 258 612 |
+| Milieu × édition | Urbain 2018 | 3 149 | 13,1 | 9,0 | 510 349 |
+| Milieu × édition | Rural 2018 | 3 861 | 51,1 | 41,8 | 226 779 |
+| Milieu × édition | Urbain 2021 | 3 345 | 16,6 | 12,1 | 537 072 |
+| Milieu × édition | Rural 2021 | 3 831 | 52,7 | 44,8 | 288 844 |
+
+: **Tableau A2.** Décomposition de l'incidence de la pauvreté
+
+:::
+
+::: {.tbl-notes}
+*Notes : Incidences par rapport au seuil national de pauvreté de l'année d'enquête (194 629 FCFA en 2018, 247 862 en 2021). La pondération par la population utilise le poids de sondage multiplié par la taille du ménage et reproduit la série nationale publiée ; la pondération par les ménages ne la reproduit pas. Les ménages ruraux représentent 74,0 pour cent de la population et 90,8 pour cent des personnes vivant en situation de pauvreté.*
+:::
+
+**Tableau A3. Équilibre des covariables, eau toute l'année contre absence de source améliorée, et assainissement complet contre aucune dimension satisfaite (différences de moyennes standardisées avant et après appariement).**
+
+Les deux tableaux d'équilibre, calculés sur un dénominateur commun avant et après appariement pour l'ensemble complet des covariables, figurent dans les fichiers de résultats de réplication A3_balance.csv et A3_ATT_table.csv. La plus grande différence standardisée absolue après appariement est de 0,135 pour le contraste de l'eau et de 0,305 pour le contraste de l'assainissement complet, et elle dépasse le seuil conventionnel de 0,10 dans chaque contraste du tableau 7. L'équilibrage par entropie atteint un équilibre exact des moyennes et des moments d'ordre deux dans les deux cas (déséquilibre résiduel maximal inférieur à 10⁻⁶). Les séries complètes des bornes de Rosenbaum figurent dans A3_rosenbaum_bounds.csv, les bornes d'Oster dans A3_oster_bounds.csv, le manifeste de provenance des variables dans A3_variable_manifest.csv et l'audit de mesure dans A3_measurement_audit.csv.
+
+## Corrections de la version en ligne {#corrections}
+
+Cette version corrige le manuscrit (29 décembre 2026) : tableau 1 et section 4.1, valeurs comparables de l'AIC ; tableau A1, étendue des contrastes régionaux, qui comprend maintenant la région des Cascades. Les résultats principaux sont inchangés.

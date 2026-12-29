@@ -1,0 +1,20 @@
+---
+title: "À propos"
+description: "Statut du site, licence des données et données personnelles. Status of the site, data licence and personal data."
+body-classes: fullcontent
+---
+
+```{=html}
+<header class="eh-head"><div class="eh-container">
+<h1 data-title-fr="À propos" data-title-en="About"><span class="fr">À propos</span><span class="en" lang="en">About</span></h1>
+<p><span class="fr">Qui publie ce site, sous quelles conditions, et ce qu'il fait de vos données.</span><span class="en" lang="en">Who publishes this site, on what terms, and what it does with your data.</span></p>
+</div></header>
+<section class="eh-section"><div class="eh-container">
+<div class="eh-prose"><h2><span class="fr">Un site indépendant</span><span class="en" lang="en">An independent site</span></h2><p><span class="fr">Ce site est un travail de recherche d'Ibrahim Niankara (Brass Digital Lab). Il n'est ni commandé, ni validé, ni géré par l'INSD, l'UEMOA, la Banque mondiale ou la FAO. Les analyses et les traductions n'engagent que leurs auteurs.</span><span class="en" lang="en">This site is a research project by Ibrahim Niankara (Brass Digital Lab). It is not commissioned, approved or run by INSD, WAEMU, the World Bank or FAO. The analyses and translations are the sole responsibility of their authors.</span></p>
+<h2 style="margin-top:2rem"><span class="fr">Licence des données</span><span class="en" lang="en">Data licence</span></h2><p><span class="fr">Les tableaux de l'INSD sont diffusés sous sa licence de données ouvertes, qui permet de les réutiliser, de les traduire et de les adapter à condition de citer la source :</span><span class="en" lang="en">INSD tables are released under its Open Data licence, which allows them to be reused, translated and adapted provided the source is cited:</span></p>
+<blockquote lang="en"><p>Source: National Institute of Statistics and Demography. Contains information licenced under INSD's Open Data License Agreement.</p><p>This product was adapted from National Institute of Statistics and Demography's information, which is licenced under INSD's Open Data License Agreement.</p></blockquote>
+<p><a href="https://burkinafaso.opendataforafrica.org/wvzjeog" target="_blank" rel="noopener"><span class="fr">Lire la licence</span><span class="en" lang="en">Read the licence</span></a></p>
+<h2 style="margin-top:2rem"><span class="fr">Essais</span><span class="en" lang="en">Essays</span></h2><p><span class="fr">Les essais restent la propriété de leurs auteurs. Demandez leur accord avant de les reproduire.</span><span class="en" lang="en">The essays remain the property of their authors. Ask for their agreement before reproducing them.</span></p>
+<h2 style="margin-top:2rem"><span class="fr">Données personnelles</span><span class="en" lang="en">Personal data</span></h2><p><span class="fr">Le site ne contient aucune donnée individuelle de l'enquête. Il n'utilise ni cookie ni mesure d'audience. Votre choix de langue est gardé dans votre navigateur. Les polices et l'outil d'affichage des formules sont hébergés sur le site.</span><span class="en" lang="en">The site holds no individual survey data. It uses no cookies or audience tracking. Your language choice is kept in your browser. Fonts and the formula display tool are hosted on the site.</span></p></div>
+</div></section>
+```

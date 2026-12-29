@@ -1,0 +1,939 @@
+---
+title: "Des substituts, et non des échelons : raccordement au réseau, usage régulier et adoption du hors-réseau au Burkina Faso"
+lang: fr
+author:
+  - name: Mamadou Sanogo
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+    corresponding: true
+  - name: Didier T. Zoungrana
+    affiliations:
+      - name: École doctorale, Université Thomas Sankara
+        city: Ouagadougou
+        country: Burkina Faso
+  - name: Ibrahim Niankara
+    affiliations:
+      - name: College of Business, Al Ain University
+        city: Abou Dhabi
+        country: Émirats arabes unis
+abstract: |
+  Le solaire domestique et les groupes électrogènes sont-ils une étape vers le réseau, ou un substitut à un réseau qui ne vient pas ? La question est de premier ordre pour le financement de l'ODD 7, et elle porte sur la dépendance entre deux marges d'adoption plutôt que sur le niveau de l'une ou de l'autre. Nous estimons un probit trivarié à copule gaussienne pour le raccordement enregistré au réseau national, l'usage régulier du réseau et l'usage d'une source hors réseau, sur 14 186 ménages de 1 185 zones de dénombrement de l'Enquête harmonisée sur les conditions de vie des ménages (EHCVM, éditions 2018 et 2021) du Burkina Faso, avec splines pénalisées et une inférence fondée sur le plan de sondage, avec regroupement par zone de dénombrement. Trois résultats s'ensuivent. Premièrement, les trois marges ne forment pas une échelle. Le raccordement et l'usage régulier sont presque parfaitement complémentaires ($\theta = 0{,}993$, $\tau = 0{,}927$ de Kendall) : 95,4 % des ménages raccordés utilisent le réseau régulièrement, et seuls 15 sur 14 186 sont raccordés sans usage régulier ni source de secours, de sorte que les deux marges n'en font presque qu'une. Le raccordement et l'usage du hors-réseau présentent une forte dépendance négative ($\theta = - 0{,}786$, $\tau = - 0{,}576$) une fois les covariables prises en compte, et chaque covariable importante qui accroît l'un abaisse l'autre --- la résidence rurale de $- 25{,}2$ et $+ 19{,}3$ points de pourcentage, l'enseignement secondaire de $+ 12{,}7$ et $- 8{,}0$, l'édition 2021 de $- 5{,}1$ et $+ 17{,}2$. Au Burkina Faso, la capacité hors réseau est un substitut à un réseau inaccessible, et non un échelon situé en dessous. Deuxièmement, la troisième association --- entre l'usage régulier du réseau et l'usage du hors-réseau --- n'est pas estimable : aucun ménage de l'enquête ne déclare les deux, de sorte que la cellule jointe qui l'identifierait est vide et que la vraisemblance par paire n'a pas de maximum intérieur. Une valeur de $\theta_{23} \approx - 0{,}89$ a été présentée pour ces données ; nous montrons qu'elle n'est pas seulement non identifiée mais *inadmissible*, puisque les deux paramètres identifiés confinent tout troisième élément valide à $( - 0{,}852, - 0{,}710)$ et que la matrice qu'implique $- 0{,}89$ a une valeur propre négative. Troisièmement, et de façon plus constructive, cette même borne est instructive sur le fond : bien que les données ne puissent pas identifier $\theta_{23}$ directement, elles le confinent indirectement à un intervalle étroit et entièrement négatif, de sorte que la thèse qualitative de la substitution tient même si le chiffre ne tient pas. La cellule vide est elle-même un résultat sur l'instrument plutôt que sur les comportements : l'EHCVM enregistre le mode principal d'utilisation de l'électricité du ménage et ne peut donc pas, par construction, observer la capacité de secours chez les utilisateurs réguliers du réseau --- ce qui plaide pour des questionnaires de type cadre multiniveau (*Multi-Tier Framework*) enregistrant chaque source séparément.
+keywords:
+  - "accès à l'électricité"
+  - "solaire hors réseau"
+  - "raccordement au réseau"
+  - "substitution technologique"
+  - "probit trivarié"
+  - "copule"
+  - "identification partielle"
+  - "ODD 7"
+  - "Burkina Faso"
+description: "Le solaire domestique et les groupes électrogènes sont-ils une étape vers le réseau, ou un substitut à un réseau qui ne vient pas ? La question est de premier ordre pour le financement de l'ODD 7, et elle porte sur la dépendance entre deux marges d'adoption plutôt que sur le niveau de l'une ou…"
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+google-scholar: true
+appendix-cite-as: false
+citation:
+  type: article
+  genre: "Document de travail"
+  issued: 2026
+  language: fr
+  url: https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/
+page-layout: article
+toc: true
+toc-depth: 3
+toc-title: Sommaire
+body-classes: article-page
+language:
+  title-block-author-plural: Auteurs
+filters:
+  - ../../_includes/formules.lua
+format:
+  html:
+    include-in-header:
+      - ../../_includes/lang-init.html
+      - ../../_includes/mathjax.html
+      - text: |
+          <link rel="alternate" hreflang="fr" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/">
+          <link rel="alternate" hreflang="en" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/en.html">
+          <link rel="alternate" hreflang="x-default" href="https://brassbe1982.github.io/ehcvm-burkina-faso/essais/1c/">
+---
+::: {.essai-bandeau}
+**Essai 1c. Document de travail, non évalué par les pairs.** Codes JEL : O13 ; O18 ; Q41 ; Q42 ; L94 ; C35. Version française traduite de l'original anglais, relue et approuvée. En cas d'écart, la [version anglaise](en.qmd) fait foi. [Tous les essais](../index.qmd)
+:::
+
+## 1. Introduction {#s-1}
+
+L'indicateur 7.1.1 des Objectifs de développement durable est suivi de façon binaire : un ménage a accès à l'électricité ou ne l'a pas. Cette limite est reconnue depuis dix ans, et le cadre multiniveau (*Multi-Tier Framework*) de l'ESMAP a été conçu pour remplacer le binaire par des niveaux de capacité, de durée, de fiabilité, de qualité, d'abordabilité et de sécurité (Bhatia & Angelou, 2015). Le binaire et les niveaux partagent cependant une hypothèse structurelle : que les situations électriques des ménages peuvent être placées sur une seule échelle ordonnée. Un ménage y est soit plus haut, soit plus bas.
+
+Cette hypothèse contient une théorie particulière du déroulement de l'électrification --- l'échelle énergétique, que les ménages gravissent depuis l'absence d'électricité, par de petits appareils hors réseau, jusqu'à un raccordement au réseau, puis à un service fiable du réseau. Si la théorie est juste, le solaire hors réseau est une technologie de transition, et l'argent public qui y est consacré achète une progression vers un raccordement futur. Si, au contraire, la capacité hors réseau est adoptée par des ménages *parce que* le réseau est absent ou peu fiable, et abandonnée lorsque le réseau arrive, alors c'est un substitut, ses utilisateurs ne sont en route vers nulle part, et la logique de financement est différente : l'offre hors réseau est un système parallèle permanent qui exige sa propre réglementation, ses normes de qualité et sa protection des consommateurs, et non une passerelle.
+
+Distinguer les deux n'est pas une question de niveaux. Les deux théories sont compatibles avec n'importe quelle paire de taux d'adoption du réseau et du hors-réseau. Ce qui les sépare, c'est le signe, positif ou négatif, de la dépendance entre les deux marges une fois les circonstances observables maintenues constantes --- autrement dit, si les ménages dont les caractéristiques non observées favorisent le raccordement au réseau tendent aussi à adopter une capacité hors réseau, ou tendent à ne pas le faire. C'est un paramètre de la distribution jointe de deux variables binaires, et aucun soin apporté à deux modèles à une équation estimés séparément ne permettra de le retrouver.
+
+Cet article l'estime. Nous modélisons conjointement trois marges d'inclusion électrique --- le raccordement enregistré à la société nationale SONABEL, l'usage régulier de l'électricité du réseau et l'usage d'une source hors réseau (kit solaire ou groupe électrogène) --- comme un système trivarié d'utilités latentes du ménage reliées par une copule gaussienne, avec des effets semi-paramétriques des covariables et une inférence fondée sur le plan de sondage, sur des données nationales représentatives du Burkina Faso.
+
+Le Burkina Faso est un cas utile parce que les deux technologies y sont présentes à grande échelle et qu'aucune ne domine. Dans nos données, 20,2 % des ménages disposent d'un raccordement enregistré au réseau, 20,2 % déclarent un usage régulier du réseau et 38,5 % utilisent une source hors réseau --- la capacité hors réseau est donc presque deux fois plus répandue que le réseau. Le pays est enclavé, en grande partie rural, et affronte depuis 2019 une crise sécuritaire qui a perturbé l'extension et l'entretien du réseau dans plusieurs régions, ce qui rend la marge réseau/hors-réseau lourde de conséquences et non théorique.
+
+**Notre premier résultat est que les trois marges ne forment pas une échelle et se réduisent à deux.** Le raccordement et l'usage régulier sont presque parfaitement complémentaires ($\theta_{12} = 0{,}993$, $\tau = 0{,}927$), et le profil de configurations montre pourquoi : sur 3 552 ménages raccordés, 3 388 déclarent un usage régulier, et seuls 15 ménages de tout l'échantillon sont raccordés sans usage régulier ni source de secours. En pratique, « raccordé » et « utilise régulièrement le réseau » sont une seule marge dans ces données. Le raccordement et l'usage du hors-réseau présentent au contraire une forte dépendance *négative* ($\theta_{13} = - 0{,}786$, $\tau = - 0{,}576$), et les covariables vont dans le même sens sur chaque marge qui compte : la résidence rurale abaisse le raccordement de 25,2 points de pourcentage et accroît l'usage du hors-réseau de 19,3 ; l'enseignement secondaire accroît le raccordement de 12,7 et abaisse l'usage du hors-réseau de 8,0 ; l'édition 2021 abaisse le raccordement de 5,1 et accroît l'usage du hors-réseau de 17,2. Le résultat sur l'instruction est la preuve microéconomique la plus nette contre l'échelle : les plus instruits n'ajoutent pas de capacité hors réseau sur le chemin du réseau, ils se raccordent et n'adoptent pas du tout le hors-réseau.
+
+**Notre deuxième résultat est négatif et porte sur un paramètre qui a été publié.** La troisième association par paire --- entre l'usage régulier du réseau et l'usage du hors-réseau --- n'est pas estimable sur ces données, parce qu'aucun ménage ne déclare les deux. La cellule jointe dont dépend le paramètre est vide, les cellules restantes en sont des fonctions monotones, et la vraisemblance par paire va jusqu'à sa borne ; ce que renvoie un optimiseur est déterminé par ses bornes et non par les données. Une valeur de $\theta_{23} \approx - 0{,}89$ a circulé pour cette enquête. Nous montrons qu'elle échoue pour une seconde raison, indépendante, qui ne s'appuie en rien sur l'argument de la cellule vide : étant donné les deux paramètres qui *sont* identifiés, le caractère défini positif confine tout troisième élément admissible à $( - 0{,}852, - 0{,}710)$, et la matrice de corrélation qu'implique $- 0{,}89$ a un déterminant de $- 0{,}0072$ et une plus petite valeur propre de $- 0{,}0113$. Ce n'est pas une matrice de corrélation. Comme les trois associations d'un système trivarié estimé par paires ne sont pas contraintes conjointement par l'estimateur, ce contrôle n'est pas automatique, et nous soutenons qu'il devrait être courant.
+
+**Notre troisième résultat transforme le deuxième en quelque chose de constructif.** La borne d'admissibilité qui rejette $- 0{,}89$ est elle-même instructive sur le paramètre qu'elle ne peut pas identifier. L'intervalle $( - 0{,}852, - 0{,}710)$ est étroit --- largeur 0,14 --- et entièrement situé en dessous de zéro. Les données disent donc quelque chose sur l'association non identifiée : si la paire pouvait être observée conjointement, sa dépendance résiduelle serait nécessairement fortement négative. C'est une identification partielle qui ne vient pas d'une limite d'échantillonnage mais de la cohérence interne d'une matrice de corrélation, et cela signifie que la thèse de la substitution de H3 tient pour cette paire même si aucune estimation ponctuelle ne peut en être présentée.
+
+La cellule vide mérite un commentaire de plus, parce qu'elle renseigne sur la mesure plutôt que sur les comportements. Ailleurs, des ménages disposent couramment d'un raccordement au réseau et d'un groupe électrogène de secours ; qu'aucun des 14 186 ménages burkinabè ne déclare à la fois un usage régulier du réseau et une source hors réseau n'est pas plausible comme fait de comportement. La lecture la plus plausible est que l'EHCVM enregistre le mode *principal* d'utilisation de l'électricité du ménage et non l'ensemble des sources dont il dispose. En accord avec cela, les seuls ménages de nos données qui enregistrent les deux technologies sont les 149 dont l'usage du réseau est *irrégulier* --- précisément ceux pour lesquels la source hors réseau est assez souvent le mode principal pour être enregistrée. L'enquête ne peut pas, par construction, observer la capacité de secours chez les utilisateurs d'un réseau fiable, ce qui plaide pour des instruments de type cadre multiniveau enregistrant chaque source séparément (Bhatia & Angelou, 2015).
+
+Nos contributions sont au nombre de quatre. *Sur le fond*, nous fournissons la première analyse jointe nationale représentative des trois marges d'inclusion électrique dans un pays sahélien, avec un profil complet de configurations, et nous documentons un schéma de substitution cohérent entre le paramètre de dépendance, chaque covariable majeure et l'édition de l'enquête. *Sur la méthode*, nous énonçons deux conditions distinctes dans lesquelles un paramètre d'association d'un système binaire multivarié échoue --- une cellule jointe vide et une matrice assemblée inadmissible --- et montrons que les deux s'appliquent dans une application publiée. *De façon constructive*, nous montrons que la contrainte d'admissibilité fournit des bornes instructives sur un paramètre que l'estimation ponctuelle ne peut pas atteindre. *Par la négative*, nous montrons que plusieurs gradients présentés comme très significatifs dans des travaux à une équation sur ces données ne résistent pas à une inférence fondée sur le plan de sondage, et nous disons explicitement que le point le plus faible du modèle ajusté est la cellule clairsemée réseau et hors-réseau, qu'il surestime d'un facteur de 2,7.
+
+Nos estimations sont des associations conditionnelles, et non des effets causaux.
+
+La section 2 passe en revue la littérature et élabore le cadre. La section 3 décrit les données et le profil de configurations. La section 4 présente le cadre économétrique, l'identification étant traitée à la section 4.5. La section 5 expose les résultats, la section 6 la robustesse et les limites, et la section 7 conclut.
+
+## 2. Littérature et cadre conceptuel {#s-2}
+
+### 2.1 Mesurer l'accès à l'électricité : binaire, échelle, niveaux {#s-2-1}
+
+L'indicateur binaire d'accès qui sous-tend l'ODD 7.1.1 considère qu'un ménage a accès s'il est raccordé à une source d'électricité. Son insuffisance est bien documentée : le raccordement n'implique pas la fourniture, la fourniture n'implique pas la fiabilité, et la fiabilité n'implique pas un prix abordable. Dans le Kenya rural, Lee et al. (2016) ont trouvé un grand nombre de ménages « sous le réseau », vivant sous une ligne basse tension sans raccordement, et des travaux expérimentaux ultérieurs ont montré que subventionner le raccordement de ces ménages engendrait des rendements bien inférieurs au coût (Lee, Miguel & Wolfram, 2020). Dans l'ensemble de l'Afrique subsaharienne, l'adoption dépend à la fois des coûts de raccordement, du revenu et de la fiabilité de la fourniture (Blimpo & Cosgrove-Davies, 2019).
+
+Le cadre multiniveau répond en remplaçant le binaire par une affectation multidimensionnelle à un niveau (Bhatia & Angelou, 2015). C'est un progrès important, et c'est la norme au regard de laquelle nos données sont insuffisantes, de la façon que décrit la section 3.4. Mais ce cadre affecte à chaque ménage un seul niveau et reste donc un ordre : il décrit *combien* de service électrique un ménage reçoit, et non *quelle combinaison de sources* il détient. Un ménage équipé d'un système solaire domestique et sans réseau, et un ménage doté d'un raccordement peu fiable et sans secours, peuvent occuper le même niveau tout en relevant de problèmes de politique publique entièrement différents.
+
+### 2.2 Réseau et hors-réseau : étape ou substitut ? {#s-2-2}
+
+La tradition de l'échelle énergétique traite les petits appareils hors réseau comme un échelon : les ménages acquièrent une lanterne solaire, puis un kit plus grand, puis un raccordement. La littérature empirique est plus partagée. Des données expérimentales du Rwanda rural montrent que des kits solaires bon marché procurent des gains de bien-être réels mais modestes et fonctionnent comme une solution autonome plutôt que comme une transition (Grimm et al., 2017) ; une expérience de terrain en Inde trouve de même qu'un accès hors réseau élémentaire engendre des retombées socio-économiques limitées (Aklin et al., 2017). Le fil commun est que la capacité hors réseau à l'échelle du ménage se substitue à l'éclairage et à la recharge des téléphones, et non à la capacité d'usage productif que fournit un raccordement au réseau, et que là où le réseau est absent les ménages ne traitent pas le solaire comme temporaire.
+
+Pour le Burkina Faso, des travaux antérieurs documentent les déterminants de la consommation résidentielle d'électricité en milieu urbain (Tete et al., 2024) et relient plus largement la richesse des ménages à la consommation d'énergie, d'eau et d'assainissement (Niankara, Zoungrana & Traoret, 2023). Aucun ne traite conjointement la marge réseau/hors-réseau, et c'est la lacune que comble cet article.
+
+Deux observations encadrent nos hypothèses. Premièrement, la question de la substitution porte sur la dépendance *conditionnelle*. De façon inconditionnelle, l'adoption du réseau et celle du hors-réseau sont toutes deux plus élevées chez les ménages plus riches et plus urbains, ce qui induit une corrélation positive et peut masquer entièrement la substitution. Ce n'est qu'après prise en compte des observables que le signe de l'association résiduelle répond à la question. Deuxièmement, la question a une contrepartie claire du côté des covariables : si les deux technologies sont des substituts, les covariables devraient avoir sur elles des effets *de signes opposés*. Cette prédiction est testable marge par marge et ne dépend en rien de la copule, ce qui en fait un contrôle indépendant précieux de l'estimation de la dépendance.
+
+### 2.3 Pourquoi les trois marges doivent être modélisées conjointement {#s-2-3}
+
+Trois probits à une équation pour le raccordement, l'usage régulier et l'adoption du hors-réseau supposent que les déterminants inobservables de chacun sont indépendants des autres. C'est peu plausible : la proximité du réseau basse tension, la fiabilité locale de la fourniture, la richesse non mesurée du ménage et sa tolérance aux coupures agissent vraisemblablement sur les trois. Ignorer la dépendance produit des estimations inefficaces et écarte l'information qu'apportent le signe et la taille de la corrélation résiduelle (Cappellari & Jenkins, 2003) --- qui, dans cette application, n'est pas une information accessoire mais l'objet d'intérêt.
+
+Les modèles à copules généralisent le probit multivarié en séparant les spécifications marginales de la structure de dépendance (Sklar, 1959 ; Joe, 1997 ; Nelsen, 2006 ; Trivedi & Zimmer, 2007), et leurs versions semi-paramétriques autorisent des effets flexibles des covariables au moyen de splines pénalisées (Radice, Marra & Wojtyś, 2016 ; Marra & Radice, 2017 ; Wood, 2017).
+
+### 2.4 Cadre conceptuel et hypothèses {#s-2-4}
+
+La section 4 estime un système d'équations à seuil portant sur des indices latents. Nous dérivons ici cette structure au lieu de l'affirmer, parce que trois caractéristiques du modèle empirique --- la linéarité de l'indice, la présence de termes semi-paramétriques exactement là où ils apparaissent, et le statut des paramètres de copule comme objets d'intérêt et non comme paramètres de nuisance --- sont des conséquences de la dérivation et non des commodités d'estimation.
+
+Le cadre intègre trois traditions : l'approche par les capabilités (Sen, 1999), qui fournit le concept de bien-être ; la théorie de la production domestique (Becker, 1965), qui fournit le mécanisme par lequel un service prend de la valeur ; et le modèle d'utilité aléatoire (McFadden, 1974), qui convertit la comparaison qui en résulte en une probabilité de choix estimable.
+
+#### 2.4.1 Utilité, production domestique et pourquoi l'électricité a une valeur {#s-2-4-1}
+
+Le ménage $i$ tire son utilité de la consommation marchande $C_{i}$ et d'un vecteur de *fonctionnements* $F_{i}$ --- les états valorisés qu'il atteint, comme être en bonne santé ou avoir ses enfants à l'école :
+
+$$U_{i} = U\left( C_{i},F_{i} \right),\quad\quad\frac{\partial U}{\partial C_{i}} > 0,\quad\quad\frac{\partial U}{\partial F_{i}} > 0,\tag{1}$$
+
+où $U$ est deux fois continûment différentiable et quasi concave, de sorte que les conditions du premier ordre ci-dessous caractérisent un maximum et non un point-selle.
+
+Les fonctionnements ne s'achètent pas. Ils sont produits au sein du ménage à partir de biens marchands $G_{i}$, de temps $T_{i}$ et des services auxquels le ménage a accès, $S_{i}$ :
+
+$$F_{i} = \phi\left( G_{i},T_{i},S_{i} \right),\quad\quad\frac{\partial\phi}{\partial G_{i}} > 0,\quad\frac{\partial\phi}{\partial T_{i}} > 0,\quad\frac{\partial\phi}{\partial S_{i}} > 0,\quad\frac{\partial^{2}\phi}{\partial G_{i}^{2}} < 0,\quad\frac{\partial^{2}\phi}{\partial T_{i}^{2}} < 0.\tag{2}$$
+
+La troisième inégalité est le contenu substantiel du cadre : **un service public est un facteur de productivité dans la technologie du ménage, et pas simplement un argument de son utilité.** L'électricité accroît $\phi$ en rendant plus productive une heure de production domestique --- l'éclairage qui prolonge la journée utile, la réfrigération qui conserve les aliments, l'énergie qui remplace le travail manuel. C'est ce qui fait de l'accès un objet économique et non un simple agrément de consommation, et la suite de la dérivation lui donne une valeur monétaire.
+
+Le ménage est soumis à un budget de temps et à un budget monétaire. En notant $T$ la dotation totale de temps, répartie entre le travail marchand $T_{i}^{m}$, la production domestique $T_{i}$ et le loisir $T_{i}^{l}$,
+
+$$T_{i}^{m} + T_{i} + T_{i}^{l} = T.\tag{3}$$
+
+Avec $w_{i}$ le salaire, $N_{i}$ le revenu non salarial, $p$ et $q$ les vecteurs de prix des biens de consommation et des intrants de production, et $\pi\left( S_{i} \right)$ le coût monétaire de l'accès --- frais de branchement, tarif, installation ---, le budget monétaire est $p^{\top}C_{i} + q^{\top}G_{i} + \pi\left( S_{i} \right) = w_{i}T_{i}^{m} + N_{i}$. En remplaçant $T_{i}^{m}$ à partir de (3), on obtient la contrainte de revenu complet au sens de Becker :
+
+$$p^{\top}C_{i} + q^{\top}G_{i} + w_{i}T_{i} + w_{i}T_{i}^{l} + \pi\left( S_{i} \right)\mspace{6mu} = \mspace{6mu}\underset{M_{i}}{\underbrace{w_{i}T + N_{i}}}.\tag{4}$$
+
+L'équation (4) est le dispositif formel qui compte ici. Le temps consacré à la production domestique est désormais valorisé à son coût d'opportunité $w_{i}$, de sorte que le bénéfice d'un service en *gain de temps* --- les heures qui ne sont plus passées à ramasser du bois de chauffe, les heures du soir rendues utilisables --- devient un bénéfice monétaire au même titre qu'une baisse du tarif.
+
+Étant donné une configuration d'accès $S_{i}$, le ménage résout $\max_{C_{i},G_{i},T_{i},T_{i}^{l}}U\left( C_{i},\phi\left( G_{i},T_{i},S_{i} \right) \right)$ sous la contrainte (4), avec le multiplicateur de Lagrange $\lambda_{i}$. Les conditions du premier ordre sont
+
+$$\frac{\partial U}{\partial C_{i}} = \lambda_{i}\, p,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial G_{i}} = \lambda_{i}\, q,\quad\quad\frac{\partial U}{\partial F_{i}} \cdot \frac{\partial\phi}{\partial T_{i}} = \lambda_{i}\, w_{i}.\tag{5}$$
+
+En divisant la troisième condition par la deuxième, on élimine à la fois l'utilité marginale des fonctionnements et le multiplicateur, et il reste le taux marginal de substitution technique entre intrants achetés et temps dans la production domestique, $\left( \partial\phi/\partial G_{i} \right)/\left( \partial\phi/\partial T_{i} \right) = q/w_{i}$.
+
+#### 2.4.2 La valeur de l'accès : un résultat d'enveloppe {#s-2-4-2}
+
+Notons $C_{i}^{*}\left( S_{i} \right),G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right)$ la solution et définissons la fonction d'utilité indirecte conditionnelle
+
+$$V_{i}\left( S_{i} \right)\mspace{6mu} \equiv \mspace{6mu} U\left( C_{i}^{*}\left( S_{i} \right),\,\phi\left( G_{i}^{*}\left( S_{i} \right),T_{i}^{*}\left( S_{i} \right),S_{i} \right) \right).\tag{6}$$
+
+D'après le théorème de l'enveloppe, la dérivée par rapport à $S_{i}$ à l'optimum ne tient pas compte des variations induites des variables de choix, puisque celles-ci satisfont (5). D'où
+
+$$\frac{\partial V_{i}}{\partial S_{i}}\mspace{6mu} = \mspace{6mu}\lambda_{i}\left\lbrack \underset{MB_{i}\left( S_{i} \right)}{\underbrace{\frac{1}{\lambda_{i}}\frac{\partial U}{\partial F_{i}}\frac{\partial\phi}{\partial S_{i}}}}\mspace{6mu} - \mspace{6mu}\underset{MC_{i}\left( S_{i} \right)}{\underbrace{\frac{\partial\pi}{\partial S_{i}}}} \right\rbrack.\tag{7}$$
+
+Le premier terme est la disposition marginale du ménage à payer pour l'accès, exprimée en monnaie par division par l'utilité marginale du revenu ; le second est le coût monétaire marginal. Comme $\lambda_{i} > 0$, le bien-être augmente avec l'accès chaque fois que le bénéfice marginal dépasse le coût marginal. L'équation (7) est le point où le canal de productivité de (2) devient une grandeur qu'un ménage peut comparer à un prix.
+
+#### 2.4.3 Capabilités, facteurs de conversion et justification de l'indice {#s-2-4-3}
+
+Ce qui détermine $MB_{i}$ n'est pas le seul revenu. Dans les termes de Sen (1999), le ménage dispose d'un *ensemble de capabilités* --- les vecteurs de fonctionnements atteignables compte tenu de ses ressources et des facteurs qui régissent leur conversion en opportunités. En résumant cet ensemble par un scalaire $K_{i}$,
+
+$$K_{i} = g\left( X_{i},V_{i} \right),\tag{8}$$
+
+où $X_{i}$ rassemble les déterminants socio-économiques (stabilité du revenu, capital humain, composition du ménage) et $V_{i}$ les facteurs de conversion (sexe, handicap, religion, région, localisation urbaine ou rurale). Deux ménages aux ressources identiques n'ont pas nécessairement les mêmes capabilités : un ménage dirigé par une femme confronté à des normes restrictives, ou un ménage d'une région que le réseau basse tension n'atteint pas, convertit les mêmes ressources en moins d'opportunités.
+
+Pour relier (8) à un indice estimable, on spécifie la fonction de conversion comme une technologie à élasticité constante, $K_{i} = A\prod_{k = 1}^{K}X_{i,k}^{\alpha_{k}}\prod_{m = 1}^{P}V_{i,m}^{\gamma_{m}}$. En passant aux logarithmes,
+
+$$\ln K_{i} = \ln A + \sum_{k = 1}^{K}\alpha_{k}\ln X_{i,k} + \sum_{m = 1}^{P}\gamma_{m}\ln V_{i,m}.\tag{9}$$
+
+L'équation (9) est la justification formelle de l'indice linéaire $\mathbf{x}_{i}^{\top}\mathbf{\beta}$ utilisé tout au long de la section 4 : la log-capabilité est linéaire dans les logarithmes des ressources et des facteurs de conversion. Elle indique aussi précisément où cette justification *échoue*. Lorsqu'un facteur de conversion est catégoriel et non ordonné --- région, religion, branche d'activité ---, une élasticité constante n'est pas seulement restrictive mais dépourvue de sens, puisqu'il n'existe pas d'échelle sur laquelle dériver. Il faut alors lever la restriction et remplacer le terme par une fonction non contrainte estimée à partir des données. **C'est la justification théorique des termes semi-paramétriques de la section 4.2, et elle explique pourquoi ils portent exactement sur ces covariables et non sur d'autres.**
+
+#### 2.4.4 De la disposition à payer à l'indice latent d'accès {#s-2-4-4}
+
+Pour un service binaire, le ménage compare deux utilités indirectes conditionnelles. Sa disposition à payer $B_{i}$ est définie implicitement par
+
+$$V\left( p,q,w_{i},\, M_{i} - B_{i};\, S = 1 \right)\mspace{6mu} = \mspace{6mu} V\left( p,q,w_{i},\, M_{i};\, S = 0 \right),\tag{10}$$
+
+de sorte que $B_{i}$ est la somme qui, déduite du revenu complet, laisse le ménage exactement indifférent entre avoir accès et ne pas avoir accès. $B_{i}$ existe et est unique parce que $V$ est continue et strictement croissante en fonction du revenu ; d'après (7), c'est la valeur monétaire du gain de productivité qu'apporte le service, et elle est donc croissante avec les capabilités $K_{i}$ et décroissante avec les contraintes auxquelles le ménage est confronté. Comme $V$ est strictement croissante en fonction du revenu, le ménage prend le service si et seulement si $B_{i} \geq \pi_{i}$. En définissant l'indice latent comme le **bénéfice net de l'accès**,
+
+$$S_{i}^{*}\mspace{6mu} \equiv \mspace{6mu} B_{i}\left( K_{i},R_{i} \right)\mspace{6mu} - \mspace{6mu}\pi_{i},\quad\quad S_{i} = \mathbb{1}\left\{ S_{i}^{*} > 0 \right\},\tag{11}$$
+
+et en décomposant $S_{i}^{*}$ en une partie expliquée par les observables --- linéaire dans le bloc paramétrique d'après (9), non contrainte dans le bloc catégoriel --- et un résidu $\varepsilon_{i}$ qui rassemble les préférences, l'information et la qualité non mesurée des infrastructures, on obtient la forme à seuil estimée à la section 4. En supposant $\varepsilon_{i} \mid \mathbf{x}_{i} \sim \mathcal{N}\left( 0,\sigma^{2} \right)$,
+
+$$\Pr\left( S_{i} = 1 \mid \mathbf{x}_{i} \right) = \Pr\left( \varepsilon_{i} > - \left\lbrack \mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot ) \right\rbrack \right) = \Phi\left( \frac{\mathbf{x}_{i}^{\top}\mathbf{\beta} + g( \cdot )}{\sigma} \right).\tag{12}$$
+
+Deux conséquences sont retenues pour la suite. Premièrement, (12) ne dépend de $\mathbf{\beta}$ et $\sigma$ que par le rapport $\mathbf{\beta}/\sigma$ ; les deux ne sont donc pas identifiés séparément et la normalisation $\sigma = 1$ est imposée partout. Les coefficients du probit ne sont donc pas des probabilités et ne sont pas comparables entre équations dont les échelles d'erreur diffèrent ; c'est pourquoi chaque effet de fond de cet article est présenté sous forme d'effet marginal. Deuxièmement, le résidu $\varepsilon_{i}$ n'est pas une nuisance : c'est la part du bénéfice net que l'analyste ne voit pas et, lorsque plusieurs marges d'accès sont modélisées ensemble, c'est par lui qu'elles sont reliées.
+
+#### 2.4.5 Les paramètres de dépendance et leur interprétation en termes de capabilités {#s-2-4-5}
+
+Ce dernier point est précisément le rôle de la copule, et il est central dans cet article. Les composantes inexpliquées des trois bénéfices nets d'inclusion sont reliées par des paramètres par paire qui mesurent, une fois les observables pris en compte, si deux technologies sont des compléments ($\theta > 0$) ou des substituts ($\theta < 0$). L'hypothèse de substitution se lit directement dans cette structure : si deux technologies réalisent la même capabilité, alors les circonstances non observées qui accroissent le bénéfice net de l'une --- au premier chef l'absence d'une solution de remplacement utilisable --- abaissent celui de l'autre, de sorte que les erreurs latentes sont corrélées négativement. C'est un énoncé sur $corr\left( \varepsilon_{1i},\varepsilon_{3i} \right)$ et non sur un coefficient, et aucun soin apporté à des modèles à une équation estimés séparément ne permettra de le retrouver.
+
+La figure 1 résume le cadre.
+
+::: {.fig-wrap}
+
+![**Figure 1.** Cadre conceptuel de l'inclusion électrique. Les facteurs de conversion observables (en haut) entrent dans la partie systématique de trois utilités latentes d'inclusion, dont chacune comporte une composante non observée ; les utilités génèrent les trois indicateurs observés par la règle de seuil de l'éq. (14). Les paramètres de copule reliant les composantes non observées portent l'argument de l'article : l'un est fortement positif (compléments), un autre fortement négatif (substituts), et le troisième n'est pas identifié parce qu'aucun ménage ne déclare les deux situations. Le cadre du bas présente le profil de configurations et la borne d'admissibilité de l'éq. (34).](figure1-fr.svg){fig-alt="Schéma : les facteurs observables agissent sur le raccordement au réseau, l'usage régulier et la source hors réseau ; l'association entre raccordement et hors-réseau est négative."}
+
+:::
+
+Quatre hypothèses en découlent.
+
+**H1 (complémentarité au sein du réseau).** Le raccordement enregistré et l'usage régulier du réseau présentent une forte dépendance positive, parce que les mêmes circonstances non observées --- proximité du réseau, capacité à payer le tarif --- déterminent les deux.
+
+**H2 (substitution entre technologies).** Le raccordement au réseau et l'usage du hors-réseau présentent une dépendance négative, une fois les observables pris en compte, parce que les deux réalisent la même capabilité.
+
+**H3 (corroboration par les covariables).** Si H2 est vraie, les covariables devraient avoir des signes opposés sur les marges du réseau et du hors-réseau. C'est un test de la même proposition à partir des équations marginales et non de la copule, et leur accord est instructif comme aucun des deux ne l'est seul.
+
+**H4 (estimabilité).** Chaque paramètre d'association présenté exige à la fois une cellule jointe non vide et une matrice assemblée qui soit une matrice de corrélation valide. Nous y voyons une hypothèse à tester et non un présupposé parce que, comme le montre la section 5.6, elle échoue dans ce système --- et parce que cet échec est passé inaperçu dans les travaux sur ces données.
+
+H4 est une hypothèse inhabituelle dans un article appliqué. Nous l'énonçons délibérément comme telle : dans un système binaire trivarié estimé par paires, l'estimabilité est une propriété conjointe des données et de l'estimateur, elle se vérifie à peu de frais, et ne pas la vérifier conduit à publier un paramètre qui ne peut pas exister.
+
+## 3. Données {#s-3}
+
+### 3.1 L'enquête EHCVM {#s-3-1}
+
+Nous utilisons l'*Enquête harmonisée sur les conditions de vie des ménages* (EHCVM), réalisée par l'Institut national de la statistique et de la démographie (INSD) du Burkina Faso dans le cadre du programme d'harmonisation de l'UEMOA, avec l'appui de la Banque mondiale. L'enquête repose sur un sondage aréolaire stratifié à deux degrés et est représentative aux niveaux national, urbain/rural et régional. Chaque édition est réalisée en deux passages (vagues).
+
+Notre échantillon d'analyse regroupe la première édition, réalisée en 2018/19, et la deuxième, réalisée en 2021/22, et comprend 14 186 ménages aux informations complètes : 7 010 ménages (49,0 % en données pondérées) de l'édition 2018 et 7 176 (51,0 %) de l'édition 2021. Ils sont tirés de 1 185 zones de dénombrement (585 et 600 respectivement). Aucune zone de dénombrement n'apparaît dans les deux éditions ; celles-ci sont donc des coupes transversales répétées indépendantes et non un panel, et elles sont empilées avec des effets fixes d'édition et de vague. Les statistiques descriptives sont pondérées par le poids de sondage du ménage, de moyenne 446,94 et d'écart-type 420,08, dont la somme est de 6,34 millions de ménages. Pour l'estimation, les poids sont ramenés à une moyenne de un et les erreurs-types sont regroupées par zone de dénombrement (section 4.6).
+
+### 3.2 Trois marges d'inclusion électrique {#s-3-2}
+
+Nous construisons trois indicateurs binaires : un raccordement enregistré au réseau national de la SONABEL (`elec_ac`), l'usage régulier de l'électricité du réseau (`elec_ur`) et l'usage d'une autre source, kit solaire ou groupe électrogène (`elec_ua`). Le tableau 1 présente la prévalence pondérée.
+
+Le raccordement au réseau et l'usage régulier du réseau ont des taux nationaux presque identiques --- 20,22 % et 20,21 % --- tandis que l'usage du hors-réseau est presque deux fois plus répandu, à 38,47 %. La quasi-égalité des deux premiers est le premier signe de la structure que documente la section 3.3 : ce ne sont pas deux groupes indépendants de 20 % mais à très peu près les mêmes 20 % de ménages.
+
+::: {.tbl-wrap}
+
+| Marge | Ménages (N) | Détient (=1) | Ne détient pas (=0) |
+| :----- | -----: | -----: | -----: |
+| Raccordement enregistré au réseau SONABEL (`elec_ac`) | 3 552 | 20,22 | 79,78 |
+| Usage régulier de l'électricité du réseau (`elec_ur`) | 3 524 | 20,21 | 79,79 |
+| Source hors réseau : kit solaire ou groupe électrogène (`elec_ua`) | 5 375 | 38,47 | 61,53 |
+
+: **Tableau 1.** Prévalence pondérée des marges d'inclusion électrique (%)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. Proportions pondérées par les poids de sondage des ménages.
+:::
+
+### 3.3 Le profil de configurations {#s-3-3}
+
+Comme les trois indicateurs sont binaires, chaque ménage occupe l'une de huit configurations. Le tableau 2 présente le profil complet. Six seulement sont observées, et la distribution au sein de ces six est très concentrée.
+
+Quatre traits organisent toute la suite.
+
+**Le raccordement et l'usage régulier sont presque la même marge.** Sur 3 552 ménages disposant d'un raccordement enregistré, 3 388 (95,38 %) déclarent un usage régulier. La configuration « raccordé, usage irrégulier, sans secours » contient 15 ménages dans un échantillon de 14 186 --- 0,11 %, contre une référence d'indépendance de 11,69 %. Être raccordé et ne pas utiliser le réseau n'est, dans ces données, presque jamais observé, sauf si le ménage dispose d'une autre source.
+
+**Un petit groupe utilise régulièrement le réseau sans raccordement enregistré.** 136 ménages, soit 3,86 % de tous les utilisateurs réguliers, déclarent un usage régulier du réseau sans raccordement enregistré. Cette cellule est intéressante sur le fond : elle est la signature de raccordements informels, partagés ou sans compteur, et c'est la seule configuration dans laquelle le service du réseau est obtenu en dehors de la relation commerciale entre la société d'électricité et le ménage. L'analyse de bien-être associée sur ces données en fait une catégorie distincte et trouve que sa prime de consommation est bien inférieure à celle d'un raccordement enregistré et fiable.
+
+**Deux configurations sont logiquement exclues.** Aucun ménage ne déclare à la fois un usage régulier du réseau et une source hors réseau, de sorte que les cellules $(0,1,1)$ et $(1,1,1)$ sont vides. C'est le fait qui détermine les sections 4.5 et 5.6, et la section 3.4 soutient qu'il s'agit d'une propriété de l'instrument et non des comportements.
+
+**Le hors-réseau seul est la configuration électrifiée modale.** 5 226 ménages (36,84 %) détiennent une source hors réseau et rien d'autre --- plus que les 3 388 (23,88 %) qui ont un raccordement fiable au réseau. Le groupe le plus nombreux, 5 272 ménages (37,16 %), n'a pas d'électricité du tout.
+
+::: {.tbl-wrap}
+
+| Configuration (raccordement, usage régulier, hors-réseau) | Interprétation | N observé | % observé | % attendu sous indépendance | Observé / attendu |
+| :----- | :----- | -----: | -----: | -----: | -----: |
+| (0 ; 0 ; 0) | Pas d'électricité | 5 272 | 37,16 | 34,99 | 1,06 |
+| (0 ; 0 ; 1) | Hors-réseau seul | 5 226 | 36,84 | 21,35 | 1,73 |
+| (0 ; 1 ; 0) | Usage régulier du réseau, sans raccordement enregistré | 136 | 0,96 | 11,57 | 0,08 |
+| (0 ; 1 ; 1) | --- exclue logiquement dans ces données | 0 | 0,00 | 7,06 | 0,00 |
+| (1 ; 0 ; 0) | Raccordé, usage irrégulier, sans secours | 15 | 0,11 | 11,69 | 0,01 |
+| (1 ; 0 ; 1) | Raccordé, usage irrégulier, secours hors réseau | 149 | 1,05 | 7,13 | 0,15 |
+| (1 ; 1 ; 0) | Raccordé, usage régulier | 3 388 | 23,88 | 3,86 | **6,19** |
+| (1 ; 1 ; 1) | --- exclue logiquement dans ces données | 0 | 0,00 | 2,36 | 0,00 |
+| *Total* |  | *14 186* | *100,00* | *100,00* |  |
+
+: **Tableau 2.** Profil de configurations de l'électricité : les huit cellules, observées et sous indépendance
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Effectifs et parts non pondérés. Les cellules sont retrouvées à partir des trois effectifs marginaux, des trois effectifs joints par paire et de l'effectif joint triple par inclusion-exclusion ; les trois totaux marginaux et les trois totaux par paire se reproduisent exactement. « Indépendance » multiplie les trois taux marginaux non pondérés, et la somme des huit cellules est égale à un par construction. La colonne d'indépendance est présentée pour montrer l'ampleur de l'écart et non comme une hypothèse nulle sérieuse : avec des associations de l'ampleur estimée à la section 5.5, l'indépendance est rejetée très largement. Les deux cellules exclues sont l'objet des sections 3.4 et 5.6.
+:::
+
+### 3.4 Deux traits structurels de l'instrument {#s-3-4}
+
+Deux traits du tableau 2 sont des propriétés de l'enquête et non du comportement des ménages, et tous deux doivent être énoncés avant d'interpréter les estimations.
+
+**L'exclusion de l'usage simultané régulier du réseau et du hors-réseau.** Qu'aucun des 14 186 ménages ne déclare les deux n'est pas crédible comme fait de comportement. Dans des contextes comparables, des ménages disposent couramment d'un raccordement au réseau et d'un groupe électrogène, et la pratique est répandue précisément là où la fourniture est peu fiable. La lecture que nous retenons est que l'EHCVM recueille le mode *principal* d'utilisation de l'électricité du ménage et non l'ensemble des sources qu'il détient, de sorte qu'un ménage doté d'un raccordement fiable et d'un secours rarement utilisé n'enregistre que le réseau. Les données elles-mêmes l'appuient : les 149 seuls ménages qui enregistrent les deux technologies sont ceux dont l'usage du réseau est *irrégulier* --- exactement les ménages pour lesquels la source hors réseau est assez souvent le mode principal pour être captée. La conséquence pratique est que nos estimations portent sur la marge réseau/hors-réseau comme modes *principaux* et ne disent rien de la capacité de secours chez les utilisateurs d'un réseau fiable. C'est une véritable limite et elle borne la lecture de politique publique de la section 7.
+
+**L'indicateur porte sur le type de source, et non sur la qualité du service.** L'EHCVM enregistre un raccordement et un usage régulier autodéclaré, sans information sur les heures de fourniture, la stabilité de la tension, la fréquence des coupures, le coût du raccordement ou le poids du tarif --- les dimensions que le cadre multiniveau a été conçu pour capter (Bhatia & Angelou, 2015). L'« usage régulier » est une autoévaluation. Nos variables sont donc des indicateurs d'inclusion et non des mesures de qualité du service, et les gradients que nous estimons sont des gradients d'inclusion.
+
+### 3.5 Covariables {#s-3-5}
+
+Les covariables suivent le cadre conceptuel. *Ressources et capital humain :* le niveau d'instruction du chef de ménage (aucun, primaire, secondaire ou plus), la possession d'un diplôme, l'alphabétisation, la branche d'activité, et l'emploi au cours des 7 derniers jours et des 12 derniers mois. *Facteurs de conversion :* la taille du ménage, ainsi que le sexe, l'âge, la situation matrimoniale, la religion et le handicap majeur du chef de ménage. *Ensemble des opportunités :* la résidence rurale, la région (13 régions), l'édition et la vague de l'enquête.
+
+Les variables catégorielles qui entrent de façon paramétrique le font sous forme de facteurs avec des catégories de référence explicites : aucune instruction formelle pour la scolarité, mariage monogame pour la situation matrimoniale et --- dans la spécification à effets fixes de la section 6.2 --- la Boucle du Mouhoun pour la région. Dans la spécification principale, la région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires, qui n'ont pas de catégorie de référence par construction (section 4.2). Le sexe du chef de ménage entre sous la forme d'un indicateur explicite de femme chef de ménage et le milieu sous la forme d'un indicateur rural explicite. Cela compte davantage ici qu'ailleurs dans la littérature sur ces données : introduire directement le code `hgender` de l'EHCVM (1 = homme, 2 = femme) comme régresseur continu, comme l'ont fait des travaux antérieurs, donne à un coefficient négatif l'apparence d'un effet des hommes chefs de ménage alors qu'il s'agit d'un effet des femmes chefs de ménage. La section 5.3 montre que cela inverse le seul résultat de genre clairement significatif de l'article.
+
+Les **deux horizons d'emploi** sont emboîtés dans ces données --- l'emploi sur sept jours est un sous-ensemble de l'emploi sur douze mois, et aucun ménage ne déclare le premier sans le second ---, de sorte que leurs effets marginaux séparés sont évalués hors support ; les sections 4.7 et 5.4 en traitent. Aucun des deux ne se distingue de zéro sur aucune marge de l'électricité ; rien dans nos conclusions n'en dépend donc.
+
+En moyenne, les chefs de ménage ont 46,1 ans (écart-type 14,6), 14,0 % des ménages sont dirigés par une femme, 72,0 % des chefs de ménage n'ont aucune instruction formelle, 38,2 % sont alphabétisés, 17,7 % ont un diplôme, 51,6 % travaillent principalement dans l'agriculture et 69,4 % des ménages sont ruraux. La taille moyenne des ménages est de 6,6 (écart-type 4,0). Les statistiques descriptives figurent au tableau A1 de l'annexe.
+
+## 4. Cadre économétrique {#s-4}
+
+Le modèle est un système trivarié d'utilités latentes d'inclusion avec des effets semi-paramétriques des covariables, reliées par une copule gaussienne et estimé en tenant compte du plan de sondage. La section 4.5, sur l'identification et l'admissibilité des paramètres d'association, a plus de poids dans cet article que dans la plupart des applications et elle est exposée en détail.
+
+### 4.1 Fondement d'utilité aléatoire {#s-4-1}
+
+**Le domaine et ses marges.** Notons $d = E$ le domaine de service --- $E$ pour l'inclusion électrique --- et indexons les ménages par $i = 1,\ldots,N$. Le domaine comprend $m_{d} = 3$ marges d'accès, ordonnées raccordement au réseau ($j = 1$), usage régulier du réseau ($j = 2$) et source hors réseau ($j = 3$). Pour la marge $j$, le ménage $i$ associe un bénéfice net latent
+
+$$U_{ji}^{*} = V_{ji} + \varepsilon_{ji},\quad\quad j = 1,\ldots,3,\tag{13}$$
+
+et atteint la marge lorsque ce bénéfice est positif :
+
+$$y_{ji} = \mathbb{1}\left\{ U_{ji}^{*} > 0 \right\}.\tag{14}$$
+
+Les équations (13)--(14) sont la contrepartie empirique de la dérivation de la section 2.4 : $U_{ji}^{*}$ est le bénéfice net $B_{i} - \pi_{i}$ de l'éq. (11), $V_{ji}$ en est la part expliquée par les observables, et $\varepsilon_{ji}$ rassemble les préférences, l'information et la qualité non mesurée des infrastructures locales. Le seuil à zéro est une normalisation, puisque seul le signe de $U_{ji}^{*}$ est observé.
+
+**La partie déterministe.** Conformément à l'argument de technologie de conversion de la section 2.4.3, $V_{ji}$ est linéaire dans les ressources et les facteurs de conversion ordonnés, et non contrainte dans les facteurs catégoriels :
+
+$$V_{ji}\mspace{6mu} = \mspace{6mu}\beta_{j,0}\mspace{6mu} + \mspace{6mu}\sum_{k = 1}^{K}\beta_{j,k}\, x_{i,k}\mspace{6mu} + \mspace{6mu} g_{j}\left( {Region}_{i} \right)\mspace{6mu} + \mspace{6mu} u_{j}\left( {Hreligion}_{i} \right)\mspace{6mu} + \mspace{6mu} b_{j}\left( {Branch}_{i} \right)\mspace{6mu} + \mspace{6mu} s_{j}\left( {Age}_{i} \right),\tag{15}$$
+
+où $\mathbf{x}_{i} = \left( x_{i,1},\ldots,x_{i,K} \right)^{\top}$ est le vecteur des covariables paramétriques de la section 3.5 --- économiques, sociodémographiques et temporelles --- et où le plan de sondage intervient par les poids de la section 4.6 et non par l'indice. Les quatre termes restants sont les composantes semi-paramétriques : $g_{j}( \cdot )$, $u_{j}( \cdot )$ et $b_{j}( \cdot )$ sont des termes lisses à effets aléatoires sur les 13 régions, les catégories de religion et les branches d'activité, et $s_{j}( \cdot )$ est une spline de régression de type plaque mince sur l'âge du chef de ménage. Leur présence n'est pas un artifice de flexibilité adopté pour lui-même. La région, la religion et la branche sont des facteurs de conversion catégoriels non ordonnés, pour lesquels la restriction d'élasticité constante qui sous-tend (9) n'a pas de contenu ; l'âge est ordonné, mais il n'y a aucune raison de s'attendre à ce que le profil de cycle de vie d'un investissement durable indivisible soit log-linéaire. La section 4.2 donne leurs bases et leurs pénalités et indique la dimension effective que chacun consomme.
+
+Dans tout le reste de l'article, nous écrivons
+
+$$\eta_{ji}\mspace{6mu} \equiv \mspace{6mu}\mathbf{x}_{i}^{\top}\mathbf{\beta}_{j} + \sum_{k = 1}^{K_{j}}s_{jk}\left( z_{ki} \right)\tag{16}$$
+
+pour le membre de droite de (15) sous forme compacte, la constante étant absorbée dans $\mathbf{x}_{i}$ et les quatre termes lisses étant rassemblés dans la somme. Les vecteurs de coefficients $\mathbf{\beta}_{1},\ldots,\mathbf{\beta}_{3}$ sont estimés séparément, de sorte que les marges peuvent avoir des déterminants réellement différents ; H3 --- des signes opposés des covariables selon la technologie --- est un test sur les différences entre eux.
+
+**Marges.** Avec $\varepsilon_{ji} \sim \mathcal{N}(0,1)$ après la normalisation d'échelle de la section 2.4.4, chaque marge est un probit,
+
+$$\Pr\left( y_{ji} = 1 \mid \mathbf{x}_{i} \right) = \Phi\left( \eta_{ji} \right),\tag{17}$$
+
+et la transformation intégrale de probabilité de l'erreur latente,
+
+$$u_{ji} = \Phi\left( \varepsilon_{ji} \right) \sim Uniform(0,1),\tag{18}$$
+
+est vérifiée par construction pour toute distribution d'erreur continue. C'est sur $\mathbf{u}_{i} = \left( u_{1i},u_{2i},u_{3i} \right)^{\top}$ qu'opère la copule de la section 4.3.
+
+### 4.2 Composantes semi-paramétriques {#s-4-2}
+
+Chaque terme lisse est représenté dans une base finie et sa rugosité est pénalisée :
+
+$$s_{jk}(z) = \sum_{b = 1}^{B}\gamma_{jkb}B_{b}(z) = \mathbf{B}(z)^{\top}\mathbf{\gamma}_{jk},\quad\quad\mathcal{P}_{jk}\left( \mathbf{\gamma}_{jk} \right) = \lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk}.\tag{19}$$
+
+Pour l'âge du chef de ménage, nous utilisons une spline de régression de type plaque mince, dont la pénalité est l'intégrale du carré de la dérivée seconde ; l'analogue discret, dans la tradition des P-splines (Eilers & Marx, 1996), pénalise les différences secondes,
+
+$$\mathbf{\gamma}^{\top}\mathbf{D}_{2}^{\top}\mathbf{D}_{2}\mathbf{\gamma} = \sum_{b = 3}^{B}\left( \gamma_{b} - 2\gamma_{b - 1} + \gamma_{b - 2} \right)^{2},\tag{20}$$
+
+de sorte que $\lambda \rightarrow \infty$ donne une droite et $\lambda \rightarrow 0$ la spline non pénalisée. Cela compte dans cette application : l'adoption de l'électricité est le seul domaine de ces données où le profil de cycle de vie se révèle véritablement courbe et non pratiquement linéaire (section 5.1), et cette conclusion n'est crédible que si le degré de courbure a été estimé et non imposé. Pour la région, la religion et la branche, $\mathbf{B}(z)$ est le vecteur indicateur de catégorie et $\mathbf{P} = \mathbf{I}_{B}$, ce qui équivaut à
+
+$$\gamma_{b} \sim \mathcal{N}\left( 0,\sigma^{2} \right)\ \text{i.i.d.},\quad\quad\lambda = 1/\sigma^{2},\tag{21}$$
+
+ce qui rétrécit vers zéro les catégories peu observées et laisse le terme sans niveau de référence. Chaque terme lisse est soumis à une contrainte de centrage $\sum_{i}^{}s_{jk}\left( z_{ki} \right) = 0$.
+
+Sous pénalisation, le nombre nominal de paramètres surestime la flexibilité utilisée. Avec $\mathbf{H}$ la hessienne de la log-vraisemblance non pénalisée et $\mathbf{S}_{\lambda} = \sum_{k}^{}\lambda_{jk}\mathbf{P}_{jk}$,
+
+$$edf = tr\left\{ \left( - \mathbf{H} + \mathbf{S}_{\lambda} \right)^{- 1}\left( - \mathbf{H} \right) \right\},\tag{22}$$
+
+ce qui remplace le nombre de paramètres dans les critères d'information de la section 4.8. Les paramètres de lissage sont estimés en maximisant la vraisemblance marginale restreinte,
+
+$$\ell_{REML}\left( \mathbf{\lambda} \right) \approx \ell_{p}\left( {\widehat{\mathbf{\delta}}}_{\mathbf{\lambda}} \right) + \frac{1}{2}\ln\left| \mathbf{S}_{\lambda} \right|_{+} - \frac{1}{2}\ln\left| - \mathbf{H} + \mathbf{S}_{\lambda} \right|,\tag{23}$$
+
+(Wood, 2011, 2017). C'est dans l'équation (23) que le problème de pondération de la section 4.6 fait ses dégâts : $\ell_{p}$ croît avec la taille effective de l'échantillon alors que les termes de pénalité n'en dépendent pas ; gonfler la première abaisse donc $\lambda$ et pousse les termes lisses vers la saturation.
+
+### 4.3 La copule trivariée et les huit probabilités de configuration {#s-4-3}
+
+Le **théorème de Sklar** (Sklar, 1959 ; Joe, 1997) autorise à choisir séparément les marges et la dépendance. Appliqué aux erreurs latentes,
+
+$$F\left( \varepsilon_{1i},\varepsilon_{2i},\varepsilon_{3i} \right) = C_{\Theta}\left\{ \Phi\left( \varepsilon_{1i} \right),\Phi\left( \varepsilon_{2i} \right),\Phi\left( \varepsilon_{3i} \right) \right\},\tag{24}$$
+
+avec la copule gaussienne
+
+$$C_{\Theta}\left( \mathbf{u} \right) = \Phi_{3}\left\{ \Phi^{- 1}\left( u_{1} \right),\Phi^{- 1}\left( u_{2} \right),\Phi^{- 1}\left( u_{3} \right);\,\Theta \right\},\quad\quad\Theta = \begin{pmatrix}
+1 & \theta_{12} & \theta_{13} \\
+\theta_{12} & 1 & \theta_{23} \\
+\theta_{13} & \theta_{23} & 1
+\end{pmatrix},\tag{25}$$
+
+où $\theta_{12}$ relie raccordement et usage régulier (H1), $\theta_{13}$ raccordement et usage du hors-réseau (H2), et $\theta_{23}$ usage régulier et usage du hors-réseau (le paramètre des sections 4.5 et 5.6).
+
+Les marges sont discrètes ; la probabilité d'une configuration est donc une probabilité de rectangle, obtenue par inclusion-exclusion sur les huit sommets,
+
+$$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \sum_{\mathbf{v} \in \{ 0,1\}^{3}}^{}( - 1)^{\, 3 - \sum_{m}^{}v_{m}}\, C_{\Theta}\left( w_{1}^{v_{1}},w_{2}^{v_{2}},w_{3}^{v_{3}} \right),\tag{26}$$
+
+où $w_{j}^{1},w_{j}^{0}$ sont les bornes supérieure et inférieure et où la convention de signe est fixée en exigeant la réduction à $F(b) - F(a)$ en dimension un et que la somme des huit cellules soit égale à un (Genest & MacKay, 1986 ; Joe, 1997). Pour la copule gaussienne, (26) se ramène à une seule évaluation de la loi normale trivariée.
+
+> **Proposition 1.** Soit $q_{ji} = 2y_{ji} - 1 \in \{ - 1, + 1\}$ et $Q_{i} = diag\left( q_{1i},q_{2i},q_{3i} \right)$. Alors, sous (13)--(17) et (25),
+>
+> $$\Pr\left( \mathbf{y}_{i} = \mathbf{k} \right) = \Phi_{3}\left( q_{1i}\eta_{1i},\, q_{2i}\eta_{2i},\, q_{3i}\eta_{3i};\mspace{6mu} Q_{i}\Theta Q_{i} \right).\quad\quad\text{(27)}$$
+
+*Démonstration.* Posons $\widetilde{\mathbf{\varepsilon}} = - Q_{i}\mathbf{\varepsilon}$. Si $y_{ji} = 1$, alors $q_{ji} = 1$, ${\widetilde{\varepsilon}}_{ji} = - \varepsilon_{ji}$, et l'événement $\varepsilon_{ji} > - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} < q_{ji}\eta_{ji}$. Si $y_{ji} = 0$, alors $q_{ji} = - 1$, ${\widetilde{\varepsilon}}_{ji} = \varepsilon_{ji}$, et l'événement $\varepsilon_{ji} \leq - \eta_{ji}$ s'écrit ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Dans les deux cas, l'événement est ${\widetilde{\varepsilon}}_{ji} \leq q_{ji}\eta_{ji}$. Comme $\mathbf{\varepsilon} \sim \mathcal{N}_{3}\left( \mathbf{0},\Theta \right)$ et que la transformation est linéaire, $\widetilde{\mathbf{\varepsilon}} \sim \mathcal{N}_{3}\left( \mathbf{0},Q_{i}\Theta Q_{i} \right)$, dont l'élément $(j,l)$ est $q_{ji}q_{li}\theta_{jl}$ et dont la diagonale est égale à un. $▫$
+
+La proposition 1 est ce qui rend transparent l'argument d'identification de la section 4.5, parce qu'elle montre exactement comment chaque $\theta_{jl}$ entre dans chaque cellule : par le terme hors diagonale $q_{ji}q_{li}\theta_{jl}$, dont le signe s'inverse selon le profil de réponse.
+
+**Mesures sans échelle.** Chaque $\theta_{jl}$ est une corrélation latente ; nous présentons donc à côté les corrélations de rang invariantes aux transformations croissantes des marges (Genest & Favre, 2007),
+
+$$\tau_{jl} = \frac{2}{\pi}\arcsin\theta_{jl},\quad\quad\rho_{S,jl} = \frac{6}{\pi}\arcsin\frac{\theta_{jl}}{2}.\tag{28}$$
+
+### 4.4 Estimation {#s-4-4}
+
+**La fonction objectif.** Les poids de sondage doivent intervenir pour que les paramètres décrivent la population :
+
+$$\ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( \mathbf{y}_{i} \mid \mathbf{x}_{i},\Theta \right),\quad\quad{\widetilde{w}}_{i} = \frac{N\, w_{i}}{\sum_{l}^{}w_{l}},\tag{29}$$
+
+et, en ajoutant les pénalités de (19),
+
+$$\ell_{p}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) = \ell_{w}\left( \mathbf{\beta},\Theta,\mathbf{\gamma} \right) - \frac{1}{2}\sum_{j,k}^{}\lambda_{jk}\,\mathbf{\gamma}_{jk}^{\top}\mathbf{P}_{jk}\mathbf{\gamma}_{jk},\tag{30}$$
+
+où $\mathbf{\lambda}$ est choisi par REML comme en (23). Normaliser les poids à une moyenne de un laisse les estimations ponctuelles exactement inchangées tout en rétablissant la bonne taille effective de l'échantillon.
+
+**Estimation en deux étapes et vraisemblance composite.** Nous estimons (30) en deux étapes, au moyen de l'estimateur des fonctions d'inférence pour les marges (IFM) de Joe et Xu (1996) ; voir Joe (1997, chap. 10). Chaque marge est d'abord ajustée par vraisemblance pénalisée avec `mgcv` (Wood, 2017), avec choix des paramètres de lissage par REML ; les associations sont ensuite estimées en maintenant fixes les indices marginaux, par maximisation de la vraisemblance composite par paires
+
+$$\ell_{CL}(\Theta) = \sum_{1 \leq j < l \leq 3}^{}\ \sum_{i = 1}^{N}{\widetilde{w}}_{i}\ln\Pr\left( y_{ji},y_{li} \mid \mathbf{x}_{i},\theta_{jl} \right),\tag{31}$$
+
+qui est convergente et asymptotiquement normale pour les paramètres par paire et courante pour les systèmes probit multivariés (Varin, Reid & Firth, 2011). L'estimation par paires a dans cette application un avantage particulier qui l'emporte sur ses avantages généraux : elle isole chaque $\theta_{jl}$ dans sa propre vraisemblance bivariée, de sorte qu'une paire qui ne remplit pas les conditions d'estimabilité de la section 4.5 peut être détectée et déclarée non estimable *sans contaminer les deux autres*. Un estimateur trivarié complet confronté à la même cellule vide irait soit à une borne pour les trois paramètres, soit ne convergerait pas, et dans aucun des deux cas le diagnostic ne serait aussi net.
+
+Les probabilités normales bivariées sont calculées par la quadrature à substitution sinus de Genz (2004), qui reste précise lorsque $\theta \rightarrow \pm 1$ --- ce qui est indispensable ici, puisque ${\widehat{\theta}}_{12}$ dépasse 0,99. Notre programme reproduit quatre identités exactes sous forme fermée pour $\Phi_{2}$ à $1{,}7 \times 10^{- 16}$ près et les deux limites dégénérées en $\theta = \pm 1$ à $2{,}3 \times 10^{- 7}$ près ; le résultat de l'autotest se trouve dans le fichier de réplication `engine_selftests.txt`.
+
+**Pourquoi pas la simulation.** La littérature sur le probit multivarié utilise plus souvent le maximum de vraisemblance simulé avec le simulateur de Geweke--Hajivassiliou--Keane (Geweke, 1991 ; Keane, 1994 ; Hajivassiliou & McFadden, 1998 ; Cappellari & Jenkins, 2003 ; Masarotto & Varin, 2012 ; Nikoloulopoulos, 2013). Le GHK est sans biais pour $P_{i}$ mais pas pour $\ln P_{i}$, et la log-vraisemblance simulée comporte un biais vers le bas
+
+$$\mathbb{E}\left\lbrack \ln{\widehat{P}}_{i} \right\rbrack - \ln P_{i} \approx - \frac{1}{2R}\,\frac{Var\left( {\widehat{P}}_{i}^{r} \right)}{P_{i}^{2}} = O\left( R^{- 1} \right),\tag{32}$$
+
+ce qui exige $R \rightarrow \infty$ avec $N/R \rightarrow 0$ (Train, 2009). Le biais est proportionnel à $P_{i}^{- 2}$ et il est donc le plus fort dans les cellules presque vides --- précisément là où se trouve le contenu de ce système, avec deux cellules exactement à zéro et deux autres à 15 et 149 ménages. Une vraisemblance simulée serait la moins fiable exactement là où se pose la question de l'identification, et pourrait facilement renvoyer une estimation d'apparence finie pour un paramètre qui n'est pas identifié du tout. Des probabilités bivariées exactes évitent entièrement (32).
+
+### 4.5 Identification des paramètres d'association {#s-4-5}
+
+Un paramètre d'association d'un système binaire multivarié peut échouer de deux façons distinctes et, comme elles sont logiquement indépendantes, les deux doivent être vérifiées. Cette section les énonce ; la section 5.6 les applique.
+
+**(i) Une cellule jointe vide.** Considérons la paire $(j,l)$ et supposons qu'aucun ménage de l'échantillon ne déclare $y_{ji} = y_{li} = 1$. D'après la proposition 1, les quatre cellules du tableau $2 \times 2$ de cette paire sont $\Phi_{2}\left( q_{j}\eta_{j},q_{l}\eta_{l};q_{j}q_{l}\theta_{jl} \right)$, et $\theta_{jl}$ entre dans chacune avec un signe déterminé par $q_{j}q_{l}$. La cellule $(1,1)$ est la seule dans laquelle le paramètre entre avec l'orientation qui bornerait sa position *par le haut* ; les trois autres sont monotones en $\theta_{jl}$ sur le domaine admissible. Lorsque la cellule $(1,1)$ est vide, la log-vraisemblance par paire est donc monotone en $\theta_{jl}$ et n'atteint aucun maximum intérieur : elle augmente sans borne vers $- 1$. Toute valeur que renvoie un optimiseur est déterminée par ses bornes et sa règle d'arrêt et non par les données, et l'erreur-type usuelle --- calculée à partir d'une courbure qui n'existe pas --- n'a pas de sens. Un tel paramètre est **non estimable** et doit être déclaré comme tel.
+
+Cet échec est détectable avant l'estimation, par un tableau croisé, et nous recommandons de le vérifier systématiquement, cellule par cellule.
+
+**(ii) Une matrice assemblée inadmissible.** Lorsque les trois associations par paire d'un système trivarié sont estimées séparément, comme en (31), rien dans l'estimation ne les contraint conjointement. La matrice $\widehat{\Theta}$ assemblée n'est donc pas nécessairement une matrice de corrélation valide, et son caractère défini positif doit être vérifié *ex post*. $\widehat{\Theta} \succ 0$ si et seulement si tous les mineurs principaux dominants sont positifs :
+
+$$1 > 0,\quad\quad 1 - {\widehat{\theta}}_{12}^{2} > 0,\quad\quad\left| \widehat{\Theta} \right| = 1 - {\widehat{\theta}}_{12}^{2} - {\widehat{\theta}}_{13}^{2} - {\widehat{\theta}}_{23}^{2} + 2{\widehat{\theta}}_{12}{\widehat{\theta}}_{13}{\widehat{\theta}}_{23} > 0.\tag{33}$$
+
+La condition sur le déterminant est quadratique en l'un quelconque des éléments étant donné les deux autres ; elle confine donc chaque paramètre à un intervalle. En résolvant pour $\theta_{23}$ :
+
+$$\theta_{23} \in \left( \theta_{12}\theta_{13} - \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)},\ \ \theta_{12}\theta_{13} + \sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)} \right).\tag{34}$$
+
+La condition (34) a trois usages, et le troisième est celui qu'exploite cet article.
+
+Comme **contrôle**, elle rejette tout troisième paramètre situé hors de l'intervalle, quel que soit l'estimateur qui l'a produit.
+
+Comme **mesure du degré d'exigence du contrôle**, la largeur de l'intervalle, $2\sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)}$, indique la latitude que laissent les données. Lorsque les deux paramètres connus sont faibles, l'intervalle s'approche de $( - 1,1)$ et le contrôle est presque sans portée ; lorsqu'ils sont forts, il se resserre nettement. Le contrôle est donc le plus instructif précisément dans les systèmes à forte dépendance --- ce qui est le cas ici, et ne l'est pas dans le système d'assainissement estimé sur la même enquête, où l'intervalle analogue a une largeur de 1,87.
+
+Comme **outil d'identification partielle**, (34) fournit des bornes sur un paramètre que l'estimation ponctuelle ne peut pas atteindre. Si une paire ne remplit pas la condition (i), il n'existe pas d'estimation ponctuelle ; mais si les deux autres paramètres sont identifiés, (34) confine tout de même le troisième à un intervalle. Cet intervalle est une véritable inférence à partir des données --- il n'utilise que les deux estimations identifiées et l'exigence qu'une matrice de corrélation existe --- et lorsqu'il se situe entièrement d'un côté de zéro, le *signe* de l'association non identifiée est déterminé, même si son ampleur ne l'est pas. La section 5.6 montre que c'est ce qui se produit ici.
+
+Nous n'avons pas connaissance d'un tel usage de la contrainte de matrice définie positive dans la littérature appliquée sur le probit multivarié, bien que la contrainte elle-même soit élémentaire. Il ne coûte rien, il n'exige aucune donnée supplémentaire et, dans les systèmes comportant une paire fortement dépendante, il transforme un échec déclaré en un résultat utilisable.
+
+### 4.6 Inférence {#s-4-6}
+
+**Distribution asymptotique.** En rassemblant les paramètres d'une marge dans $\mathbf{\delta}$,
+
+$$\sqrt{N}\left( \widehat{\mathbf{\delta}} - \mathbf{\delta}_{0} \right)\overset{\ d\ }{\rightarrow}\mathcal{N}\left( \mathbf{0},\ A^{- 1}BA^{- 1} \right),\tag{35}$$
+
+où $A$ est l'opposé de la hessienne attendue et $B$ la variance du score, estimée par le produit extérieur robuste au regroupement par zone de dénombrement,
+
+$$\widehat{B} = \frac{G}{G - 1} \cdot \frac{N - 1}{N - p}\ \sum_{g = 1}^{G}\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)\left( \sum_{i \in g}^{}{\widetilde{w}}_{i}\mathbf{s}_{i} \right)^{\top},\tag{36}$$
+
+sur les $G = 1\,185$ zones, avec $p$ le nombre effectif de paramètres d'après (22) et le facteur de tête la correction usuelle CR1 (Cameron & Miller, 2015). L'extension du réseau progresse par ligne basse tension et atteint des localités entières d'un coup, de sorte que la zone de dénombrement est proche de l'unité de traitement pour les deux marges du réseau. En prenant le coefficient de la résidence rurale comme repère, le rapport entre erreurs-types regroupées et erreurs-types fondées sur le modèle est de 1,85 pour le raccordement, 1,88 pour l'usage régulier et 1,83 pour l'usage du hors-réseau.
+
+**Les poids d'extrapolation ne sont pas des poids de fréquence.** Le poids de ménage de l'EHCVM est un facteur d'extrapolation de 447 en moyenne. Transmis à une vraisemblance par l'argument `weights=`, il est traité comme un poids de fréquence, de sorte que la log-vraisemblance se comporte comme si l'échantillon contenait 6,34 millions de ménages indépendants au lieu de 14 186. Les coefficients restent convergents, mais les erreurs-types sont sous-estimées d'environ $\sqrt{447} \approx 21$ avant tout effet de plan et les critères d'information sont gonflés d'environ 447. Une équation d'accès ajustée sur ces données avec des poids bruts donne un AIC de 5 761 507 contre 12 523 avec des poids normalisés, et une erreur-type de la résidence rurale de 0,0021 contre 0,0447 --- un rapport de 0,05, comme le prédit la référence $1/\sqrt{447} = 0{,}047$. Par (23), la même arithmétique laisse les termes lisses pénalisés pratiquement sans pénalité, de sorte que le choix du paramètre de lissage renvoie des termes presque saturés ; les degrés de liberté effectifs proches de 9 présentés pour la spline de l'âge sur ces données sont un artefact de cette inflation, et avec des poids normalisés nos trois équations en consomment 4,13, 4,05 et 2,31.
+
+**Les intervalles de confiance des paramètres d'association identifiés** proviennent d'un bootstrap par grappes fondé sur le plan de sondage, qui rééchantillonne les zones de dénombrement avec remise au sein des strates de sondage (région $\times$ milieu $\times$ édition) et réajuste à la fois les marges et les associations à chaque réplication, les paramètres de lissage étant maintenus à leurs valeurs de l'échantillon complet ; 199 réplications sont utilisées. Aucun intervalle n'est présenté pour le paramètre non estimable, puisqu'il n'y a rien autour de quoi rééchantillonner.
+
+### 4.7 Effets marginaux et support contrefactuel {#s-4-7}
+
+Pour une covariable binaire $x_{k}$, l'effet marginal moyen sur la marge $j$ est
+
+$${AME}_{jk} = \frac{\sum_{i}^{}{\widetilde{w}}_{i}\left\lbrack \Phi\left( \eta_{ji} \mid x_{ik} = 1 \right) - \Phi\left( \eta_{ji} \mid x_{ik} = 0 \right) \right\rbrack}{\sum_{i}^{}{\widetilde{w}}_{i}},\tag{37}$$
+
+avec la modification $\varphi\left( \eta_{ji} \right)\beta_{jk}$ pour une covariable continue, et des erreurs-types obtenues par simulation a posteriori à partir de la covariance robuste au regroupement (1 000 tirages).
+
+Pour les variables jointes que fournit la copule --- disposer du réseau sans hors-réseau, et du hors-réseau sans réseau ---, la dérivée découle de $\partial\Phi_{2}(a,b;\theta)/\partial a = \varphi(a)\,\Phi\{(b - \theta a)/\sqrt{1 - \theta^{2}}\}$,
+
+$$\frac{\partial\Pr\left( y_{1i} = 1,y_{3i} = 0 \right)}{\partial x_{ik}} = \beta_{1k}\,\varphi\left( \eta_{1i} \right)\,\Phi\left( \frac{- \eta_{3i} + \theta_{13}\eta_{1i}}{\sqrt{1 - \theta_{13}^{2}}} \right) - \beta_{3k}\,\varphi\left( \eta_{3i} \right)\,\Phi\left( \frac{\eta_{1i} - \theta_{13}\eta_{3i}}{\sqrt{1 - \theta_{13}^{2}}} \right),\tag{38}$$
+
+ce qui décompose l'effet sur la variable à une seule technologie en la contribution passant par chaque marge. Les deux termes entrent avec des signes opposés, ce qui est la contrepartie analytique de la substitution : une covariable qui accroît le raccordement au réseau et abaisse l'usage du hors-réseau accroît doublement la probabilité d'avoir le réseau seul.
+
+**Support contrefactuel.** Un AME de la forme (37) n'est interprétable que si les deux états contrefactuels se rencontrent parmi des ménages comparables. Ce n'est pas le cas pour les deux horizons d'emploi, qui sont emboîtés dans ces données : aucun ménage ne déclare un emploi sur sept jours sans emploi sur douze mois ; ramener le second à zéro en laissant le premier à sa valeur observée évalue donc $\Phi( \cdot )$ là où les données ne vont jamais. Nous indiquons à côté de chaque AME la part de l'échantillon observée dans chaque état contrefactuel et signalons les contrastes qui échouent. Dans ce système, aucune des deux variables d'emploi ne se distingue de zéro sur aucune marge, de sorte que le diagnostic ne change aucune conclusion ; nous le présentons parce que le même contraste est très trompeur dans le système d'assainissement estimé sur cette enquête.
+
+### 4.8 Tests de spécification et diagnostics {#s-4-8}
+
+L'indépendance au sein d'une paire identifiée est testée par la statistique du rapport de vraisemblance sur la vraisemblance bivariée correspondante, asymptotiquement $\chi_{1}^{2}$. Les spécifications sont comparées par
+
+$$AIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + 2\, edf,\quad\quad BIC = - 2\,\ell\left( \widehat{\mathbf{\delta}} \right) + \ln(N)\, edf,\tag{39}$$
+
+avec l'$edf$ de (22). La multicolinéarité est surveillée par des facteurs d'inflation de la variance sur la matrice de plan pondérée, avec le VIF généralisé de Fox--Monette (1992) pour les facteurs. Cinq contrôles supplémentaires sont présentés plutôt qu'affirmés : les autotests de la routine normale bivariée (section 4.4) ; le diagnostic de vacuité cellule par cellule de la section 4.5(i) ; le contrôle d'admissibilité de la section 4.5(ii) ; l'accord entre probabilités jointes ajustées et observées (section 5.7) ; et la stabilité des associations identifiées entre éditions et entre milieux (section 6.1).
+
+### 4.9 Identification et interprétation {#s-4-9}
+
+L'article est descriptif et structurel, non causal. L'instruction et l'emploi résultent de décisions de long terme des ménages, et la région et la résidence rurale absorbent des différences de couverture du réseau du côté de l'offre. Nous interprétons les coefficients comme des associations conditionnelles et $\theta_{13}$ comme une mesure de substitution résiduelle --- la mesure dans laquelle, dans un lieu donné et pour des ménages aux mêmes caractéristiques observables, détenir une technologie coïncide avec le fait de ne pas détenir l'autre.
+
+Deux conséquences comptent pour la lecture de la thèse de la substitution. Premièrement, comme l'EHCVM ne contient aucune variable d'offre --- distance au réseau basse tension, fréquence locale des coupures, frais de raccordement ---, le terme lisse de région et l'indicateur rural tiennent lieu de disponibilité du réseau, et $\theta_{13}$ mesure la substitution *nette de* la géographie grossière qu'ils captent. Un $\theta_{13}$ négatif indique donc que, même entre ménages d'apparence semblable dans des lieux semblables, les deux technologies ne vont pas ensemble. C'est la forme forte de la thèse de la substitution et celle qui importe pour l'action publique. Deuxièmement, l'indicateur d'édition absorbe à la fois la déflation des prix, la mise en œuvre du questionnaire et la crise sécuritaire ; nous interprétons son inversion frappante entre technologies à la section 5.4, mais comme un contrôle et non comme l'estimation d'un effet temporel.
+
+## 5. Résultats {#s-5}
+
+Le tableau 3 présente le système trivarié. Nous examinons les trois marges tour à tour (5.1--5.3), puis rassemblons les éléments de preuve de la substitution issus des équations marginales (5.4), avant d'aborder la structure de dépendance (5.5), le paramètre non estimable (5.6) et la distribution jointe (5.7).
+
+### 5.1 Raccordement au réseau {#s-5-1}
+
+La résidence rurale abaisse la probabilité d'un raccordement enregistré à la SONABEL de 25,2 points de pourcentage (ET 1,7), pour un taux national de 20,2 %. C'est l'effet de covariable le plus grand de tout le système et même le plus grand des huit marges d'accès disponibles dans cette enquête. Au Burkina Faso, un raccordement au réseau est un bien urbain à un degré qu'aucun autre service n'égale.
+
+Le capital humain compte, et par les deux voies qu'attendrait la littérature : l'enseignement secondaire ou plus accroît le raccordement de 12,7 points (ET 2,8) et l'alphabétisation de 6,2 points (ET 1,1), tous deux à 1 %. La possession d'un diplôme n'y ajoute rien (1,6 point, ET 1,7). La taille du ménage accroît le raccordement de 0,17 point par membre (ET 0,10, significatif à 10 %), un effet faible sur lequel nous revenons à la section 5.4 parce que son signe compte pour l'interprétation.
+
+Deux traits des termes lisses sont propres à ce domaine. **Le profil de cycle de vie est véritablement courbe.** La spline de l'âge consomme 4,13 degrés de liberté effectifs avec un $\chi^{2}$ de 105,9, contre 1,01 à 2,61 dans les équations de l'eau et de l'assainissement estimées sur les mêmes ménages avec la même spécification. L'électricité est le seul domaine de ces données où l'effet de l'âge est réellement non linéaire et non pratiquement une droite --- ce qui est compatible avec un raccordement conçu comme un investissement durable réalisé à une étape particulière de la formation du ménage. Comme le note la section 4.6, cette conclusion n'est crédible que parce que le degré de courbure a été estimé par REML et non imposé ; les degrés de liberté proches de 9 présentés pour la spline de l'âge sur ces données sont un artefact de la pondération en fréquence.
+
+**La branche d'activité domine.** Avec 9,88 degrés de liberté effectifs et un $\chi^{2}$ de 414,8, c'est le terme le plus important de l'équation du raccordement, devant même le terme lisse de région (333,9). La structure professionnelle --- formel ou informel, agricole ou non --- prédit le raccordement au réseau plus fortement que la géographie, ce à quoi on s'attendrait pour un service dont la contrainte déterminante est le paiement récurrent d'un tarif et non la simple proximité physique.
+
+L'édition 2021 est associée à un raccordement plus faible de 5,1 points (ET 1,3), et la seconde vague à aucun changement détectable.
+
+### 5.2 Usage régulier du réseau {#s-5-2}
+
+L'équation de l'usage régulier est, à très peu près, celle du raccordement une seconde fois. Chaque coefficient a le même signe, presque chacun la même ampleur : résidence rurale $- 25{,}15$ contre $- 25{,}18$ ; enseignement secondaire $+ 12{,}26$ contre $+ 12{,}70$ ; alphabétisation $+ 5{,}96$ contre $+ 6{,}22$ ; $\chi^{2}$ de la branche d'activité de 391,4 contre 414,8 ; spline de l'âge de 4,05 degrés de liberté effectifs contre 4,13. Le seul coefficient qui diffère sensiblement est celui de l'édition 2021, un peu plus négatif pour l'usage régulier ($- 6{,}6$ points) que pour le raccordement ($- 5{,}1$).
+
+Ce n'est pas une coïncidence d'estimation mais un trait des données, et la section 3.3 a montré pourquoi : 95,4 % des ménages raccordés déclarent un usage régulier, et seuls 15 ménages sur 14 186 sont raccordés sans usage régulier ni source de secours. Les deux marges sont à très peu près les mêmes 20 % de ménages. Nous présentons les deux équations par souci d'exhaustivité et parce que le paramètre de dépendance entre elles est l'un des résultats de l'article, mais nous ne les interprétons pas séparément, et nous déconseillons de traiter « raccordement » et « usage régulier » comme des cibles distinctes de l'action publique dans ce contexte. Là où elles se séparent --- les 136 ménages utilisant régulièrement le réseau sans raccordement enregistré, et les 164 ménages raccordés qui ne l'utilisent pas régulièrement ---, les effectifs sont trop faibles pour une analyse distincte.
+
+La seule asymétrie de fond qui mérite d'être relevée est que l'édition 2021 réduit l'usage régulier plus qu'elle ne réduit le raccordement (6,6 contre 5,1 points). Si l'indicateur d'édition capte une dégradation de la fourniture du service, c'est l'ordre attendu : les interruptions de fourniture réduisent l'usage avant de provoquer la déconnexion.
+
+### 5.3 Adoption du hors-réseau {#s-5-3}
+
+C'est dans l'équation du hors-réseau que se trouve le contenu de cet article, et presque chaque coefficient s'y inverse.
+
+La résidence rurale *accroît* l'usage du hors-réseau de 19,3 points de pourcentage (ET 2,1), pour un taux national de 38,5 %. L'enseignement secondaire *l'abaisse* de 8,0 points (ET 3,6). L'édition 2021 *l'accroît* de 17,2 points (ET 1,6) --- le deuxième effet du système après la pénalité rurale du réseau, et plus grand en valeur absolue que l'effet d'édition total sur les deux marges du réseau réunies. La seconde vague l'accroît de 3,4 points (ET 1,6).
+
+**Les ménages dirigés par une femme ont une probabilité inférieure de 8,7 points d'utiliser une source hors réseau** (ET 2,1) et ne se distinguent des ménages dirigés par un homme sur aucune des deux marges du réseau. C'est le seul gradient de genre clairement significatif de tout ce système, et il inverse une lecture qui a circulé sur ces données. Des travaux antérieurs introduisaient le code `hgender` de l'EHCVM --- qui va de 1 pour un homme à 2 pour une femme --- directement comme régresseur continu, de sorte qu'un coefficient négatif était lu comme un effet des hommes chefs de ménage. Avec un indicateur explicite de femme chef de ménage, le signe est sans ambiguïté : les ménages dirigés par une femme sont *désavantagés* dans l'adoption du hors-réseau, et non avantagés. Comme la capacité hors réseau est la technologie accessible à la plupart des ménages ruraux, c'est un désavantage important sur le fond, et il est invisible dans les équations du réseau, où le gradient de genre est nul.
+
+Le handicap majeur du chef de ménage abaisse l'usage du hors-réseau de 6,7 points (ET 2,2) et il est de même sans effet sur les marges du réseau. La taille du ménage l'accroît de 0,84 point par membre (ET 0,14), cinq fois son effet sur le raccordement au réseau.
+
+Les termes lisses s'inversent aussi, et de façon instructive. **La branche d'activité, qui domine les équations du réseau (**$\chi^{2} = 414{,}8$**), disparaît presque pour le hors-réseau (**$\chi^{2} = 34{,}6$**)** --- une différence d'un facteur douze. La structure professionnelle prédit qui se raccorde au réseau ; elle prédit à peine qui achète un kit solaire. **Le terme lisse de région, à l'inverse, est plus important pour le hors-réseau (**$\chi^{2} = 809{,}0$**) que pour le raccordement (333,9)**, et c'est le terme le plus important des trois équations. L'adoption du hors-réseau est *plus* structurée dans l'espace que le raccordement au réseau, ce qu'implique exactement l'explication par la substitution : les kits solaires et les groupes électrogènes se concentrent là où le réseau n'est pas, et la géographie de l'absence du réseau est plus tranchée que celle de sa présence.
+
+### 5.4 Le schéma de substitution dans les équations marginales {#s-5-4}
+
+Le tableau 4 rassemble la comparaison entre marges, qui est le test de H3 et qui est indépendant de la copule.
+
+Six covariables sur neuf ont des signes opposés sur le raccordement au réseau et sur l'usage du hors-réseau, et les quatre dont les deux côtés sont significatifs sont les quatre qui comptent : la résidence rurale ($- 25{,}2$ contre $+ 19{,}3$), l'édition 2021 ($- 5{,}1$ contre $+ 17{,}2$), l'enseignement secondaire ($+ 12{,}7$ contre $- 8{,}0$) et la vague d'enquête ($- 1{,}7$ contre $+ 3{,}4$). Le schéma n'a rien de subtil et ne dépend d'aucune hypothèse de distribution sur la structure de dépendance.
+
+**Le résultat sur l'instruction est la preuve la plus nette contre l'échelle.** Selon l'explication par l'échelle énergétique, les ménages dotés de plus de capital humain devraient être plus haut sur l'échelle, ce qui, en coupe transversale, signifie plus susceptibles de détenir *l'une ou l'autre* technologie, et certainement pas moins susceptibles de détenir l'échelon inférieur tout en étant plus susceptibles de détenir le supérieur. Ce que nous observons, c'est que l'enseignement secondaire accroît le raccordement au réseau de 12,7 points et abaisse en même temps l'adoption du hors-réseau de 8,0 points, les deux effets étant significatifs. Les plus instruits n'accumulent pas de capacité hors réseau sur le chemin d'un raccordement. Ils se raccordent, et n'adoptent pas du tout le hors-réseau. Un échelon que l'on saute dès qu'on le peut n'est pas un échelon.
+
+**Les trois covariables de même signe ne sont pas des contre-exemples, et elles précisent l'hypothèse.** L'alphabétisation accroît les deux marges (6,2 et 1,5, le second effet n'étant pas significatif), le handicap abaisse les deux (−1,5 et −6,7) et la taille du ménage accroît les deux (0,17 et 0,84). Leur trait commun est qu'aucune ne reflète *la disponibilité du réseau* ; elles reflètent la demande d'électricité du ménage ou sa capacité générale à obtenir des services. Une covariable qui accroît la demande d'électricité en général devrait accroître la probabilité de détenir l'une ou l'autre technologie, et la substitution ne dit rien de contraire. La substitution est une prédiction sur les covariables qui modifient l'accessibilité *relative* des deux technologies --- la localisation, le temps et les ressources qui ouvrent précisément un raccordement payant --- et sur celles-là la prédiction se vérifie sans exception.
+
+Cette précision mérite d'être énoncée parce que c'est une affirmation plus forte que « toutes les covariables s'inversent », qui irait en fait contre tout modèle de demande raisonnable. La taille du ménage est le cas le plus clair : un ménage plus grand veut plus d'éclairage et de recharge, et peut l'obtenir à moindre coût avec un panneau solaire supplémentaire qu'avec un raccordement au réseau, de sorte que son effet est positif sur les deux et cinq fois plus grand sur le hors-réseau. C'est la substitution qui agit sur la marge de *comment* la demande supplémentaire est satisfaite, au sein d'un effet global de demande positif.
+
+::: {.tbl-wrap}
+
+| Covariable | Raccordement au réseau | Usage régulier du réseau | Source hors réseau | Réseau et hors-réseau |
+| :----- | -----: | -----: | -----: | :----- |
+| **Covariables reflétant la disponibilité du réseau** |  |  |  |  |
+| Résidence rurale | −25,18\*\*\* | −25,15\*\*\* | +19,30\*\*\* | **opposés** |
+| Édition 2021 | −5,08\*\*\* | −6,62\*\*\* | +17,17\*\*\* | **opposés** |
+| Vague 2 | −1,70 | −1,73 | +3,38\*\* | **opposés** |
+| Enseignement secondaire ou plus | +12,70\*\*\* | +12,26\*\*\* | −8,02\*\* | **opposés** |
+| Possède un diplôme | +1,56 | +1,40 | −2,15 | opposés (tous deux n.s.) |
+| Femme chef de ménage | +2,15 | 0,00 | −8,69\*\*\* | opposés |
+| **Covariables reflétant la demande ou la capacité générale** |  |  |  |  |
+| Alphabétisé | +6,22\*\*\* | +5,96\*\*\* | +1,50 | mêmes |
+| Handicap majeur | −1,45 | −0,72 | −6,70\*\*\* | mêmes |
+| Taille du ménage (+1 membre) | +0,17\* | +0,07 | +0,84\*\*\* | mêmes |
+| *Prévalence pondérée* | *20,22 %* | *20,21 %* | *38,47 %* |  |
+
+: **Tableau 4.** Comparaison des gradients entre marges : effets marginaux moyens (points de pourcentage)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Effets marginaux moyens en points de pourcentage, avec une significativité fondée sur des erreurs-types robustes au regroupement par zone de dénombrement (tableau 3). \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10. Le regroupement en deux blocs est la précision de H3 exposée à la section 5.4 ; c'est une classification conceptuelle et non une partition statistique. Les deux horizons d'emploi sont omis parce que leurs contrastes séparés sont évalués hors support (section 4.7) ; aucun des deux ne se distingue de zéro sur aucune marge.
+:::
+
+::: {.tbl-wrap}
+
+|  | Raccordement Coef. (ET) | AME, pp (ET) | Usage régulier Coef. (ET) | AME, pp (ET) | Hors-réseau Coef. (ET) | AME, pp (ET) |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Constante | −0,725\*\*\* (0,177) |  | −0,560\*\*\* (0,171) |  | −1,070\*\*\* (0,110) |  |
+| Femme chef de ménage | 0,144 (0,090) | 2,15 (1,36) | 0,000 (0,083) | 0,00 (1,20) | −0,266\*\*\* (0,067) | −8,69\*\*\* (2,08) |
+| Enseignement primaire (réf. aucun) | 0,123 (0,077) | 1,92 (1,20) | 0,087 (0,077) | 1,38 (1,25) | 0,097 (0,060) | 3,32 (2,11) |
+| Secondaire ou plus | 0,716\*\*\* (0,132) | 12,70\*\*\* (2,75) | 0,679\*\*\* (0,129) | 12,26\*\*\* (2,69) | −0,245\*\* (0,113) | −8,02\*\* (3,61) |
+| Alphabétisé | 0,396\*\*\* (0,063) | 6,22\*\*\* (1,07) | 0,371\*\*\* (0,066) | 5,96\*\*\* (1,12) | 0,045 (0,050) | 1,50 (1,67) |
+| Possède un diplôme | 0,103 (0,113) | 1,56 (1,70) | 0,091 (0,110) | 1,40 (1,74) | −0,064 (0,102) | −2,15 (3,25) |
+| Handicap majeur | −0,101 (0,086) | −1,45 (1,17) | −0,048 (0,089) | −0,72 (1,34) | −0,205\*\*\* (0,071) | −6,70\*\*\* (2,21) |
+| Occupé, 7 derniers jours ^†^ | 0,040 (0,165) | 0,58 (2,37) | 0,067 (0,149) | 1,00 (2,18) | 0,058 (0,081) | 1,94 (2,64) |
+| Occupé, 12 derniers mois ^†^ | 0,293 (0,225) | 4,11 (2,91) | 0,200 (0,210) | 2,92 (3,01) | −0,183 (0,112) | −6,21 (3,84) |
+| Taille du ménage | 0,012\* (0,007) | 0,17\* (0,10) | 0,004 (0,006) | 0,07 (0,09) | 0,025\*\*\* (0,005) | 0,84\*\*\* (0,14) |
+| Édition 2021 | −0,342\*\*\* (0,084) | −5,08\*\*\* (1,27) | −0,433\*\*\* (0,083) | −6,62\*\*\* (1,28) | 0,504\*\*\* (0,049) | 17,17\*\*\* (1,64) |
+| Vague 2 | −0,116 (0,083) | −1,70 (1,19) | −0,115 (0,081) | −1,73 (1,20) | 0,101\*\* (0,049) | 3,38\*\* (1,59) |
+| Rural | −1,261\*\*\* (0,081) | −25,18\*\*\* (1,73) | −1,235\*\*\* (0,082) | −25,15\*\*\* (1,74) | 0,592\*\*\* (0,068) | 19,30\*\*\* (2,13) |
+| s(Âge) : edf (χ²) | 4,13\*\*\* (105,9) |  | 4,05\*\*\* (88,4) |  | 2,31\*\*\* (118,1) |  |
+| s(Religion) : edf (χ²) | 0,01 (0,0) |  | 0,26 (0,4) |  | 2,04\*\*\* (77,4) |  |
+| s(Branche) : edf (χ²) | 9,88\*\*\* (414,8) |  | 9,79\*\*\* (391,4) |  | 7,63\*\*\* (34,6) |  |
+| s(Région) : edf (χ²) | 11,56\*\*\* (333,9) |  | 11,60\*\*\* (376,2) |  | 11,82\*\*\* (809,0) |  |
+| Rapport ET regroupée / modèle (rural) | 1,85 |  | 1,88 |  | 1,83 |  |
+| Prévalence pondérée | 20,22 % |  | 20,21 % |  | 38,47 % |  |
+| N ; zones de dénombrement | 14 186 ; 1 185 |  |  |  |  |  |
+
+: **Tableau 3.** Probit trivarié à copule : inclusion électrique
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Coefficients du probit avec erreurs-types robustes au regroupement par zone de dénombrement (CR1) entre parenthèses. AME = effet marginal moyen en points de pourcentage, avec erreurs-types simulées à partir de la covariance regroupée (1 000 tirages). Poids de sondage ramenés à une moyenne de un. \*\*\* p \< 0,01, \*\* p \< 0,05, \* p \< 0,10. Les étoiles d'un coefficient et de son AME peuvent différer parce qu'elles testent des fonctions différentes de la même estimation. Les catégories de situation matrimoniale sont incluses mais non affichées. La région, la religion et la branche d'activité entrent comme termes lisses à effets aléatoires et n'ont pas de catégorie de référence. ^†^ Les deux horizons d'emploi sont emboîtés dans ces données ; leurs AME séparés sont donc évalués hors support (section 4.7) ; aucun des deux ne se distingue de zéro sur aucune marge.
+:::
+
+### 5.5 Dépendance : deux paramètres identifiés {#s-5-5}
+
+Le tableau 5 présente la structure d'association.
+
+**H1 est nettement confirmée.** Le raccordement au réseau et l'usage régulier du réseau ont $\theta_{12} = 0{,}9934$, un $\tau = 0{,}927$ de Kendall et un $\rho_{S} = 0{,}993$ de Spearman, avec une erreur-type de bootstrap par grappes de 0,0014 et un intervalle de $\lbrack 0{,}9904,0{,}9960\rbrack$. L'indépendance est rejetée avec $LR = 5,703{,}9$. Une corrélation latente de 0,993 est aussi proche de l'unité que n'importe quel paramètre de cette enquête, et elle confirme du côté de la dépendance ce que la section 3.3 montrait par le profil de configurations : ce ne sont pas deux marges mais une seule.
+
+**H2 est confirmée.** Le raccordement au réseau et l'usage du hors-réseau ont $\theta_{13} = - 0{,}7858$, $\tau = - 0{,}576$, $\rho_{S} = - 0{,}771$, avec une erreur-type bootstrap de 0,0218 et un intervalle de $\lbrack - 0{,}831, - 0{,}747\rbrack$. L'indépendance est rejetée avec $LR = 1,792{,}8$. Compte tenu de la résidence rurale, de la région, de la religion, de la branche d'activité, de l'instruction, de l'alphabétisation, de la composition du ménage et du cycle de vie, les ménages dont les circonstances non observées favorisent un raccordement au réseau sont nettement *moins* susceptibles de détenir une source hors réseau. Au Burkina Faso, la capacité hors réseau est un substitut au réseau, et non un échelon situé en dessous.
+
+L'ampleur mérite d'être relevée. Une corrélation résiduelle de $- 0{,}79$ entre deux technologies qui remplissent la même fonction est un énoncé structurel fort : elle dit que les déterminants non observés des deux sont presque l'image inversée l'un de l'autre. À titre de comparaison, l'association résiduelle entre les deux marges saisonnières de l'accès à l'eau de boisson, sur les mêmes ménages et avec la même spécification, est de $+ 0{,}97$, et entre les trois sous-services d'assainissement elle va de $+ 0{,}13$ à $+ 0{,}26$. Le système de l'électricité contient à la fois la plus forte dépendance positive et la plus forte dépendance négative de l'enquête.
+
+::: {.tbl-wrap}
+
+| Paire | n détenant les deux | θ | τ de Kendall | ρ~S~ de Spearman | LR contre l'indépendance | Intervalle bootstrap à 95 % | ET bootstrap |
+| :----- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Raccordement et usage régulier | 3 388 | 0,9934 | 0,927 | 0,993 | 5 703,9\*\*\* | \[0,9904 ; 0,9960\] | 0,0014 |
+| Raccordement et hors-réseau | 149 | −0,7858 | −0,576 | −0,771 | 1 792,8\*\*\* | \[−0,831 ; −0,747\] | 0,0218 |
+| Usage régulier et hors-réseau | **0** | **non identifié** | --- | --- | --- | aucun --- voir la section 5.6 | --- |
+| **Admissibilité de Θ assemblée** |  |  |  |  |  |  |  |
+| Intervalle de θ~23~ impliqué par l'éq. (34) |  | (−0,8515 ; −0,7098), largeur 0,1417 |  |  |  |  |  |
+| Valeur présentée dans des travaux antérieurs sur ces données |  | −0,891 |  |  |  |  |  |
+| Déterminant et plus petite valeur propre pour cette valeur |  | −0,0072 ; −0,0113 |  |  |  |  |  |
+| Admissible ? |  | **Non** |  |  |  |  |  |
+
+: **Tableau 5.** Structure d'association du système de l'électricité
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Associations estimées par vraisemblance composite par paires (éq. 17) sur les marges ajustées. \*\*\* p \< 0,001 contre $H_{0}:\theta = 0$, pour un degré de liberté. Intervalles bootstrap issus de 199 réplications fondées sur le plan de sondage, qui rééchantillonnent les zones de dénombrement au sein des strates et réajustent à la fois les marges et les associations. Le τ de Kendall et le ρ~S~ de Spearman sont calculés à partir de θ par l'éq. (28). Le bloc d'admissibilité applique les éq. (33)--(34) à partir des deux paramètres identifiés.
+:::
+
+### 5.6 Le troisième paramètre : non identifié et non admissible {#s-5-6}
+
+La paire (usage régulier du réseau, source hors réseau) échoue pour les deux raisons exposées à la section 4.5, et les deux échecs sont logiquement indépendants, de sorte que chacun suffirait à lui seul.
+
+**Échec (i) : la cellule jointe est vide.** Aucun ménage de l'enquête ne déclare à la fois un usage régulier du réseau et une source hors réseau --- zéro sur 14 186. D'après la proposition 1, la cellule $(1,1)$ est la seule des quatre dans laquelle $\theta_{23}$ entre avec l'orientation qui borne sa position par le haut ; cette cellule étant vide, la log-vraisemblance par paire est monotone en $\theta_{23}$ vers la borne et n'a pas de maximum intérieur. Ce que renvoie un optimiseur est sa borne inférieure, et la courbure à partir de laquelle on calculerait une erreur-type n'existe pas. Une valeur de $\theta_{23} \approx - 0{,}89$, avec un intervalle de confiance excluant zéro, a été présentée pour ces données. Elle ne peut pas être une estimation.
+
+**Échec (ii) : la valeur présentée est inadmissible.** Cet argument ne s'appuie en rien sur la cellule vide et s'appliquerait à une valeur obtenue par n'importe quel estimateur. Les deux paramètres qui *sont* identifiés sont ${\widehat{\theta}}_{12} = 0{,}9934$ et ${\widehat{\theta}}_{13} = - 0{,}7858$. En les introduisant dans la condition d'intervalle (34),
+
+$$\theta_{23} \in ( - 0{,}8515\,;\  - 0{,}7098),$$
+
+de sorte que tout troisième élément compatible avec ces deux-là doit se situer dans un intervalle de largeur 0,142. La valeur présentée de $- 0{,}891$ se situe en dessous de la borne inférieure. La matrice de corrélation qu'elle implique a un déterminant de $- 0{,}0072$ et une plus petite valeur propre de $- 0{,}0113$ : elle n'est pas semi-définie positive, et n'est donc pas une matrice de corrélation. Aucune distribution trivariée ne possède ces trois associations par paire.
+
+Nous soulignons que ce second contrôle coûte peu, n'exige rien de plus que les deux estimations identifiées, et aurait révélé le problème même si la cellule vide était passée inaperçue. Comme une vraisemblance composite par paires ne contraint pas conjointement ses trois paramètres, le contrôle n'est pas effectué par l'estimateur et doit être ajouté par l'analyste. Nous recommandons d'en faire une pratique courante dans tout système binaire trivarié estimé par paires.
+
+**La conséquence constructive.** La valeur présentée étant rejetée, il ne nous reste pas rien. L'intervalle $( - 0{,}8515\,;\, - 0{,}7098)$ est lui-même une inférence, tirée des deux paramètres identifiés et de l'exigence qu'une matrice de corrélation existe. Trois choses s'ensuivent.
+
+Premièrement, il est étroit : 0,142 de large, contre un domaine a priori de $( - 1,1)$. La contrainte d'admissibilité est instructive ici précisément parce que les deux paramètres connus sont forts --- la largeur de l'intervalle est $2\sqrt{\left( 1 - \theta_{12}^{2} \right)\left( 1 - \theta_{13}^{2} \right)}$, qui s'annule lorsque l'un des paramètres approche $\pm 1$, et ${\widehat{\theta}}_{12} = 0{,}993$ s'en approche presque. Dans le système d'assainissement estimé sur la même enquête, où les associations sont faibles, l'intervalle analogue a une largeur de 1,87 et le contrôle est presque sans portée.
+
+Deuxièmement, il est situé **entièrement en dessous de zéro**. Les données déterminent donc le *signe* de l'association qu'elles ne peuvent pas identifier : si l'usage régulier du réseau et l'usage du hors-réseau pouvaient être observés conjointement, leur dépendance résiduelle serait nécessairement fortement négative. La thèse de la substitution de H2 s'étend à cette paire même s'il n'en existe aucune estimation ponctuelle.
+
+Troisièmement, il est centré près de ${\widehat{\theta}}_{13} = - 0{,}786$, qui se trouve lui-même dans l'intervalle. Ce n'est pas surprenant puisque le raccordement et l'usage régulier sont presque la même marge : quelle que soit l'association de l'usage du hors-réseau avec l'un, il doit l'avoir avec l'autre. La borne d'admissibilité retrouve en fait, à partir de la géométrie des matrices de corrélation, l'implication selon laquelle une complémentarité presque parfaite entre les marges 1 et 2 oblige les marges 1 et 3 et les marges 2 et 3 à se comporter de la même façon.
+
+**Ce que signifie la cellule vide sur le fond.** Rien de ce qui précède n'explique pourquoi la cellule est vide, et l'explication n'est pas dans les comportements. Dans des contextes comparables, des ménages disposent couramment d'un raccordement au réseau et d'un groupe électrogène de secours, surtout là où la fourniture est peu fiable. Nos propres données contiennent 149 ménages détenant les deux technologies --- mais chacun d'eux est un utilisateur *irrégulier* du réseau. Le schéma est exactement celui auquel on s'attendrait si l'enquête enregistre le mode principal d'utilisation de l'électricité du ménage et non l'ensemble des sources qu'il détient : un ménage bénéficiant d'un service fiable du réseau et d'un kit solaire rarement utilisé enregistre le réseau et rien d'autre, tandis qu'un ménage dont le service du réseau est assez souvent défaillant enregistre les deux. L'EHCVM ne peut donc pas, par construction, observer la capacité de secours chez les utilisateurs d'un réseau fiable, et l'« exclusion » est une propriété de l'instrument. C'est un argument concret en faveur de questionnaires de type cadre multiniveau enregistrant chaque source séparément (Bhatia & Angelou, 2015), et cela borne ce que peut affirmer notre résultat de substitution : nous établissons une substitution entre *modes principaux*, et ne disons rien de la détention complémentaire d'une source de secours.
+
+### 5.7 La distribution jointe, et là où le modèle s'ajuste le moins bien {#s-5-7}
+
+Le tableau 6 compare la distribution jointe ajustée du raccordement au réseau et de l'usage du hors-réseau à la distribution observée et au contrefactuel d'indépendance.
+
+La dépendance déplace des ménages hors du recouvrement et vers les états à une seule technologie. Sous indépendance avec les mêmes marges, 5,70 % des ménages détiendraient les deux technologies et 46,93 % aucune ; le modèle ajusté les situe à 1,99 % et 43,22 %. Dans la notation de l'excès de probabilité jointe, $\Delta = - 3{,}71$ points de pourcentage et, comme les marges sont maintenues fixes, ce seul nombre décrit les quatre cellules : les deux cellules de recouvrement et d'absence baissent chacune de 3,71 points par rapport à l'indépendance et les deux cellules à une seule technologie augmentent chacune de 3,71.
+
+**Le point le plus faible du modèle doit être dit clairement.** Par rapport à la distribution *observée*, l'ajustement est bon dans trois cellules et mauvais dans la quatrième : le modèle reproduit le réseau seul, le hors-réseau seul et aucun des deux à 1,2 point de pourcentage près, mais place 1,99 % des ménages dans la cellule « les deux » contre 0,75 % observés --- une surestimation d'un facteur de 2,7. C'est une limite de spécification et non une erreur, et sa cause est identifiable : une copule gaussienne à un paramètre ne peut pas reproduire à la fois deux marges et une cellule hors diagonale aussi clairsemée, parce que la famille gaussienne n'a pas de comportement de queue asymétrique à mobiliser. Une copule à asymétrie de queue inférieure ajusterait mieux la cellule.
+
+Le sens de l'écart est prudent pour l'argument de l'article --- le recouvrement réel est *plus faible* que ne l'implique le modèle, de sorte que la substitution est, s'il y a une différence, plus forte que ne l'exprime $\theta_{13} = - 0{,}786$ --- mais la cellule doit se lire comme une borne supérieure de la détention conjointe et non comme une estimation, et tout usage quantitatif doit être assorti de cette réserve.
+
+::: {.tbl-wrap}
+
+| Situation jointe | Modèle ajusté | Observé | Sous indépendance | Ajusté − observé (pp) | Ajusté − indépendance (pp) |
+| :----- | -----: | -----: | -----: | -----: | -----: |
+| Raccordement **et** hors-réseau | 1,99 | 0,75 | 5,70 | +1,24 | **−3,71** |
+| Raccordement, **sans** hors-réseau | 18,26 | 19,48 | 14,56 | −1,22 | **+3,70** |
+| Hors-réseau **seul**, sans réseau | 36,53 | 37,73 | 32,82 | −1,20 | **+3,71** |
+| **Ni** réseau ni hors-réseau | 43,22 | 42,05 | 46,93 | +1,17 | **−3,71** |
+
+: **Tableau 6.** Distribution jointe du raccordement au réseau et de l'usage du hors-réseau (% pondérés)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* « Sous indépendance » maintient fixes les marges ajustées et pose $\theta_{13} = 0$. Comme les marges sont maintenues fixes, la différence entre l'ajustement et l'indépendance est une seule grandeur en valeur absolue dans les quatre cellules --- l'excès de probabilité jointe $\Delta = - 3{,}71$ pp. Les marges ajustées reproduisent de près les marges observées (20,25 % contre 20,22 % pour le raccordement ; 38,52 % contre 38,47 % pour le hors-réseau), de sorte que la quatrième colonne est un véritable test de la spécification de la dépendance et non des marges. Voir le texte sur la cellule de recouvrement.
+:::
+
+Les effets marginaux moyens sur les deux variables à une seule technologie rendent concret le contenu de politique publique. La résidence rurale abaisse la probabilité de détenir le réseau sans hors-réseau de 23,2 points de pourcentage et accroît la probabilité de détenir le hors-réseau sans réseau de 21,3 points. L'édition 2021 abaisse le réseau sans hors-réseau de 6,1 points et accroît le hors-réseau sans réseau de 16,2 points. Les deux paires évoluent en sens opposés et avec des ampleurs comparables, ce qui est la décomposition de l'éq. (38) à l'œuvre comme le prédit la substitution : les deux termes entrent avec des signes opposés, de sorte qu'une covariable qui accroît une technologie et abaisse l'autre déplace doublement les probabilités à une seule technologie.
+
+### 5.8 Au-delà du système électrique : la capacité hors réseau soutient-elle d'autres services ? {#s-5-8}
+
+Le résultat de substitution concerne les deux technologies comme sources d'électricité. Une question distincte, et pertinente pour l'action publique, est de savoir si elles sont des *intrants* équivalents pour d'autres services du ménage --- au premier chef l'eau, par le pompage motorisé et le traitement. Si elles le sont, le changement de composition documenté à la section 5.4 est indifférent au-delà du secteur de l'électricité ; sinon, un déplacement du réseau vers le hors-réseau a pour l'eau et l'assainissement des conséquences qu'aucune statistique de l'électricité n'enregistre.
+
+L'estimation de la même association gaussienne sur les mêmes marges, cette fois entre domaines, donne une réponse claire. Le raccordement au réseau est associé positivement à chaque autre marge de service disponible dans cette enquête : à l'évacuation sûre des ordures, $\theta = 0{,}457$ ($\tau = 0{,}302$, LR = 434,2) ; à l'évacuation sûre des excreta, $\theta = 0{,}311$ ($\tau = 0{,}201$, LR = 189,8) ; et à l'eau améliorée en saison sèche, $\theta = 0{,}195$ ($\tau = 0{,}125$, LR = 49,2), chacune rejetant l'indépendance à $p < 0{,}001$. L'usage du hors-réseau ne l'est pas : son association avec l'eau améliorée en saison sèche est $\theta = - 0{,}041$ ($\tau = - 0{,}026$), d'un ordre de grandeur inférieur et légèrement négative. Une fois pris en compte le regroupement des ménages par zone de dénombrement, elle ne se distingue pas de zéro ($p = 0{,}18$ ; intervalle à 95 % de $- 0{,}101$ à $0{,}019$), et elle est bien trop faible pour avoir un contenu économique.
+
+Le contraste est entre $+ 0{,}195$ et $- 0{,}041$ pour la même marge de l'eau. Quelle que soit la complémentarité entre la fourniture d'électricité et celle d'eau au Burkina Faso, elle passe par le réseau et non par le solaire domestique. Cela s'explique aisément --- un kit solaire de la taille d'un éclairage ne peut pas faire fonctionner une pompe --- mais a une implication directe que reprend la section 7 : la substitution documentée dans cet article n'est pas neutre pour le bien-être, parce que les deux technologies sont des substituts pour l'éclairage et la recharge et n'en sont pas pour l'usage productif.
+
+## 6. Robustesse et limites {#s-6}
+
+### 6.1 Sous-échantillons {#s-6-1}
+
+Le tableau 7 réestime l'association réseau/hors-réseau par édition et par milieu. Elle est négative et forte partout, et deux gradients méritent d'être relevés. La substitution est plus forte en milieu urbain ($- 0{,}862$) qu'en milieu rural ($- 0{,}740$), ce qui est compatible avec des ménages urbains qui ont un véritable choix entre les deux technologies alors que beaucoup de ménages ruraux n'en ont qu'une à disposition. Et elle s'est affaiblie entre les éditions, de $- 0{,}862$ en 2018 à $- 0{,}759$ en 2021, ce qui est compatible avec une capacité hors réseau devenant moins exclusivement un substitut rural à mesure que se diffusent les marchés de paiement à l'usage. Aucun des deux contrastes n'est grand par rapport à l'erreur-type bootstrap de l'échantillon complet (0,022) une fois prise en compte la taille des sous-échantillons, et nous les présentons à titre descriptif.
+
+::: {.tbl-wrap}
+
+| Sous-échantillon | N | θ (raccordement, hors-réseau) |
+| :----- | -----: | -----: |
+| Tous les ménages | 14 186 | −0,786 |
+| Édition 2018 | 7 010 | −0,862 |
+| Édition 2021 | 7 176 | −0,759 |
+| Urbain | 6 494 | −0,862 |
+| Rural | 7 692 | −0,740 |
+
+: **Tableau 7.** Association réseau / hors-réseau par sous-échantillon
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Chaque ligne réajuste les deux marges saisonnières et l'association sur le sous-échantillon indiqué, avec des poids renormalisés en son sein. L'indicateur d'édition est constant au sein de chaque édition et la résidence rurale au sein de chaque milieu ; ces termes sont donc retirés des spécifications correspondantes au lieu d'être conservés comme régresseurs colinéaires.
+:::
+
+### 6.2 Le traitement de la région {#s-6-2}
+
+Comme le terme lisse de région a le $\chi^{2}$ le plus élevé de l'équation du hors-réseau, nous réestimons les trois marges avec la région introduite sous forme de 13 effets fixes au lieu d'un terme lisse à effets aléatoires. Les coefficients de la résidence rurale sont inchangés à la troisième décimale pour le raccordement ($- 1{,}261$ dans les deux cas), varient de 0,001 pour l'usage régulier ($- 1{,}235$ contre $- 1{,}236$) et de 0,004 pour l'usage du hors-réseau ($+ 0{,}592$ contre $+ 0{,}596$), avec des erreurs-types robustes au regroupement de 0,082, 0,082 et 0,069. Aucune de nos conclusions ne dépend du traitement de la région par effets aléatoires ; cette spécification est aussi la seule dans laquelle une région de référence a un sens.
+
+### 6.3 Colinéarité et support contrefactuel {#s-6-3}
+
+L'instruction, la possession d'un diplôme et l'alphabétisation sont colinéaires --- facteurs d'inflation de la variance de 7,2 pour l'enseignement secondaire et de 6,4 pour la possession d'un diplôme, contre 2,0 pour l'alphabétisation --- de même que les deux horizons d'emploi, à 3,9 pour l'indicateur sur douze mois et 3,8 pour celui sur sept jours. Les facteurs d'inflation de la variance sont calculés sur la matrice de plan pondérée effectivement utilisée dans l'estimation ; les valeurs non pondérées diffèrent d'au plus 0,4 et figurent à leur côté dans les fichiers de réplication, et le VIF généralisé de Fox--Monette pour le terme d'instruction à trois catégories pris dans son ensemble est de 8,4. Nous conservons les trois mesures du capital humain parce que chacune a une interprétation propre pour l'action publique et présentons le profil d'ensemble au lieu d'interpréter isolément les coefficients individuels. Le résultat central sur l'instruction de la section 5.4 est robuste à cette difficulté dans le sens qui importe : la colinéarité affecte la précision avec laquelle les trois mesures sont séparées, et non l'inversion de signe entre les équations du réseau et du hors-réseau, qui concerne le *même* coefficient dans deux équations différentes et non deux coefficients dans une seule.
+
+Les deux horizons d'emploi posent le problème distinct d'absence de support décrit à la section 4.7. Dans ce système, aucun des deux ne se distingue de zéro sur aucune marge, de sorte qu'aucune conclusion n'en dépend ; nous le signalons parce que le même contraste produit une estimation très trompeuse dans le système d'assainissement sur cette enquête.
+
+### 6.4 Limites {#s-6-4}
+
+Premièrement, les données sont des coupes transversales répétées et les covariables ne sont pas exogènes ; les résultats sont donc des associations conditionnelles.
+
+Deuxièmement, et c'est le plus lourd de conséquences, l'enquête enregistre le mode principal d'utilisation et non le portefeuille complet de sources (sections 3.4 et 5.6). Notre résultat de substitution concerne les modes principaux. Un ménage qui dispose d'un raccordement fiable et d'un kit solaire rarement utilisé est enregistré comme n'ayant que le réseau, et nous ne pouvons pas le voir.
+
+Troisièmement, les variables sont des indicateurs d'inclusion et non des mesures de qualité du service. Nous observons un raccordement enregistré et un usage régulier autodéclaré, sans information sur les heures de fourniture, la fréquence des coupures, le coût du raccordement ou le poids du tarif --- les dimensions que précise le cadre multiniveau.
+
+Quatrièmement, l'EHCVM ne contient aucune variable d'offre. La distance au réseau basse tension, la fiabilité locale et les frais de raccordement sont absorbés dans le terme lisse de région et l'indicateur rural, de sorte que $\theta_{13}$ ne mesure la substitution que nette d'une géographie grossière.
+
+Cinquièmement, le modèle ajusté surestime la cellule réseau et hors-réseau d'un facteur de 2,7 (section 5.7). Les énoncés quantitatifs sur la détention conjointe doivent se lire comme des bornes supérieures.
+
+Sixièmement, le troisième paramètre d'association n'est pas identifié, et la borne que nous en présentons est déduite des deux paramètres identifiés et non estimée. C'est une inférence valide mais un objet plus faible qu'une estimation ponctuelle assortie d'un intervalle de confiance, et il serait faux de la présenter comme équivalente.
+
+## 7. Conclusion et implications pour l'action publique {#s-7}
+
+Trois marges d'inclusion électrique, modélisées conjointement, ne forment pas une échelle.
+
+Le raccordement enregistré et l'usage régulier du réseau sont une seule marge et non deux : 95,4 % des ménages raccordés utilisent le réseau régulièrement, seuls 15 ménages sur 14 186 sont raccordés sans usage régulier ni source de secours, et l'association résiduelle entre eux est de 0,993. Les traiter comme des cibles distinctes de l'action publique dans ce contexte serait une distinction sans différence.
+
+Le raccordement au réseau et l'adoption du hors-réseau sont des substituts, et les preuves convergent de trois directions qui ne partagent pas d'hypothèses. L'association résiduelle est de $- 0{,}786$. Six covariables sur neuf ont des signes opposés entre les deux technologies, y compris les quatre dont les effets sont significatifs des deux côtés. Et la covariable la plus révélatrice pour la théorie de l'échelle se comporte exactement comme l'échelle prédit qu'elle ne devrait pas : l'enseignement secondaire accroît le raccordement au réseau de 12,7 points tout en *abaissant* l'adoption du hors-réseau de 8,0 points. Les ménages qui ont les ressources pour se raccorder n'accumulent pas d'abord une capacité hors réseau ; ils se raccordent à la place.
+
+La troisième association ne peut pas être estimée, parce qu'aucun ménage de l'enquête ne déclare à la fois un usage régulier du réseau et une source hors réseau. Une valeur en a néanmoins été présentée dans des travaux sur ces données, et elle est inadmissible autant que non identifiée : les deux paramètres identifiés confinent tout troisième élément valide à $( - 0{,}852, - 0{,}710)$, et la matrice qu'implique la valeur présentée de $- 0{,}891$ a une valeur propre négative. Cette même borne est cependant instructive. Elle est étroite et située entièrement en dessous de zéro ; les données déterminent donc le signe d'une association qu'elles ne peuvent pas identifier, et le résultat de substitution s'étend à la paire que l'estimation ponctuelle ne peut pas atteindre.
+
+Cinq implications en découlent.
+
+**Premièrement, traiter le solaire hors réseau comme structurel et non transitoire --- tout en reconnaissant ce à quoi il ne se substitue pas.** La logique de financement et de réglementation d'une technologie passerelle diffère de celle d'un système parallèle permanent, et nos estimations indiquent que le Burkina Faso a le second. Mais la section 5.8 montre que la substitution se limite à la fonction électrique elle-même : le raccordement au réseau est associé positivement à l'eau améliorée en saison sèche ($\theta = 0{,}195$) et aux deux marges de l'assainissement ($\theta = 0{,}311$ et $0{,}457$), tandis que l'usage du hors-réseau ne montre pas d'association statistiquement claire avec l'eau ($\theta = - 0{,}041$, $p = 0{,}18$). Un ménage qui remplace un raccordement par un kit solaire conserve son éclairage et perd la capacité d'usage productif qui soutient la fourniture d'eau. L'action publique devrait donc distinguer les kits de la taille d'un éclairage de la capacité dédiée qu'exige le pompage solaire, et ne devrait pas lire l'essor du hors-réseau comme une électrification accomplie.
+
+**Deuxièmement, traiter le secteur du hors-réseau comme un secteur gouverné.** La logique de financement et de réglementation d'une technologie passerelle diffère de celle d'un système parallèle permanent. Nos estimations indiquent que le Burkina Faso a le second. Les marchés de paiement à l'usage, les normes de qualité de service et la protection des consommateurs pour les fournisseurs hors réseau ne sont pas des mesures provisoires dans l'attente de l'extension du réseau ; elles constituent la gouvernance d'un secteur dont une part importante et croissante des ménages dépendra indéfiniment. L'édition 2021, qui a vu le raccordement au réseau reculer de 5,1 points et l'adoption du hors-réseau progresser de 17,2, illustre nettement la rapidité avec laquelle la composition peut évoluer.
+
+**Troisièmement, planifier les deux technologies l'une par rapport à l'autre, et non à la suite.** Comme elles sont des substituts, un programme d'extension du réseau et un programme hors réseau dans une même localité se disputent en partie les mêmes ménages, et leurs avantages ne s'additionnent pas. Un ciblage spatial qui dirige chaque technologie vers les lieux que l'autre n'atteindra pas vaut plus que l'un ou l'autre programme optimisé isolément, et nos estimations régionales --- l'adoption du hors-réseau est *plus* structurée dans l'espace que le raccordement au réseau --- indiquent que la géographie pertinente est déjà nettement dessinée.
+
+**Quatrièmement, le résultat sur le genre mérite l'attention parce qu'il touche la technologie accessible.** Les ménages dirigés par une femme ont une probabilité inférieure de 8,7 points d'utiliser une source hors réseau et ne se distinguent pas des ménages dirigés par un homme sur les deux marges du réseau. Comme la capacité hors réseau est l'option réaliste pour la plupart des ménages ruraux, un désavantage situé là est un désavantage dans l'accès à l'électricité pour la population qui a précisément le moins d'autres possibilités. Nous notons que cela inverse une lecture qui a circulé sur ces données et qui venait de l'introduction du code de sexe de l'EHCVM comme régresseur continu, et que c'est le seul gradient de genre clairement significatif du système.
+
+**Cinquièmement, réviser l'instrument.** La limite la plus lourde de conséquences de cette analyse est que l'enquête enregistre le mode principal d'utilisation de l'électricité du ménage et non son portefeuille de sources ; c'est pourquoi un paramètre d'intérêt direct pour l'action publique --- l'association entre un usage fiable du réseau et une capacité de secours --- n'est pas simplement estimé avec imprécision mais inobservable. Des questionnaires de type cadre multiniveau enregistrant chaque source séparément le rendraient estimable à un coût marginal négligeable.
+
+Un point méthodologique se généralise au-delà de l'électricité. Dans un système binaire multivarié estimé par paires, un paramètre d'association exige deux choses que l'estimateur ne fournit pas : une cellule jointe non vide, et une matrice assemblée qui soit une matrice de corrélation valide. Les deux se vérifient à peu de frais et aucune n'est de pratique courante. Dans cette application, les deux échouent pour le même paramètre, et il en existe une estimation publiée. Nous ajoutons que la contrainte de matrice définie positive, habituellement invoquée comme simple contrôle de validité, est aussi une source d'inférence : lorsqu'une paire de marges présente une forte dépendance, elle fournit des bornes étroites sur les paramètres restants, et ces bornes peuvent établir le signe d'une association qu'aucun estimateur ne peut atteindre.
+
+Les travaux futurs devraient poursuivre trois prolongements : des instruments d'enquête enregistrant toutes les sources d'électricité utilisées, ce qui rendrait la troisième association estimable et testerait directement l'interprétation de la cellule vide par le mode principal ; l'appariement avec les données de réseau de la société d'électricité sur l'emplacement des lignes basse tension et la fréquence des coupures, ce qui remplacerait le terme lisse de région par une variation mesurée de l'offre et permettrait d'interpréter $\theta_{13}$ de façon structurelle ; et l'appariement de l'indicateur d'édition avec l'exposition aux conflits au niveau communal, ce qui transformerait un contrôle en une estimation de la façon dont la perturbation des services redistribue les ménages entre technologies.
+
+## Déclarations {#declarations}
+
+**Financement :** Brass Digital Lab. **Conflits d'intérêts :** Aucun. **Disponibilité des données :** Les microdonnées de l'EHCVM sont disponibles auprès de l'INSD et de la Microdata Library de la Banque mondiale, selon leurs conditions d'accès habituelles. Le fichier d'analyse et le code de réplication complet, y compris les routines d'estimation des copules, les autotests de la loi normale bivariée, les diagnostics de cellule vide et d'admissibilité de la matrice d'association et les diagnostics de support contrefactuel, sont fournis dans le matériel supplémentaire en ligne. **CRediT :** M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). D. T. Zoungrana : supervision, rédaction (relecture et révision). I. O. Niankara : méthodologie, supervision, rédaction (relecture et révision).
+
+## Références {#references}
+
+::: {.refs}
+
+Aklin, M., Bayer, P., Harish, S. P., & Urpelainen, J. (2017). Does basic energy access generate socioeconomic benefits? A field experiment with off-grid solar power in India. *Science Advances*, 3(5), e1602153. <https://doi.org/10.1126/sciadv.1602153>
+
+Bhatia, M., & Angelou, N. (2015). *Beyond connections: Energy access redefined* (ESMAP Technical Report 008/15). World Bank.
+
+Blimpo, M. P., & Cosgrove-Davies, M. (2019). *Electricity access in sub-Saharan Africa: Uptake, reliability, and complementary factors for economic impact*. Africa Development Forum. World Bank.
+
+Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources*, 50(2), 317--372. <https://doi.org/10.3368/jhr.50.2.317>
+
+Cappellari, L., & Jenkins, S. P. (2003). Multivariate probit regression using simulated maximum likelihood. *Stata Journal*, 3(3), 278--294.
+
+Eilers, P. H. C., & Marx, B. D. (1996). Flexible smoothing with B-splines and penalties. *Statistical Science*, 11(2), 89--121. <https://doi.org/10.1214/ss/1038425655>
+
+Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. *Journal of the American Statistical Association*, 87(417), 178--183. <https://doi.org/10.1080/01621459.1992.10475190>
+
+Genest, C., & Favre, A.-C. (2007). Everything you always wanted to know about copula modeling but were afraid to ask. *Journal of Hydrologic Engineering*, 12(4), 347--368. <https://doi.org/10.1061/(ASCE>)1084-0699(2007)12:4(347)
+
+Genest, C., & MacKay, J. (1986). The joy of copulas: Bivariate distributions with uniform marginals. *The American Statistician*, 40(4), 280--283. <https://doi.org/10.1080/00031305.1986.10475414>
+
+Genz, A. (2004). Numerical computation of rectangular bivariate and trivariate normal and t probabilities. *Statistics and Computing*, 14(3), 251--260. <https://doi.org/10.1023/B:STCO.0000035304.20635.31>
+
+Geweke, J. (1991). Efficient simulation from the multivariate normal and Student-t distributions subject to linear constraints. In *Computing Science and Statistics: Proceedings of the 23rd Symposium on the Interface* (pp. 571--578). American Statistical Association.
+
+Grimm, M., Munyehirwe, A., Peters, J., & Sievert, M. (2017). A first step up the energy ladder? Low cost solar kits and household's welfare in rural Rwanda. *World Bank Economic Review*, 31(3), 631--649. <https://doi.org/10.1093/wber/lhw052>
+
+Hajivassiliou, V. A., & McFadden, D. L. (1998). The method of simulated scores for the estimation of LDV models. *Econometrica*, 66(4), 863--896. <https://doi.org/10.2307/2999576>
+
+Joe, H. (1997). *Multivariate models and dependence concepts*. Chapman & Hall.
+
+Joe, H., & Xu, J. J. (1996). *The estimation method of inference functions for margins for multivariate models* (Technical Report No. 166). Department of Statistics, University of British Columbia.
+
+Keane, M. P. (1994). A computationally practical simulation estimator for panel data. *Econometrica*, 62(1), 95--116. <https://doi.org/10.2307/2951477>
+
+Lee, K., Brewer, E., Christiano, C., Meyo, F., Miguel, E., Podolsky, M., Rosa, J., & Wolfram, C. (2016). Electrification for "under grid" households in rural Kenya. *Development Engineering*, 1, 26--35. <https://doi.org/10.1016/j.deveng.2015.12.001>
+
+Lee, K., Miguel, E., & Wolfram, C. (2020). Experimental evidence on the economics of rural electrification. *Journal of Political Economy*, 128(4), 1523--1565. <https://doi.org/10.1086/705417>
+
+Marra, G., & Radice, R. (2017). Bivariate copula additive models for location, scale and shape. *Computational Statistics & Data Analysis*, 112, 99--113. <https://doi.org/10.1016/j.csda.2017.03.004>
+
+Masarotto, G., & Varin, C. (2012). Gaussian copula marginal regression. *Electronic Journal of Statistics*, 6, 1517--1549. <https://doi.org/10.1214/12-EJS721>
+
+McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in econometrics* (pp. 105--142). Academic Press.
+
+Nelsen, R. B. (2006). *An introduction to copulas* (2nd ed.). Springer.
+
+Niankara, I., Zoungrana, T. D., & Traoret, R. I. (2023). Health and environmental consciousness effects of wealth in low income countries: Evidence from households' energy, water, and sanitation services consumption in Burkina Faso. *International Journal of Economic Policy in Emerging Economies*, 17(3), 307--332.
+
+Nikoloulopoulos, A. K. (2013). On the estimation of normal copula discrete regression models using the continuous extension and simulated likelihood. *Journal of Statistical Planning and Inference*, 143(11), 1923--1937. <https://doi.org/10.1016/j.jspi.2013.06.015>
+
+Radice, R., Marra, G., & Wojtyś, M. (2016). Copula regression spline models for binary outcomes. *Statistics and Computing*, 26(5), 981--995. <https://doi.org/10.1007/s11222-015-9581-6>
+
+Sen, A. (1999). *Development as freedom*. Oxford University Press.
+
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. *Publications de l'Institut de Statistique de l'Université de Paris*, 8, 229--231.
+
+Tete, K. H. S., Soro, Y. M., Coulibaly, S. F. A., Jones, R. V., & Sidibé, S. d. S. (2024). Determinants of urban residential electricity consumption in Burkina Faso: A study of dwelling, household, socio-economic and appliance-related factors. *Buildings*, 14(3), 683. <https://doi.org/10.3390/buildings14030683>
+
+Train, K. E. (2009). *Discrete choice methods with simulation* (2nd ed.). Cambridge University Press.
+
+Trivedi, P. K., & Zimmer, D. M. (2007). Copula modeling: An introduction for practitioners. *Foundations and Trends in Econometrics*, 1(1), 1--111.
+
+Varin, C., Reid, N., & Firth, D. (2011). An overview of composite likelihood methods. *Statistica Sinica*, 21(1), 5--42.
+
+Wood, S. N. (2011). Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, 73(1), 3--36. <https://doi.org/10.1111/j.1467-9868.2010.00749.x>
+
+Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd ed.). CRC Press.
+
+:::
+
+## Annexe {#appendix}
+
+::: {.tbl-wrap}
+
+| Variable | Statistique |
+| :----- | -----: |
+| **Variables continues** |  |
+| Âge du chef de ménage (années) | moyenne 46,11 ; écart-type 14,57 ; étendue 16--114 |
+| Taille du ménage | moyenne 6,59 ; écart-type 3,97 ; étendue 1--51 |
+| **Variables binaires (part = 1)** |  |
+| Femme chef de ménage | 14,04 % |
+| Chef de ménage alphabétisé | 38,19 % |
+| Chef de ménage diplômé | 17,67 % |
+| Handicap majeur | 5,39 % |
+| Occupé, 7 derniers jours | 86,27 % |
+| Occupé, 12 derniers mois | 89,59 % |
+| Occupé sur les deux horizons | 86,27 % |
+| Résidence rurale | 69,37 % |
+| Édition 2021 de l'enquête | 50,99 % |
+| Vague 2 de l'enquête | 48,14 % |
+| **Instruction du chef de ménage (nomenclature complète)** |  |
+| Aucun | 71,98 % |
+| Préscolaire | 0,01 % |
+| Primaire | 12,96 % |
+| Secondaire 1er cycle, général | 6,92 % |
+| Secondaire 1er cycle, technique | 0,10 % |
+| Secondaire 2nd cycle, général | 3,38 % |
+| Secondaire 2nd cycle, technique | 0,48 % |
+| Post-secondaire non universitaire | 0,32 % |
+| Supérieur | 3,85 % |
+| *Total* | *100,00 %* |
+| *Regroupé pour l'estimation : aucun / primaire / secondaire ou plus* | *71,98 % / 12,97 % / 15,05 %* |
+| **Situation matrimoniale du chef de ménage** |  |
+| Marié, monogame | 59,99 % |
+| Marié, polygame | 24,63 % |
+| Veuf ou veuve | 7,88 % |
+| Célibataire | 3,88 % |
+| Union libre | 2,02 % |
+| Séparé | 0,94 % |
+| Divorcé | 0,66 % |
+| *Total* | *100,00 %* |
+| **Religion du chef de ménage** |  |
+| Musulman | 63,84 % |
+| Chrétien | 28,59 % |
+| Traditionnelle/animiste | 7,06 % |
+| Aucun | 0,43 % |
+| Autre | 0,08 % |
+| *Total* | *100,00 %* |
+| **Activité** |  |
+| Branche principale : agriculture | 51,60 % |
+| Chef de ménage économiquement inactif | 9,77 % |
+| **Plan de sondage** |  |
+| Poids de sondage (facteur d'extrapolation brut) | moyenne 446,94 ; écart-type 420,08 ; somme 6 340 336 |
+| Zones de dénombrement / strates de sondage | 1 185 / 52 |
+
+: **Tableau A1.** Statistiques descriptives des covariables (pondérées)
+
+:::
+
+::: {.tbl-notes}
+*Notes :* N = 14 186 ménages dans 1 185 zones de dénombrement, éditions 2018 et 2021 de l'EHCVM. Données pondérées par les poids de sondage des ménages ; le poids brut est présenté sans pondération dans le dernier bloc. Les blocs instruction, situation matrimoniale et religion énumèrent toutes les catégories du dictionnaire des codes et totalisent 100 %. Les parts des 13 régions, qui entrent dans le modèle comme terme lisse à effets aléatoires, figurent dans le fichier de réplication `A1_appendix_summary.csv`. L'emploi sur les deux horizons est égal à l'emploi sur sept jours parce que les deux indicateurs sont emboîtés dans ces données (section 3.5).
+:::
+
+::: {.tbl-wrap}
+
+| Contrôle | Où il est présenté | Résultat |
+| :----- | :----- | :----- |
+| Le profil de configurations concorde avec les totaux marginaux et par paire | tableau 2 | les six contrôles se reproduisent exactement |
+| La somme des cellules de référence d'indépendance est égale à un | tableau 2 | 1,0000 |
+| Routine normale bivariée : quatre identités sous forme fermée | `engine_selftests.txt` ; section 4.4 | exact à 1,7 × 10^−16^ près |
+| Routine normale bivariée : deux limites dégénérées en θ = ±1 | `engine_selftests.txt` ; section 4.4 | exact à 2,3 × 10^−7^ près |
+| Poids de sondage normalisés avant d'entrer dans la vraisemblance | section 4.6 | poids moyen 1,000 |
+| Effet de plan sur le coefficient clé | section 4.6 ; tableau 3 | rapport ET regroupée/modèle 1,85 / 1,88 / 1,83 |
+| **Cellule jointe non vide pour chaque association présentée** | sections 4.5(i), 5.6 | **ÉCHOUE pour (usage régulier, hors-réseau) : 0 sur 14 186** |
+| **Matrice d'association assemblée admissible** | sections 4.5(ii), 5.6 | **ÉCHOUE pour la valeur antérieure θ~23~ = −0,891 : valeur propre −0,0113** |
+| Largeur de l'intervalle d'admissibilité de θ~23~ | section 5.6 | 0,142 --- le contrôle est exigeant dans ce système |
+| Signe de θ~23~ déterminé par la borne | section 5.6 | l'intervalle (−0,852 ; −0,710) est entièrement en dessous de zéro |
+| Cellules jointes ajustées et observées (réseau × hors-réseau) | tableau 6 | trois cellules à 1,24 pp près ; cellule de recouvrement surestimée 2,7× |
+| Les marges ajustées reproduisent les marges observées | Notes du tableau 6 | 20,25 contre 20,22 ; 38,52 contre 38,47 |
+| Stabilité de la dépendance entre éditions et milieux | tableau 7 | θ ∈ \[−0,862 ; −0,740\] |
+| Région : terme lisse à effets aléatoires et 13 effets fixes | section 6.2 | les coefficients ruraux varient de ≤ 0,004 |
+| Support contrefactuel de chaque AME binaire | sections 4.7, 6.3 | échoue pour les deux horizons d'emploi ; aucune conclusion affectée |
+| Colinéarité (VIF, VIF généralisé) | section 6.3 | max. 7,2 (enseignement secondaire) |
+
+: **Tableau A2.** Contrôles de diagnostic présentés avec les estimations
+
+:::
+
+::: {.tbl-notes}
+*Notes :* Le dossier de réplication écrit chacun de ces contrôles dans un fichier de sortie nommé ; voir la déclaration de disponibilité des données. Les deux contrôles en gras échouent et sont présentés comme des échecs dans le texte, et non passés sous silence. Les autres réussissent ; lorsqu'un contrôle réussi n'est pas exigeant, le texte le dit.
+:::
+
+## Corrections de la version en ligne {#corrections}
+
+Cette version corrige le manuscrit (29 décembre 2026) : tableau 5 et section 5.6, intervalle admissible ; sections 5.8 et 7, significativité de l'association entre l'eau en saison sèche et le hors-réseau ; tableau A1, chefs de ménage inactifs (9,77 %). Les résultats principaux sont inchangés.

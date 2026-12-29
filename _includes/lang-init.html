@@ -1,0 +1,19 @@
+<!-- Langue mémorisée, appliquée avant l'affichage.
+     Les essais ont deux pages (index.html en français, en.html en anglais) : le lecteur est conduit à celle de sa langue. -->
+<script>
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem('ehcvm-lang'); } catch (e) {}
+  var m = location.pathname.match(/\/essais\/(1a|1b|1c|2|3)\/(index\.html|en\.html)?$/);
+  if (m) {
+    var page = m[2] === 'en.html' ? 'en' : 'fr';
+    if (lang && lang !== page) {
+      location.replace((page === 'fr' ? 'en.html' : 'index.html') + location.hash);
+    }
+    lang = page;
+  }
+  if (lang !== 'en') lang = 'fr';
+  document.documentElement.lang = lang;
+  document.documentElement.classList.toggle('lang-en', lang === 'en');
+})();
+</script>

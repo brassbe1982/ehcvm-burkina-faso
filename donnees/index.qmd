@@ -1,0 +1,36 @@
+---
+title: "Explorer les données"
+description: "663 tableaux de l'EHCVM Burkina Faso à chercher, afficher en graphique et télécharger en CSV. Search, chart and download 663 tables from the EHCVM survey in Burkina Faso."
+body-classes: fullcontent
+format:
+  html:
+    include-in-header:
+      - ../_includes/lang-init.html
+      - text: |
+          <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Tableaux EHCVM du portail Open Data de l'INSD, Burkina Faso, 2018 et 2021","alternateName":"EHCVM tables from the INSD Open Data portal, Burkina Faso, 2018 and 2021","description":"663 tableaux publiés par l'INSD (14 124 valeurs) sur la population, l'éducation, la santé, l'emploi, le logement et la pauvreté, avec titres et libellés en français et en anglais. Source: National Institute of Statistics and Demography. Contains information licenced under INSD's Open Data License Agreement.","url":"https://brassbe1982.github.io/ehcvm-burkina-faso/donnees/","creator":{"@type":"Organization","name":"Institut national de la statistique et de la démographie (INSD)","url":"https://www.insd.bf"},"license":"https://burkinafaso.opendataforafrica.org/wvzjeog","isBasedOn":"https://burkinafaso.opendataforafrica.org/yfpvde/ehcvm","spatialCoverage":"Burkina Faso","temporalCoverage":"2018/2022","inLanguage":["fr","en"],"isAccessibleForFree":true,"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://brassbe1982.github.io/ehcvm-burkina-faso/data/ehcvm-portail-insd.csv"}}</script>
+---
+
+```{=html}
+<header class="eh-head"><div class="eh-container">
+<h1 data-title-fr="Explorer les données" data-title-en="Explore the data"><span class="fr">Explorer les données</span><span class="en" lang="en">Explore the data</span></h1>
+<p><span class="fr">Cherchez parmi les 663 tableaux publiés par l'INSD, affichez-les en graphique et téléchargez-les.</span><span class="en" lang="en">Search the 663 tables published by INSD, view them as charts and download them.</span></p>
+</div></header>
+<section class="eh-section"><div class="eh-container">
+<div class="eh-tools"><div><label for="ex-q"><span class="fr">Rechercher</span><span class="en" lang="en">Search</span></label><input id="ex-q" type="search" autocomplete="off"></div>
+<div><label for="ex-ed"><span class="fr">Édition</span><span class="en" lang="en">Edition</span></label><select id="ex-ed"><option value="">2018 + 2021</option><option value="2018">2018/2019</option><option value="2021">2021/2022</option></select></div>
+<div><label for="ex-ch"><span class="fr">Thème</span><span class="en" lang="en">Topic</span></label><select id="ex-ch"></select></div></div>
+<p class="eh-small" id="ex-count" aria-live="polite"></p>
+<div class="eh-explorer"><div class="eh-list" id="ex-list"></div><div class="eh-view" id="ex-view"></div></div>
+<noscript><p><span class="fr">JavaScript est nécessaire pour l'explorateur. Le fichier complet reste téléchargeable ci-dessous.</span><span class="en" lang="en">JavaScript is needed for the explorer. The full file can still be downloaded below.</span></p></noscript>
+</div></section>
+<section class="eh-section eh-sand"><div class="eh-container">
+<div class="eh-grid-2"><div><h2><span class="fr">Tout télécharger</span><span class="en" lang="en">Download everything</span></h2><p><span class="fr">Un seul fichier CSV contient les 663 tableaux et leurs 14 124 valeurs, avec les titres et les libellés en français et en anglais.</span><span class="en" lang="en">A single CSV file holds the 663 tables and their 14,124 values, with titles and labels in French and English.</span></p>
+<p><a class="eh-btn eh-btn-ink" href="../data/ehcvm-portail-insd.csv" download><span class="fr">Télécharger le fichier (CSV, 5 Mo)</span><span class="en" lang="en">Download the file (CSV, 5 MB)</span></a></p>
+<p class="eh-small"><span class="fr">Dans R :</span><span class="en" lang="en">In R:</span> <code>readr::read_csv("ehcvm-portail-insd.csv")</code></p></div>
+<div><h2><span class="fr">D'où viennent ces tableaux</span><span class="en" lang="en">Where these tables come from</span></h2><p><span class="fr">Ils ont été relevés le 28 décembre 2026 dans les 28 pages <a href="https://burkinafaso.opendataforafrica.org/yfpvde/ehcvm">EHCVM du portail Open Data</a> de l&#39;INSD : 15 pages pour 2018 et 13 pour 2021. Les valeurs sont celles du portail. Les titres français ont reçu de légères corrections de frappe ; les titres et libellés anglais sont notre traduction. Les libellés « pauvre » et « non pauvre » du portail sont écrits « en situation de pauvreté » et « hors situation de pauvreté ».</span><span class="en" lang="en">They were collected on 28 December 2026 from the 28 <a href="https://burkinafaso.opendataforafrica.org/yfpvde/ehcvm">EHCVM pages of the INSD Open Data portal</a>: 15 pages for 2018 and 13 for 2021. The values are those of the portal. French titles received small spelling corrections; the English titles and labels are our translation. The portal's labels "pauvre" and "non pauvre" are written "living in poverty" and "not living in poverty".</span></p>
+<p class="eh-small">Source: National Institute of Statistics and Demography. Contains information licenced under INSD's <a href="https://burkinafaso.opendataforafrica.org/wvzjeog">Open Data License Agreement</a>.</p></div></div>
+</div></section>
+<script src="../data/portail.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/explorateur.js"></script>
+```

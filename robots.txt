@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brassbe1982.github.io/ehcvm-burkina-faso/sitemap.xml
