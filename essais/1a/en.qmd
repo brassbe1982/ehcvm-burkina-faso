@@ -705,6 +705,8 @@ Future work should pursue three extensions: survey instruments that record all s
 
 **Funding:** Brass Digital Lab. **Conflicts of interest:** None. **Data availability:** The EHCVM microdata are available from INSD and the World Bank Microdata Library under their standard access conditions. The analysis file and the complete replication code, including the copula estimation routines, the bivariate-normal self-tests and the counterfactual-support diagnostics, are provided in the online supplementary material. **CRediT:** M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). D. T. Zoungrana: supervision, writing (review and editing). I. O. Niankara: methodology, supervision, writing (review and editing).
 
+**Declaration of generative AI use:** The paper benefited from the use of "Claude" to improve sentence structure, referencing and overall English Language Editing.
+
 ## References {#references}
 
 ::: {.refs}
@@ -874,7 +876,3 @@ Zoungrana, T. D. (2021). Les déterminants du choix d'approvisionnement en eau p
 *Notes:* The replication package writes each of these checks to a named output file; see the Data availability statement. Checks that fail are reported as failures in the text rather than suppressed.
 
 :::
-
-## Corrections in the online version {#corrections}
-
-This version corrects the manuscript (29 December 2026): Table 1, asymmetry ratio (5.09); Section 5.2, significance of the association between dry-season water and off-grid electricity; Table A1, inactive heads (9.77%). The main findings are unchanged.

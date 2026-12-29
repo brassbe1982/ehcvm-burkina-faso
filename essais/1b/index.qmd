@@ -753,6 +753,8 @@ Les travaux futurs devraient poursuivre trois prolongements : des questionnaire
 
 **Financement :** Brass Digital Lab. **Conflits d'intérêts :** Aucun. **Disponibilité des données :** Les microdonnées de l'EHCVM sont disponibles auprès de l'INSD et de la Microdata Library de la Banque mondiale, selon leurs conditions d'accès habituelles. Le fichier d'analyse et le code de réplication complet, y compris les routines d'estimation des copules, les autotests de la loi normale bivariée, les contrôles d'admissibilité de la matrice d'association et les diagnostics de support contrefactuel, sont fournis dans le matériel supplémentaire en ligne. **CRediT :** M. Sanogo : conceptualisation, curation des données, analyse formelle, rédaction (première version). D. T. Zoungrana : supervision, rédaction (relecture et révision). I. O. Niankara : méthodologie, supervision, rédaction (relecture et révision).
 
+**Déclaration d'utilisation de l'IA générative :** L'article a bénéficié de l'utilisation de « Claude » pour améliorer la structure des phrases, les références et la rédaction générale en anglais.
+
 ## Références {#references}
 
 ::: {.refs}
@@ -914,7 +916,3 @@ Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd e
 ::: {.tbl-notes}
 *Notes :* Le dossier de réplication écrit chacun de ces contrôles dans un fichier de sortie nommé ; voir la déclaration de disponibilité des données. Les contrôles qui échouent, et ceux qui réussissent sans être exigeants, sont signalés comme tels dans le texte et non présentés comme un appui sans réserve.
 :::
-
-## Corrections de la version en ligne {#corrections}
-
-Cette version corrige le manuscrit (29 décembre 2026) : tableau A1, chefs de ménage inactifs (9,77 %). Les résultats principaux sont inchangés.

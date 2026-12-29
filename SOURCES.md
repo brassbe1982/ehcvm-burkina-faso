@@ -23,7 +23,7 @@ Laissé tel quel : le tableau 176 (canaux de recherche d'emploi) contient des va
 
 ## Essais
 
-Contenu des cinq fichiers Word (articles 1a, 1b, 1c, 2 et 3). Les lignes « Target journal » ont été retirées. Les nombres et formules du français ont été comparés un à un à l'anglais. Les corrections du 29 décembre 2026 sont indiquées à la fin des essais 1a, 1b, 1c et 3. Financement des essais 1a, 1b et 1c : Brass Digital Lab.
+Contenu des cinq fichiers Word (articles 1a, 1b, 1c, 2 et 3). Les lignes « Target journal » ont été retirées. Les nombres et formules du français ont été comparés un à un à l'anglais. Les corrections du 29 décembre 2026 de l'essai 3 sont indiquées à la fin de cet essai. Financement des essais 1a, 1b et 1c : Brass Digital Lab.
 
 ## Contacts et publications
 

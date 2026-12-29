@@ -751,6 +751,8 @@ Future work should pursue three extensions: survey instruments that record the e
 
 **Funding:** Brass Digital Lab. **Conflicts of interest:** None. **Data availability:** The EHCVM microdata are available from INSD and the World Bank Microdata Library under their standard access conditions. The analysis file and the complete replication code, including the copula estimation routines, the bivariate-normal self-tests, the association-matrix admissibility checks and the counterfactual-support diagnostics, are provided in the online supplementary material. **CRediT:** M. Sanogo: conceptualisation, data curation, formal analysis, writing (original draft). D. T. Zoungrana: supervision, writing (review and editing). I. O. Niankara: methodology, supervision, writing (review and editing).
 
+**Declaration of generative AI use:** The paper benefited from the use of "Claude" to improve sentence structure, referencing and overall English Language Editing.
+
 ## References {#references}
 
 ::: {.refs}
@@ -913,7 +915,3 @@ Wood, S. N. (2017). *Generalized additive models: An introduction with R* (2nd e
 *Notes:* The replication package writes each of these checks to a named output file; see the Data availability statement. Checks that fail, and checks that pass without being demanding, are reported as such in the text rather than presented as unqualified support.
 
 :::
-
-## Corrections in the online version {#corrections}
-
-This version corrects the manuscript (29 December 2026): Table A1, inactive heads (9.77%). The main findings are unchanged.
